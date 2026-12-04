@@ -42,10 +42,26 @@ function load(file, imports) {
 const jsx = (type, props) => ({ type, props });
 const nodes = (node) => !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(nodes) : [node, ...nodes(node.props?.children)];
 const text = (node) => typeof node === 'string' ? node : Array.isArray(node) ? node.map(text).join('') : node?.props ? text(node.props.children) : '';
-const row = (view, label) => nodes(view).find((item) => item.type === 'button' && (text(item) === label || (item.props?.className?.includes('design-entry') && text(item.props.children[0]) === label)));
+const TreeView = () => null;
+const treeItems = (view) => {
+  const tree = nodes(view).find((item) => item.type === TreeView);
+  const query = tree?.props?.query?.trim().toLowerCase() || '';
+  const visit = (items) => items.flatMap((item) => {
+    if (query && !(item.searchText ?? item.label).toLowerCase().includes(query)) {
+      const children = visit(item.children ?? []);
+      return children.length ? [item, ...children] : [];
+    }
+    return [item, ...visit(item.children ?? [])];
+  });
+  return visit(tree?.props?.items ?? []);
+};
+const row = (view, label) => nodes(view).find((item) => item.type === 'button' && text(item) === label) ?? (() => {
+  const item = treeItems(view).find((item) => item.label === label);
+  return item && {props: {onClick: item.onSelect, disabled: item.disabled, 'aria-current': item.selected ? 'page' : undefined}};
+})();
 const fixture = [ { PageID: 901, PageName: 'Fresh Department', PageTitle: 'Department detail' }, { PageID: 902, PageName: 'Fresh Country', PageTitle: 'Country detail' } ];
 const h = harness();
-const Panel = load('src/components/tools/SavedPagesPanel.tsx', {react: h.react, 'react/jsx-runtime': {jsx, jsxs: jsx}, '../ui/icons': {Icon: () => null}}).default;
+const Panel = load('src/components/tools/SavedPagesPanel.tsx', {react: h.react, 'react/jsx-runtime': {jsx, jsxs: jsx}, '../ui/icons': {Icon: () => null}, '../ui/TreeView': {default: TreeView}}).default;
 const events = [];
 const props = {pages: fixture, selectedId: 901, loading: false, error: '', busy: false,
   onOpen: (id) => events.push(['open', id]), onRefresh: () => events.push(['refresh']), onNewPage: () => events.push(['new'])};
@@ -70,6 +86,7 @@ const ToolsPanel = load('src/components/tools/ToolsPanel.tsx', {
   '../../model/designerRootRules': {isRootKind: value => ['Page','Popup','Component','Drawer'].includes(value)},
   '../../lib/dnd': {startDrag: () => {}}, '../inspector/shared': {SearchBox: () => null},
   '../ui/icons': {Icon: () => null},
+  '../ui/TreeView': {default: TreeView},
 }).default;
 const doc = {pages: [], schemas: {tables: {tables: []}}};
 const sidebarProps = {doc, savedPages: props, can: {tabControl: true, pageList: true, section: true, control: true},
@@ -98,7 +115,7 @@ assert.equal(activeTab(tools), 'UI Structure');
 assert.equal(panel(tools).length, 1);
 assert.equal(panel(tools)[0].props['aria-label'], 'UI Structure');
 assert(!nodes(tools).some((item) => item.type === Panel));
-assert(nodes(tools).some((item) => item.props?.['aria-label'] === 'SectionDetail'));
+assert(treeItems(tools).some((item) => item.label === 'SectionDetail'));
 clickTab(tools, 'DbColumn');
 tools = renderSidebar({selectedSectionId: 'fresh-section'});
 assert.equal(activeTab(tools), 'DbColumn');

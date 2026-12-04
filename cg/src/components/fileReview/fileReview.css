@@ -36,6 +36,9 @@
 @media(max-width:800px) { .file-review-workspace .fresh-split { grid-template-columns:1fr !important; } }
 
 .file-review-tree-entry { display:flex; align-items:center; gap:4px; }
+.file-review-tree-view { padding: 3px 2px 6px; }
+.file-review-tree-check { display: inline-flex; align-items: center; height: 20px; }
+.file-review-tree-check input { margin: 0 2px; }
 .file-review-tree-entry > input { flex:none; margin:0 2px; }
 .file-review-tree-entry > button { min-width:0; flex:1; }
 .fresh-mark.create { color:#56b881; }.fresh-mark.update { color:#e1ad5d; }

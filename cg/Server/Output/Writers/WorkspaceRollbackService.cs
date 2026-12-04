@@ -72,10 +72,10 @@ public sealed class WorkspaceRollbackService(WorkspaceService workspaces, Worksp
         var workspace = workspaces.GetForSession(workspaceId);
         using var lease = await locks.AcquireAsync(workspace, ct);
         workspace = workspaces.GetForSession(workspaceId);
-        if (bootstrap?.Read(workspace) is { } operation && operation.OperationId == request.TransactionId && bootstrapRollback is not null)
+        if (bootstrap?.Read(workspace) is { } bootstrapOperation && bootstrapOperation.OperationId == request.TransactionId && bootstrapRollback is not null)
         {
             RequireBootstrapActive(workspace);
-            return bootstrapRollback.Apply(workspace, operation, request);
+            return bootstrapRollback.Apply(workspace, bootstrapOperation, request);
         }
         workspace = workspaces.Get(workspaceId);
         RequireFreshActive(workspace);

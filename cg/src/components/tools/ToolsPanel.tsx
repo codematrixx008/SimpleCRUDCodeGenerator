@@ -1,12 +1,13 @@
 import { isRootKind } from '../../model/designerRootRules';
 import SavedPagesPanel, { type SavedPagesPanelProps } from './SavedPagesPanel';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Doc, TableColumn, TableSchemaItem } from '../../types/model';
 import type { SchemaModalTab, ToolKey, ToolsAvailability } from '../../types/ui';
 import { startDrag } from '../../lib/dnd';
 import { SearchBox } from '../inspector/shared';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
+import TreeView, { type TreeItem } from '../ui/TreeView';
 
 const TOOLS: ReadonlyArray<{ key: ToolKey; label: string; icon: IconName }> = [
   { key: 'Page', label: 'Page', icon: 'tabLayout' },
@@ -81,6 +82,12 @@ export default function ToolsPanel({
   const [tab, setTab] = useState<SidebarTab>('pages');
   const [tableKey, setTableKey] = useState('');
   const [search, setSearch] = useState('');
+  const viewportWidth = typeof window === 'undefined' ? 1440 : window.innerWidth;
+  const [width, setWidth] = useState(() => viewportWidth <= 1100 ? 208 : 224);
+  const sidebar = useRef<HTMLElement>(null);
+  const drag = useRef<{ pointerId: number; x: number; width: number; scale: number } | null>(null);
+  const maxWidth = Math.max(200, Math.min(480, Math.floor(viewportWidth * 0.4)));
+  const resize = (next: number) => setWidth(Math.max(200, Math.min(maxWidth, Math.round(next))));
 
   const tables = useMemo(() => doc.schemas?.tables?.tables || [], [doc.schemas?.tables?.tables]);
   const table = boundTableId !== undefined ? tables.find((t) => t.id === boundTableId) :
@@ -127,9 +134,55 @@ export default function ToolsPanel({
     table
       ? sectionControls.filter((c) => c.table === table.name && c.field === column.name).length
       : 0;
+  const toolItems: TreeItem[] = TOOLS.map((tool) => {
+    const disabled = !toolEnabled(tool.key);
+    const reason = isRootKind(tool.key) ? 'Choose a root on a blank design.' : disabledReason(tool.key);
+    return {
+      id: tool.key, label: tool.label, icon: tool.icon,
+      title: disabled && reason ? `${tool.label} — ${reason}` : tool.label,
+      disabled, draggable: !disabled,
+      onDragStart: (event) => startDrag(event, { source: 'tool', tool: tool.key }),
+      onSelect: () => onTool(tool.key),
+    };
+  });
+  const columnItems: TreeItem[] = columns.map((col) => {
+    const active = !!(table && selectedDbColumn && selectedDbColumn.tableKey === table.key && selectedDbColumn.columnKey === col.key);
+    return {
+      id: col.key, label: col.label, title: table ? `${col.label} (${col.type}) — drag into ${selectedSectionName || 'a section'}` : col.label,
+      icon: 'fieldLayout', active, draggable: true,
+      onDragStart: (event) => {
+        if (table) startDrag(event, { source: 'schema', kind: 'column', table: table.name, field: col.name, label: col.label });
+      },
+      onSelect: () => { if (table) onSelectDbColumn(table, col); },
+      trailing: <><span className="db-col-type">{col.type || 'text'}</span><button type="button" className="icon-mini db-col-add" title={selectedSectionId ? 'Add as control to selected section' : 'Select a section first'} aria-label={`Add ${col.label} to selected section`} disabled={!selectedSectionId || !table} onClick={() => { if (table) onAddDbColumn(table, col); }}><Icon name="plus" /></button>{usedCount(col) > 0 && <span className="db-col-used" title="Already used in this section">●</span>}</>,
+    };
+  });
 
   return (
-    <aside className="sidebar tools-panel" aria-label="Designer tools">
+    <aside className="sidebar tools-panel" aria-label="Designer tools" ref={sidebar} style={{ width }}>
+      <div className="tools-panel-resizer" role="separator" aria-label="Resize left sidebar" aria-orientation="vertical" aria-valuemin={200} aria-valuemax={maxWidth} aria-valuenow={Math.min(width, maxWidth)} tabIndex={0}
+        onPointerDown={(event) => {
+          if (event.button !== 0 || !sidebar.current || drag.current) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          drag.current = { pointerId: event.pointerId, x: event.clientX, width: sidebar.current.offsetWidth, scale: sidebar.current.currentCSSZoom ?? 1 };
+        }}
+        onPointerMove={(event) => {
+          const start = drag.current;
+          if (start?.pointerId === event.pointerId) resize(start.width + (event.clientX - start.x) / start.scale);
+        }}
+        onLostPointerCapture={() => { drag.current = null; }}
+        onKeyDown={(event) => {
+          const current = sidebar.current?.offsetWidth ?? width;
+          switch (event.key) {
+            case 'ArrowLeft': resize(current - 16); break;
+            case 'ArrowRight': resize(current + 16); break;
+            case 'Home': resize(200); break;
+            case 'End': resize(maxWidth); break;
+            default: return;
+          }
+          event.preventDefault();
+        }}
+      />
       <div className="panel-tabs" role="tablist" aria-label="Sidebar panels">
         <button
           type="button"
@@ -166,32 +219,7 @@ export default function ToolsPanel({
         </div>
       ) : tab === 'structure' ? (
         <div className="panel-tab-body" role="tabpanel" aria-label="UI Structure">
-          <div className="tool-grid">
-            {TOOLS.map((tool) => {
-              const disabled = !toolEnabled(tool.key);
-              const reason = isRootKind(tool.key) ? "Choose a root on a blank design." : disabledReason(tool.key);
-              return (
-                <button
-                  key={tool.key}
-                  type="button"
-                  className={'tool-tile tool-' + tool.key}
-                  aria-label={tool.label}
-                  aria-disabled={disabled}
-                  title={disabled && reason ? `${tool.label} — ${reason}` : tool.label}
-                  draggable={!disabled}
-                  onDragStart={(event) => {
-                    if (!disabled) startDrag(event, { source: 'tool', tool: tool.key });
-                  }}
-                  onClick={() => {
-                    if (!disabled) onTool(tool.key);
-                  }}
-                >
-                  <Icon name={tool.icon} />
-                  <span className="tool-label">{tool.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <TreeView items={toolItems} label="UI structure tools" className="structure-tree" />
 
           <section className="schema-group compact-schema" aria-label="Schemas">
             <span className="tool-icon" aria-hidden="true"><Icon name="schema" /></span>
@@ -267,53 +295,7 @@ export default function ToolsPanel({
           </button>
 
           <div className="db-column-list">
-            {columns.map((col) => {
-              const active = !!(
-                table && selectedDbColumn &&
-                selectedDbColumn.tableKey === table.key &&
-                selectedDbColumn.columnKey === col.key
-              );
-              const used = usedCount(col);
-              return (
-                <div
-                  key={col.key}
-                  className={'db-column-row' + (active ? ' active' : '') + (used ? ' present' : '')}
-                  draggable
-                  onDragStart={(e) => {
-                    if (!table) return;
-                    startDrag(e, {
-                      source: 'schema',
-                      kind: 'column',
-                      table: table.name,
-                      field: col.name,
-                      label: col.label,
-                    });
-                  }}
-                  onClick={() => table && onSelectDbColumn(table, col)}
-                  title={table ? `${col.label} (${col.type}) — drag into ${selectedSectionName || 'a section'}` : ''}
-                >
-                  <span className="db-col-icon" aria-hidden="true"><Icon name="fieldLayout" /></span>
-                  <span className="db-col-name">
-                    <b>{col.label}</b>
-                  </span>
-                  <span className="db-col-type">{col.type || 'text'}</span>
-                  <button
-                    type="button"
-                    className="icon-mini db-col-add"
-                    title={selectedSectionId ? 'Add as control to selected section' : 'Select a section first'}
-                    aria-label={`Add ${col.label} to selected section`}
-                    disabled={!selectedSectionId || !table}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (table) onAddDbColumn(table, col);
-                    }}
-                  >
-                    <Icon name="plus" />
-                  </button>
-                  <span className="drag-grip" aria-hidden="true">⠿</span>
-                </div>
-              );
-            })}
+            <TreeView items={columnItems} label="Database columns" />
             {!columns.length && (
               <p className="muted small">
                 {table ? 'No columns match the filter.' : 'Import a table schema to see its columns.'}

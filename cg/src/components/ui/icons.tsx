@@ -66,6 +66,8 @@ export const ICONS = {
   sliders: ['M4 6h16', 'M4 12h16', 'M4 18h16', 'M8 4v4', 'M16 10v4', 'M11 16v4'],
   fileJson: ['M6 2h9l5 5v15H6z', 'M14 2v6h6', 'M9 13h1', 'M14 13h1', 'M9 17h1', 'M14 17h1'],
   chevronDown: ['m6 9 6 6 6-6'],
+  folder: ['M3 6h7l2 2h9v11H3z', 'M3 10h18'],
+  file: ['M6 2h9l5 5v15H6z', 'M15 2v5h5'],
 } as const;
 
 export type IconName = keyof typeof ICONS;
