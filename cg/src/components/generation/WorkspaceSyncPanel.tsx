@@ -13,6 +13,8 @@ import { getApiFailure } from '../../util/httpClient';
 import { useWorkspaceSession } from '../../workspace/WorkspaceSession';
 import { isHrmsBaseContract } from '../../models/generation/Workspace';
 import WorkspaceConflictReview from './WorkspaceConflictReview';
+import FileExplorer from '../fileReview/FileExplorer';
+import FileReviewWorkspace from '../fileReview/FileReviewWorkspace';
 
 const transactionId = () => crypto.randomUUID().replace(/-/g, '');
 
@@ -79,7 +81,10 @@ export default function WorkspaceSyncPanel({
       if (mounted.current) setBusy(false);
     }
   };
-  const current = preview?.changes.find((change) => change.changeId === currentId);
+  const changesById = new Map(preview?.changes.map(change => [change.changeId, change] as const) ?? []);
+  const changesByPath = new Map(preview?.changes.map(change => [change.relativePath, change] as const) ?? []);
+  const selectedPaths = new Set(selected.map(id => changesById.get(id)?.relativePath).filter((path): path is string => !!path));
+  const current = changesById.get(currentId);
   const updateChoice = (choice: WorkspaceResolution['choice']) => {
     setChoices((old) => ({ ...old, [currentId]: choice }));
     retry.current = '';
@@ -241,65 +246,32 @@ export default function WorkspaceSyncPanel({
               {selected.length} of {preview.changes.length} selected
             </span>
           </div>
-          <fieldset disabled={busy} style={{ maxHeight: '24rem', overflowY: 'auto' }}>
-            <legend>Changes to approve</legend>
-            {preview.changes.map((change) => (
-              <div className="row" key={change.changeId}>
-                <input
-                  type="checkbox"
-                  aria-label={`Select ${change.relativePath}`}
-                  checked={selected.includes(change.changeId)}
-                  onChange={(event) => {
-                    setSelected((old) =>
-                      event.target.checked
-                        ? [...old, change.changeId]
-                        : old.filter((id) => id !== change.changeId),
-                    );
+          <FileReviewWorkspace explorer={<FileExplorer files={preview.changes} selected={current?.relativePath ?? ''}
+            initiallyExpanded={preview.changes.length < 100}
+            onSelect={path => { const change = changesByPath.get(path); if (change) setCurrentId(change.changeId); }}
+            approval={{ checked: selectedPaths, disabled: busy, onToggle: (path, checked) => {
+              const change = changesByPath.get(path);
+              if (!change) return;
+              setSelected(old => checked ? [...new Set([...old, change.changeId])] : old.filter(id => id !== change.changeId));
+              retry.current = '';
+            } }}/>}>
+            <section className="file-review-host-inspector" aria-label="Selected change review">
+              {current ? <>
+                <h4>{current.status} · {current.relativePath}</h4>
+                {current.operation !== 'Retire' && <button className="btn" type="button" disabled={busy} onClick={() => void run(async () => downloadBlob(current.relativePath.split('/').pop() ?? 'source', await workspaceApi.downloadFile(preview, current.changeId)))}>Download generated file</button>}
+                {current.requiredChangeIds.length > 0 && <p>Requires: {current.requiredChangeIds.map(id => changesById.get(id)?.artifactId ?? id).join(', ')}</p>}
+                <WorkspaceConflictReview change={current} choice={choices[currentId] ?? 'Automatic'} busy={busy}
+                  onChoice={updateChoice}
+                  onMerge={(content) => void run(async () => {
+                    const result = await workspaceApi.resolve(preview, { changeId: currentId, choice: 'ReviewedMerge', mergedContent: content });
+                    if (!mounted.current) return;
+                    setPreview(result);
+                    setChoices(old => ({ ...old, [currentId]: 'UseMerged' }));
                     retry.current = '';
-                  }}
-                />
-                <button
-                  className="btn"
-                  aria-pressed={currentId === change.changeId}
-                  onClick={() => setCurrentId(change.changeId)}
-                >
-                  {change.status} · {change.relativePath}
-                </button>
-                {change.requiredChangeIds.length > 0 && (
-                  <span>
-                    Requires:{' '}
-                    {change.requiredChangeIds
-                      .map(
-                        (id) =>
-                          preview.changes.find((item) => item.changeId === id)?.artifactId ?? id,
-                      )
-                      .join(', ')}
-                  </span>
-                )}
-              </div>
-            ))}
-          </fieldset>
-          {current && (
-            <WorkspaceConflictReview
-              change={current}
-              choice={choices[currentId] ?? 'Automatic'}
-              busy={busy}
-              onChoice={updateChoice}
-              onMerge={(content) =>
-                void run(async () => {
-                  const result = await workspaceApi.resolve(preview, {
-                    changeId: currentId,
-                    choice: 'ReviewedMerge',
-                    mergedContent: content,
-                  });
-                  if (!mounted.current) return;
-                  setPreview(result);
-                  setChoices((old) => ({ ...old, [currentId]: 'UseMerged' }));
-                  retry.current = '';
-                })
-              }
-            />
-          )}
+                  })}/>
+              </> : <p>Select a file to review.</p>}
+            </section>
+          </FileReviewWorkspace>
           <button
             className="btn primary"
             disabled={
@@ -325,7 +297,7 @@ export default function WorkspaceSyncPanel({
               </span>
               <button
                 className="btn"
-                disabled={busy || item.state !== 'Committed'}
+                disabled={busy || item.state !== 'Committed' || item.scope === 'BootstrapRollback'}
                 onClick={() =>
                   void run(async () => {
                     const next = await workspaceApi.rollbackPreview(active.workspaceId, item.transactionId);
@@ -378,7 +350,7 @@ export default function WorkspaceSyncPanel({
           ))}
           <button
             className="btn"
-            disabled={busy || !rollbackSelection.length || rollback.conflicts.some(path => rollbackSelection.includes(path))}
+            disabled={busy || !rollbackSelection.length || (!rollback.supportsSelection ? rollback.conflicts.length > 0 : rollback.conflicts.some(path => rollbackSelection.includes(path)))}
             onClick={() => {
               if (!window.confirm('Restore the selected original bytes and remove files created by this operation? Database changes are not rolled back.')) return;
               void run(async () => {

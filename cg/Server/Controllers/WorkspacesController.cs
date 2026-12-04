@@ -1,3 +1,4 @@
+using CodeGenerator.Api.Bootstrap;
 using CodeGenerator.Api.Projects;
 using CodeGenerator.Api.Output.Models;
 using CodeGenerator.Api.Output.Writers;
@@ -10,7 +11,7 @@ namespace CodeGenerator.Api.Controllers;
 [Route("api/workspaces")]
 [ServiceFilter(typeof(WorkspaceAccessFilter))]
 public sealed class WorkspacesController(WorkspaceService workspaces, WorkspaceRegistryService registry,
-    WorkspaceTransactionJournal history, WorkspaceRollbackService rollback) : ControllerBase
+    WorkspaceTransactionJournal history, WorkspaceRollbackService rollback, BootstrapOperationStore? bootstrap = null) : ControllerBase
 {
     [HttpPost("validate")]
     public IActionResult Validate(WorkspaceRegistration request) => Ok(workspaces.Validate(request));
@@ -22,7 +23,7 @@ public sealed class WorkspacesController(WorkspaceService workspaces, WorkspaceR
     public IActionResult List() => Ok(workspaces.List());
 
     [HttpGet("{id}")]
-    public IActionResult Get(string id) => Ok(workspaces.Get(id));
+    public IActionResult Get(string id) => Ok(workspaces.GetForSession(id));
 
     [HttpPost("{id}/registry/scan")]
     public IActionResult Scan(string id, CancellationToken ct) => Ok(registry.Scan(id, ct));
@@ -32,15 +33,32 @@ public sealed class WorkspacesController(WorkspaceService workspaces, WorkspaceR
         Ok(await registry.ApplyAsync(id, request, ct));
 
     [HttpGet("{id}/history")]
-    public IActionResult History(string id) => Ok(history.List(workspaces.Get(id)).Select(j => new
+    public IActionResult History(string id)
     {
-        j.TransactionId,
-        j.State,
-        j.StartedUtc,
-        j.Receipt,
-        j.RollbackOf,
-        j.Scope
-    }));
+        var workspace = workspaces.GetForSession(id);
+        var copy = bootstrap?.List(workspace) ?? [];
+        var ordinary = copy.Any(operation => operation.Pending) ? Array.Empty<WorkspaceJournal>() : history.List(workspace);
+        var entries = ordinary.Select(j => new HistoryEntry(j.TransactionId, j.State, j.StartedUtc, j.Receipt, j.RollbackOf, j.Scope)).ToList();
+        foreach (var operation in copy)
+        {
+            var receipt = operation.State is "Committed" or "RollingBack" or "RolledBack"
+                ? new WorkspaceReceipt(operation.OperationId, "Committed", operation.Files.Length - 2, 0, 0, 0, "NotRequested: verified BaseProject copy", operation.CommittedUtc ?? operation.UpdatedUtc) : null;
+            entries.Add(new(operation.OperationId, operation.State, operation.StartedUtc, receipt, null, "BootstrapCopy"));
+            if (operation.State == "RolledBack") entries.Add(new(operation.RollbackId!, "Committed", operation.UpdatedUtc, BootstrapRollback.Receipt(operation), operation.OperationId, "BootstrapRollback"));
+        }
+        if (!copy.Any(operation => operation.Pending) && workspace.Mode == "Existing" &&
+            BootstrapPortableReceipt.ReadCommitted(workspace.RootPath, workspace.EffectiveProjectId) is { } imported &&
+            !copy.Any(operation => operation.OperationId == imported.OperationId))
+        {
+            // An imported receipt is evidence, not permission to roll back a different root.
+            entries.Add(new(imported.OperationId, "Imported", imported.StartedUtc,
+                new WorkspaceReceipt(imported.OperationId, "Committed", imported.SourceFiles, 0, 0, 0,
+                    "Imported portable initialization history (read-only)", imported.StartedUtc), null, "BootstrapImported"));
+        }
+        return Ok(entries.OrderByDescending(entry => entry.StartedUtc));
+    }
+
+    private sealed record HistoryEntry(string TransactionId, string State, DateTimeOffset StartedUtc, WorkspaceReceipt? Receipt, string? RollbackOf, string? Scope);
 
     [HttpPost("{id}/recover")]
     public async Task<IActionResult> Recover(string id, CancellationToken ct) =>

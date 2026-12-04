@@ -5,7 +5,7 @@ using CodeGenerator.Api.Projects;
 namespace CodeGenerator.Api.Output.Writers;
 
 /// <summary>Same-volume replace per file, with recovery across files. This is not a filesystem-wide atomic transaction.</summary>
-public sealed class WorkspaceTransactionExecutor(WorkspaceTransactionJournal journals)
+public sealed class WorkspaceTransactionExecutor(WorkspaceTransactionJournal journals, WorkspaceFileIndex? fileIndex = null)
 {
     public void Apply(WorkspaceContext workspace, WorkspaceJournal journal, CancellationToken ct, Action<int>? afterWrite = null)
     {
@@ -27,6 +27,7 @@ public sealed class WorkspaceTransactionExecutor(WorkspaceTransactionJournal jou
             Recover(workspace, journal);
             throw;
         }
+        finally { fileIndex?.InvalidateAll(); }
     }
 
     public void Commit(WorkspaceContext workspace, WorkspaceJournal journal, WorkspaceReceipt receipt) =>
@@ -38,6 +39,12 @@ public sealed class WorkspaceTransactionExecutor(WorkspaceTransactionJournal jou
     }
 
     public void Recover(WorkspaceContext workspace, WorkspaceJournal journal)
+    {
+        try { RecoverCore(workspace, journal); }
+        finally { fileIndex?.InvalidateAll(); }
+    }
+
+    private void RecoverCore(WorkspaceContext workspace, WorkspaceJournal journal)
     {
         // Preflight every file before restoring any of them; never erase an edit made after interruption.
         foreach (var operation in journal.Operations)

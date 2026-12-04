@@ -110,15 +110,15 @@ public sealed class ProjectSkeletonProvider(IHostEnvironment environment, CodeGe
     public ProjectGenerationResult PlanBaseProject(string name, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(name) || name.Length > 100) throw new WorkspaceException("PROJECT_NAME", "Choose a bounded project name.");
-        var files = BaseProjectProvider.Verify(environment.ContentRootPath, ct);
-        WorkspaceCapacity.Validate(files.Length + 2, files.Sum(f => (long)f.SizeBytes));
+        var files = BaseProjectProvider.ReadVerifiedSnapshot(environment.ContentRootPath, new(), ct);
         var registry = new ArtifactRegistry();
         var planned = new List<PlannedArtifact>();
         var output = new List<RenderedArtifact>();
-        foreach (var file in files)
+        foreach (var verified in files)
         {
             ct.ThrowIfCancellationRequested();
-            var bytes = BaseProjectProvider.ReadVerifiedFile(BaseProjectProvider.SourceRoot(environment.ContentRootPath), file);
+            var file = verified.Entry;
+            var bytes = verified.Bytes;
             var binary = ArtifactFilePolicy.Kind(file.RelativePath) == ArtifactContentKind.Binary;
             var descriptor = new ArtifactDescriptor("skeleton." + GenerationPlanner.Fingerprint(file.RelativePath),
                 "infrastructure", "Skeleton", file.RelativePath, file.RelativePath, null, true, BaselineBacked: false);

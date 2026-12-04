@@ -53,10 +53,17 @@ public sealed class WorkspacePathValidator(IConfiguration configuration, IHostEn
 
     public string Source(WorkspaceContext workspace, string relative)
     {
+        ValidateSourcePath(workspace, relative);
+        return Resolve(workspace, relative);
+    }
+
+    // Internal callers with a root approved in the same operation can reuse that approval.
+    // ResolveCandidate still checks each path's containment, case aliases and links.
+    internal static void ValidateSourcePath(WorkspaceContext workspace, string relative)
+    {
         ArtifactRegistry.ValidatePath(relative);
         if (ArtifactFilePolicy.IsHrmsCopyOnlyPath(relative) && !WorkspaceTargetContract.IsHrmsBase(workspace.TargetContract))
             throw new WorkspaceException("SOURCE_PATH", "Reviewed HRMS copy-only path is not part of this target contract.");
-        return Resolve(workspace, relative);
     }
 
     public string Reference(WorkspaceContext workspace, string relative) => Source(workspace, relative);

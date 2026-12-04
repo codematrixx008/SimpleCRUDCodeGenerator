@@ -118,6 +118,8 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
                 .SetEquals(result.Artifacts.Select(artifact => artifact.RelativePath)) ||
             result.Artifacts.Select(artifact => artifact.RelativePath).Distinct(StringComparer.OrdinalIgnoreCase).Count() != result.Artifacts.Count)
             throw new WorkspaceException("OUTPUT_PLAN", "Rendered output differs from the reviewed plan.");
+        var generatedByPath = generatedPlan.ToDictionary(entry => entry.Artifact.RelativePath, StringComparer.Ordinal);
+        var ownersByPath = manifest.Artifacts.Values.ToDictionary(artifact => artifact.RelativePath, StringComparer.OrdinalIgnoreCase);
         var changes = new List<WorkspaceChange>();
         var syntaxSources = new List<(string Path, string Content)>();
         var generatedBytes = new Dictionary<string, byte[]>(StringComparer.Ordinal);
@@ -129,7 +131,7 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
         foreach (var artifact in result.Artifacts)
         {
             ct.ThrowIfCancellationRequested();
-            var entry = result.Plan.Artifacts.Single(a => a.Action == "Generate" && a.Artifact.RelativePath == artifact.RelativePath);
+            var entry = generatedByPath[artifact.RelativePath];
             if (artifact.ArtifactType != entry.Artifact.ArtifactType ||
                 artifact.ContentKind != entry.Artifact.ContentKind.ToString() ||
                 WorkspaceSourceReader.Hash(artifact.Bytes()) != artifact.ContentHash)
@@ -137,10 +139,10 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
             if (hrmsCopy != (artifact.ExactCopyBytes is not null))
                 throw new WorkspaceException("OUTPUT_INTEGRITY", "Exact-copy output must originate from the reviewed HRMS Base provider.");
             var id = entry.Artifact.ArtifactId;
-            if (manifest.Artifacts.Any(item => item.Key != id && string.Equals(item.Value.RelativePath, artifact.RelativePath, StringComparison.OrdinalIgnoreCase) &&
-                !(artifact.ArtifactType == StandardModuleWorkspaceIntegration.ArtifactType && item.Value.Ownership == "BaseCopy")))
+            if (ownersByPath.TryGetValue(artifact.RelativePath, out var owner) && owner.ArtifactId != id &&
+                !(artifact.ArtifactType == StandardModuleWorkspaceIntegration.ArtifactType && owner.Ownership == "BaseCopy"))
                 throw new WorkspaceException("ARTIFACT_OWNERSHIP", "A different tracked artifact already owns this output path.");
-            var current = sources.Read(workspace, artifact.RelativePath);
+            var current = sources.ReadForPreview(workspace, artifact.RelativePath);
             manifest.Artifacts.TryGetValue(id, out var previous);
             if (previous is not null && previous.RelativePath != artifact.RelativePath)
                 throw new WorkspaceException("RELOCATION_REVIEW", "Tracked artifact paths changed. Review registry adoption before generating.");
@@ -174,7 +176,7 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
                 generatedHash, current.Text, normalizedGenerated, classification.MergedText, artifact.OriginalContent, ContentKind: binary ? "Binary" : "Text"));
             foreach (var referencePath in entry.FileDependencies ?? [])
             {
-                if (result.Artifacts.Any(a => a.RelativePath == referencePath)) continue;
+                if (generatedByPath.ContainsKey(referencePath)) continue;
                 var dependencySource = sources.Read(workspace, referencePath, reference: true);
                 dependencies[referencePath] = dependencySource.Hash;
                 if (!dependencySource.Exists) diagnostics.Add(new("DEPENDENCY_MISSING", "error", "Required module source missing: " + referencePath));
@@ -195,15 +197,17 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
         await validator.ValidateBatchAsync(syntaxSources, ct);
         (limits ?? new()).Validate(changes.Count, generatedBytes.Values.Sum(bytes => (long)bytes.Length), artifacts: true);
         (limits ?? new()).Validate(changes.Count, proposedBytes.Values.Sum(bytes => (long)bytes.Length), artifacts: true);
+        var changesByArtifact = changes.ToDictionary(change => change.ArtifactId, StringComparer.Ordinal);
+        var changesByPath = changes.ToDictionary(change => change.RelativePath, StringComparer.Ordinal);
         changes = changes.Select(change => change with
         {
             RequiredChangeIds = planned[change.ArtifactId].RequiredSymbols
                 .Select(r => symbols[r.SymbolId].ArtifactId)
                 .Where(id => id is not null && id != change.ArtifactId)
-                .Select(id => changes.SingleOrDefault(c => c.ArtifactId == id))
+                .Select(id => changesByArtifact.GetValueOrDefault(id!))
                 .Where(c => c is not null && c.Status is not ("Unchanged" or "PreserveDeveloperChange"))
                 .Select(c => c!.ChangeId)
-                .Concat((planned[change.ArtifactId].FileDependencies ?? []).Select(path => changes.SingleOrDefault(c => c.RelativePath == path))
+                .Concat((planned[change.ArtifactId].FileDependencies ?? []).Select(path => changesByPath.GetValueOrDefault(path))
                     .Where(c => c is not null && c.Status is not ("Unchanged" or "PreserveDeveloperChange")).Select(c => c!.ChangeId))
                 .Distinct(StringComparer.Ordinal).ToArray()
         }).ToList();
@@ -223,7 +227,7 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
         }
         // Authored consumers are never silently rewritten for a moved artifact.
         foreach (var review in result.Plan.RelocationImports ?? [])
-            if (!result.Artifacts.Any(a => a.RelativePath == review.ConsumerPath))
+            if (!generatedByPath.ContainsKey(review.ConsumerPath))
             {
                 var consumer = sources.Read(workspace, review.ConsumerPath, reference: true);
                 dependencies[review.ConsumerPath] = consumer.Hash;
@@ -274,7 +278,11 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
             throw new WorkspaceException("RESOLUTION_CONTENT", "Submit a bounded merged source for review.");
         await validator.ValidateAsync(change.RelativePath, text, ct);
         var current = sources.Read(preview.Workspace, change.RelativePath);
-        if (current.Hash != change.CurrentHash) throw new WorkspaceException("STALE_SOURCE", "Source changed; regenerate the preview.", 409);
+        if (current.Hash != change.CurrentHash)
+        {
+            sources.InvalidatePreviewIndex();
+            throw new WorkspaceException("STALE_SOURCE", "Source changed; regenerate the preview.", 409);
+        }
         var encoded = WorkspaceSourceReader.Encode(text, current);
         if (encoded.Length > WorkspaceSourceReader.MaximumFileBytes)
             throw new WorkspaceException("RESOLUTION_CONTENT", "Encoded merge exceeds the supported per-file capacity.");
@@ -308,19 +316,30 @@ public sealed class WorkspacePreviewService(WorkspaceService workspaces, IWorksp
             WorkspaceContract = workspace.TargetContract, Workspace = workspace }, workspace.Overrides.Copy(), ct);
         if (latest.Plan.Fingerprint != preview.View.PlanFingerprint || manifests.Fingerprint(workspace) != preview.ManifestHash)
             throw new WorkspaceException("STALE_PREVIEW", "Generation inputs or manifest changed; regenerate.", 409);
+        // One authoritative read per affected path for this revalidation pass. A second
+        // RevalidateAsync invocation still performs fresh reads before transaction staging.
+        var currentByPath = new Dictionary<string, WorkspaceSource>(StringComparer.Ordinal);
         foreach (var change in preview.View.Changes)
-            if (sources.Read(workspace, change.RelativePath).Hash != change.CurrentHash)
+        {
+            var current = sources.Read(workspace, change.RelativePath);
+            if (current.Hash != change.CurrentHash)
+            {
+                sources.InvalidatePreviewIndex();
                 throw new WorkspaceException("STALE_SOURCE", "Source changed after preview; no files were written.", 409);
+            }
+            currentByPath.Add(change.RelativePath, current);
+        }
         var latestRetirements = GeneratedArtifactRetirement.Inspect(latest, workspace, manifests.Read(workspace), sources, snapshots);
         if (!latestRetirements.Select(c => c.ChangeId).OrderBy(id => id, StringComparer.Ordinal).SequenceEqual(
             preview.View.Changes.Where(c => c.Operation == "Retire").Select(c => c.ChangeId).OrderBy(id => id, StringComparer.Ordinal)))
             throw new WorkspaceException("STALE_RETIREMENT", "Retirement ownership changed after preview.", 409);
         if (latest.Artifacts.Count != preview.View.Changes.Count(c => c.Operation != "Retire"))
             throw new WorkspaceException("STALE_OUTPUT", "Rendered artifact selection changed.", 409);
+        var latestByPath = latest.Artifacts.ToDictionary(artifact => artifact.RelativePath, StringComparer.Ordinal);
         foreach (var change in preview.View.Changes.Where(c => c.Operation != "Retire"))
         {
-            var artifact = latest.Artifacts.SingleOrDefault(a => a.RelativePath == change.RelativePath);
-            var current = sources.Read(workspace, change.RelativePath);
+            var artifact = latestByPath.GetValueOrDefault(change.RelativePath);
+            var current = currentByPath[change.RelativePath];
             if (artifact is null || WorkspaceSourceReader.Hash(artifact.ContentKind == "Binary" || hrmsCopy ? artifact.Bytes() : WorkspaceSourceReader.Encode(artifact.Content, current)) != change.GeneratedHash)
                 throw new WorkspaceException("STALE_OUTPUT", "Rendered content changed after preview.", 409);
         }

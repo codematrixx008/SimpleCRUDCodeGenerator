@@ -57,7 +57,7 @@ public sealed class LocalWorkspaceSetupService(WorkspaceStore store, WorkspacePa
 
     private WorkspaceContext ReadAvailable(string id)
     {
-        var workspace = workspaces.Get(id);
+        var workspace = workspaces.GetForSession(id);
         // An existing project may have been moved or deleted since registration.
         if (workspace.Mode == "Existing" &&
             (!Directory.Exists(paths.Resolve(workspace, "client/src")) ||

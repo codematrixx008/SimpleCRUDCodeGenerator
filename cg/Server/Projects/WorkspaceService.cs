@@ -1,9 +1,10 @@
+using CodeGenerator.Api.Bootstrap;
 using System.Text.Json;
 using CodeGenerator.Api.Generation.Planners;
 
 namespace CodeGenerator.Api.Projects;
 
-public sealed class WorkspaceService(WorkspaceStore store, WorkspacePathValidator paths, WorkspaceManifestStore manifests)
+public sealed class WorkspaceService(WorkspaceStore store, WorkspacePathValidator paths, WorkspaceManifestStore manifests, BootstrapOperationStore? bootstrap = null)
 {
     public WorkspaceValidation Validate(WorkspaceRegistration request) => ValidateCore(request, false);
 
@@ -28,7 +29,11 @@ public sealed class WorkspaceService(WorkspaceStore store, WorkspacePathValidato
                  !File.Exists(WorkspacePathValidator.ResolveCandidate(root, "server/ptsOffice.Api/ptsOffice.Api.csproj")) ||
                  !File.Exists(WorkspacePathValidator.ResolveCandidate(root, "client/package.json")))
             throw new WorkspaceException("WORKSPACE_IDENTITY", "Existing mode requires a recognized SmartOffice client and API root.");
-        if (request.Mode == "Existing") ReadPortableIdentity(root);
+        if (request.Mode == "Existing")
+        {
+            var identity = ReadPortableIdentity(root);
+            BootstrapPortableReceipt.ReadCommitted(root, identity.Id);
+        }
         return new(root, "DefaultConnection", request.Mode == "New"
             ? "New workspace is ready for reviewed skeleton initialization. Preview does not create project files."
             : "Existing SmartOffice project validated.");
@@ -55,12 +60,30 @@ public sealed class WorkspaceService(WorkspaceStore store, WorkspacePathValidato
         return store.Register(workspace);
     }
 
-    public WorkspaceContext Get(string id, int? revision = null)
+    public WorkspaceContext Get(string id, int? revision = null) => GetCore(id, revision, false);
+
+    // Session/status readers may see an interrupted bootstrap, but normal generation,
+    // registry and transaction routes must not interpret partial portable state as Existing.
+    public WorkspaceContext GetForSession(string id, int? revision = null) => GetCore(id, revision, true);
+
+    private WorkspaceContext GetCore(string id, int? revision, bool allowPending)
     {
         var workspace = store.Get(id);
         paths.Root(workspace.RootPath);
+        if (revision is not null && revision != workspace.Revision)
+            throw new WorkspaceException("STALE_WORKSPACE", "Workspace configuration changed. Reload it.", 409);
+        var bootstrapOperation = bootstrap?.Read(workspace);
+        if (bootstrapOperation is { Pending: true } pending)
+        {
+            if (!allowPending) throw new WorkspaceException("BOOTSTRAP_PENDING", "Finish or recover the pending initialization before using generation or registry operations.", 409);
+            return workspace with { Mode = "New", Readiness = pending.State == "Cancelled" ? "Cancelled" : "RecoveryRequired" };
+        }
         var identity = ReadPortableIdentity(workspace.RootPath);
         var portableId = identity.Id;
+        if (bootstrapOperation is { State: "Committed" } local) BootstrapPortableReceipt.RequireLocalMatch(workspace.RootPath, local);
+        else BootstrapPortableReceipt.ReadCommitted(workspace.RootPath, portableId);
+        if (bootstrapOperation is { State: "Committed" } committed && portableId != committed.ProjectId)
+            throw new WorkspaceException("BOOTSTRAP_COMMITTED_IDENTITY", "Committed initialization identity is missing or changed. Preserve the target and inspect workspace history.", 409);
         if ((workspace.Mode == "Existing" || portableId is not null) && HasBaseProjectContract(workspace.RootPath) != WorkspaceTargetContract.IsBaseProject(workspace.TargetContract))
             throw new WorkspaceException("BASE_PROJECT_CONTRACT_REVIEW", "BaseProject-compatible source and workspace identity differ. Re-register a reviewed target.", 409);
         if (!WorkspaceTargetContract.IsBaseProject(workspace.TargetContract) && !WorkspaceTargetContract.IsAc01(workspace.TargetContract) && HasAc01Contract(workspace.RootPath))
@@ -108,7 +131,7 @@ public sealed class WorkspaceService(WorkspaceStore store, WorkspacePathValidato
         store.Save(workspace with { Readiness = "Initializing" });
     }
 
-    public IReadOnlyList<WorkspaceContext> List() => store.List().Select(w => Get(w.WorkspaceId)).ToArray();
+    public IReadOnlyList<WorkspaceContext> List() => store.List().Select(w => GetForSession(w.WorkspaceId)).ToArray();
 
     // Dec01 introduced this central provider and its server endpoint. Do not treat an
     // unmarked reference or manually copied Base as the legacy BSYNC target.

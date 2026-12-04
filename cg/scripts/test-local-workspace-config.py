@@ -17,7 +17,8 @@ def check(label, condition):
 base = json.loads(read('Server/appsettings.json'))
 dev = json.loads(read('Server/appsettings.Development.json'))
 check('base settings fail closed', base['Workspaces'] == {
-    'EnableFilesystem': False, 'ApprovedRoots': [], 'EnableLocalSetup': False})
+    'EnableFilesystem': False, 'ApprovedRoots': [], 'EnableLocalSetup': False,
+    'EnableFreshTestApply': False, 'FreshApplyTestRoot': ''})
 check('development setup needs no parent path', dev['Workspaces'] == {
     'EnableFilesystem': True, 'EnableLocalSetup': True})
 check('no shipped database secret', base['ConnectionStrings']['DefaultConnection'] == '')
@@ -36,7 +37,7 @@ service = read('Server/Projects/WorkspaceService.cs')
 check('normal and local registration have distinct validation path', 'ValidateCore(request, false)' in service and 'ValidateCore(request, true)' in service)
 check('target validation still requires existing layout or empty New target', all(x in service for x in ('WORKSPACE_NOT_EMPTY', 'client/src', 'client/package.json', 'server/ptsOffice.Api/ptsOffice.Api.csproj', 'ReadPortableIdentity(root)')))
 local = read('Server/Projects/LocalWorkspaceSetupService.cs')
-check('local API accepts only three properties and uses internal defaults', 'record LocalWorkspaceRequest(string Name, string RootPath, string Mode)' in local and 'new(Name, RootPath, Mode, Mode == "New" ? WorkspaceTargetContract.HrmsBase : WorkspaceTargetContract.Current)' in local)
+check('local API accepts only three properties and uses internal defaults', 'record LocalWorkspaceRequest(string Name, string RootPath, string Mode)' in local and 'new(Name, RootPath, Mode, Mode == "New" ? WorkspaceTargetContract.BaseProject : WorkspaceTargetContract.Current)' in local)
 check('validation does not register or activate', 'return workspaces.ValidateLocal(request.ToRegistration());' in local)
 check('save revalidates and activates; restore checks target availability', all(x in local for x in ('workspaces.RegisterLocal', 'return Select(workspace.WorkspaceId)', 'store.SaveActiveId(id)', 'active = ReadAvailable(id)', 'missing or has moved')))
 store = read('Server/Projects/WorkspaceStore.cs')
@@ -46,7 +47,7 @@ check('only approved visible inputs', all(x in ui for x in ('Code Generator', 'P
 check('edits invalidate test, save requires successful validation', 'setValidation(null)' in ui and 'disabled={busy || !validation}' in ui)
 check('select registered targets through local API', 'workspaceApi.selectLocal(item.workspaceId)' in ui)
 session = read('src/workspace/WorkspaceSession.tsx')
-check('server startup restoration and navigation guard', 'workspaceApi.localStatus().then((status) => status.activeWorkspace)' in session and 'guard.proceed' in session and 'localStorage' not in session)
+check('server startup restoration and navigation guard', 'workspaceApi.localStatus()' in session and 'setActive(status.activeWorkspace)' in session and 'setRestoreError(status.restoreError' in session and 'initialError={restoreError}' in session and 'guard.proceed' in session and 'localStorage' not in session)
 check('one-click startup, no approved parent argument', 'ApprovedRoot' not in read('scripts/start-local-workspace.ps1') and 'npm.cmd run dev -- --open' in read('scripts/start-local-workspace.ps1') and 'start-local-workspace.ps1' in read('Start-CodeGenerator.cmd'))
 check('local registration excluded from Git', 'Server/App_Data/' in read('.gitignore'))
 check('fresh native test included', '--f04-local-setup' in read('tests/CodeGenerator.Generation.Tests/Program.cs'))

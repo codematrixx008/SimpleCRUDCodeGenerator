@@ -1,3 +1,4 @@
+using CodeGenerator.Api.Bootstrap;
 using System.Text.Json;
 using CodeGenerator.Api.Generation.Services;
 using CodeGenerator.Api.Output.Diff;
@@ -8,7 +9,8 @@ using CodeGenerator.Api.Projects;
 namespace CodeGenerator.Api.Output.Writers;
 
 public sealed class WorkspaceRollbackService(WorkspaceService workspaces, WorkspaceLockManager locks,
-    WorkspaceTransactionJournal journals, WorkspaceBackupService backups, WorkspaceTransactionExecutor executor, LocalWorkspaceSetupService? setup = null)
+    WorkspaceTransactionJournal journals, WorkspaceBackupService backups, WorkspaceTransactionExecutor executor, LocalWorkspaceSetupService? setup = null,
+    BootstrapOperationStore? bootstrap = null, BootstrapRollback? bootstrapRollback = null)
 {
     private void RequireFreshActive(WorkspaceContext workspace)
     {
@@ -18,11 +20,31 @@ public sealed class WorkspaceRollbackService(WorkspaceService workspaces, Worksp
             throw new WorkspaceException("STALE_WORKSPACE", "Select the active external project before recovery or rollback.", 409);
     }
 
+    private void RequireBootstrapActive(WorkspaceContext workspace)
+    {
+        var active = setup?.Status().ActiveWorkspace;
+        if (active?.WorkspaceId != workspace.WorkspaceId || active.Revision != workspace.Revision)
+            throw new WorkspaceException("STALE_WORKSPACE", "Select the active external project before initialization rollback.", 409);
+    }
+
+    private static void RejectImportedBootstrap(WorkspaceContext workspace, string transactionId)
+    {
+        if (BootstrapPortableReceipt.ReadCommitted(workspace.RootPath, workspace.EffectiveProjectId)?.OperationId == transactionId)
+            throw new WorkspaceException("BOOTSTRAP_IMPORTED_READ_ONLY", "Imported bootstrap history is read-only. Rollback requires the originating local operation journal.", 409);
+    }
+
     // Explicit recovery remains separate from the read-only preview operation.
     public async Task<WorkspaceContext> RecoverPendingAsync(string workspaceId, CancellationToken ct)
     {
-        var workspace = workspaces.Get(workspaceId);
+        var workspace = workspaces.GetForSession(workspaceId);
         using var lease = await locks.AcquireAsync(workspace, ct);
+        workspace = workspaces.GetForSession(workspaceId);
+        if (bootstrap?.Read(workspace) is { State: "RollingBack" } pending && bootstrapRollback is not null)
+        {
+            RequireBootstrapActive(workspace);
+            bootstrapRollback.Resume(workspace, pending);
+            return workspaces.GetForSession(workspaceId);
+        }
         workspace = workspaces.Get(workspaceId);
         RequireFreshActive(workspace);
         executor.RecoverPending(workspace);
@@ -31,19 +53,33 @@ public sealed class WorkspaceRollbackService(WorkspaceService workspaces, Worksp
 
     public async Task<WorkspaceRollbackPreview> PreviewAsync(string workspaceId, string transactionId, CancellationToken ct)
     {
-        var workspace = workspaces.Get(workspaceId);
+        var workspace = workspaces.GetForSession(workspaceId);
         using var lease = await locks.AcquireAsync(workspace, ct);
+        workspace = workspaces.GetForSession(workspaceId);
+        if (bootstrap?.Read(workspace) is { } operation && operation.OperationId == transactionId && bootstrapRollback is not null)
+        {
+            RequireBootstrapActive(workspace);
+            return bootstrapRollback.Preview(workspace, operation);
+        }
         workspace = workspaces.Get(workspaceId);
         RequireFreshActive(workspace);
+        RejectImportedBootstrap(workspace, transactionId);
         return Preview(workspace, transactionId);
     }
 
     public async Task<WorkspaceReceipt> ApplyAsync(string workspaceId, WorkspaceRollbackRequest request, CancellationToken ct)
     {
-        var workspace = workspaces.Get(workspaceId);
+        var workspace = workspaces.GetForSession(workspaceId);
         using var lease = await locks.AcquireAsync(workspace, ct);
+        workspace = workspaces.GetForSession(workspaceId);
+        if (bootstrap?.Read(workspace) is { } operation && operation.OperationId == request.TransactionId && bootstrapRollback is not null)
+        {
+            RequireBootstrapActive(workspace);
+            return bootstrapRollback.Apply(workspace, operation, request);
+        }
         workspace = workspaces.Get(workspaceId);
         RequireFreshActive(workspace);
+        RejectImportedBootstrap(workspace, request.TransactionId);
         executor.RecoverPending(workspace);
         workspace = workspaces.Get(workspaceId);
         var requestHash = GenerationPlanner.Fingerprint(request);

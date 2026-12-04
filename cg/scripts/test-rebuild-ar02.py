@@ -17,7 +17,7 @@ assert all(x in token for x in ['SqlIsIdentity != true','SqlDataType != "int"','
 assert not re.search(r'(?:SqlConnectionFactory|IWriteSession|SqlWriteExecutor)',repo+svc+repoiface)
 assert 'WorkspaceTargetContract.IsBaseProject' in composer and 'backend.Length != 9' in composer and 'WriteBlockers(model).Length == 0' in composer and 'AddScoped<IWriteExecutor>' in composer
 assert 'Phase 06' in composer and 'AR02_PREVIEW_ONLY' in read('Output/Writers/WorkspaceChangeApplyService.cs') and 'AR02_TARGET_REQUIRED' in read('Controllers/FreshModelPreviewController.cs')
-assert 'PlanBaseProject' in read('Generation/Services/WorkspaceGenerationSource.cs') and 'Mode == "New" ? WorkspaceTargetContract.BaseProject' in read('Projects/LocalWorkspaceSetupService.cs') and 'BaseProjectProvider.Verify' in read('Projects/ProjectSkeletonProvider.cs')
+assert 'PlanBaseProject' in read('Generation/Services/WorkspaceGenerationSource.cs') and 'Mode == "New" ? WorkspaceTargetContract.BaseProject' in read('Projects/LocalWorkspaceSetupService.cs') and 'BaseProjectProvider.ReadVerifiedSnapshot' in read('Projects/ProjectSkeletonProvider.cs')
 assert 'WorkspaceTargetContract.IsBaseProject' in read('Generation/Services/DepartmentWorkspaceApplyService.cs')
 program=(base/'server/ptsOffice.Api/Program.cs').read_text(); assert program.count('builder.Services.AddScoped<DbExecutor>();')==1 and program.count('builder.Services.AddScoped<IWriteExecutor>(sp => sp.GetRequiredService<DbExecutor>());')==1
 assert (base/'scripts/check-module-structure.mjs').is_file(), 'AR03 reference includes its actual module structure verification script'

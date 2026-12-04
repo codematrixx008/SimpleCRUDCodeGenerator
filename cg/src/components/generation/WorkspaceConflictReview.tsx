@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { WorkspaceChange, WorkspaceResolution } from '../../models/generation/Workspace';
-import GeneratedCodeDiff from './GeneratedCodeDiff';
+import FileComparer from '../fileReview/FileComparer';
+import SourceViewer from '../fileReview/SourceViewer';
 
 export default function WorkspaceConflictReview({
   change,
@@ -20,6 +21,7 @@ export default function WorkspaceConflictReview({
   const sqlReview = change.relativePath.endsWith('.sql');
   useEffect(() => {
     setText(change.mergedContent ?? change.generatedContent);
+    setBaseline(false);
   }, [change]);
   if (change.contentKind === 'Binary')
     return (
@@ -59,8 +61,8 @@ export default function WorkspaceConflictReview({
       {choice === 'AcceptGenerated' && (
         <p role="status">Applying will replace the current file and record generated ownership.</p>
       )}
-      <GeneratedCodeDiff
-        original={change.currentContent ?? ''}
+      <FileComparer
+        original={change.currentContent ?? null}
         generated={
           choice === 'UseMerged'
             ? (change.mergedContent ?? change.generatedContent)
@@ -85,7 +87,7 @@ export default function WorkspaceConflictReview({
       <button className="btn" onClick={() => setBaseline((value) => !value)}>
         Pinned baseline reference
       </button>
-      {baseline && <pre className="form-schema-code">{change.baselineContent}</pre>}
+      {baseline && <SourceViewer content={change.baselineContent ?? null}/>}
     </div>
   );
 }

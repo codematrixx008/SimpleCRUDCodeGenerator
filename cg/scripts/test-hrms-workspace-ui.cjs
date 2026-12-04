@@ -58,7 +58,7 @@ const button = (view, label) => nodes(view).find(n => n.type === 'button' && tex
 const flush = () => new Promise(resolve => setImmediate(resolve));
 (async () => {
   let metadataCalls = 0;
-  const Boot = load('src/workspace/WorkspaceBootstrapPage.tsx', {
+  const Boot = load('src/workspace/LegacyWorkspaceBootstrapPage.tsx', {
     '../api/referenceModuleApi': { loadReferenceModules: async () => { metadataCalls++; return []; }, referenceModules: [] },
     '../components/generation/WorkspaceSyncPanel': { default: panelStub },
     '../util/httpClient': { getApiFailure: e => ({ message: e.message }) }, './WorkspaceSession': session,
@@ -74,7 +74,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
   const Panel = load('src/components/generation/WorkspaceSyncPanel.tsx', {
     '../../lib/download': { downloadBlob() {} }, '../../api/workspaceApi': { workspaceApi: api },
     '../../util/httpClient': { getApiFailure: e => ({ message: e.message }) }, '../../workspace/WorkspaceSession': session,
-    '../../models/generation/Workspace': { HRMS_BASE_CONTRACT: contract, AC01_CONTRACT: 'SmartOffice-HRMS-AC01-20261202', BASE_PROJECT_CONTRACT: 'SmartOffice-BaseProject-v1', isHrmsBaseContract: value => [contract, 'SmartOffice-HRMS-AC01-20261202', 'SmartOffice-BaseProject-v1'].includes(value) }, './WorkspaceConflictReview': { default: () => null },
+    '../../models/generation/Workspace': { HRMS_BASE_CONTRACT: contract, AC01_CONTRACT: 'SmartOffice-HRMS-AC01-20261202', BASE_PROJECT_CONTRACT: 'SmartOffice-BaseProject-v1', isHrmsBaseContract: value => [contract, 'SmartOffice-HRMS-AC01-20261202', 'SmartOffice-BaseProject-v1'].includes(value) }, './WorkspaceConflictReview': { default: () => null }, '../fileReview/FileExplorer': {default: () => null}, '../fileReview/FileReviewWorkspace': {default: () => null},
   });
   reset(); view = render(Panel, { generation });
   assert.equal(button(view, 'Compare Workspace').props.disabled, false);

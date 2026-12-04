@@ -40,7 +40,7 @@ public sealed class FreshWorkspaceLifecycle(ModuleCodeGenerator generator, Gener
         var manifestHash = manifests.Fingerprint(workspace);
         var projectHash = CodeGenerator.Api.Output.Writers.WorkspaceTransactionExecutor.CurrentHash(pathsPolicy.State(workspace, ".codegen/project.json"));
         var manifest = manifests.Read(workspace);
-        var raw = await generator.GenerateWorkspacePreviewAsync(metadata, pageId, workspace, sources, ct);
+        var raw = await generator.GenerateWorkspacePreviewAsync(metadata, pageId, workspace, sources, ct, advisoryComparison: true);
         var diagnostics = new List<GenerationDiagnostic>();
         foreach (var note in raw.ReviewNotes.Where(n => n.StartsWith("D", StringComparison.Ordinal) || n.StartsWith("AR02 B05:", StringComparison.Ordinal)))
             diagnostics.Add(new("METADATA_REVIEW", "error", note));
@@ -54,6 +54,7 @@ public sealed class FreshWorkspaceLifecycle(ModuleCodeGenerator generator, Gener
         var display = new List<ModelPreviewChange>();
         var generated = new Dictionary<string, byte[]>(StringComparer.Ordinal);
         var proposed = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        var ownersByPath = manifest.Artifacts.Values.ToDictionary(artifact => artifact.RelativePath, StringComparer.OrdinalIgnoreCase);
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var ids = new HashSet<string>(StringComparer.Ordinal);
         var rename = FreshSectionRename.Resolve(workspace, sources, manifest, pageId, raw.Files, ct);
@@ -74,14 +75,17 @@ public sealed class FreshWorkspaceLifecycle(ModuleCodeGenerator generator, Gener
                 throw new WorkspaceException("FRESH_PATH", "Output outside fresh source policy or duplicate path.");
             var id = FreshWorkspacePolicy.ArtifactId(pageId, file.TemplateId, file.RelativePath, file.OwnerDesignPageId);
             if (!ids.Add(id)) throw new WorkspaceException("FRESH_ID", "Duplicate fresh artifact identity.");
-            var owner = manifest.Artifacts.Values.SingleOrDefault(a => string.Equals(a.RelativePath, file.RelativePath, StringComparison.OrdinalIgnoreCase));
+            var owner = ownersByPath.GetValueOrDefault(file.RelativePath);
             if (owner is not null && (owner.RelativePath != file.RelativePath || owner.Ownership != "BaseCopy" && owner.ArtifactId != id) ||
                 manifest.Artifacts.TryGetValue(id, out var other) && other.RelativePath != file.RelativePath && !rename.Retired.Any(r => r.ArtifactId == id && r.RelativePath == other.RelativePath))
                 throw new WorkspaceException("ARTIFACT_OWNERSHIP", "Another artifact owns this path or relocation needs review: " + file.RelativePath);
             var current = sources.Read(workspace, file.RelativePath);
             var bytes = WorkspaceSourceReader.Encode(file.GeneratedContent, current);
             if (current.Hash != file.OriginalHash || WorkspaceSourceReader.Hash(bytes) != file.GeneratedHash)
+            {
+                sources.InvalidatePreviewIndex();
                 throw new WorkspaceException("STALE_SOURCE", "Source changed during approval construction.", 409);
+            }
             var ancestor = owner?.Ownership == "Generated" ? WorkspaceSourceReader.Decode(snapshots.Read(workspace, owner.GeneratedHash)).Text : null;
             var shared = FreshWorkspacePolicy.IsShared(file.RelativePath);
             var exact = shared || FreshWorkspacePolicy.IsSql(file.RelativePath);
@@ -120,13 +124,14 @@ public sealed class FreshWorkspaceLifecycle(ModuleCodeGenerator generator, Gener
         RequireActive(workspace);
         if (!TestApplyEnabled(workspace)) throw new WorkspaceException("AR02_PREVIEW_ONLY", "Register and select the exact external BaseProject-compatible target folder and enable Apply.", 409);
         workspaces.ValidateBootstrap(workspace);
-        var latest = await generator.GenerateWorkspacePreviewAsync(metadata, preview.FreshPageId!.Value, workspace, sources, ct, stage: false);
+        var latest = await generator.GenerateWorkspacePreviewAsync(metadata, preview.FreshPageId!.Value, workspace, sources, ct, stage: false, advisoryComparison: false);
         if (latest.HostFingerprint != preview.View.PlanFingerprint || manifests.Fingerprint(workspace) != preview.ManifestHash || 
             CodeGenerator.Api.Output.Writers.WorkspaceTransactionExecutor.CurrentHash(pathsPolicy.State(workspace, ".codegen/project.json")) != preview.DependencyHashes[".codegen/project.json"])
             throw new WorkspaceException("STALE_PREVIEW", "Committed metadata, registration host, output or ownership changed; regenerate.", 409);
         var rename = FreshSectionRename.Resolve(workspace, sources, manifests.Read(workspace), preview.FreshPageId.Value, latest.Files, ct);
         if (rename.Files.Length + rename.Retired.Length != preview.View.Changes.Count)
             throw new WorkspaceException("STALE_OUTPUT", "Rename dependencies changed; regenerate.", 409);
+        var filesByPath = rename.Files.ToDictionary(file => file.RelativePath, StringComparer.Ordinal);
         foreach (var change in preview.View.Changes)
         {
             if (change.Operation == "Retire")
@@ -135,7 +140,7 @@ public sealed class FreshWorkspaceLifecycle(ModuleCodeGenerator generator, Gener
                     throw new WorkspaceException("STALE_OUTPUT", "Retirement changed; regenerate.", 409);
                 continue;
             }
-            var file = rename.Files.SingleOrDefault(f => f.RelativePath == change.RelativePath);
+            var file = filesByPath.GetValueOrDefault(change.RelativePath);
             if (file is null || file.GeneratedHash != change.GeneratedHash || file.OriginalHash != change.CurrentHash ||
                 WorkspaceSourceReader.Hash(preview.GeneratedBytes[change.ChangeId]) != change.GeneratedHash)
                 throw new WorkspaceException("STALE_OUTPUT", "Fresh generated or current bytes changed; regenerate.", 409);

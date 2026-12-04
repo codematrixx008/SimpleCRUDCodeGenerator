@@ -11,9 +11,11 @@ import { getApiFailure } from '../util/httpClient';
 export default function WorkspaceConfigurationPage({
   onSelect,
   onCancel,
+  initialError = '',
 }: {
   onSelect: (workspace: WorkspaceContext) => void;
   onCancel?: () => void;
+  initialError?: string;
 }) {
   const [request, setRequest] = useState<LocalWorkspaceRequest>({
     name: 'SmartOffice',
@@ -23,7 +25,7 @@ export default function WorkspaceConfigurationPage({
   const [status, setStatus] = useState<LocalWorkspaceStatus | null>(null);
   const [validation, setValidation] = useState<WorkspaceValidation | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(initialError);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {

@@ -12,6 +12,11 @@ using CodeGenerator.Api.Output.Validators;
 using CodeGenerator.Api.Templating;
 
 var root = Path.GetFullPath(args.Length > 0 ? args[0] : ".");
+if (args.Contains("--bpo-copy-core", StringComparer.Ordinal))
+{
+    BpoCopyCoreChecks.Run(root);
+    return;
+}
 if (args.Contains("--base-project-line-endings", StringComparer.Ordinal))
 {
     BaseProjectLineEndingChecks.Run(root);

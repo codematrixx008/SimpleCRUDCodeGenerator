@@ -31,7 +31,7 @@ assert 'BaseProjectProvider.SourceRoot(serverRoot)' in (server/'CodeGeneration/E
 paths = (server/'Projects/WorkspacePathValidator.cs').read_text()
 assert 'IsWithin(root, generator)' in paths and 'IsWithin(generator, root)' in paths
 assert 'WORKSPACE_PROTECTED' in paths
-assert 'BaseProjectProvider.Verify' in (server/'Projects/ProjectSkeletonProvider.cs').read_text()
+assert 'BaseProjectProvider.ReadVerifiedSnapshot' in (server/'Projects/ProjectSkeletonProvider.cs').read_text()
 assert 'FreshAR02' in (server/'CodeGeneration/Output/FreshWorkspacePolicy.cs').read_text()
 assert 'SmartOffice-BaseProject-v1' in (root/'src/models/generation/Workspace.ts').read_text()
 print('PASS: 1870 BaseProject source hashes, version/contract, root SQL path, relocated provider, build/publish asset mapping, external target guard, legacy compatibility and initialization wiring (source checks only).')

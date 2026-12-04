@@ -1,7 +1,7 @@
 import { WorkspaceSessionProvider, useWorkspaceSession } from './WorkspaceSession';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import DesignerApp from '../App';
-import { Icon, Logo } from '../components/ui/icons';
+import WorkspaceShell from './WorkspaceShell';
 import { getDesignerSchema, loadMetadataCatalog } from '../services/metadataService';
 import type { MetadataCatalog } from '../services/metadataService';
 import { getApiFailure } from '../util/httpClient';
@@ -10,13 +10,6 @@ import { NavigationGuardProvider, useNavigationGuard } from './NavigationGuard';
 
 const defaultRoute = '/app-tables';
 const readRoute = () => window.location.hash.slice(1) || defaultRoute;
-const readTheme = (): 'light' | 'dark' => {
-  try {
-    return localStorage.getItem('mini-ui-theme') === 'dark' ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
-};
 
 function Workspace() {
   const session = useWorkspaceSession();
@@ -32,7 +25,6 @@ function Workspace() {
   const indexRef = useRef<number>(0);
   const restoring = useRef<{ target: string; index: number } | null>(null);
   const bypass = useRef<number | null>(null);
-  const [theme, setTheme] = useState(readTheme);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -100,23 +92,6 @@ function Workspace() {
     window.addEventListener('popstate', onHistory);
     return () => window.removeEventListener('popstate', onHistory);
   }, []);
-  useEffect(() => {
-    if (route !== '/designer') {
-      const stored = readTheme();
-      document.documentElement.dataset.theme = stored;
-      setTheme(stored);
-    }
-  }, [route]);
-  const toggleTheme = () => {
-    const next = theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('mini-ui-theme', next);
-    } catch {
-      /* Theme still applies for this session. */
-    }
-    setTheme(next);
-  };
   const designer = useMemo(() => {
     if (!catalog) return null;
     try {
@@ -132,7 +107,8 @@ function Workspace() {
 
   if (!catalog)
     return (
-      <main className="metadata-bootstrap" aria-busy={!error}>
+      <WorkspaceShell projectName={session.active?.name} configure={session.configure}>
+      <main className="ws-content" aria-busy={!error}>
         <h2>SmartOffice Code Generator</h2>
         {error ? (
           <>
@@ -146,6 +122,7 @@ function Workspace() {
           <p role="status">Loading metadata…</p>
         )}
       </main>
+      </WorkspaceShell>
     );
   if (route === '/designer' && designer?.tables)
     return (
@@ -174,42 +151,7 @@ function Workspace() {
     </p>
   );
   return (
-    <div className="ws-app">
-      <header className="topbar">
-        <Logo />
-        <div className="brand">
-          <span className="brand-name">SmartOffice</span>
-          <span className="brand-sub">Code Generator</span>
-        </div>
-        <div className="grow" />
-        <button className="btn" onClick={session.configure}>
-          {session.active?.name} · Switch Workspace
-        </button>
-        <button className="icon-mini" aria-label="Switch theme" onClick={toggleTheme}>
-          <Icon name={theme === 'light' ? 'moon' : 'sun'} />
-        </button>
-      </header>
-      <div className="ws-shell">
-        <nav className="ws-nav" aria-label="Application">
-          <h2>Application</h2>
-          {(
-            [
-              ['/app-tables', 'AppTables', 'listLayout'],
-              ['/app-columns', 'AppColumns', 'columns'],
-              ['/designer', 'UI Designer', 'layout'],
-            ] as const
-          ).map(([target, label, icon]) => (
-            <button
-              key={target}
-              className={path.startsWith(target) ? 'active' : ''}
-              aria-current={path.startsWith(target) ? 'page' : undefined}
-              onClick={() => navigate(target)}
-            >
-              <Icon name={icon} />
-              {label}
-            </button>
-          ))}
-        </nav>
+    <WorkspaceShell projectName={session.active?.name} configure={session.configure} activePath={path} navigate={navigate}>
         <main className="ws-content" key={route}>
           {path === '/app-tables' ? (
             <TablesList catalog={catalog} navigate={navigate} />
@@ -234,8 +176,7 @@ function Workspace() {
             notFound
           )}
         </main>
-      </div>
-    </div>
+    </WorkspaceShell>
   );
 }
 

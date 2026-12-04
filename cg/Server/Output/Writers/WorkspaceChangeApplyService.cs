@@ -1,4 +1,3 @@
-using System.Text.Json;
 using CodeGenerator.Api.CodeGeneration.Output;
 using CodeGenerator.Api.Generation.Planners;
 using CodeGenerator.Api.Generation.Services;
@@ -21,6 +20,7 @@ public sealed class WorkspaceChangeApplyService(WorkspaceService workspaces, Wor
             (!freshOnly || !previews.FreshTestApplyEnabled(workspace)))
             throw new WorkspaceException("AR02_PREVIEW_ONLY", "BaseProject business generation is preview-only until native acceptance and the Phase 06 Apply gate.", 409);
         using var lease = await locks.AcquireAsync(workspace, ct);
+        workspace = workspaces.Get(request.WorkspaceId); // recheck bootstrap gate after acquiring the shared lease
         executor.RecoverPending(workspace);
         workspace = workspaces.Get(request.WorkspaceId);
         var requestHash = GenerationPlanner.Fingerprint(request);
@@ -43,10 +43,12 @@ public sealed class WorkspaceChangeApplyService(WorkspaceService workspaces, Wor
             request.Resolutions.Select(r => r.ChangeId).Distinct().Count() != request.Resolutions.Length)
             throw new WorkspaceException("CHANGE_SELECTION", "Select unique changes and resolutions.");
         var selected = request.SelectedChangeIds.ToHashSet(StringComparer.Ordinal);
-        if (selected.Any(id => preview.View.Changes.All(c => c.ChangeId != id)) || request.Resolutions.Any(r => !selected.Contains(r.ChangeId)))
+        var knownIds = preview.View.Changes.Select(change => change.ChangeId).ToHashSet(StringComparer.Ordinal);
+        var resolutions = request.Resolutions.ToDictionary(resolution => resolution.ChangeId, StringComparer.Ordinal);
+        if (!selected.IsSubsetOf(knownIds) || request.Resolutions.Any(r => !selected.Contains(r.ChangeId)))
             throw new WorkspaceException("CHANGE_SELECTION", "Selection contains an unknown change.");
         if (workspace.Mode == "New" && preview.View.Changes.Any(change => !selected.Contains(change.ChangeId) ||
-            request.Resolutions.Any(resolution => resolution.ChangeId == change.ChangeId && resolution.Choice == "KeepCurrent")))
+            resolutions.GetValueOrDefault(change.ChangeId)?.Choice == "KeepCurrent"))
             throw new WorkspaceException("BOOTSTRAP_SELECTION", "Approve the complete initialization plan so the new application has all required infrastructure.");
         var hrmsCopy = WorkspaceTargetContract.IsHrmsBase(workspace.TargetContract) && workspace.Mode == "New";
         var standardModule = WorkspaceTargetContract.IsHrmsBase(workspace.TargetContract) && workspace.Mode == "Existing";
@@ -67,7 +69,7 @@ public sealed class WorkspaceChangeApplyService(WorkspaceService workspaces, Wor
         var retired = 0;
         foreach (var change in preview.View.Changes.Where(c => selected.Contains(c.ChangeId)).OrderBy(c => c.Operation == "Retire" ? 0 : 1))
         {
-            var resolution = request.Resolutions.SingleOrDefault(r => r.ChangeId == change.ChangeId);
+            var resolution = resolutions.GetValueOrDefault(change.ChangeId);
             if (resolution?.MergedContent is not null) throw new WorkspaceException("RESOLUTION_CONTENT", "Review merged content through the preview endpoint before apply.");
             var choice = resolution?.Choice ?? "Automatic";
             if (choice == "KeepCurrent") { skipped++; continue; }
@@ -77,7 +79,7 @@ public sealed class WorkspaceChangeApplyService(WorkspaceService workspaces, Wor
             if (change.Status == "Merge" && choice is not ("UseMerged" or "AcceptGenerated"))
                 throw new WorkspaceException("MERGE_REVIEW", "Approve the merged content explicitly.");
             foreach (var required in change.RequiredChangeIds ?? [])
-                if (!selected.Contains(required) || request.Resolutions.Any(r => r.ChangeId == required && r.Choice == "KeepCurrent"))
+                if (!selected.Contains(required) || resolutions.GetValueOrDefault(required)?.Choice == "KeepCurrent")
                     throw new WorkspaceException("DEPENDENCY_SELECTION", "Select and approve the required generated dependencies.");
             if (change.Operation == "Retire")
             {
@@ -132,16 +134,8 @@ public sealed class WorkspaceChangeApplyService(WorkspaceService workspaces, Wor
             Artifacts = artifacts,
             LegacyManifestBridged = manifest.LegacyManifestBridged || File.Exists(paths.Resolve(workspace, "generation-manifest.json"))
         };
-        AddState(".codegen/project.json", JsonSerializer.SerializeToUtf8Bytes(new
-        {
-            version = 2,
-            projectId = workspace.EffectiveProjectId,
-            name = workspace.ProjectName ?? workspace.Name,
-            workspace.TargetContract,
-            workspace.MetadataScope,
-            layout = new { clientRoot = "client", apiProject = "server/ptsOffice.Api/ptsOffice.Api.csproj", rootNamespace = "ptsOffice.Api" }
-        }, WorkspaceStore.Json));
-        AddState(".codegen/manifest.json", JsonSerializer.SerializeToUtf8Bytes(nextManifest, WorkspaceStore.Json));
+        AddState(".codegen/project.json", WorkspacePortableState.ProjectBytes(workspace));
+        AddState(".codegen/manifest.json", WorkspacePortableState.ManifestBytes(nextManifest));
         backups.Preflight(workspace, request.TransactionId, writes);
         snapshots.ValidatePending(workspace, pendingSnapshots.Values);
         workspaces.ReserveBootstrap(workspace);

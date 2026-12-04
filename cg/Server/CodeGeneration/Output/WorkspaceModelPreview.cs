@@ -13,7 +13,7 @@ public sealed record WorkspaceModelPreviewResult(string WorkspaceId, int Workspa
 public static class WorkspaceModelPreview
 {
     public static ModelPreviewChange[] Compare(WorkspaceContext workspace, WorkspaceSourceReader sources,
-        IReadOnlyList<GeneratedFile> generated, CancellationToken ct = default)
+        IReadOnlyList<GeneratedFile> generated, CancellationToken ct = default, bool advisory = false)
     {
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var changes = new List<ModelPreviewChange>();
@@ -21,7 +21,7 @@ public static class WorkspaceModelPreview
         {
             ct.ThrowIfCancellationRequested();
             if (!paths.Add(file.RelativePath)) throw new WorkspaceException("DUPLICATE_PREVIEW_PATH", "Duplicate generated path.");
-            var original = sources.Read(workspace, file.RelativePath);
+            var original = advisory ? sources.ReadForPreview(workspace, file.RelativePath) : sources.Read(workspace, file.RelativePath);
             if (original.Exists && original.Text is null) throw new WorkspaceException("PREVIEW_TEXT_ONLY", "Model preview supports source text only.");
             // Preserve the target's newline/BOM convention for equality, not an actual write.
             var comparable = WorkspaceSourceReader.Encode(file.Content, original);

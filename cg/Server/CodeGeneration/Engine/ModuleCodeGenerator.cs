@@ -45,7 +45,7 @@ public sealed class ModuleCodeGenerator(string serverRoot)
     // Workspace-aware preview: render individual files once, compose against the selected host,
     // compare, validate the read set and committed metadata, then stage one combined output.
     public async Task<WorkspaceModelPreviewResult> GenerateWorkspacePreviewAsync(GenerationMetadataReader repository,
-        int pageId, WorkspaceContext workspace, WorkspaceSourceReader sources, CancellationToken ct = default, bool stage = true)
+        int pageId, WorkspaceContext workspace, WorkspaceSourceReader sources, CancellationToken ct = default, bool stage = true, bool advisoryComparison = false)
     {
         var snapshot = await repository.ReadAsync(pageId, ct);
         var model = WithRepositoryNotes(GenerationMetadataBuilder.Build(snapshot, pageId));
@@ -54,7 +54,7 @@ public sealed class ModuleCodeGenerator(string serverRoot)
         var sql = ComposeMetadataSql(snapshot, model, ct);
         var decisions = shared.Decisions.Concat(sql.Decisions).ToArray();
         var files = individual.Concat(shared.Files).Concat(sql.Files).ToArray();
-        var changes = WorkspaceModelPreview.Compare(workspace, sources, files, ct);
+        var changes = WorkspaceModelPreview.Compare(workspace, sources, files, ct, advisory: advisoryComparison);
         var hashes = new SortedDictionary<string, string?>(StringComparer.Ordinal);
         foreach (var pair in shared.HostHashes) hashes.Add(pair.Key, pair.Value);
         BaseProjectProvider.Entry[]? reviewedInventory = null;
@@ -116,7 +116,10 @@ public sealed class ModuleCodeGenerator(string serverRoot)
             {
                 ct.ThrowIfCancellationRequested();
                 if (sources.Read(workspace, pair.Key).Hash != pair.Value)
+                {
+                    sources.InvalidatePreviewIndex();
                     throw new WorkspaceException("STALE_HOST", "Target changed during preview: " + pair.Key, 409);
+                }
             }
         }
         var currentSnapshot = await repository.ReadAsync(pageId, ct);

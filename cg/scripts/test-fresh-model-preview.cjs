@@ -33,8 +33,8 @@ try {
   }
   assert.match(read('src/App.tsx'),/projectGenerationOpen && <FreshModelPreviewDialog/);
   assert.match(ui,/designerApi\.pages\(\)/);assert.match(ui,/previewFreshModels\(active, pageId, controller.signal\)/);
-  assert.match(ui,/aria-expanded=\{open\}/);assert.match(ui,/disabled=\{!ready\}/);assert.match(ui,/Apply Selected/);
-  assert.match(ui,/!!preview\?\.canApply/);assert.match(ui,/selectionReady\(approval, approvedIds, choices\)/);assert.match(ui,/count\('Retire'\)\} Removed/);assert.match(ui,/Original — selected project/);
+  assert.match(read('src/components/fileReview/FileExplorer.tsx'),/aria-expanded=\{open\}/);assert.match(ui,/disabled=\{!ready\}/);assert.match(ui,/Apply Selected/);
+  assert.match(ui,/!!preview\?\.canApply/);assert.match(ui,/selectionReady\(approval, approvedIds, choices\)/);assert.match(ui,/count\('Retire'\)\} Removed/);assert.match(read('src/components/fileReview/FileComparer.tsx'),/Original — selected project/); assert.match(ui,/<FileComparer /); assert.match(ui,/<FileExplorer /);
   assert.match(read('src/api/freshModelPreviewApi.ts'),/workspaceRevision: workspace\.revision, pageId/);
   const endpoint=read('Server/Controllers/FreshModelPreviewController.cs');
   assert.match(endpoint,/ServiceFilter\(typeof\(WorkspaceAccessFilter\)\)/);assert.match(endpoint,/setup\.Status\(\)\.ActiveWorkspace/);assert.match(endpoint,/workspaces\.Get\(request\.WorkspaceId, request\.WorkspaceRevision\)/);assert.match(endpoint,/lifecycle\.PreviewAsync/);assert.match(endpoint,/freshOnly: true/);
@@ -62,6 +62,9 @@ try {
   assert.equal(leaves(withSql).length,24); assert(withSql.some(n=>n.name==='database'));
   assert.equal(leaves(withSql).find(f=>f.templateId==='SQL01').relativePath,sqlFile.relativePath);
   assert(splitPreviewDiff(null,sqlFile.generatedContent).every(row=>row.right?.kind==='added'));
-  assert.match(ui,/file.templateId === 'SQL01'/); assert.match(ui,/endsWith\('\.sql'\)/);
+  assert.match(ui,/file.templateId === 'SQL01'/); assert.match(read('src/components/fileReview/FileExplorer.tsx'),/endsWith\('\.sql'\)/);
   console.log('PASS SQL01 separate database folder, 24-file example tree, new SQL diff and review-only UI marker');
+  const inventory=JSON.parse(read('BaseProject/base-project-manifest.json')).files.map(f=>({relativePath:f.relativePath,status:'New'}));
+  assert.equal(inventory.length,1870);assert.deepEqual(leaves(buildPreviewTree(inventory)).map(f=>f.relativePath).sort(),inventory.map(f=>f.relativePath).sort());
+  console.log('PASS shared indexed tree accepts all 1870 lightweight AR03 file descriptors without requiring source text');
 } finally { fs.rmSync(out,{recursive:true,force:true}); }

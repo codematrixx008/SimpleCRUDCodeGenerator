@@ -10,7 +10,7 @@ public sealed record WorkspaceSource(byte[]? Bytes, string? Hash, string? Text, 
     public bool Exists => Bytes is not null;
 }
 
-public sealed class WorkspaceSourceReader(WorkspacePathValidator paths)
+public sealed class WorkspaceSourceReader(WorkspacePathValidator paths, WorkspaceFileIndex? index = null)
 {
     public const int MaximumFileBytes = 2_000_000;
     private static readonly UTF8Encoding Utf8 = new(false, true);
@@ -19,6 +19,21 @@ public sealed class WorkspaceSourceReader(WorkspacePathValidator paths)
     public WorkspaceSource Read(WorkspaceContext workspace, string relative, bool reference = false)
     {
         var path = reference ? paths.Reference(workspace, relative) : paths.Source(workspace, relative);
+        return ReadPath(path, relative);
+    }
+
+    // Advisory read for display/preview only. Every Apply and recovery continues using Read.
+    internal WorkspaceSource ReadForPreview(WorkspaceContext workspace, string relative)
+    {
+        var path = paths.Source(workspace, relative);
+        return workspace.Mode == "Existing" && index is not null
+            ? index.Read(workspace.RootPath, path, () => ReadPath(path, relative)) : ReadPath(path, relative);
+    }
+
+    internal void InvalidatePreviewIndex() => index?.InvalidateAll();
+
+    private static WorkspaceSource ReadPath(string path, string relative)
+    {
         if (Directory.Exists(path)) throw new WorkspaceException("SOURCE_DIRECTORY", "An artifact path is a directory.");
         if (!File.Exists(path)) return new(null, null, null, false, "\n");
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);

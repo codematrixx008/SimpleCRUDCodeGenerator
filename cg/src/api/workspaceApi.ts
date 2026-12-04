@@ -56,6 +56,11 @@ export const workspaceApi = {
       )
     ).data;
   },
+  async downloadFile(preview: WorkspaceChangeSet, changeId: string): Promise<Blob> {
+    return (await httpClient.post<Blob>('/generation/workspace/download-file', {
+      workspaceId: preview.workspaceId, previewId: preview.previewId, fingerprint: preview.fingerprint, changeId,
+    }, { responseType: 'blob', timeout: 120000 })).data;
+  },
   async validate(request: WorkspaceRegistration): Promise<WorkspaceValidation> {
     return (await httpClient.post<WorkspaceValidation>('/workspaces/validate', request)).data;
   },

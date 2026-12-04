@@ -1,17 +1,19 @@
 import type { ModelPreviewChange } from '../models/generation/FreshModelPreview';
 import { diffSource, type DiffLine } from './generationDiff';
 
-export interface PreviewNode { name: string; path: string; children: PreviewNode[]; file?: ModelPreviewChange }
-export function buildPreviewTree(files: readonly ModelPreviewChange[]): PreviewNode[] {
-  const roots: PreviewNode[] = [];
+export interface ReviewFile { relativePath: string; status: string }
+export interface PreviewNode<T extends ReviewFile = ModelPreviewChange> { name: string; path: string; children: PreviewNode<T>[]; file?: T }
+export function buildPreviewTree<T extends ReviewFile>(files: readonly T[]): PreviewNode<T>[] {
+  const roots: PreviewNode<T>[] = [];
+  const index = new Map<string, PreviewNode<T>>();
   for (const file of [...files].sort((a, b) => a.relativePath.localeCompare(b.relativePath))) {
     let children = roots;
     const parts = file.relativePath.split('/');
     let path = '';
     parts.forEach((name, i) => {
       path += (i ? '/' : '') + name;
-      let node = children.find(n => n.name === name);
-      if (!node) { node = { name, path, children: [] }; children.push(node); }
+      let node = index.get(path);
+      if (!node) { node = { name, path, children: [] }; index.set(path, node); children.push(node); }
       if (i === parts.length - 1) node.file = file;
       children = node.children;
     });

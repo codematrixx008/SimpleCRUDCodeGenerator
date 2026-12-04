@@ -52,6 +52,26 @@ internal static class BaseProjectProvider
         return entries;
     }
 
+    internal sealed record VerifiedFile(Entry Entry, byte[] Bytes);
+
+    // Read each trusted source once; preserve exact reviewed EOL bytes. The snapshot is
+    // operation-local and never treated as authorization for a later Apply request.
+    internal static VerifiedFile[] ReadVerifiedSnapshot(string contentRoot, WorkspaceCapacityLimits limits, CancellationToken ct)
+    {
+        var entries = ReadInventory(contentRoot);
+        var bytes = entries.Sum(entry => (long)entry.SizeBytes);
+        limits.Validate(entries.Length, bytes, artifacts: true);
+        limits.Validate(entries.Length + 2, bytes);
+        var source = SourceRoot(contentRoot);
+        var verified = new VerifiedFile[entries.Length];
+        for (var i = 0; i < entries.Length; i++)
+        {
+            ct.ThrowIfCancellationRequested();
+            verified[i] = new(entries[i], ReadVerifiedFile(source, entries[i]));
+        }
+        return verified;
+    }
+
     internal static byte[] ReadVerifiedFile(string source, Entry entry) =>
         VerifyBytes(entry, ReadBounded(WorkspacePathValidator.ResolveCandidate(source, entry.RelativePath)));
 

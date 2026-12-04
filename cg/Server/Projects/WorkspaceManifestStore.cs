@@ -7,7 +7,10 @@ public sealed class WorkspaceManifestStore(WorkspacePathValidator paths)
 {
     public WorkspaceManifest Read(WorkspaceContext workspace)
     {
-        var path = paths.State(workspace, ".codegen/manifest.json");
+        // The portable manifest path is fixed; approve the root once per read, rather
+        // than reloading all registrations once for every tracked file.
+        var root = paths.Root(workspace.RootPath);
+        var path = WorkspacePathValidator.ResolveCandidate(root, ".codegen/manifest.json");
         if (!File.Exists(path)) return new(1, workspace.WorkspaceId, workspace.TargetContract, new(StringComparer.Ordinal));
         if (new FileInfo(path).Length > WorkspaceCapacity.MaximumStateBytes) throw new WorkspaceException("MANIFEST_SIZE", "Manifest exceeds size limit.");
         try
@@ -17,6 +20,7 @@ public sealed class WorkspaceManifestStore(WorkspacePathValidator paths)
                 manifest.TargetContract != workspace.TargetContract || manifest.Artifacts is null || manifest.Artifacts.Count > WorkspaceCapacity.MaximumArtifacts)
                 throw new WorkspaceException("MANIFEST_CORRUPT", "Manifest identity or version is invalid.");
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var directories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var (id, artifact) in manifest.Artifacts)
             {
                 if (artifact is null || artifact.ArtifactId != id || (WorkspaceTargetContract.IsHrmsBase(workspace.TargetContract)
@@ -26,8 +30,17 @@ public sealed class WorkspaceManifestStore(WorkspacePathValidator paths)
                         : artifact.Ownership != "Generated") ||
                     !ValidHash(artifact.GeneratedHash) || !ValidHash(artifact.AppliedHash) || !seen.Add(artifact.RelativePath))
                     throw new WorkspaceException("MANIFEST_CORRUPT", "Manifest has invalid ownership, hash or path collisions.");
-                paths.Source(workspace, artifact.RelativePath);
+                WorkspacePathValidator.ValidateSourcePath(workspace, artifact.RelativePath);
+                // BaseCopy ownership is a metadata record, not a request to inspect the
+                // entire static application on every status/preview. All actual source
+                // reads, writes, dependencies and bootstrap rollback still validate paths.
+                var parent = artifact.RelativePath;
+                int slash;
+                while ((slash = parent.LastIndexOf('/')) >= 0)
+                { parent = parent[..slash]; directories.Add(parent); }
+                if (artifact.Ownership != "BaseCopy") WorkspacePathValidator.ResolveCandidate(root, artifact.RelativePath);
             }
+            if (seen.Overlaps(directories)) throw new WorkspaceException("MANIFEST_CORRUPT", "Manifest contains a file/directory path collision.");
             return manifest;
         }
         catch (JsonException) { throw new WorkspaceException("MANIFEST_CORRUPT", "Manifest is not valid JSON."); }
