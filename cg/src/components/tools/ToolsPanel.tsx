@@ -1,6 +1,7 @@
 import { isRootKind } from '../../model/designerRootRules';
 import SavedPagesPanel, { type SavedPagesPanelProps } from './SavedPagesPanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { Doc, TableColumn, TableSchemaItem } from '../../types/model';
 import type { SchemaModalTab, ToolKey, ToolsAvailability } from '../../types/ui';
 import { startDrag } from '../../lib/dnd';
@@ -8,6 +9,7 @@ import { SearchBox } from '../inspector/shared';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import TreeView, { type TreeItem } from '../ui/TreeView';
+import DockPinButton from '../layout/DockPinButton';
 
 const TOOLS: ReadonlyArray<{ key: ToolKey; label: string; icon: IconName }> = [
   { key: 'Page', label: 'Page', icon: 'tabLayout' },
@@ -21,7 +23,19 @@ const TOOLS: ReadonlyArray<{ key: ToolKey; label: string; icon: IconName }> = [
   { key: 'control', label: 'Control', icon: 'fieldLayout' },
 ];
 
-type SidebarTab = 'modules' | 'pages' | 'structure' | 'dbColumn';
+type NavigationTab = 'modules' | 'pages';
+type ToolsTab = 'structure' | 'dbColumn';
+type DockGroup = 'navigation' | 'tools';
+
+function storedNumber(key: string, fallback: number): number {
+  try { const value = Number(localStorage.getItem(key)); return Number.isFinite(value) && value > 0 ? value : fallback; }
+  catch { return fallback; }
+}
+
+function storedPin(key: string): boolean {
+  try { return localStorage.getItem(key) !== 'false'; }
+  catch { return true; }
+}
 
 const findSection = (doc: Doc, id: string | null) => {
   if (!id) return null;
@@ -79,15 +93,41 @@ export default function ToolsPanel({
   onAddDbColumn,
   onAddAllDbColumns,
 }: ToolsPanelProps) {
-  const [tab, setTab] = useState<SidebarTab>('modules');
+  const [navigationTab, setNavigationTab] = useState<NavigationTab>('modules');
+  const [toolsTab, setToolsTab] = useState<ToolsTab>('structure');
+  const [navigationPinned, setNavigationPinned] = useState(() => storedPin('designer-navigation-pinned'));
+  const [toolsPinned, setToolsPinned] = useState(() => storedPin('designer-tools-pinned'));
+  const [flyout, setFlyout] = useState<DockGroup | null>(null);
+  const [split, setSplit] = useState(() => Math.max(20, Math.min(80, storedNumber('designer-left-dock-split', 58))));
   const [tableKey, setTableKey] = useState('');
   const [search, setSearch] = useState('');
   const viewportWidth = typeof window === 'undefined' ? 1440 : window.innerWidth;
-  const [width, setWidth] = useState(() => viewportWidth <= 1100 ? 208 : 224);
+  const [width, setWidth] = useState(() => storedNumber('designer-left-dock-width', viewportWidth <= 1100 ? 240 : 280));
   const sidebar = useRef<HTMLElement>(null);
   const drag = useRef<{ pointerId: number; x: number; width: number; scale: number } | null>(null);
-  const maxWidth = Math.max(200, Math.min(480, Math.floor(viewportWidth * 0.4)));
-  const resize = (next: number) => setWidth(Math.max(200, Math.min(maxWidth, Math.round(next))));
+  const splitDrag = useRef<{ pointerId: number; y: number; split: number; height: number } | null>(null);
+  const stack = useRef<HTMLDivElement>(null);
+  const maxWidth = Math.max(220, Math.min(560, Math.floor(viewportWidth * 0.45)));
+  const resize = (next: number) => setWidth(Math.max(220, Math.min(maxWidth, Math.round(next))));
+  const anyPinned = navigationPinned || toolsPinned;
+  const togglePin = (group: DockGroup) => {
+    if (group === 'navigation') setNavigationPinned((value) => !value);
+    else setToolsPinned((value) => !value);
+    setFlyout(null);
+  };
+
+  useEffect(() => { try { localStorage.setItem('designer-navigation-pinned', String(navigationPinned)); } catch { /* optional UI state */ } }, [navigationPinned]);
+  useEffect(() => { try { localStorage.setItem('designer-tools-pinned', String(toolsPinned)); } catch { /* optional UI state */ } }, [toolsPinned]);
+  useEffect(() => { try { localStorage.setItem('designer-left-dock-width', String(width)); } catch { /* optional UI state */ } }, [width]);
+  useEffect(() => { try { localStorage.setItem('designer-left-dock-split', String(split)); } catch { /* optional UI state */ } }, [split]);
+  useEffect(() => {
+    if (!flyout) return;
+    const closeOutside = (event: PointerEvent) => { if (!sidebar.current?.contains(event.target as Node)) setFlyout(null); };
+    const closeEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setFlyout(null); };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeEscape);
+    return () => { document.removeEventListener('pointerdown', closeOutside); document.removeEventListener('keydown', closeEscape); };
+  }, [flyout]);
 
   const tables = useMemo(() => doc.schemas?.tables?.tables || [], [doc.schemas?.tables?.tables]);
   const table = boundTableId !== undefined ? tables.find((t) => t.id === boundTableId) :
@@ -96,8 +136,7 @@ export default function ToolsPanel({
     tables[0];
 
   useEffect(() => {
-    // Keep page navigation open; preserve contextual switching between editing tools.
-    setTab((current) => current === 'pages' || current === 'modules' ? current : selectedSectionId ? 'dbColumn' : 'structure');
+    setToolsTab(selectedSectionId ? 'dbColumn' : 'structure');
   }, [selectedSectionId]);
 
   useEffect(() => {
@@ -159,8 +198,10 @@ export default function ToolsPanel({
   });
 
   return (
-    <aside className="sidebar tools-panel" aria-label="Designer tools" ref={sidebar} style={{ width }}>
-      <div className="tools-panel-resizer" role="separator" aria-label="Resize left sidebar" aria-orientation="vertical" aria-valuemin={200} aria-valuemax={maxWidth} aria-valuenow={Math.min(width, maxWidth)} tabIndex={0}
+    <aside className={'sidebar tools-panel designer-edge-dock' + (!anyPinned ? ' dock-auto-hidden' : '')} aria-label="Designer tools" ref={sidebar}
+      style={{ width: anyPinned ? Math.min(width, maxWidth) : 28, '--dock-panel-width': `${Math.min(width, maxWidth)}px` } as CSSProperties}
+      onMouseLeave={() => { if (flyout && !sidebar.current?.querySelector('.dock-group.flyout-open')?.contains(document.activeElement)) setFlyout(null); }}>
+      {anyPinned && <div className="tools-panel-resizer" role="separator" aria-label="Resize left sidebar" aria-orientation="vertical" aria-valuemin={220} aria-valuemax={maxWidth} aria-valuenow={Math.min(width, maxWidth)} tabIndex={0}
         onPointerDown={(event) => {
           if (event.button !== 0 || !sidebar.current || drag.current) return;
           event.currentTarget.setPointerCapture(event.pointerId);
@@ -176,49 +217,48 @@ export default function ToolsPanel({
           switch (event.key) {
             case 'ArrowLeft': resize(current - 16); break;
             case 'ArrowRight': resize(current + 16); break;
-            case 'Home': resize(200); break;
+            case 'Home': resize(220); break;
             case 'End': resize(maxWidth); break;
             default: return;
           }
           event.preventDefault();
         }}
-      />
-      <div className="panel-tabs" role="tablist" aria-label="Sidebar panels">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'modules'}
-          className={'panel-tab' + (tab === 'modules' ? ' active' : '')}
-          onClick={() => setTab('modules')}
-        >
-          Modules
-        </button>
-        <button type="button" role="tab" aria-selected={tab === 'pages'} className={'panel-tab' + (tab === 'pages' ? ' active' : '')} onClick={() => setTab('pages')}>Pages</button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'structure'}
-          className={'panel-tab' + (tab === 'structure' ? ' active' : '')}
-          onClick={() => setTab('structure')}
-        >
-          UI Structure
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'dbColumn'}
-          className={'panel-tab' + (tab === 'dbColumn' ? ' active' : '')}
-          onClick={() => setTab('dbColumn')}
-        >
-          DbColumn
-        </button>
-      </div>
-
-      {tab === 'modules' || tab === 'pages' ? (
-        <div className="panel-tab-body" role="tabpanel" aria-label={tab === 'modules' ? 'Modules' : 'Pages'}>
-          <SavedPagesPanel {...savedPages} tables={tables} view={tab} onViewChange={setTab} />
-        </div>
-      ) : tab === 'structure' ? (
+      />}
+      {(!navigationPinned || !toolsPinned) && <div className="dock-rail" aria-label="Auto-hidden left panels">
+        {!navigationPinned && <button type="button" className={'dock-rail-tab' + (flyout === 'navigation' ? ' active' : '')} aria-expanded={flyout === 'navigation'}
+          onMouseEnter={() => setFlyout('navigation')} onClick={() => setFlyout('navigation')}>Modules / Pages</button>}
+        {!toolsPinned && <button type="button" className={'dock-rail-tab' + (flyout === 'tools' ? ' active' : '')} aria-expanded={flyout === 'tools'}
+          onMouseEnter={() => setFlyout('tools')} onClick={() => setFlyout('tools')}>UI Structure / DbColumn</button>}
+      </div>}
+      <div className="dock-stack" ref={stack}>
+        <section className={'dock-group' + (navigationPinned ? ' docked' : ' flyout') + (flyout === 'navigation' ? ' flyout-open' : '')}
+          aria-label="Module and page explorer" style={navigationPinned ? { flex: toolsPinned ? `0 0 ${split}%` : '1 1 0' } : undefined}>
+          <div className="dock-group-head">
+            <div className="panel-tabs" role="tablist" aria-label="Module and page panels">
+              <button type="button" role="tab" aria-selected={navigationTab === 'modules'} className={'panel-tab' + (navigationTab === 'modules' ? ' active' : '')} onClick={() => setNavigationTab('modules')}>Modules</button>
+              <button type="button" role="tab" aria-selected={navigationTab === 'pages'} className={'panel-tab' + (navigationTab === 'pages' ? ' active' : '')} onClick={() => setNavigationTab('pages')}>Pages</button>
+            </div>
+            <DockPinButton label="module and page explorer" pinned={navigationPinned} onToggle={() => togglePin('navigation')} />
+          </div>
+          <div className="panel-tab-body" role="tabpanel" aria-label={navigationTab === 'modules' ? 'Modules' : 'Pages'}>
+            <SavedPagesPanel {...savedPages} tables={tables} view={navigationTab} onViewChange={setNavigationTab} />
+          </div>
+        </section>
+        {navigationPinned && toolsPinned && <div className="dock-splitter" role="separator" aria-label="Resize left dock groups" aria-orientation="horizontal" aria-valuemin={20} aria-valuemax={80} aria-valuenow={split} tabIndex={0}
+          onPointerDown={event => { if (event.button !== 0 || !stack.current) return; event.currentTarget.setPointerCapture(event.pointerId); splitDrag.current = { pointerId: event.pointerId, y: event.clientY, split, height: stack.current.clientHeight }; }}
+          onPointerMove={event => { const start = splitDrag.current; if (start?.pointerId === event.pointerId) setSplit(Math.max(20, Math.min(80, Math.round(start.split + (event.clientY - start.y) * 100 / start.height)))); }}
+          onLostPointerCapture={() => { splitDrag.current = null; }}
+          onKeyDown={event => { if (event.key === 'ArrowUp' || event.key === 'ArrowDown') { setSplit(value => Math.max(20, Math.min(80, value + (event.key === 'ArrowDown' ? 5 : -5)))); event.preventDefault(); } }} />}
+        <section className={'dock-group' + (toolsPinned ? ' docked' : ' flyout') + (flyout === 'tools' ? ' flyout-open' : '')}
+          aria-label="Structure and database tools" style={toolsPinned ? { flex: '1 1 0' } : undefined}>
+          <div className="dock-group-head">
+            <div className="panel-tabs" role="tablist" aria-label="Structure and database panels">
+              <button type="button" role="tab" aria-selected={toolsTab === 'structure'} className={'panel-tab' + (toolsTab === 'structure' ? ' active' : '')} onClick={() => setToolsTab('structure')}>UI Structure</button>
+              <button type="button" role="tab" aria-selected={toolsTab === 'dbColumn'} className={'panel-tab' + (toolsTab === 'dbColumn' ? ' active' : '')} onClick={() => setToolsTab('dbColumn')}>DbColumn</button>
+            </div>
+            <DockPinButton label="structure and database tools" pinned={toolsPinned} onToggle={() => togglePin('tools')} />
+          </div>
+          {toolsTab === 'structure' ? (
         <div className="panel-tab-body" role="tabpanel" aria-label="UI Structure">
           <TreeView items={toolItems} label="UI structure tools" className="structure-tree" />
 
@@ -305,6 +345,8 @@ export default function ToolsPanel({
           </div>
         </div>
       )}
+        </section>
+      </div>
     </aside>
   );
 }

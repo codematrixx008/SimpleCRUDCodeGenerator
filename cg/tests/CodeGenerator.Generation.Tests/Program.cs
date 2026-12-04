@@ -12,6 +12,11 @@ using CodeGenerator.Api.Output.Validators;
 using CodeGenerator.Api.Templating;
 
 var root = Path.GetFullPath(args.Length > 0 ? args[0] : ".");
+if (args.Contains("--preview-staging", StringComparer.Ordinal))
+{
+    await PreviewStagingChecks.RunAsync();
+    return;
+}
 if (args.Contains("--dne-source-projection", StringComparer.Ordinal))
 {
     DneSourceProjectionChecks.Run();

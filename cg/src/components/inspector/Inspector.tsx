@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { ControlNode, Doc, LocateEntry, PageNode, TableColumn, TableSchemaItem } from '../../types/model';
 import type { EditorApi } from '../../types/ui';
 import DbColumnInspector from './DbColumnInspector';
@@ -10,7 +11,8 @@ import PageEditor from './editors/PageEditor';
 import PageListEditor from './editors/PageListEditor';
 import SectionEditor from './editors/SectionEditor';
 import TabEditor from './editors/TabEditor';
-import { Chip, Panel, ValidationList } from './shared';
+import { Chip } from './shared';
+import DockPinButton from '../layout/DockPinButton';
 
 interface BreadcrumbProps {
   entry: LocateEntry;
@@ -58,6 +60,17 @@ interface InspectorProps {
 /** Right sidebar: lock toggle, breadcrumb and the editor for the selection. */
 export default function Inspector({ doc, entry, selectedControls, maxControlColumns, pageListSelected, page, showHidden, api, warnings, width, onResize, dbColumn }: InspectorProps) {
   const sidebar = useRef<HTMLElement>(null);
+  const [pinned, setPinned] = useState(() => { try { return localStorage.getItem('designer-inspector-pinned') !== 'false'; } catch { return true; } });
+  const [flyout, setFlyout] = useState(false);
+  useEffect(() => { try { localStorage.setItem('designer-inspector-pinned', String(pinned)); } catch { /* optional UI state */ } }, [pinned]);
+  useEffect(() => {
+    if (!flyout) return;
+    const closeOutside = (event: PointerEvent) => { if (!sidebar.current?.contains(event.target as Node)) setFlyout(false); };
+    const closeEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setFlyout(false); };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeEscape);
+    return () => { document.removeEventListener('pointerdown', closeOutside); document.removeEventListener('keydown', closeEscape); };
+  }, [flyout]);
   const multi = selectedControls.length > 1;
   const allLocked = multi && selectedControls.every((control) => control.locked);
   const drag = useRef<{ pointerId: number; x: number; width: number; scale: number } | null>(null);
@@ -77,9 +90,16 @@ export default function Inspector({ doc, entry, selectedControls, maxControlColu
     </Panel>
   ); */
   const validation = null;
+  const panelWidth = Math.max(minWidth, Math.min(maxWidth, width ?? (compact ? 272 : 264)));
   return (
-    <aside className="props inspector" ref={sidebar} style={{ width }}>
-      <div
+    <aside className={'props inspector designer-edge-dock' + (!pinned ? ' dock-auto-hidden' : '')} ref={sidebar}
+      style={{ width: pinned ? panelWidth : 28, '--dock-panel-width': `${panelWidth}px` } as CSSProperties}
+      onMouseLeave={() => { if (flyout && !sidebar.current?.querySelector('.inspector-content.flyout-open')?.contains(document.activeElement)) setFlyout(false); }}>
+      {!pinned && <div className="dock-rail" aria-label="Auto-hidden right panels">
+        <button type="button" className={'dock-rail-tab' + (flyout ? ' active' : '')} aria-expanded={flyout}
+          onMouseEnter={() => setFlyout(true)} onClick={() => setFlyout(true)}>Properties</button>
+      </div>}
+      {pinned && <div
         className="inspector-resizer"
         role="separator"
         aria-label="Resize right sidebar"
@@ -114,7 +134,8 @@ export default function Inspector({ doc, entry, selectedControls, maxControlColu
           }
           event.preventDefault();
         }}
-      />
+      />}
+      <div className={'inspector-content' + (!pinned ? ' flyout' : '') + (flyout ? ' flyout-open' : '')}>
       <div className="inspector-head">
         {dbColumn ? (
           <>
@@ -158,6 +179,7 @@ export default function Inspector({ doc, entry, selectedControls, maxControlColu
             <span className="ih-name">Nothing selected</span>
           </>
         )}
+        <DockPinButton label="properties" pinned={pinned} onToggle={() => { setPinned(value => !value); setFlyout(false); }} />
       </div>
       {dbColumn ? (
         <div className="inspector-breadcrumb">
@@ -200,6 +222,7 @@ export default function Inspector({ doc, entry, selectedControls, maxControlColu
         {!dbColumn && headEntry?.kind === 'Section' && <SectionEditor entry={headEntry} api={api} footer={validation} />}
         {!dbColumn && headEntry?.kind === 'Control' && <ControlEditor entry={headEntry} doc={doc} api={api} footer={validation} />}
         {!dbColumn && !tabbed && !multi && validation}
+      </div>
       </div>
     </aside>
   );

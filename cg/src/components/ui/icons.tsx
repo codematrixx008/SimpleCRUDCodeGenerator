@@ -68,6 +68,7 @@ export const ICONS = {
   chevronDown: ['m6 9 6 6 6-6'],
   folder: ['M3 6h7l2 2h9v11H3z', 'M3 10h18'],
   file: ['M6 2h9l5 5v15H6z', 'M15 2v5h5'],
+  pin: ['M8 3h8', 'M9 3v6l-3 3v2h12v-2l-3-3V3', 'M12 14v7'],
 } as const;
 
 export type IconName = keyof typeof ICONS;

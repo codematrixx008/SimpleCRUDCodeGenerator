@@ -82,14 +82,14 @@ export function buildDesignExplorer(pages: DesignerPage[], tables: TableSchemaIt
     });
     return p.RootLayoutID == null ? [] : walk(p.RootLayoutID,new Set([p.RootLayoutID]));
   };
-  const useNodes = (p: DesignerPage) => (usages.get(p.PageID) ?? []).map(n=>({id:`usage:${p.PageID}:${n.HostPageID}:${n.LayoutID}`,label:`${byId.get(n.HostPageID)?.PageName ?? n.HostPageID} → ${n.Name}`,kind:'reference' as const,pageId:n.HostPageID,layoutId:n.LayoutID,hostPageId:n.HostPageID,hostLayoutId:n.LayoutID}));
+  const usageNodes = (p: DesignerPage) => (usages.get(p.PageID) ?? []).map(n=>({id:`usage:${p.PageID}:${n.HostPageID}:${n.LayoutID}`,label:`${byId.get(n.HostPageID)?.PageName ?? n.HostPageID} → ${n.Name}`,kind:'reference' as const,pageId:n.HostPageID,layoutId:n.LayoutID,hostPageId:n.HostPageID,hostLayoutId:n.LayoutID}));
   const ownDesign = (p: DesignerPage) => {
     const children: ExplorerNode[] = [];
     if (p.AddEditDesignPageID != null) {
       const f = byId.get(p.AddEditDesignPageID);
       children.push(f ? {id:`form:${p.PageID}:${f.PageID}`,label:labelOf(f),kind:'reference',pageId:f.PageID,title:'Canonical Add/Edit design'} : {id:`missing-form:${p.PageID}`,label:`Missing Add/Edit ${p.AddEditDesignPageID}`,kind:'warning',diagnostic:'The canonical Add/Edit reference is missing.'});
     }
-    const used = useNodes(p);
+    const used = usageNodes(p);
     if (used.length) children.push(folder(`used:${p.PageID}`,'Used By',sort(used)));
     return design(p,`design:${p.PageID}`,children);
   };

@@ -66,7 +66,7 @@ view = render(); assert.equal(treeProps(view).query,'department'); // filtering 
 view = render({busy: true}); assert(leaf(view,'Fresh Department').disabled);
 view = render({error: 'Database unavailable'}); assert(nodes(view).some((item) => item.props?.role === 'alert' && text(item) === 'Database unavailable'));
 console.log('PASS saved-design tree adapter selected page, open, refresh, new, query, busy and error states.');
-// Exercise the three actual sidebar tabs with fresh page/section data.
+// Exercise both sidebar dock groups with fresh page/section data.
 const sidebar = harness();
 const ToolsPanel = load('src/components/tools/ToolsPanel.tsx', {
   react: sidebar.react, 'react/jsx-runtime': {jsx, jsxs: jsx},
@@ -74,6 +74,7 @@ const ToolsPanel = load('src/components/tools/ToolsPanel.tsx', {
   '../../model/designerRootRules': {isRootKind: value => ['Page','Popup','Component','Drawer'].includes(value)},
   '../../lib/dnd': {startDrag: () => {}}, '../inspector/shared': {SearchBox: () => null},
   '../ui/icons': {Icon: () => null}, '../ui/TreeView': {default: TreeView, __esModule: true},
+  '../layout/DockPinButton': {default: () => null, __esModule: true},
 }).default;
 const doc = {pages: [], schemas: {tables: {tables: []}}};
 const sidebarProps = {doc, savedPages: props, can: {tabControl: true, pageList: true, section: true, control: true},
@@ -85,40 +86,36 @@ const renderSidebar = (patch = {}) => {
   render(); return render();
 };
 const tabs = (view) => nodes(view).filter((item) => item.props?.role === 'tab');
-const activeTab = (view) => text(tabs(view).find((item) => item.props['aria-selected']));
+const activeTabs = (view) => tabs(view).filter((item) => item.props['aria-selected']).map(text);
 const panel = (view) => nodes(view).filter((item) => item.props?.role === 'tabpanel');
 const clickTab = (view, label) => tabs(view).find((item) => (text(item) === label || (item.props?.className?.includes('design-entry') && text(item.props.children[0]) === label))).props.onClick();
 let tools = renderSidebar();
 assert.deepEqual(tabs(tools).map(text), ['Modules', 'Pages', 'UI Structure', 'DbColumn']);
-assert.equal(activeTab(tools), 'Modules');
-assert.equal(panel(tools).length, 1);
-assert.equal(panel(tools)[0].props['aria-label'], 'Modules');
+assert.deepEqual(activeTabs(tools), ['Modules', 'UI Structure']);
+assert.deepEqual(panel(tools).map(item=>item.props['aria-label']), ['Modules', 'UI Structure']);
 assert.equal(nodes(tools).find((item) => item.type === Panel).props.pages, fixture);
 tools = renderSidebar({selectedSectionId: 'fresh-section'});
-assert.equal(activeTab(tools), 'Modules');
-clickTab(tools,'Pages'); tools=renderSidebar({selectedSectionId:'fresh-section'});assert.equal(activeTab(tools),'Pages');assert.equal(nodes(tools).find(item=>item.type===Panel).props.view,'pages');
+assert.deepEqual(activeTabs(tools), ['Modules', 'DbColumn']);
+clickTab(tools,'Pages'); tools=renderSidebar({selectedSectionId:'fresh-section'});assert.deepEqual(activeTabs(tools), ['Pages', 'DbColumn']);assert.equal(nodes(tools).find(item=>item.type===Panel).props.view,'pages');
 clickTab(tools, 'UI Structure');
 tools = renderSidebar({selectedSectionId: 'fresh-section'});
-assert.equal(activeTab(tools), 'UI Structure');
-assert.equal(panel(tools).length, 1);
-assert.equal(panel(tools)[0].props['aria-label'], 'UI Structure');
-assert(!nodes(tools).some((item) => item.type === Panel));
+assert.deepEqual(activeTabs(tools), ['Pages', 'UI Structure']);
+assert.deepEqual(panel(tools).map(item=>item.props['aria-label']), ['Pages', 'UI Structure']);
 assert(nodes(tools).some((item) => item.type === TreeView && item.props.items.some(node => node.label === 'SectionDetail')));
 clickTab(tools, 'DbColumn');
 tools = renderSidebar({selectedSectionId: 'fresh-section'});
-assert.equal(activeTab(tools), 'DbColumn');
-assert.equal(panel(tools)[0].props['aria-label'], 'DbColumn');
-assert(!nodes(tools).some((item) => item.type === Panel));
+assert.deepEqual(activeTabs(tools), ['Pages', 'DbColumn']);
+assert.deepEqual(panel(tools).map(item=>item.props['aria-label']), ['Pages', 'DbColumn']);
 tools = renderSidebar();
-assert.equal(activeTab(tools), 'UI Structure');
+assert.deepEqual(activeTabs(tools), ['Pages', 'UI Structure']);
 tools = renderSidebar({selectedSectionId: 'second-section'});
-assert.equal(activeTab(tools), 'DbColumn');
+assert.deepEqual(activeTabs(tools), ['Pages', 'DbColumn']);
 clickTab(tools, 'Modules');
 tools = renderSidebar({selectedSectionId: 'second-section'});
-assert.equal(activeTab(tools), 'Modules');
+assert.deepEqual(activeTabs(tools), ['Modules', 'DbColumn']);
 assert.equal(nodes(tools).find((item) => item.type === Panel).props.onOpen, props.onOpen);
 assert.deepEqual(doc.pages, []);
-console.log('PASS four sidebar tabs, Pages default and isolation, existing tool context switching, unchanged page callbacks and document.');
+console.log('PASS two independent dock tab groups, existing tool context switching, unchanged page callbacks and document.');
 const c = harness();
 const requests = [];
 const { useSavedPageCatalog } = load('src/hooks/useSavedPageCatalog.ts', {react: c.react,

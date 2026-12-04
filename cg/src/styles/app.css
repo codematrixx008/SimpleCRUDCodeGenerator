@@ -2575,10 +2575,44 @@ button:disabled { cursor: default; opacity: 0.42; }
 .canvas-scroll .btn, .preview-canvas .btn { min-height: 0; padding: var(--sp-4) var(--sp-9); }
 .canvas-scroll .btn.sm, .preview-canvas .btn.sm { padding: var(--sp-2) var(--sp-7); }
 
-/* DNE-V1: four compact navigation tabs; don't affect canvas or metadata. */
-.left-panel .panel-tabs { flex-wrap: wrap; }
-.panel-tabs[aria-label="Sidebar panels"] { gap: 0; flex-wrap: wrap; }
-.panel-tabs[aria-label="Sidebar panels"] .panel-tab { flex: 1 0 auto; padding-inline: 3px; font-size: var(--fs-sm); }
+/* Designer edge docks: two independent left tab groups and a right properties dock. */
+.designer-edge-dock { position: relative; overflow: visible; min-width: 0; }
+.tools-panel.designer-edge-dock { flex-direction: row; padding: 0; }
+.dock-stack { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.dock-group { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel); }
+.dock-group.docked { overflow: hidden; }
+.dock-group-head { display: flex; align-items: center; flex: none; min-width: 0; height: 29px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.dock-group-head .panel-tabs { flex: 1; min-width: 0; margin: 0; border: 0; gap: 0; flex-wrap: nowrap; }
+.dock-group-head .panel-tab { flex: 1 1 0; min-width: 0; height: 28px; min-height: 28px; padding: 2px 3px; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.dock-group .panel-tab-body { min-height: 0; min-width: 0; padding: var(--sp-4); gap: var(--sp-4); }
+.dock-pin { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin: 0 2px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); }
+.dock-pin svg { width: 14px; height: 14px; transform: rotate(45deg); }
+.dock-pin.is-pinned svg { transform: none; }
+.dock-pin:hover, .dock-pin:focus-visible { color: var(--fg); background: var(--hover-bg); }
+.dock-splitter { flex: 0 0 7px; position: relative; z-index: 1; cursor: row-resize; touch-action: none; background: var(--panel-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dock-splitter::after { content: ''; display: block; height: 1px; margin-top: 2px; background: var(--line); }
+.dock-splitter:hover, .dock-splitter:focus-visible { background: var(--accent-bg); outline: none; }
+.dock-rail { display: flex; flex: none; flex-direction: column; align-items: center; gap: 2px; width: 28px; padding-top: 2px; background: var(--panel-2); border-right: 1px solid var(--line); }
+.inspector .dock-rail { border-right: 0; border-left: 1px solid var(--line); }
+.dock-rail-tab { display: flex; align-items: center; min-height: 105px; max-height: 180px; width: 25px; padding: 8px 3px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); font-size: 12px; white-space: nowrap; writing-mode: vertical-rl; }
+.dock-rail-tab:hover, .dock-rail-tab.active { background: var(--accent-bg); color: var(--accent); }
+.dock-group.flyout { display: none; position: absolute; z-index: 30; top: 0; bottom: 0; left: 28px; width: var(--dock-panel-width); border: 1px solid var(--line); box-shadow: 4px 6px 18px rgba(0, 0, 0, .25); }
+.dock-group.flyout-open { display: flex; }
+.tools-panel-resizer { position: absolute; z-index: 40; top: 0; right: -5px; bottom: 0; width: 9px; cursor: col-resize; touch-action: none; }
+.tools-panel-resizer::after { content: ''; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; background: transparent; }
+.tools-panel-resizer:hover::after, .tools-panel-resizer:focus-visible::after { background: var(--accent); }
+.inspector-content { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.inspector-content.flyout { display: none; position: absolute; z-index: 30; top: 0; bottom: 0; right: 28px; width: var(--dock-panel-width); background: var(--panel); border: 1px solid var(--line); box-shadow: -4px 6px 18px rgba(0, 0, 0, .25); }
+.inspector-content.flyout-open { display: flex; }
+.inspector.dock-auto-hidden { flex-direction: row; }
+.inspector-head .dock-pin { margin-left: auto; }
+.dock-auto-hidden { max-width: none; }
+@media (max-width: 900px) {
+  .main > .designer-edge-dock.dock-auto-hidden { min-height: 28px; }
+  .dock-rail { width: 100%; flex-direction: row; padding: 2px; }
+  .dock-rail-tab { width: auto; min-height: 24px; height: 24px; max-height: none; padding: 2px 8px; writing-mode: horizontal-tb; }
+  .dock-group.flyout, .inspector-content.flyout { left: 0; right: 0; width: 100%; }
+}
 .dne-menu-trigger { opacity: .65; }
 .tree-view-row:hover .dne-menu-trigger, .tree-view-row:focus-within .dne-menu-trigger { opacity: 1; }
 .dne-usage-filter { display:flex; gap:var(--sp-4); align-items:center; justify-content:space-between; }
