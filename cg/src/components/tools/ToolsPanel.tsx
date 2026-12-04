@@ -21,7 +21,7 @@ const TOOLS: ReadonlyArray<{ key: ToolKey; label: string; icon: IconName }> = [
   { key: 'control', label: 'Control', icon: 'fieldLayout' },
 ];
 
-type SidebarTab = 'pages' | 'structure' | 'dbColumn';
+type SidebarTab = 'modules' | 'pages' | 'structure' | 'dbColumn';
 
 const findSection = (doc: Doc, id: string | null) => {
   if (!id) return null;
@@ -79,7 +79,7 @@ export default function ToolsPanel({
   onAddDbColumn,
   onAddAllDbColumns,
 }: ToolsPanelProps) {
-  const [tab, setTab] = useState<SidebarTab>('pages');
+  const [tab, setTab] = useState<SidebarTab>('modules');
   const [tableKey, setTableKey] = useState('');
   const [search, setSearch] = useState('');
   const viewportWidth = typeof window === 'undefined' ? 1440 : window.innerWidth;
@@ -97,7 +97,7 @@ export default function ToolsPanel({
 
   useEffect(() => {
     // Keep page navigation open; preserve contextual switching between editing tools.
-    setTab((current) => current === 'pages' ? current : selectedSectionId ? 'dbColumn' : 'structure');
+    setTab((current) => current === 'pages' || current === 'modules' ? current : selectedSectionId ? 'dbColumn' : 'structure');
   }, [selectedSectionId]);
 
   useEffect(() => {
@@ -187,12 +187,13 @@ export default function ToolsPanel({
         <button
           type="button"
           role="tab"
-          aria-selected={tab === 'pages'}
-          className={'panel-tab' + (tab === 'pages' ? ' active' : '')}
-          onClick={() => setTab('pages')}
+          aria-selected={tab === 'modules'}
+          className={'panel-tab' + (tab === 'modules' ? ' active' : '')}
+          onClick={() => setTab('modules')}
         >
-          Designs
+          Modules
         </button>
+        <button type="button" role="tab" aria-selected={tab === 'pages'} className={'panel-tab' + (tab === 'pages' ? ' active' : '')} onClick={() => setTab('pages')}>Pages</button>
         <button
           type="button"
           role="tab"
@@ -213,9 +214,9 @@ export default function ToolsPanel({
         </button>
       </div>
 
-      {tab === 'pages' ? (
-        <div className="panel-tab-body" role="tabpanel" aria-label="Designs">
-          <SavedPagesPanel {...savedPages} tables={tables} />
+      {tab === 'modules' || tab === 'pages' ? (
+        <div className="panel-tab-body" role="tabpanel" aria-label={tab === 'modules' ? 'Modules' : 'Pages'}>
+          <SavedPagesPanel {...savedPages} tables={tables} view={tab} onViewChange={setTab} />
         </div>
       ) : tab === 'structure' ? (
         <div className="panel-tab-body" role="tabpanel" aria-label="UI Structure">

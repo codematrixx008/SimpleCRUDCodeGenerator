@@ -1,16 +1,16 @@
-.bootstrap-page { display:flex; flex-direction:column; gap:12px; }
+.bootstrap-page { display:flex; flex-direction:column; gap:var(--sp-8); }
 .bootstrap-page .ws-page-head { margin-bottom:0; }
-.bootstrap-panel { padding:14px; border:1px solid var(--line); border-radius:var(--r-md); background:var(--panel); max-width:960px; }
-.bootstrap-panel h2 { margin:0 0 10px; font-size:var(--fs-base); font-weight:600; }
+.bootstrap-panel { padding:var(--sp-8); border:1px solid var(--line); border-radius:var(--r-md); background:var(--panel); max-width:960px; }
+.bootstrap-panel h2 { margin:0 0 var(--sp-6); font-size:var(--fs-base); font-weight:600; }
 .bootstrap-panel dl { display:grid; grid-template-columns: minmax(110px, 20%) minmax(0, 1fr); gap:8px; margin:0; }
 .bootstrap-panel dt,.bootstrap-version { color:var(--muted); }
 .bootstrap-panel dd { margin:0; overflow-wrap:anywhere; }
-.bootstrap-metrics { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
-.bootstrap-metrics > div { flex:1; min-width:140px; display:flex; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:var(--r-md); }
-.bootstrap-metrics strong { font-size:20px; }
+.bootstrap-metrics { display:flex; gap:var(--sp-8); flex-wrap:wrap; margin:var(--sp-8) 0; }
+.bootstrap-metrics > div { flex:1; min-width:140px; display:flex; flex-direction:column; gap:4px; padding:var(--sp-8); border:1px solid var(--line); border-radius:var(--r-md); }
+.bootstrap-metrics strong { font-size:var(--fs-2xl); }
 .bootstrap-metrics span { color:var(--muted); }
 .bootstrap-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:960px; }
-.bootstrap-page footer { margin-top:auto; position:sticky; bottom:0; padding:10px 0; background:var(--workspace); border-top:1px solid var(--line); }
+.bootstrap-page footer { margin-top:auto; position:sticky; bottom:0; padding:var(--sp-8) 0; background:var(--workspace); border-top:1px solid var(--line); }
 .bootstrap-panel progress { width:100%; accent-color:var(--accent); }
 .bootstrap-review { min-height:0; }
 .bootstrap-hash { overflow-wrap:anywhere; }

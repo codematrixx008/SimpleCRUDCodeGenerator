@@ -1,0 +1,34 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+import os
+root=Path(os.environ.get('GUD_BROWSER_TMP','/tmp/cds-browser')); out=Path(os.environ.get('CDS_BROWSER_EVIDENCE',str(root/'evidence')));out.mkdir(exist_ok=True)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ.get('GUD_CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
+ page=b.new_page(viewport={'width':1600,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.set_content('<html><head></head><body><div id="root"></div></body></html>');page.add_style_tag(path=str(root/'app.css'))
+ page.evaluate('''() => {const m=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}});window.calls=[];const active={workspaceId:'test',name:'SmartOffice',rootPath:'E:\\\\testcg',mode:'Existing',revision:1,targetContract:'SmartOffice-BaseProject-v1',metadataScope:'test',overrides:{modules:{},artifacts:{}}};const pages=[{PageID:1100,PageName:'Departments',PageTitle:'Departments',IsActive:true,PrimaryTableID:1}];const mk=(id,path,status,orig,gen)=>({changeId:id,templateId:'R04',relativePath:path,status,originalContent:orig,generatedContent:gen,originalHash:'x',generatedHash:'y',ownership:'Generated'});const files=[mk('a','client/src/modules/departments/DetailForm.tsx','Modified','function detail() {\\n  return oldLayout;\\n}','function detail() {\\n  return newLayout;\\n}'),mk('b','client/src/modules/departments/DetailHook.ts','New',null,'export const useDetail = () => {};'),mk('c','server/Controllers/DepartmentController.cs','Unchanged','class DepartmentController {}','class DepartmentController {}')];const approval={workspaceId:'test',workspaceRevision:1,previewId:'p',fingerprint:'f',planFingerprint:'p',expiresUtc:'2099-01-01',diagnostics:[],changes:files.map(f=>({...f,artifactId:f.changeId,contentKind:'Text',operation:'Write',currentContent:f.originalContent,currentHash:f.originalHash,requiredChangeIds:[]}))};const preview={workspaceId:'test',workspaceRevision:1,pageId:1100,targetRoot:active.rootPath,metadataRevision:'mock',files,reviewNotes:['Fixture review note — no real project writes.'],registrations:[],approval,canApply:true};window.fetch=async(url,options)=>{window.calls.push([url,options.method]);let data=url.endsWith('/workspaces/local-setup')?{activeWorkspace:active,registered:[],restoreError:null}:url.endsWith('/designer/pages')?pages:url.endsWith('/generation/fresh-models/preview')?preview:[];return {ok:true,status:200,json:async()=>data}};document.documentElement.dataset.theme='light';document.getElementById('root').style.setProperty('--designer-scale','1.4');}''')
+ page.add_script_tag(path=str(root/'bundle.js'))
+ page.evaluate("mountCG('tree')");page.get_by_role('tree',name='Module designs').wait_for();page.wait_for_timeout(100)
+ for theme in ['light','dark']:
+  page.evaluate('(theme)=>document.documentElement.dataset.theme=theme',theme)
+  metrics=page.locator('.tree-view-row').first.evaluate('(el)=>({height:el.getBoundingClientRect().height,font:getComputedStyle(el).fontSize,zoom:el.currentCSSZoom})');print('tree',theme,metrics);assert metrics['height']==23 and metrics['font']=='13px' and metrics['zoom']==1
+  page.screenshot(path=str(out/f'designer_tree_{theme}.png'))
+ page.get_by_role('button',name='Expand all designs').click();page.get_by_role('treeitem',name='NotificationPublishedGridRows',exact=False).last.click();assert page.evaluate('window.openedId')==1101
+ page.get_by_role('searchbox',name='Search designs').fill('notification');assert page.get_by_role('treeitem',name='Departments',exact=False).count()==0
+ page.get_by_role('tab',name='DbColumn').click();page.get_by_role('treeitem',name='Department Name',exact=False).first.click();assert page.evaluate('window.column')=='name'
+ page.get_by_role('button',name='Add Department Name to selected section').click();assert page.evaluate('window.added')=='name'
+ page.evaluate("mountCG('generation')");page.get_by_role('button',name='Generate / Refresh').wait_for();page.wait_for_timeout(100)
+ for theme in ['light','dark']:
+  page.evaluate('(theme)=>document.documentElement.dataset.theme=theme',theme);page.screenshot(path=str(out/f'generation_before_{theme}.png'))
+ page.get_by_role('button',name='Generate / Refresh').click();page.get_by_label('Side-by-side source difference').wait_for();assert page.get_by_role('button',name='Apply Selected (0)').is_disabled()
+ page.get_by_role('button',name='Select coherent module changes').click();assert page.get_by_role('button',name='Apply Selected (2)').is_enabled()
+ for theme in ['light','dark']:
+  page.evaluate('(theme)=>document.documentElement.dataset.theme=theme',theme);page.screenshot(path=str(out/f'generation_after_{theme}.png'))
+  metrics=page.locator('.generation-workspace').evaluate('(el)=>({font:getComputedStyle(el).fontSize,zoom:el.currentCSSZoom,footer:el.querySelector(".fresh-footer").getBoundingClientRect().bottom,modal:el.getBoundingClientRect().bottom})');assert metrics['font']=='13px' and metrics['zoom']==1 and metrics['footer']<=metrics['modal'];print('generation',theme,metrics)
+ splitter=page.get_by_role('separator',name='Explorer width');splitter.focus();splitter.press('ArrowRight');assert splitter.get_attribute('aria-valuenow')=='31';rect=splitter.bounding_box();page.mouse.move(rect['x']+2,rect['y']+20);page.mouse.down();page.mouse.move(rect['x']+100,rect['y']+20,steps=5);page.mouse.up();assert int(splitter.get_attribute('aria-valuenow'))>31;page.locator('.generation-output > summary').click();assert page.locator('.generation-output').get_attribute('open') is not None;page.locator('.generation-output > summary').click();assert page.locator('.generation-output').get_attribute('open') is None;page.get_by_role('button',name='Maximize window').click();assert page.locator('.modal-maximized').count()==1;page.get_by_role('button',name='Restore window').click();assert page.locator('.modal-maximized').count()==0
+ page.get_by_role('button',name='Collapse all').click();page.get_by_label('Search file paths').fill('DetailHook');page.get_by_role('treeitem',name='DetailHook.ts',exact=False).click();page.get_by_label('Source code').wait_for();assert page.get_by_label('Side-by-side source difference').count()==0
+ page.get_by_role('button',name='Close',exact=True).last.click();assert page.evaluate('window.cgClosed')
+ assert not any('/apply' in x[0] for x in page.evaluate('window.calls'));assert not errors,errors
+ print('PASS actual React browser rendering (mock API): 2 themes, compact tree, expand/search/select, DbColumn action, preview/diff, apply gating, splitter keyboard and drag, diagnostics collapse, maximize/restore, new source, no writes')
+ b.close()

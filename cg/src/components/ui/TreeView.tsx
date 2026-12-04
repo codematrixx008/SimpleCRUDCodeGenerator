@@ -20,7 +20,7 @@ export interface TreeItem {
   onSelect?: () => void;
   onToggle?: () => void;
   onDragStart?: (event: DragEvent<HTMLElement>) => void;
-  onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
+  onContextMenu?: (event: Pick<MouseEvent<HTMLElement>, 'preventDefault'|'stopPropagation'|'clientX'|'clientY'>) => void;
 }
 
 interface TreeViewProps {
@@ -75,10 +75,13 @@ export function TreeNode({ item, depth, query, defaultExpanded, focusRow }: {
         }
         if (event.key === 'ArrowRight' && hasChildren) { event.preventDefault(); if (!open) toggle(); else focusRow(event.currentTarget, 'ArrowDown'); }
         if (event.key === 'ArrowLeft' && hasChildren && open) { event.preventDefault(); toggle(); }
+        if ((event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) && item.onContextMenu) {
+          event.preventDefault(); const r = event.currentTarget.getBoundingClientRect(); item.onContextMenu({preventDefault:()=>{},stopPropagation:()=>{},clientX:r.left,clientY:r.bottom}); return;
+        }
         if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!item.disabled) { if (item.onSelect) item.onSelect(); else if (hasChildren) toggle(); } }
       }}
     >
-      <span className={`tree-view-chevron${hasChildren ? ' expandable' : ''}${open ? ' open' : ''}`} aria-hidden="true">{hasChildren ? <Icon name="chevron" /> : null}</span>
+      <span className={`tree-view-chevron${hasChildren ? ' expandable' : ''}${open ? ' open' : ''}`} aria-hidden="true" onClick={event=>{ if(hasChildren){event.stopPropagation(); if(!item.disabled)toggle();} }}>{hasChildren ? <Icon name="chevron" /> : null}</span>
       {item.leading}
       <TreeNodeIcon name={item.icon} className={item.iconClassName} />
       <span className="tree-view-label">{item.label}</span>

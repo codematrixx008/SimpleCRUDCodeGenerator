@@ -33,7 +33,7 @@ try {
   }
   assert.match(read('src/App.tsx'),/projectGenerationOpen && <FreshModelPreviewDialog/);
   assert.match(ui,/designerApi\.pages\(\)/);assert.match(ui,/previewFreshModels\(active, pageId, controller.signal\)/);
-  assert.match(read('src/components/fileReview/FileExplorer.tsx'),/aria-expanded=\{open\}/);assert.match(ui,/disabled=\{!ready\}/);assert.match(ui,/Apply Selected/);
+  assert.match(read('src/components/fileReview/FileExplorer.tsx'),/<TreeView /);assert.match(read('src/components/ui/TreeView.tsx'),/aria-expanded=\{hasChildren \? open : undefined\}/);assert.match(ui,/disabled=\{!ready\}/);assert.match(ui,/Apply Selected/);
   assert.match(ui,/!!preview\?\.canApply/);assert.match(ui,/selectionReady\(approval, approvedIds, choices\)/);assert.match(ui,/count\('Retire'\)\} Removed/);assert.match(read('src/components/fileReview/FileComparer.tsx'),/Original — selected project/); assert.match(ui,/<FileComparer /); assert.match(ui,/<FileExplorer /);
   assert.match(read('src/api/freshModelPreviewApi.ts'),/workspaceRevision: workspace\.revision, pageId/);
   const endpoint=read('Server/Controllers/FreshModelPreviewController.cs');

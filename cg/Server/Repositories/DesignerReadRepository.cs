@@ -23,17 +23,54 @@ public sealed class DesignerReadRepository(DbConnectionFactory factory)
     {
         await using var connection = factory.CreateConnection();
         await DesignerSchemaPrerequisites.RequireAsync(connection, null, cancellationToken);
+        if (connection.State != ConnectionState.Open) await connection.OpenAsync(cancellationToken);
+        await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
         const string sql = """
             SELECT p.PageID, p.PageName, p.PageTitle, p.PageKey, p.PrimaryTableID,
                    p.ShowInMenu, p.SortOrder, p.IsActive, l.LayoutID AS RootLayoutID, l.LayoutType,
-                   JSON_VALUE(lp.LayoutSettingsJson, '$.DesignPurpose') AS DesignPurpose
+                   JSON_VALUE(lp.LayoutSettingsJson, '$.DesignPurpose') AS DesignPurpose,
+                   TRY_CONVERT(int,JSON_VALUE(lp.LayoutSettingsJson,'$.OwningModulePageID')) AS OwningModulePageID,
+                   JSON_VALUE(lp.LayoutSettingsJson,'$.ComponentName') AS ComponentName,
+                   TRY_CONVERT(int,JSON_VALUE(lp.LayoutSettingsJson,'$.AddEditDesignPageID')) AS AddEditDesignPageID
             FROM dbo.AppPages p
             LEFT JOIN dbo.AppLayoutMappings l ON l.PageID = p.PageID AND l.ParentLayoutID IS NULL
             LEFT JOIN dbo.AppLayoutProperties lp ON lp.LayoutID = l.LayoutID
             ORDER BY p.SortOrder, p.PageID;
+
+            ;WITH CatalogTree AS (
+                SELECT PageID AS HostPageID, LayoutID, ParentLayoutID, LayoutType, TabID, SectionID, PositionIndex
+                FROM dbo.AppLayoutMappings WHERE ParentLayoutID IS NULL AND PageID IS NOT NULL
+                UNION ALL
+                SELECT parent.HostPageID, child.LayoutID, child.ParentLayoutID, child.LayoutType,
+                       child.TabID, child.SectionID, child.PositionIndex
+                FROM dbo.AppLayoutMappings child JOIN CatalogTree parent ON child.ParentLayoutID=parent.LayoutID
+                WHERE child.LayoutType IN ('Tab','Row','Section')
+            )
+            SELECT l.HostPageID, l.LayoutID, l.ParentLayoutID, l.LayoutType, l.PositionIndex,
+                   COALESCE(s.SectionTitle,s.SectionName,t.TabTitle,t.TabName,l.LayoutType) AS Name,
+                   t.TabType, s.SectionType, COALESCE(s.GridID,t.GridID) AS GridID, g.TableID AS GridTableID,
+                   CAST(CASE WHEN JSON_QUERY(lp.LayoutSettingsJson,'$.RelatedGrid') IS NULL THEN 0 ELSE 1 END AS bit) AS HasRelatedGrid,
+                   TRY_CONVERT(int,JSON_VALUE(lp.LayoutSettingsJson,'$.RelatedGrid.ComponentDesignPageID')) AS ComponentDesignPageID,
+                   TRY_CONVERT(int,JSON_VALUE(lp.LayoutSettingsJson,'$.RelatedGrid.AddEditDesignPageID')) AS AddEditDesignPageID
+            FROM CatalogTree l
+            LEFT JOIN dbo.AppTabs t ON t.TabID=l.TabID AND l.LayoutType='Tab'
+            LEFT JOIN dbo.AppSections s ON s.SectionID=l.SectionID AND l.LayoutType='Section'
+            LEFT JOIN dbo.AppGrids g ON g.GridID=COALESCE(s.GridID,t.GridID)
+            LEFT JOIN dbo.AppLayoutProperties lp ON lp.LayoutID=l.LayoutID
+            WHERE l.ParentLayoutID IS NOT NULL
+            ORDER BY l.HostPageID,l.PositionIndex,l.LayoutID OPTION (MAXRECURSION 64);
             """;
-        return (await connection.QueryAsync<DesignerCatalogEntry>(new CommandDefinition(sql,
-            cancellationToken: cancellationToken))).ToArray();
+        DesignerCatalogEntry[] entries;
+        DesignerCatalogNode[] nodes;
+        using (var rows = await connection.QueryMultipleAsync(new CommandDefinition(sql, transaction: transaction,
+            cancellationToken: cancellationToken)))
+        {
+            entries = (await rows.ReadAsync<DesignerCatalogEntry>()).ToArray();
+            nodes = (await rows.ReadAsync<DesignerCatalogNode>()).ToArray();
+        }
+        await transaction.CommitAsync(cancellationToken);
+        var byPage = nodes.ToLookup(node => node.HostPageID);
+        return entries.Select(entry => entry with { Nodes = byPage[entry.PageID].ToArray() }).ToArray();
     }
 
     public async Task<DesignerEntityType[]> ListEntityTypesAsync(CancellationToken cancellationToken)

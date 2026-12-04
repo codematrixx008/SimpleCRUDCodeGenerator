@@ -1,5 +1,5 @@
 import httpClient from '../util/httpClient';
-import type { DesignerDocument, DesignerGrid, DesignerGridCatalogEntry, DesignerGridRelation, DesignerPage } from '../models/designer/DesignerDocument';
+import type { DesignerDocument, DesignerGrid, DesignerGridCatalogEntry, DesignerGridRelation, DesignerPage, DesignerSourceFile, DesignerSourceContent } from '../models/designer/DesignerDocument';
 
 export interface DesignerEntityType { EntityTypeId: number; EntityTypeCode: string; EntityTypeName: string }
 export const designerApi = {
@@ -11,6 +11,12 @@ export const designerApi = {
   },
   async designs(): Promise<DesignerPage[]> {
     return (await httpClient.get<DesignerPage[]>('/designer/designs')).data;
+  },
+  async sourceFiles(workspaceId: string, pageId: number, signal?: AbortSignal): Promise<DesignerSourceFile[]> {
+    return (await httpClient.get<DesignerSourceFile[]>(`/workspaces/${encodeURIComponent(workspaceId)}/design-source/${pageId}`, { signal })).data;
+  },
+  async sourceFile(workspaceId: string, pageId: number, relativePath: string, signal?: AbortSignal): Promise<DesignerSourceContent> {
+    return (await httpClient.get<DesignerSourceContent>(`/workspaces/${encodeURIComponent(workspaceId)}/design-source/${pageId}/file`, { params: { relativePath }, signal })).data;
   },
   async load(pageId: number): Promise<DesignerDocument> {
     return (await httpClient.get<DesignerDocument>(`/designer/pages/${pageId}`)).data;

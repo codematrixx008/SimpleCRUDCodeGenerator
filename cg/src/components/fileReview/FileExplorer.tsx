@@ -15,8 +15,8 @@ export default function FileExplorer({ files, selected, onSelect, initiallyExpan
   const filtered = useMemo(() => files.filter(f => (!filter || f.status === filter) && f.relativePath.toLowerCase().includes(query.trim().toLowerCase())), [files, filter, query]);
   const tree = useMemo(() => buildPreviewTree(filtered), [filtered]);
   const toItem = (node: PreviewNode<ReviewFile>): TreeItem => node.file ? {
-    id: node.path, label: node.name, title: `${node.path} — ${node.file.status}`,
-    icon: node.name.endsWith('.json') ? 'fileJson' : 'file', iconClassName: 'design',
+    id: node.path, label: node.name, title: `${node.path} — ${node.file.status}`, searchText: node.path,
+    icon: node.name.endsWith('.json') ? 'fileJson' : node.name.endsWith('.sql') ? 'schema' : 'file', iconClassName: 'design',
     selected: selected === node.path, onSelect: () => onSelect(node.path),
     leading: approval && <span className="file-review-tree-check" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}><input type="checkbox" aria-label={`Select ${node.path}`} checked={approval.checked.has(node.path)} disabled={approval.disabled} onChange={event => approval.onToggle(node.path, event.target.checked)}/></span>,
     trailing: <span className={`fresh-mark ${node.file.status.toLowerCase()}`} aria-label={node.file.status}>{mark[node.file.status] ?? node.file.status}</span>,
@@ -28,5 +28,5 @@ export default function FileExplorer({ files, selected, onSelect, initiallyExpan
   };
   const setAll = (open: boolean) => { setExpanded({}); setExpansion(value => ({ open, version: value.version + 1 })); };
   return <aside className="fresh-tree" aria-label="File explorer"><h4>Files ({filtered.length}/{files.length})</h4><div className="file-review-tools"><input aria-label="Search file paths" placeholder="Search files…" value={query} onChange={event => setQuery(event.target.value)}/><select aria-label="Filter file status" value={filter} onChange={event => setFilter(event.target.value)}><option value="">All statuses</option>{statuses.map(status => <option key={status}>{status}</option>)}</select><button type="button" className="btn" onClick={() => setAll(true)}>Expand all</button><button type="button" className="btn" onClick={() => setAll(false)}>Collapse all</button></div>
-    {tree.length ? <TreeView key={expansion.version} items={tree.map(toItem)} label="Review files" className="file-review-tree-view" /> : <p className="fresh-source-notice">No matching files.</p>}</aside>;
+    {tree.length ? <TreeView key={expansion.version} items={tree.map(toItem)} label="Review files" query={query.trim()} className="file-review-tree-view" /> : <p className="fresh-source-notice">No matching files.</p>}</aside>;
 }

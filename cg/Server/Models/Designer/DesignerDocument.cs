@@ -7,7 +7,18 @@ public sealed record DesignerPage(int PageID, string PageName, string PageTitle,
 
 public sealed record DesignerCatalogEntry(int PageID, string PageName, string PageTitle, string PageKey,
     int? PrimaryTableID, bool ShowInMenu, int? SortOrder, bool IsActive, int? RootLayoutID,
-    string? LayoutType, string? DesignPurpose);
+    string? LayoutType, string? DesignPurpose, int? OwningModulePageID = null,
+    string? ComponentName = null, int? AddEditDesignPageID = null)
+{
+    public DesignerCatalogNode[] Nodes { get; init; } = [];
+}
+
+// Read-only catalog projection; never part of DesignerDocument or Final Save.
+public sealed record DesignerCatalogNode(int HostPageID, int LayoutID, int ParentLayoutID,
+    string LayoutType, int? PositionIndex, string Name, string? TabType, string? SectionType,
+    int? GridID, int? GridTableID, bool HasRelatedGrid, int? ComponentDesignPageID, int? AddEditDesignPageID);
+public sealed record DesignerSourceFile(string RelativePath, string Name, string Ownership);
+public sealed record DesignerSourceContent(string RelativePath, string? Text, bool Exists, string Ownership);
 
 public sealed record DesignerTab(int TabID, string TabName, string TabTitle, string TabType,
     int SortOrder, int? FormID, int? GridID, bool IsVisible, bool IsActive);

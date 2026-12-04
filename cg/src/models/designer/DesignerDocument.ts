@@ -2,6 +2,10 @@ import type { DesignerIdentityMap, DesignerLayoutProjection } from './DesignerLa
 
 export interface DesignerPage {
   RootLayoutID?: number | null;
+  OwningModulePageID?: number | null;
+  ComponentName?: string | null;
+  AddEditDesignPageID?: number | null;
+  Nodes?: DesignerCatalogNode[];
   LayoutType?: string | null;
   DesignPurpose?: string | null;
   PageID: number;
@@ -13,6 +17,24 @@ export interface DesignerPage {
   SortOrder: number | null;
   IsActive: boolean;
 }
+
+export interface DesignerCatalogNode {
+  HostPageID: number;
+  LayoutID: number;
+  ParentLayoutID: number;
+  LayoutType: string;
+  PositionIndex: number | null;
+  Name: string;
+  TabType: string | null;
+  SectionType: string | null;
+  GridID: number | null;
+  GridTableID: number | null;
+  HasRelatedGrid: boolean;
+  ComponentDesignPageID: number | null;
+  AddEditDesignPageID: number | null;
+}
+export interface DesignerSourceFile { RelativePath: string; Name: string; Ownership: string }
+export interface DesignerSourceContent { RelativePath: string; Text: string | null; Exists: boolean; Ownership: string }
 
 export interface DesignerTab {
   TabID: number;

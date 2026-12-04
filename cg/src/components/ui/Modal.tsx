@@ -5,11 +5,13 @@ interface ModalProps {
   labelId: string;
   compact?: boolean;
   wide?: boolean;
+  className?: string;
+  maximized?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
-export default function Modal({ labelId, compact, wide, onClose, children }: ModalProps) {
+export default function Modal({ labelId, compact, wide, className, maximized, onClose, children }: ModalProps) {
   const surface = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -28,7 +30,7 @@ export default function Modal({ labelId, compact, wide, onClose, children }: Mod
     }}>
       <div
         ref={surface}
-        className={compact ? 'modal dialog' : wide ? 'modal modal-wide' : 'modal'}
+        className={`${compact ? 'modal dialog' : wide ? 'modal modal-wide' : 'modal'}${className ? ` ${className}` : ''}${maximized ? ' modal-maximized' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelId}

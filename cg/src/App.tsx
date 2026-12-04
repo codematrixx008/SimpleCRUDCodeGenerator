@@ -3,6 +3,7 @@ import { defaultSectionGridBinding } from './model/sectionGridBinding';
 import { defaultSectionComponentName } from './model/sectionComponentIdentity';
 import { effectiveRootKind, hasDirectSections, isRootKind } from './model/designerRootRules';
 import FreshModelPreviewDialog from './components/generation/FreshModelPreviewDialog';
+import DesignSourceDialog from './components/tools/DesignSourceDialog';
 import type { GenerationArtifactType } from './models/generation/Generation';
 import { hasPendingDesignerChanges } from './model/designerPendingState';
 import { canReloadSavedPage, describeLocation, readPageLocation, rememberPageLocation, resolvePageLocation } from './model/designerPageNavigation';
@@ -139,6 +140,8 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   const [savedPagesOpen, setSavedPagesOpen] = useState(false);
   const [projectGenerationOpen, setProjectGenerationOpen] = useState(false);
   const [freshArtifact, setFreshArtifact] = useState<string | undefined>();
+  const [explorerGenerationPage, setExplorerGenerationPage] = useState<number | null>(null);
+  const [explorerSourcePage, setExplorerSourcePage] = useState<{pageId:number;relativePath?:string} | null>(null);
   const [formSchemaSelection, setFormSchemaSelection] = useState<FormSchemaSelection | null>(null);
 
   const [active, setActive] = useState<ActivePath>(() => resolvePageLocation(doc, initialLocation));
@@ -1611,7 +1614,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
     if (await confirmSavedPageReplacement()) setSavedPagesOpen(true);
   };
 
-  const loadSavedPage = async (pageId: number, location = currentLocation(), abandonPrevious = persistence.hasUncertainSave) => {
+  const loadSavedPage = async (pageId: number, location = currentLocation(), abandonPrevious = persistence.hasUncertainSave, targetLayoutId?: number) => {
     const before = store.ref.current;
     setLoadingPage(true);
     try {
@@ -1626,6 +1629,14 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
       setDbColumnSelection(null);
       selectionAnchor.current = null;
       setActive(resolvePageLocation(next, location.pageId === pageId ? location : null));
+      if (targetLayoutId != null) {
+        const key = Object.entries(next.persistence?.identities ?? {}).find(([, identity]) => identity.layoutId === targetLayoutId)?.[0];
+        const found = key ? locate(next,key) : null;
+        if (found && next.persistence?.identities[found.page.id]?.entityId === pageId) {
+          setActive({pageId:found.page.id,tabId:found.tab?.id??null,childId:found.child?.id??null});
+          setSelection({kind:found.kind,id:found.node.id}); setShowRight(true);
+        } else notify('Saved placement no longer exists. Refresh the design catalog.', 'warn');
+      }
       const legacy = next.pages.some((page) => page.legacyConversion);
       const message = !checkpointComplete ? 'Design loaded; browser recovery checkpoint remains unresolved'
         : legacy ? 'Legacy flat design loaded with a proposed Parent Tab. Review before saving.'
@@ -1636,11 +1647,28 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
     }
   };
 
-  const openPageFromSidebar = async (pageId: number) => {
+  const openPageFromSidebar = async (pageId: number, layoutId?: number) => {
     if (startupPending || loadingPage || persistence.busy) return;
+    // Selecting a saved placement in the current draft must not reload or discard it.
+    const current = store.ref.current;
+    const existing = current.pages.find(p=>current.persistence?.identities[p.id]?.entityId===pageId);
+    if (existing && !persistence.hasUncertainSave) {
+      const key = layoutId == null ? existing.id : Object.entries(current.persistence?.identities ?? {}).find(([,i])=>i.layoutId===layoutId)?.[0];
+      const found=key?locate(current,key,existing.id):null;
+      if (found && found.page.id===existing.id) {
+        setActive({pageId:found.page.id,tabId:found.tab?.id??null,childId:found.child?.id??null});
+        setSelection({kind:found.kind,id:found.node.id}); setDbColumnSelection(null); setSelectedControlIds([]); setControlListSelection([]); selectionAnchor.current=null; setShowRight(true);return;
+      }
+      notify('This saved placement is not available in the current draft. Final Save or refresh the design.', 'warn');return;
+    }
     if (!(await confirmSavedPageReplacement())) return;
-    try { await loadSavedPage(pageId); }
+    try { await loadSavedPage(pageId, currentLocation(), persistence.hasUncertainSave, layoutId); }
     catch (failure) { notify(getApiFailure(failure).message, 'warn'); }
+  };
+
+  const generateFromExplorer = (pageId:number) => {
+    if (persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(store.ref.current)) { notify('Final Save the current design before generating code.');return; }
+    setExplorerGenerationPage(pageId);setFreshArtifact(undefined);setProjectGenerationOpen(true);
   };
 
   // Run once for each Designer mount. Never replace a recovered or explicitly saved draft.
@@ -1723,8 +1751,12 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   /* ---------------- keyboard shortcuts ---------------- */
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (explorerSourcePage) {
+        if (e.key === 'Escape') setExplorerSourcePage(null);
+        return;
+      }
       if (projectGenerationOpen) {
-        if (e.key === 'Escape') setProjectGenerationOpen(false);
+        if (e.key === 'Escape') {setProjectGenerationOpen(false);setExplorerGenerationPage(null);}
         return;
       }
       if (formSchemaSelection) {
@@ -1752,7 +1784,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
       }
       if (childDraft || newPageOpen || newTabDialog.open || importTabsOpen || confirmDialog?.open || schemaModal.open || e.defaultPrevented) return;
       const t = e.target as HTMLElement;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || t.isContentEditable) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || t.isContentEditable || t.closest('.saved-pages-panel')) return;
       const mod = e.ctrlKey || e.metaKey;
       const k = e.key.toLowerCase();
       if (mod && k === 'z') {
@@ -1989,7 +2021,8 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
             boundTableId={selectedSection?.sectionType === 'List' && selectedSection.gridSettings ? selectedSection.gridSettings.tableId : page && (effectiveRootKind(page) !== 'Page' || page.purpose !== undefined) ? page.primaryTableId ?? null : undefined}
             savedPages={{ workspaceId, pages: catalog.pages, selectedId: page ? doc.persistence?.identities[page.id]?.entityId ?? null : null,
               loading: catalog.loading, error: catalog.error, busy: startupPending || loadingPage || persistence.busy,
-              onOpen: (id) => { void openPageFromSidebar(id); }, onRefresh: () => { void catalog.refresh(); }, onNewPage: addPage }}
+              selectedLayoutId: selection ? doc.persistence?.identities[selection.id]?.layoutId ?? null : null,
+              onSource: (pageId,relativePath)=>setExplorerSourcePage({pageId,relativePath}), onGenerate: generateFromExplorer, onOpen: (id, layoutId) => { void openPageFromSidebar(id, layoutId); }, onRefresh: () => { void catalog.refresh(); }, onNewPage: addPage }}
             can={can}
             sectionsBlocked={sectionsBlocked}
             selectedSectionId={selectedSection?.id || null}
@@ -2115,8 +2148,9 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
         onClose={() => closeConfirm(false)}
       />
 
-      {projectGenerationOpen && <FreshModelPreviewDialog initialTemplateId={freshArtifact} initialPageId={page && doc.persistence?.identities[page.id]?.entityId} onClose={() => setProjectGenerationOpen(false)} />}
+      {projectGenerationOpen && <FreshModelPreviewDialog initialTemplateId={freshArtifact} initialPageId={explorerGenerationPage ?? (page && doc.persistence?.identities[page.id]?.entityId)} onClose={() => {setProjectGenerationOpen(false);setExplorerGenerationPage(null);}} />}
       <FormSchemaDialog key={formSchemaSelection ? `${formSchemaSelection.pageId}-${formSchemaSelection.tabId}-${formSchemaSelection.artifact}` : 'closed'} selection={formSchemaSelection} onClose={() => setFormSchemaSelection(null)} />
+      {explorerSourcePage!=null&&<DesignSourceDialog workspaceId={workspaceId} pageId={explorerSourcePage.pageId} initialPath={explorerSourcePage.relativePath} onClose={()=>setExplorerSourcePage(null)}/>}
       <SavedPagesDialog open={savedPagesOpen} onOpen={loadSavedPage} onClose={() => setSavedPagesOpen(false)} />
       {(startupPending || loadingPage || persistence.busy) && !savedPagesOpen && (
         <Modal compact labelId="designer-saving-title" onClose={() => {}}>
