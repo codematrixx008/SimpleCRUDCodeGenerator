@@ -1,7 +1,0 @@
-export interface CreateEmployeeRequest {
-  firstName: string;
-  lastName: string;
-  dOB: string;
-  gender: string;
-  address?: string | null;
-}
