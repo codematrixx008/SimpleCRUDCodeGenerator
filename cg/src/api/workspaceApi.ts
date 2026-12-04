@@ -10,7 +10,7 @@ import type {
   WorkspaceResolution,
   WorkspaceRollbackPreview,
 } from '../models/generation/Workspace';
-import httpClient from '../util/httpClient';
+import httpClient, { LONG_OPERATION_TIMEOUT } from '../util/httpClient';
 import type {
   LocalWorkspaceRequest,
   LocalWorkspaceStatus,
@@ -23,13 +23,13 @@ export const workspaceApi = {
   async reviewDepartment(workspace: WorkspaceContext, request: { pageId: number; childTabId: number; expectedRevision: string; expectedFingerprint: string }, signal?: AbortSignal): Promise<DepartmentWorkspaceReview> {
     return (await httpClient.post<DepartmentWorkspaceReview>('/generation/workspace/dec01-department-review', {
       workspaceId: workspace.workspaceId, workspaceRevision: workspace.revision, ...request,
-    }, { signal, timeout: 120000 })).data;
+    }, { signal, timeout: LONG_OPERATION_TIMEOUT })).data;
   },
   async applyDepartment(workspace: WorkspaceContext, request: { pageId: number; childTabId: number; expectedRevision: string; expectedFingerprint: string }, review: DepartmentWorkspaceReview, selectedPaths: string[], transactionId: string): Promise<WorkspaceReceipt> {
     return (await httpClient.post<WorkspaceReceipt>('/generation/workspace/dec01-department-apply', {
       review: { workspaceId: workspace.workspaceId, workspaceRevision: workspace.revision, ...request },
       expectedWorkspaceFingerprint: review.workspaceFingerprint, selectedPaths, transactionId,
-    }, { timeout: 120000 })).data;
+    }, { timeout: LONG_OPERATION_TIMEOUT })).data;
   },
   async localStatus(): Promise<LocalWorkspaceStatus> {
     return (await httpClient.get<LocalWorkspaceStatus>('/workspaces/local-setup')).data;
@@ -43,7 +43,7 @@ export const workspaceApi = {
   async selectLocal(workspaceId: string): Promise<WorkspaceContext> {
     return (await httpClient.post<WorkspaceContext>('/workspaces/local-setup/select', { workspaceId })).data;
   },
-  async download(preview: WorkspaceChangeSet): Promise<Blob> {
+  async download(preview: WorkspaceChangeSet, signal?: AbortSignal): Promise<Blob> {
     return (
       await httpClient.post<Blob>(
         '/generation/workspace/download',
@@ -52,7 +52,7 @@ export const workspaceApi = {
           previewId: preview.previewId,
           fingerprint: preview.fingerprint,
         },
-        { responseType: 'blob', timeout: 120000 },
+        { signal, responseType: 'blob', timeout: LONG_OPERATION_TIMEOUT },
       )
     ).data;
   },
@@ -81,13 +81,14 @@ export const workspaceApi = {
           workspaceRevision: workspace.revision,
           generation,
         },
-        { signal, timeout: 120000 },
+        { signal, timeout: LONG_OPERATION_TIMEOUT },
       )
     ).data;
   },
   async resolve(
     preview: WorkspaceChangeSet,
     resolution: WorkspaceResolution,
+    signal?: AbortSignal,
   ): Promise<WorkspaceChangeSet> {
     return (
       await httpClient.post<WorkspaceChangeSet>('/generation/workspace/resolve', {
@@ -95,7 +96,7 @@ export const workspaceApi = {
         previewId: preview.previewId,
         fingerprint: preview.fingerprint,
         resolution,
-      })
+      }, { signal, timeout: LONG_OPERATION_TIMEOUT })
     ).data;
   },
   async apply(
@@ -103,6 +104,7 @@ export const workspaceApi = {
     selectedChangeIds: string[],
     resolutions: WorkspaceResolution[],
     transactionId: string,
+    signal?: AbortSignal,
   ): Promise<WorkspaceReceipt> {
     return (
       await httpClient.post<WorkspaceReceipt>(
@@ -115,7 +117,7 @@ export const workspaceApi = {
           resolutions,
           transactionId,
         },
-        { timeout: 120000 },
+        { signal, timeout: LONG_OPERATION_TIMEOUT },
       )
     ).data;
   },
@@ -144,19 +146,19 @@ export const workspaceApi = {
       )
     ).data;
   },
-  async history(id: string): Promise<WorkspaceHistory[]> {
-    return (await httpClient.get<WorkspaceHistory[]>(`/workspaces/${id}/history`)).data;
+  async history(id: string, signal?: AbortSignal): Promise<WorkspaceHistory[]> {
+    return (await httpClient.get<WorkspaceHistory[]>(`/workspaces/${id}/history`, { signal })).data;
   },
-  async recover(id: string): Promise<WorkspaceContext> {
+  async recover(id: string, signal?: AbortSignal): Promise<WorkspaceContext> {
     return (
-      await httpClient.post<WorkspaceContext>(`/workspaces/${id}/recover`, {}, { timeout: 120000 })
+      await httpClient.post<WorkspaceContext>(`/workspaces/${id}/recover`, {}, { signal, timeout: LONG_OPERATION_TIMEOUT })
     ).data;
   },
-  async rollbackPreview(id: string, transactionId: string): Promise<WorkspaceRollbackPreview> {
+  async rollbackPreview(id: string, transactionId: string, signal?: AbortSignal): Promise<WorkspaceRollbackPreview> {
     return (
       await httpClient.post<WorkspaceRollbackPreview>(`/workspaces/${id}/rollback/preview`, {
         transactionId,
-      })
+      }, { signal })
     ).data;
   },
   async rollback(
@@ -164,6 +166,7 @@ export const workspaceApi = {
     preview: WorkspaceRollbackPreview,
     rollbackId: string,
     selectedPaths?: string[],
+    signal?: AbortSignal,
   ): Promise<WorkspaceReceipt> {
     return (
       await httpClient.post<WorkspaceReceipt>(
@@ -174,7 +177,7 @@ export const workspaceApi = {
           rollbackId,
           selectedPaths,
         },
-        { timeout: 120000 },
+        { signal, timeout: LONG_OPERATION_TIMEOUT },
       )
     ).data;
   },

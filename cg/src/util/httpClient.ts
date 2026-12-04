@@ -6,6 +6,12 @@ const httpClient = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+// Workspace apply copies thousands of files (a full Base initialization), which can take
+// several minutes on a development machine. Long-running operations disable the client
+// timeout entirely: the operator can stop them with the Stop button, and the server rolls
+// back a cancelled transaction instead of reporting a misleading "timed out" error.
+export const LONG_OPERATION_TIMEOUT = 0;
+
 export interface ApiFailure {
   message: string;
   fields: Record<string, string>;
@@ -21,6 +27,16 @@ export function getApiFailure(error: unknown): ApiFailure {
 
   if (error.code === 'ERR_CANCELED') {
     return { message: 'Request cancelled.', fields: {} };
+  }
+
+  // A timeout is not a connection failure: the server may still be working and may even
+  // commit. Report it separately so the operator checks history instead of restarting the API.
+  if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
+    return {
+      message:
+        'The server took too long to respond and the request timed out. It may still be finishing, so open History before applying again.',
+      fields: {},
+    };
   }
 
   if (!error.response) {

@@ -23,12 +23,13 @@ export default function WorkspaceConflictReview({
   }, [change]);
   if (change.contentKind === 'Binary')
     return (
-      <div>
-        <p>
-          Binary asset: {change.currentHash ?? 'Absent'} → {change.generatedHash}
+      <div className="sync-review-body">
+        <p className="sync-alert notice">
+          Binary asset: <span className="mono">{change.currentHash ?? 'Absent'}</span> →{' '}
+          <span className="mono">{change.generatedHash}</span>
         </p>
-        <label>
-          Resolution{' '}
+        <label className="sync-field">
+          <span>Resolution</span>
           <select
             disabled={busy}
             value={choice}
@@ -42,50 +43,62 @@ export default function WorkspaceConflictReview({
       </div>
     );
   return (
-    <div>
-      <label className="row">
-        Resolution{' '}
-        <select
-          disabled={busy}
-          value={choice}
-          onChange={(event) => onChoice(event.target.value as WorkspaceResolution['choice'])}
-        >
-          <option value="Automatic">Automatic (safe changes only)</option>
-          <option value="KeepCurrent">Keep current source</option>
-          <option value="AcceptGenerated">Accept generated; replace/adopt source</option>
-          {change.status === 'Merge' && <option value="UseMerged">Approve reviewed merge</option>}
-        </select>
-      </label>
+    <div className="sync-review-body">
+      <div className="sync-review-bar">
+        <label className="sync-field">
+          <span>Resolution</span>
+          <select
+            disabled={busy}
+            value={choice}
+            onChange={(event) => onChoice(event.target.value as WorkspaceResolution['choice'])}
+          >
+            <option value="Automatic">Automatic (safe changes only)</option>
+            <option value="KeepCurrent">Keep current source</option>
+            <option value="AcceptGenerated">Accept generated; replace/adopt source</option>
+            {change.status === 'Merge' && <option value="UseMerged">Approve reviewed merge</option>}
+          </select>
+        </label>
+        {sqlReview && (
+          <p className="sync-hint">Review SQL as a whole file. File synchronization never executes SQL.</p>
+        )}
+      </div>
       {choice === 'AcceptGenerated' && (
-        <p role="status">Applying will replace the current file and record generated ownership.</p>
+        <p role="status" className="sync-alert notice">
+          Applying will replace the current file and record generated ownership.
+        </p>
       )}
-      <GeneratedCodeDiff
-        original={change.currentContent ?? ''}
-        generated={
-          choice === 'UseMerged'
-            ? (change.mergedContent ?? change.generatedContent)
-            : change.generatedContent
-        }
-      />
-      {!sqlReview && <details>
-        <summary>Edit merged source for review</summary>
-        <textarea
-          className="form-schema-code"
-          aria-label="Merged source"
-          value={text}
-          disabled={busy}
-          onChange={(event) => setText(event.target.value)}
-          style={{ width: '100%', minHeight: 240 }}
+      <div className="sync-diff">
+        <GeneratedCodeDiff
+          original={change.currentContent ?? ''}
+          generated={
+            choice === 'UseMerged'
+              ? (change.mergedContent ?? change.generatedContent)
+              : change.generatedContent
+          }
         />
-        <button className="btn" disabled={busy} onClick={() => onMerge(text)}>
-          Validate and Preview Merge
+      </div>
+      {!sqlReview && (
+        <details className="sync-details">
+          <summary>Edit merged source for review</summary>
+          <textarea
+            className="form-schema-code"
+            aria-label="Merged source"
+            value={text}
+            disabled={busy}
+            onChange={(event) => setText(event.target.value)}
+            style={{ width: '100%', minHeight: 240 }}
+          />
+          <button className="btn" disabled={busy} onClick={() => onMerge(text)}>
+            Validate and Preview Merge
+          </button>
+        </details>
+      )}
+      <div className="sync-review-foot">
+        <button className="btn" aria-expanded={baseline} onClick={() => setBaseline((value) => !value)}>
+          {baseline ? 'Hide pinned baseline' : 'Show pinned baseline'}
         </button>
-      </details>}
-      {sqlReview && <p>Review SQL as a whole file. File synchronization never executes SQL.</p>}
-      <button className="btn" onClick={() => setBaseline((value) => !value)}>
-        Pinned baseline reference
-      </button>
-      {baseline && <pre className="form-schema-code">{change.baselineContent}</pre>}
+      </div>
+      {baseline && <pre className="form-schema-code sync-baseline">{change.baselineContent}</pre>}
     </div>
   );
 }

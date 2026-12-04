@@ -45,51 +45,115 @@ export default function WorkspaceBootstrapPage() {
     outputMode: 'GeneratedFilesOnly',
     scope: includeModules ? 'SkeletonAndModules' : 'SkeletonOnly',
   };
+  const contractNote = workspace?.targetContract === BASE_PROJECT_CONTRACT || workspace?.targetContract === 'SmartOffice-HRMS-AR02-20261202'
+    ? 'Current Base Project — AR03.'
+    : workspace?.targetContract === AC01_CONTRACT
+      ? 'AC01 Base — December 2.'
+      : 'HRMS Base — December 1.';
 
   return (
-    <main className="ws-content">
-      <h2>Initialize Project</h2>
-      <p>Preview the reusable infrastructure, then approve the files to create.</p>
-      <button className="btn" onClick={configure}>
-        Switch Workspace
-      </button>
-      {hrmsCopy ? (
-        <p role="status">{(workspace?.targetContract === BASE_PROJECT_CONTRACT || workspace?.targetContract === 'SmartOffice-HRMS-AR02-20261202') ? 'Current Base Project — AR03.' : workspace?.targetContract === AC01_CONTRACT ? 'AC01 Base — December 2.' : 'HRMS Base — December 1.'} Initialize the complete reviewed Base first, then generate new standard modules from saved Pages in the existing workspace. Static modules are preserved.</p>
-      ) : (
-        <label className="row">
-          <input type="checkbox" checked={combined} onChange={(event) => setCombined(event.target.checked)} />
-          Include complete business modules (React and .NET)
-        </label>
-      )}
-      {includeModules && (
-        <fieldset disabled={loading}>
-          <legend>Committed reference modules</legend>
-          <label className="row">
-            <input type="checkbox" checked={includeSql} onChange={(event) => setIncludeSql(event.target.checked)} />
-            Include reviewed SQL Server 2019 setup and migration files (manual execution only)
-          </label>
-          {referenceModules.map((module) => (
-            <label className="row" key={module.moduleId}>
-              <input
-                type="checkbox"
-                disabled={!modules.some((item) => item.moduleId === module.moduleId)}
-                checked={selected.includes(module.moduleId)}
-                onChange={(event) => setSelected((old) => event.target.checked
-                  ? [...old, module.moduleId] : old.filter((id) => id !== module.moduleId))}
-              />
-              {module.label}
+    <div className="setup-shell">
+      <header className="setup-topbar">
+        <div className="setup-brand">
+          <span className="setup-mark" aria-hidden="true">SO</span>
+          <div>
+            <strong>SmartOffice Code Generator</strong>
+            <span>Workspace initialization</span>
+          </div>
+        </div>
+        <button className="btn" onClick={configure}>
+          Switch Workspace
+        </button>
+      </header>
+      <main className="setup-main">
+        <div className="setup-hero">
+          <p className="setup-eyebrow">Workspace setup</p>
+          <h1>Initialize Project</h1>
+          <p className="setup-lede">Preview the reusable infrastructure, then approve the files to create.</p>
+        </div>
+
+        <section className="setup-card" aria-label="Target workspace">
+          <header className="setup-card-head">
+            <div>
+              <p className="setup-label">Target workspace</p>
+              <h2>{workspace?.name ?? 'Workspace'}</h2>
+              <p className="setup-path">
+                <span className="mono">{workspace?.rootPath}</span>
+                <span className="sync-dot" aria-hidden="true" />
+                {workspace?.metadataScope}
+              </p>
+            </div>
+            <span className="status-pill create">Ready to preview</span>
+          </header>
+          {hrmsCopy ? (
+            <p role="status" className="setup-note">
+              {contractNote} Initialize the complete reviewed Base first, then generate new standard modules from saved Pages in the existing workspace. Static modules are preserved.
+            </p>
+          ) : (
+            <p className="setup-note">
+              Choose whether the first generation includes the complete business modules committed in this
+              workspace, or only the shared infrastructure.
+            </p>
+          )}
+          {!hrmsCopy && (
+            <label className="setup-check">
+              <input type="checkbox" checked={combined} onChange={(event) => setCombined(event.target.checked)} />
+              <span>
+                <strong>Include complete business modules</strong>
+                <small>Generate the React and .NET source for saved Pages along with the shared Base.</small>
+              </span>
             </label>
-          ))}
-          {loading && <p role="status">Loading committed revisions…</p>}
-          {error && <p role="alert">{error}</p>}
-          {!loading && !error && modules.length === 0 && <p role="status">No committed reference modules found.</p>}
-        </fieldset>
-      )}
-      <WorkspaceSyncPanel
-        key={JSON.stringify(generation)}
-        generation={generation}
-        disabled={includeModules && (loading || generation.modules.length === 0)}
-      />
-    </main>
+          )}
+          {includeModules && (
+            <div className="setup-options">
+              <header className="setup-card-head compact">
+                <div>
+                  <p className="setup-label">Saved Pages</p>
+                  <h3>Committed reference modules</h3>
+                </div>
+                {loading && <span className="sync-muted">Loading committed revisions…</span>}
+              </header>
+              <label className="setup-check">
+                <input type="checkbox" checked={includeSql} onChange={(event) => setIncludeSql(event.target.checked)} />
+                <span>
+                  <strong>Include SQL Server 2019 setup and migration files</strong>
+                  <small>Reviewed scripts only. Nothing is executed automatically.</small>
+                </span>
+              </label>
+              <div className="setup-modules" aria-busy={loading}>
+                {referenceModules.map((module) => (
+                  <label className="setup-check" key={module.moduleId}>
+                    <input
+                      type="checkbox"
+                      disabled={!modules.some((item) => item.moduleId === module.moduleId)}
+                      checked={selected.includes(module.moduleId)}
+                      onChange={(event) => setSelected((old) => event.target.checked
+                        ? [...old, module.moduleId] : old.filter((id) => id !== module.moduleId))}
+                    />
+                    <span><strong>{module.label}</strong></span>
+                  </label>
+                ))}
+              </div>
+              {error && (
+                <p role="alert" className="sync-alert error">
+                  {error}
+                </p>
+              )}
+              {!loading && !error && modules.length === 0 && (
+                <p role="status" className="sync-alert notice">
+                  No committed reference modules found.
+                </p>
+              )}
+            </div>
+          )}
+        </section>
+
+        <WorkspaceSyncPanel
+          key={JSON.stringify(generation)}
+          generation={generation}
+          disabled={includeModules && (loading || generation.modules.length === 0)}
+        />
+      </main>
+    </div>
   );
 }
