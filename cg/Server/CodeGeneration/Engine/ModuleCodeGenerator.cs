@@ -57,14 +57,22 @@ public sealed class ModuleCodeGenerator(string serverRoot)
         var changes = WorkspaceModelPreview.Compare(workspace, sources, files, ct);
         var hashes = new SortedDictionary<string, string?>(StringComparer.Ordinal);
         foreach (var pair in shared.HostHashes) hashes.Add(pair.Key, pair.Value);
+        BaseProjectProvider.Entry[]? reviewedInventory = null;
+        byte[] ReadReviewed(string path)
+        {
+            reviewedInventory ??= BaseProjectProvider.ReadInventory(serverRoot);
+            var entry = reviewedInventory.SingleOrDefault(e => e.RelativePath == path)
+                ?? throw new WorkspaceException("BASE_PROJECT_CHANGED", "Missing reviewed dependency: " + path);
+            return BaseProjectProvider.ReadVerifiedFile(BaseProjectProvider.SourceRoot(serverRoot), entry);
+        }
         // Static framework files are never generated/overwritten by Fresh Apply. Require the
         // reviewed owner-preview contract only when emitted code actually imports it.
         if (individual.Any(f => f.Content.Contains("<UnavailableOwnerSectionGrid", StringComparison.Ordinal)))
         {
             const string path = "client/src/framework/gridById/UnavailableOwnerSectionGrid.tsx";
             var dependency = sources.Read(workspace, path);
-            var reviewed = File.ReadAllBytes(Path.Combine(BaseProjectProvider.SourceRoot(serverRoot), path));
-            if (dependency.Hash != WorkspaceSourceReader.Hash(reviewed))
+            var reviewed = ReadReviewed(path);
+            if (dependency.Bytes is null || !BaseProjectProvider.SameTextContent(dependency.Bytes, reviewed))
                 throw new WorkspaceException("FRESH_FRAMEWORK_REVISION", "Synchronize the reviewed AR03 BSYNC-V3 B01 static owner-preview helper before generating related sections: " + path, 409);
             hashes[path] = dependency.Hash;
         }
@@ -76,8 +84,8 @@ public sealed class ModuleCodeGenerator(string serverRoot)
                 "client/src/app/styles/app-form.css" })
             {
                 var dependency = sources.Read(workspace, path);
-                var reviewed = File.ReadAllBytes(Path.Combine(BaseProjectProvider.SourceRoot(serverRoot), path));
-                if (dependency.Hash != WorkspaceSourceReader.Hash(reviewed))
+                var reviewed = ReadReviewed(path);
+                if (dependency.Bytes is null || !BaseProjectProvider.SameTextContent(dependency.Bytes, reviewed))
                     throw new WorkspaceException("FRESH_FRAMEWORK_REVISION", "Synchronize the reviewed AR03 layout dependency before generating forms: " + path, 409);
                 hashes[path] = dependency.Hash;
             }

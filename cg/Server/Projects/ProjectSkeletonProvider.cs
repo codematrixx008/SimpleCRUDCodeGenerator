@@ -118,8 +118,7 @@ public sealed class ProjectSkeletonProvider(IHostEnvironment environment, CodeGe
         foreach (var file in files)
         {
             ct.ThrowIfCancellationRequested();
-            var bytes = File.ReadAllBytes(WorkspacePathValidator.ResolveCandidate(BaseProjectProvider.SourceRoot(environment.ContentRootPath), file.RelativePath));
-            if (bytes.Length != file.SizeBytes || WorkspaceSourceReader.Hash(bytes) != file.Sha256) throw new WorkspaceException("BASE_PROJECT_CHANGED", file.RelativePath);
+            var bytes = BaseProjectProvider.ReadVerifiedFile(BaseProjectProvider.SourceRoot(environment.ContentRootPath), file);
             var binary = ArtifactFilePolicy.Kind(file.RelativePath) == ArtifactContentKind.Binary;
             var descriptor = new ArtifactDescriptor("skeleton." + GenerationPlanner.Fingerprint(file.RelativePath),
                 "infrastructure", "Skeleton", file.RelativePath, file.RelativePath, null, true, BaselineBacked: false);
