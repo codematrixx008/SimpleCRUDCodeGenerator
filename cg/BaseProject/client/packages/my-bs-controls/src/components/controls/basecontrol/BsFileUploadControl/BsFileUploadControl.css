@@ -1,0 +1,66 @@
+.bs-file-upload {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.375rem;
+  background: var(--bs-body-bg, #fff);
+}
+
+.bs-file-upload-error {
+  box-shadow: inset 4px 0 0 #dc3545;
+}
+
+.bs-file-upload-locked {
+  opacity: 0.75;
+}
+
+.bs-file-upload-native {
+  display: none;
+}
+
+.bs-file-upload-summary {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bs-file-upload-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-file-upload-size,
+.bs-file-upload-pending {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  opacity: 0.72;
+}
+
+.bs-file-upload-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bs-file-upload-drop-zone {
+  flex-wrap: wrap;
+  border-style: dashed;
+}
+
+.bs-file-upload-drop-hint {
+  flex-basis: 100%;
+  color: var(--bs-secondary-color);
+  font-size: .875em;
+}
+
+.bs-file-upload-drop-zone.bs-file-upload-drag-over {
+  border-color: var(--bs-primary);
+  background: var(--bs-primary-bg-subtle);
+}

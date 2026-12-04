@@ -1,0 +1,190 @@
+{
+  "packages": [
+    {
+      "symbolId": "ui.BsRadioButtonControl",
+      "exportedName": "BsRadioButtonControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsFieldWrapper",
+      "exportedName": "BsFieldWrapper",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsRichTextEditor",
+      "exportedName": "BsRichTextEditor",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsTextAreaControl",
+      "exportedName": "BsTextAreaControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsNumberInputControl",
+      "exportedName": "BsNumberInputControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsExactNumberInputControl",
+      "exportedName": "BsExactNumberInputControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsComboboxControl",
+      "exportedName": "BsComboboxControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsDateInputControl",
+      "exportedName": "BsDateInputControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsTimeInputControl",
+      "exportedName": "BsTimeInputControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsDateTimeInputControl",
+      "exportedName": "BsDateTimeInputControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsFieldScope",
+      "exportedName": "BsFieldScope",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsSectionForm",
+      "exportedName": "BsSectionForm",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.useBsMessages",
+      "exportedName": "useBsMessages",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsPageColumns",
+      "exportedName": "BsPageColumns",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsPageColumn",
+      "exportedName": "BsPageColumn",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsInputControl",
+      "exportedName": "BsInputControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsCheckboxControl",
+      "exportedName": "BsCheckboxControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsDropdownControl",
+      "exportedName": "BsDropdownControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsFormProvider",
+      "exportedName": "BsFormProvider",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsModuleDetailPage",
+      "exportedName": "BsModuleDetailPage",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.rule",
+      "exportedName": "rule",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsDataGrid",
+      "exportedName": "BsDataGrid",
+      "package": "my-bs-controls/enterprise-grid",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "forms.schemaToFieldDefinitions",
+      "exportedName": "schemaToFieldDefinitions",
+      "package": "my-bs-controls/forms",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "forms.SchemaFormFieldInput",
+      "exportedName": "SchemaFormFieldInput",
+      "package": "my-bs-controls/forms",
+      "typeOnly": true
+    },
+    {
+      "symbolId": "forms.BsFormFieldAdapters",
+      "exportedName": "BsFormFieldAdapters",
+      "package": "my-bs-controls/forms",
+      "typeOnly": true
+    },
+    {
+      "symbolId": "forms.bsNullableNumericOptionAdapter",
+      "exportedName": "bsNullableNumericOptionAdapter",
+      "package": "my-bs-controls/forms",
+      "typeOnly": false
+    },
+    {
+      "symbolId": "ui.BsEntityLookupControl",
+      "exportedName": "BsEntityLookupControl",
+      "package": "my-bs-controls",
+      "typeOnly": false
+    }
+  ],
+  "shared": [
+    {
+      "artifactId": "shared.gridIds",
+      "relativePath": "client/packages/grid-query-core/src/application-grid-ids.mjs",
+      "exports": [
+        "APPLICATION_GRID_IDS"
+      ]
+    },
+    {
+      "artifactId": "shared.search",
+      "relativePath": "client/src/framework/search/topNav/index.ts",
+      "exports": [
+        "useListSearchBridge"
+      ],
+      "directoryImport": true
+    },
+    {
+      "artifactId": "shared.metadata",
+      "relativePath": "client/src/app/metadata/applicationMetadata.ts",
+      "exports": [
+        "getSectionMetadata"
+      ]
+    }
+  ]
+}

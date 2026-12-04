@@ -1,0 +1,435 @@
+/* BsCheckboxControl.css - FIXED VERSION */
+
+/* Container Styles */
+.bs-checkbox-container[hidden] {
+  display: none !important;
+}
+
+.bs-checkbox-container {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bs-checkbox-full-width {
+  width: 100%;
+}
+
+.bs-checkbox-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.bs-checkbox-readonly {
+  cursor: default;
+}
+
+/* Wrapper - FIXED: Added pointer-events and position */
+.bs-checkbox-wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Input (Hidden but clickable) - FIXED: Made it cover the entire area */
+.bs-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  left: 0;
+  top: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Visual Checkbox - FIXED: Added pointer-events none */
+.bs-checkbox-visual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid #d1d5db;
+  background: #ffffff;
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  pointer-events: none; /* Allow clicks to pass through to input */
+  z-index: 0;
+}
+
+.bs-checkbox-wrapper:hover .bs-checkbox-visual:not(.bs-checkbox-disabled .bs-checkbox-visual) {
+  border-color: #9ca3af;
+}
+
+.bs-checkbox-focused .bs-checkbox-visual {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Checked State */
+.bs-checkbox-checked .bs-checkbox-visual {
+  border-color: #3b82f6;
+  background: #3b82f6;
+}
+
+.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #3b82f6;
+  background: #3b82f6;
+}
+
+/* Checkmark and Indeterminate Mark */
+.bs-checkbox-checkmark,
+.bs-checkbox-indeterminate-mark {
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bs-checkbox-checked .bs-checkbox-checkmark,
+.bs-checkbox-indeterminate .bs-checkbox-indeterminate-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Sizes */
+.bs-checkbox-sm .bs-checkbox-visual {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.bs-checkbox-sm .bs-checkbox-checkmark,
+.bs-checkbox-sm .bs-checkbox-indeterminate-mark {
+  width: 10px;
+  height: 10px;
+}
+
+.bs-checkbox-md .bs-checkbox-visual {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.bs-checkbox-md .bs-checkbox-checkmark,
+.bs-checkbox-md .bs-checkbox-indeterminate-mark {
+  width: 12px;
+  height: 12px;
+}
+
+.bs-checkbox-lg .bs-checkbox-visual {
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+}
+
+.bs-checkbox-lg .bs-checkbox-checkmark,
+.bs-checkbox-lg .bs-checkbox-indeterminate-mark {
+  width: 14px;
+  height: 14px;
+}
+
+/* Content */
+.bs-checkbox-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  pointer-events: none; /* Allow clicks to pass through to input */
+}
+
+/* Label */
+.bs-checkbox-label {
+  font-size: 0.875rem;
+  color: #374151;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: none; /* Allow clicks to pass through to input */
+}
+
+.bs-checkbox-label-required::after {
+  content: " *";
+  color: #dc2626;
+}
+
+.bs-checkbox-disabled .bs-checkbox-label {
+  cursor: not-allowed;
+  color: #9ca3af;
+}
+
+/* Description */
+.bs-checkbox-description {
+  font-size: 0.75rem;
+  color: #6b7280;
+  line-height: 1.4;
+  pointer-events: none; /* Allow clicks to pass through to input */
+}
+
+/* Messages */
+.bs-checkbox-messages {
+  margin-top: 4px;
+  margin-left: 32px;
+}
+
+.bs-checkbox-sm ~ .bs-checkbox-messages {
+  margin-left: 28px;
+}
+
+.bs-checkbox-lg ~ .bs-checkbox-messages {
+  margin-left: 36px;
+}
+
+.bs-checkbox-help-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.bs-checkbox-error-text {
+  font-size: 0.75rem;
+  color: #dc2626;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.bs-checkbox-success-text {
+  font-size: 0.75rem;
+  color: #059669;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* Variants */
+.bs-checkbox-primary.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-primary.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #3b82f6;
+  background: #3b82f6;
+}
+
+.bs-checkbox-secondary.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-secondary.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #6b7280;
+  background: #6b7280;
+}
+
+.bs-checkbox-success.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-success.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #059669;
+  background: #059669;
+}
+
+.bs-checkbox-warning.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-warning.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #d97706;
+  background: #d97706;
+}
+
+.bs-checkbox-error.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-error.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #dc2626;
+  background: #dc2626;
+}
+
+/* Style Types */
+/* Filled Style */
+.bs-checkbox-filled .bs-checkbox-visual {
+  background: #f9fafb;
+}
+
+.bs-checkbox-filled.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-filled.bs-checkbox-indeterminate .bs-checkbox-visual {
+  background: #3b82f6;
+}
+
+/* Bordered Style */
+.bs-checkbox-bordered .bs-checkbox-visual {
+  background: transparent;
+}
+
+.bs-checkbox-bordered.bs-checkbox-checked .bs-checkbox-checkmark,
+.bs-checkbox-bordered.bs-checkbox-indeterminate .bs-checkbox-indeterminate-mark {
+  color: #3b82f6;
+}
+
+.bs-checkbox-bordered.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-bordered.bs-checkbox-indeterminate .bs-checkbox-visual {
+  background: transparent;
+  border-color: #3b82f6;
+}
+
+/* Switch Style */
+.bs-checkbox-switch .bs-checkbox-visual {
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  position: relative;
+  background: #d1d5db;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.bs-checkbox-switch.bs-checkbox-sm .bs-checkbox-visual {
+  width: 32px;
+  height: 18px;
+}
+
+.bs-checkbox-switch.bs-checkbox-lg .bs-checkbox-visual {
+  width: 48px;
+  height: 28px;
+}
+
+.bs-checkbox-switch .bs-checkbox-visual::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.bs-checkbox-switch.bs-checkbox-sm .bs-checkbox-visual::after {
+  width: 14px;
+  height: 14px;
+}
+
+.bs-checkbox-switch.bs-checkbox-lg .bs-checkbox-visual::after {
+  width: 24px;
+  height: 24px;
+}
+
+.bs-checkbox-switch.bs-checkbox-checked .bs-checkbox-visual {
+  background: #3b82f6;
+}
+
+.bs-checkbox-switch.bs-checkbox-checked .bs-checkbox-visual::after {
+  transform: translateX(16px);
+}
+
+.bs-checkbox-switch.bs-checkbox-sm.bs-checkbox-checked .bs-checkbox-visual::after {
+  transform: translateX(14px);
+}
+
+.bs-checkbox-switch.bs-checkbox-lg.bs-checkbox-checked .bs-checkbox-visual::after {
+  transform: translateX(20px);
+}
+
+.bs-checkbox-switch .bs-checkbox-checkmark,
+.bs-checkbox-switch .bs-checkbox-indeterminate-mark {
+  display: none;
+}
+
+/* Rounded Style */
+.bs-checkbox-rounded .bs-checkbox-visual {
+  border-radius: 6px;
+}
+
+.bs-checkbox-switch.bs-checkbox-rounded .bs-checkbox-visual {
+  border-radius: 12px;
+}
+
+.bs-checkbox-switch.bs-checkbox-rounded .bs-checkbox-visual::after {
+  border-radius: 50%;
+}
+
+/* Error State */
+.bs-checkbox-error .bs-checkbox-visual {
+  border-color: #dc2626;
+}
+
+.bs-checkbox-error.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-error.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #dc2626;
+  background: #dc2626;
+}
+
+.bs-checkbox-error.bs-checkbox-bordered.bs-checkbox-checked .bs-checkbox-checkmark,
+.bs-checkbox-error.bs-checkbox-bordered.bs-checkbox-indeterminate .bs-checkbox-indeterminate-mark {
+  color: #dc2626;
+}
+
+/* Success State */
+.bs-checkbox-success-state .bs-checkbox-visual {
+  border-color: #059669;
+}
+
+.bs-checkbox-success-state.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-success-state.bs-checkbox-indeterminate .bs-checkbox-visual {
+  border-color: #059669;
+  background: #059669;
+}
+
+/* Focus States */
+.bs-checkbox-focused .bs-checkbox-visual {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.bs-checkbox-focused.bs-checkbox-error .bs-checkbox-visual {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.bs-checkbox-focused.bs-checkbox-success .bs-checkbox-visual {
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+/* Animation */
+@keyframes bs-checkbox-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.bs-checkbox-checked .bs-checkbox-visual,
+.bs-checkbox-indeterminate .bs-checkbox-visual {
+  animation: bs-checkbox-bounce 0.3s ease;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .bs-checkbox-visual,
+  .bs-checkbox-checkmark,
+  .bs-checkbox-indeterminate-mark {
+    transition: none;
+  }
+  
+  .bs-checkbox-checked .bs-checkbox-visual,
+  .bs-checkbox-indeterminate .bs-checkbox-visual {
+    animation: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .bs-checkbox-visual {
+    border: 1px solid #000 !important;
+    background: #fff !important;
+  }
+  
+  .bs-checkbox-checked .bs-checkbox-checkmark,
+  .bs-checkbox-indeterminate .bs-checkbox-indeterminate-mark {
+    color: #000 !important;
+  }
+  
+  .bs-checkbox-switch .bs-checkbox-visual {
+    background: #ccc !important;
+  }
+  
+  .bs-checkbox-switch.bs-checkbox-checked .bs-checkbox-visual {
+    background: #666 !important;
+  }
+}

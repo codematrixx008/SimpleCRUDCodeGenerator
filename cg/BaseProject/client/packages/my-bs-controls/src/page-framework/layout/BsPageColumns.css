@@ -1,0 +1,65 @@
+/* Default for newly-authored pages. Existing pages opt into layout="existing" to retain old CSS exactly. */
+.bs-page-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bs-page-columns-gap, 12px);
+  min-width: 0;
+}
+/* Ratios are opt-in; user Form Layout & Size preferences are never touched. */
+.bs-page-columns[data-bs-page-ratio="60:40"] { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.bs-page-columns[data-bs-page-ratio="40:60"] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.bs-page-columns > * { min-width: 0; }
+@media (max-width: 760px) {
+  .bs-page-columns[data-bs-page-collapse="tablet"] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .bs-page-columns[data-bs-page-collapse="mobile"] { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Generic, nested 12-track layout. A column occupies 12/12 unless its props specify otherwise.
+   Columns are placed in DOM order and wrap to the next row when the 12 tracks are filled. */
+.bs-page-columns--grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.bs-page-columns--grid > .bs-page-column {
+  grid-column: span var(--bs-page-column-base, 12);
+  min-width: 0;
+}
+@media (min-width: 576px) {
+  .bs-page-columns--grid > .bs-page-column { grid-column: span var(--bs-page-column-sm, 12); }
+}
+@media (min-width: 768px) {
+  .bs-page-columns--grid > .bs-page-column { grid-column: span var(--bs-page-column-md, 12); }
+}
+@media (min-width: 992px) {
+  .bs-page-columns--grid > .bs-page-column { grid-column: span var(--bs-page-column-lg, 12); }
+}
+@media (min-width: 1200px) {
+  .bs-page-columns--grid > .bs-page-column { grid-column: span var(--bs-page-column-xl, 12); }
+}
+/* Legacy two-column collapse rules above must never collapse a twelve-track grid. */
+
+/* Opt-in nested layout. Container width, not viewport, controls spans. */
+.bs-page-columns--grid[data-bs-page-responsive="container"] {
+  container: bs-nested-columns / inline-size;
+  column-gap: var(--bs-page-columns-gap, var(--app-form-paired-column-gap, 5px));
+  row-gap: var(--bs-page-columns-gap, var(--app-section-field-row-gap, 3px));
+  align-items: start;
+}
+.bs-page-columns--grid[data-bs-page-responsive="container"] > .bs-page-column {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: var(--app-section-field-auto-rows, auto);
+  row-gap: var(--app-section-field-row-gap, 3px);
+  align-items: start;
+}
+.bs-page-columns--grid[data-bs-page-responsive="container"] > .bs-page-column > * {
+  min-width: 0;
+}
+@container bs-nested-columns (min-width: 460px) {
+  .bs-page-columns--grid[data-bs-page-responsive="container"] > .bs-page-column {
+    grid-column: span var(--bs-page-column-base, 12);
+  }
+}

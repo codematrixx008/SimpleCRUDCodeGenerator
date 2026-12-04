@@ -1,0 +1,52 @@
+import { crudListToolbarActions, crudDetailToolbarActions } from '../../framework/pageFramework/toolbar/toolbarDefaults';
+import { APPLICATION_GRID_IDS } from '../../../packages/grid-query-core/src/application-grid-ids.mjs';
+import type { AppModuleDefinition } from '../../framework/registry/moduleTypes';
+import { ADDRESS_IDS as ID } from './ids';
+export const addressModule: AppModuleDefinition = {
+  key: 'addresses',
+  capability: 'crud',
+  id: ID.address,
+  routeKey: 'addresses',
+  label: 'Addresses',
+  labelKey: 'Addresses',
+  dataKey: 'Address',
+  contextKey: 'address',
+  recordLabel: 'Address',
+  defaultChildId: ID.addressList,
+  listScope: 'collection',
+  useGlobalActions: false,
+  listSearchEnabled: false,
+  toolbar: { gridTitle: 'Addresses', gridVerticalAlign: 'middle' },
+  presentation: { nestedTabs: true },
+  loadRecords: () => import('./data/address.route').then((x) => x.addressRecords),
+  children: [
+    {
+      id: ID.addressList,
+      routeKey: 'list',
+      label: 'List',
+      labelKey: 'List',
+      kind: 'list',
+      toolbarActionIds: crudListToolbarActions,
+      componentId: 'address.list',
+      topSearch: { kind: 'gridId', gridId: APPLICATION_GRID_IDS.addressList },
+      requiresRecord: false,
+      styleKey: 'List',
+      panelClassName: 'subsection-body',
+      load: () => import('./pages/AddressList'),
+    },
+    {
+      id: ID.addressDetail,
+      routeKey: 'detail',
+      label: 'Detail',
+      labelKey: 'Detail',
+      kind: 'details',
+      toolbarActionIds: crudDetailToolbarActions,
+      componentId: 'address.detail',
+      requiresRecord: false,
+      allowsCreate: true,
+      useSingleListSelection: true,
+      panelClassName: 'bs-page-panel--flush',
+      load: () => import('./pages/AddressDetail'),
+    },
+  ],
+};

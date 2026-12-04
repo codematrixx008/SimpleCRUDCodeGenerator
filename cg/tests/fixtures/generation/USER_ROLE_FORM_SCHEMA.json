@@ -1,0 +1,214 @@
+{
+  "Document": {
+    "SchemaVersion": 3,
+    "Revisions": {
+      "1": "fixture-revision"
+    },
+    "AppPages": [
+      {
+        "PageID": 1,
+        "PageName": "users",
+        "PageTitle": "users",
+        "PageKey": "users",
+        "PrimaryTableID": 8520,
+        "ShowInMenu": true,
+        "SortOrder": 0,
+        "IsActive": true
+      }
+    ],
+    "AppTabs": {
+      "Tabs": [
+        {
+          "TabID": 2,
+          "TabName": "Parent",
+          "TabTitle": "Parent",
+          "TabType": "Parent",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ],
+      "ChildTabs": [
+        {
+          "TabID": 3,
+          "TabName": "Detail",
+          "TabTitle": "Detail",
+          "TabType": "Detail",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ]
+    },
+    "AppSections": [
+      {
+        "SectionID": 4,
+        "SectionName": "Details",
+        "SectionTitle": "Details",
+        "SectionType": "Form",
+        "FormID": null,
+        "GridID": null,
+        "SortOrder": 0,
+        "IsCollapsible": false,
+        "DefaultExpanded": true,
+        "IsVisible": true
+      }
+    ],
+    "AppColumns": {
+      "DbColumns": [
+        {
+          "ColumnID": 85201,
+          "TableID": 8520
+        },
+        {
+          "ColumnID": 85202,
+          "TableID": 8520
+        },
+        {
+          "ColumnID": 85203,
+          "TableID": 8520
+        },
+        {
+          "ColumnID": 85204,
+          "TableID": 8520
+        },
+        {
+          "ColumnID": 85205,
+          "TableID": 8520
+        }
+      ]
+    },
+    "AppLayoutMappings": [
+      {
+        "LayoutID": 1,
+        "LayoutType": "Page",
+        "ParentLayoutID": null,
+        "PageID": 1,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-1"
+      },
+      {
+        "LayoutID": 2,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 1,
+        "PageID": null,
+        "TabID": 2,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-2"
+      },
+      {
+        "LayoutID": 3,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 2,
+        "PageID": null,
+        "TabID": 3,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-3"
+      },
+      {
+        "LayoutID": 4,
+        "LayoutType": "Section",
+        "ParentLayoutID": 3,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": 4,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-4"
+      },
+      {
+        "LayoutID": 5,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 85203,
+        "PositionIndex": 0,
+        "RowNo": 0,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-5"
+      }
+    ],
+    "AppLayoutProperties": [],
+    "AppGrids": [],
+    "AppGridColumns": [],
+    "AppGridSources": [],
+    "ToolbarActions": []
+  },
+  "Columns": [
+    {
+      "TableId": 8520,
+      "ColumnId": 85201,
+      "ColumnName": "UserRoleId",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8520,
+      "ColumnId": 85202,
+      "ColumnName": "UserId",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8520,
+      "ColumnId": 85203,
+      "ColumnName": "RoleId",
+      "FieldName": "roleId",
+      "DataType": "integer",
+      "ColumnHeader": "Role",
+      "LabelKey": "Role",
+      "ControlType": "LKP",
+      "IsRequired": true,
+      "SourceKey": "Role",
+      "ActionKey": "lookup.role",
+      "OptionColumnsJson": "[{\"key\":\"code\",\"header\":\"Code\"},{\"key\":\"label\",\"header\":\"Name\"}]",
+      "ControlSettingsJson": "{\"LookupInputMode\":\"combobox\"}",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8520,
+      "ColumnId": 85204,
+      "ColumnName": "AssignedByUserId",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8520,
+      "ColumnId": 85205,
+      "ColumnName": "AssignedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+/* =========================================================
+   BsNumberInputControl.css
+   - BsNumberInputControl-owned styles only
+   - Aligns its chrome with BsInputControl / BsSelectControl
+   - Keeps number-specific spinner, prefix/suffix and invalid styling here
+   ========================================================= */
+
+.bs-number-input {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bs-number-field.form-control {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.25rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease,
+    background-color 120ms ease;
+  color: var(--bs-field-label-color);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.bs-number-field.form-control::-webkit-inner-spin-button,
+.bs-number-field.form-control::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------- Size alignment ---------- */
+
+.bs-number-input.bs-input-xs .bs-number-field.form-control,
+.bs-number-input .bs-number-field.form-control.form-control-xs {
+  min-height: var(--bs-form-control-height, 25px);
+  padding-block: 0.1rem;
+  --bs-affix-padding-inline: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.bs-number-input.bs-input-sm .bs-number-field.form-control,
+.bs-number-input .bs-number-field.form-control.form-control-sm {
+  min-height: var(--bs-form-control-height, 32px);
+  padding-block: 0.25rem;
+  --bs-affix-padding-inline: 0.65rem;
+  font-size: 0.875rem;
+}
+
+.bs-number-input.bs-input-md .bs-number-field.form-control,
+.bs-number-input .bs-number-field.form-control.form-control-md {
+  min-height: var(--bs-form-control-height, 25px);
+  padding-block: 0.1rem;
+  --bs-affix-padding-inline: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.bs-number-input.bs-input-lg .bs-number-field.form-control,
+.bs-number-input .bs-number-field.form-control.form-control-lg {
+  min-height: var(--bs-form-control-height, 48px);
+  padding-block: 0.6rem;
+  --bs-affix-padding-inline: 0.95rem;
+  font-size: 1rem;
+}
+
+/* ---------- Variants ---------- */
+
+.bs-number-outline .bs-number-field.form-control {
+  background: #fff;
+}
+
+.bs-number-filled .bs-number-field.form-control {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.bs-number-underline .bs-number-field.form-control {
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0;
+  --bs-affix-padding-inline: 0px;
+  background: transparent;
+}
+
+/* ---------- Focus and tone ---------- */
+
+.bs-number-field.form-control:focus {
+  border-color: rgba(13, 110, 253, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.bs-number-input.bs-input-tone-primary:focus-within .bs-number-field.form-control {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.bs-number-input.bs-input-tone-success:focus-within .bs-number-field.form-control {
+  border-color: #198754;
+}
+
+.bs-number-input.bs-input-tone-warning:focus-within .bs-number-field.form-control {
+  border-color: #fd7e14;
+}
+
+.bs-number-input.bs-input-tone-error:focus-within .bs-number-field.form-control {
+  border-color: #dc3545;
+}
+
+.bs-number-underline .bs-number-field.form-control:focus {
+  border-bottom-color: rgba(13, 110, 253, 0.7);
+  box-shadow: none;
+}
+
+/* ---------- Disabled / readonly ---------- */
+
+.bs-number-input.bs-input-disabled .bs-number-field.form-control,
+.bs-number-input.bs-input-readonly .bs-number-field.form-control,
+.bs-number-field.form-control:disabled,
+.bs-number-field.form-control[readonly] {
+  opacity: 0.75;
+  background: rgba(0, 0, 0, 0.03);
+  cursor: not-allowed;
+}
+
+/* ---------- Rounded ---------- */
+
+.bs-number-input.bs-input-rounded .bs-number-field.form-control {
+  border-radius: 1.25rem;
+}
+
+/* ---------- Invalid / success states: no layout shift ---------- */
+
+.bs-number-field.form-control.is-invalid,
+.bs-number-field.form-control[aria-invalid="true"] {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  box-shadow: inset 4px 0 0 #dc3545 !important;
+}
+
+.bs-number-field.form-control.is-invalid:focus,
+.bs-number-field.form-control[aria-invalid="true"]:focus {
+  box-shadow: inset 4px 0 0 #dc3545 !important;
+}
+
+.bs-number-underline .bs-number-field.form-control.is-invalid,
+.bs-number-underline .bs-number-field.form-control[aria-invalid="true"] {
+  border-left: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2) !important;
+  box-shadow: inset 0 -2px 0 #dc3545 !important;
+}
+
+.bs-number-input.bs-input-success .bs-number-field.form-control {
+  box-shadow: inset 4px 0 0 #198754;
+}
+
+/* ---------- Prefix / suffix ---------- */
+
+.bs-number-prefix,
+.bs-number-suffix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bs-field-label-color);
+}
+
+.bs-number-input.bs-input-xs .bs-number-prefix,
+.bs-number-input.bs-input-xs .bs-number-suffix {
+  font-size: 0.85rem;
+}
+
+.bs-number-field.form-control::placeholder {
+  color: var(--bs-field-label-color);
+}
+
+.bs-number-spin input[type="number"] {
+  appearance: textfield;
+}
+
+.bs-number-spin input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.bs-number-spin-actions {
+  display: inline-flex;
+  gap: .15rem;
+}
+
+.bs-number-spin-actions .btn {
+  padding: 0 .3rem;
+  line-height: 1.25;
+}

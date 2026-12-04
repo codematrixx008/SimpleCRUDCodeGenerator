@@ -1,0 +1,22 @@
+/* Stage A uses the same shared List viewport contract as the mounted Grid. */
+.bs-grid-by-id-shell__grid {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 135px;
+  width: 100%;
+  background: var(--edg-panel, #fff);
+  border: 1px solid var(--edg-border, #cbdde9);
+}
+.bs-grid-by-id-shell__body {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-height: 90px;
+}
+.bs-grid-by-id-shell__footer {
+  flex: 0 0 32px;
+  background: var(--edg-subtle, #f8fafc);
+  border-top: 1px solid var(--edg-border, #cbdde9);
+}

@@ -1,0 +1,21 @@
+ID,Activity,Status,Evidence and remaining closure
+GR03-01,Normal pagination retention,Partial,Actual loader harness page 2; mounted page 3→detail→list open.
+GR03-02,Infinite vertical viewport,Partial,Direct page 15 helper/hook and fixture pass; mounted navigation open.
+GR03-03,Horizontal viewport,Partial,240px retained in four Chromium fixtures; real grid open.
+GR03-04,Stable RowId anchor,Partial,First visible identity/offset helper and fixture pass; live data open.
+GR03-05,Direct remote window,Partial,Actual hook harness requests page 15; simulated cache hit/miss; live RTK open.
+GR03-06,Selected row retention,Partial,Existing selectedRowIds retained; fixture selected 1550 visible; mounted check open.
+GR03-07,Multiple selection,Partial,Existing selection state independent; actual multiple selection navigation open.
+GR03-08,List Detail List,Partial,Source view binding and synthetic unmount fixture; real navigation open.
+GR03-09,List Edit Cancel/Save List,Partial,Shared host state and refresh paths; mounted CRUD open.
+GR03-10,Parent/child tabs,Partial,Page-scoped state; actual workspace switching open.
+GR03-11,Grid/account/owner isolation,Partial,Scope helper and existing session clearing contracts; live cross-account test open.
+GR03-12,Sort/filter/search reset,Partial,Mapped query signature + hook harness new query; mounted controls open.
+GR03-13,Refresh and Reset,Partial,Same-query refresh and reset source/hook tests; log token refresh and real network open.
+GR03-14,Deleted/missing anchor,Partial,Nearest valid helper and shrink clamp hook test; live mutation open.
+GR03-15,Row density and wrap,Partial,Four Chromium fixture scenarios passed; real grid density and wrap open.
+GR03-16,List/Section/Lookup audit,Partial,"Common grid path, shared owner view binding and popup scope review; mounted matrix open."
+GR03-17,GR-02 and UI-22 regression,Partial,Existing source regression and audits passed; mounted interactions remain open.
+GR03-18,Performance/obsolete request,Partial,"800-row bounded window, direct page, abort tests; live RTK and profiling open."
+GR03-19,"1,600+ browser test",Partial,"2,000 synthetic rows, 1550 exact restoration in four Chromium fixtures; mounted app open."
+GR03-20,Permanent guidelines and tests,Completed (source),"Ten rules, regression tests, register and handoff delivered; full runtime acceptance remains separate."

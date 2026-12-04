@@ -1,0 +1,446 @@
+[
+  {
+    "module": "departments",
+    "pageId": 1100,
+    "tableId": 8380,
+    "gridId": 1011,
+    "sectionId": 110201,
+    "sectionLayoutId": 930010,
+    "parentLayoutId": 2011000,
+    "controls": [
+      {
+        "field": "code",
+        "columnId": 83803,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 1,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "name",
+        "columnId": 83802,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 2,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "cityName",
+        "columnId": 83804,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 3,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "category",
+        "columnId": 83807,
+        "referenceComponent": "BsDropdownControl",
+        "referenceDisabled": "disabled",
+        "row": 4,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "DRP",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "isActive",
+        "columnId": 83805,
+        "referenceComponent": "BsCheckboxControl",
+        "referenceDisabled": "disabled",
+        "row": 5,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "CHK",
+        "preCorrectionGuard": "standard control candidate"
+      }
+    ],
+    "missingRegisteredColumns": [
+      "RowVersion"
+    ],
+    "referenceSqlFacts": {
+      "Id": {
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": true,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      "Code": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 30
+      },
+      "Name": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 150
+      },
+      "CityName": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": true,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 150
+      },
+      "IsActive": {
+        "SqlDataType": "bit",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "SqlDefaultExpression": "1"
+      },
+      "CreatedUtc": {
+        "SqlDataType": "datetime2",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "SqlDefaultExpression": "SYSUTCDATETIME()",
+        "SqlScale": 2
+      },
+      "RowVersion": {
+        "SqlDataType": "rowversion",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": true
+      },
+      "Category": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": true,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 30
+      }
+    },
+    "sourceSha256": {
+      "client/src/modules/departments/form/DepartmentDetailForm.tsx": "fcadbce86404a508d2b5a6ad2609cbfdf516f4274ac47550555e66c18cc03d96",
+      "client/src/modules/departments/config/department.schema.ts": "2a80238337a07f6b55e1b0f3b29bad175941785d25957795e005567f86ffc984",
+      "client/src/modules/departments/ids.ts": "91881f38667b8ea588a29802dd9ffdb872cc736abb7d6b78feaab2efa5cd162b",
+      "database/Tables/011_Department.sql": "0758dd8e9d1a972ab5346aa97c0c5403639295e296c1a4abce008dd8dd09f06d",
+      "database/SeedData/005_GridMetadata.sql": "22e490c0ab56d9258bc9b19b61570f657b867cd21d898d4e779496cb18289acf",
+      "database/SeedData/007_ToolbarActions.sql": "727e99513ed40e2fb5f33287ea2ca80f3f12de89a0e4fd4d99bcc45dcacf4093",
+      "database/SeedData/009_ApplicationHierarchy.sql": "9c35b9925c0caf84ca894fd81fffc38a44dc2f94df13dcc2214457c741c52c35",
+      "database/SeedData/027_AppColumnMetadata.sql": "8f7683976345bba418c48304f2eae731a3f280828127018a450202ef71ee8ae9"
+    }
+  },
+  {
+    "module": "countries",
+    "pageId": 1700,
+    "tableId": 8400,
+    "gridId": 1013,
+    "sectionId": 170201,
+    "sectionLayoutId": 930017,
+    "parentLayoutId": 2017000,
+    "controls": [
+      {
+        "field": "isoCode",
+        "columnId": 84003,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 1,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "name",
+        "columnId": 84002,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 2,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "standard control candidate"
+      },
+      {
+        "field": "isActive",
+        "columnId": 84004,
+        "referenceComponent": "BsCheckboxControl",
+        "referenceDisabled": "disabled",
+        "row": 3,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "CHK",
+        "preCorrectionGuard": "standard control candidate"
+      }
+    ],
+    "missingRegisteredColumns": [],
+    "referenceSqlFacts": {
+      "Id": {
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": true,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      "IsoCode": {
+        "SqlDataType": "char",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 2
+      },
+      "Name": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 150
+      },
+      "IsActive": {
+        "SqlDataType": "bit",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "SqlDefaultExpression": "1"
+      }
+    },
+    "sourceSha256": {
+      "client/src/modules/countries/form/CountryDetailForm.tsx": "c8cf2ba113060c0bd804840e9386fd38f618dcd7948b9c58ecb9d603825b6f56",
+      "client/src/modules/countries/config/country.schema.ts": "83e78e39a319e1144c9bc0f6abe32a482f057c80d86fe0f97f9cc9ff043d1eb8",
+      "client/src/modules/countries/ids.ts": "dd029cafeb5e3a43f2ddbc3bb31baf75820677f3c2e07a57a5b4771aef35d5f5",
+      "database/Tables/009_Country.sql": "a2da45ff90e466c6fa5d2194326b5e54750d68c0908e64d87e2cf50ef77906e5",
+      "database/SeedData/005_GridMetadata.sql": "22e490c0ab56d9258bc9b19b61570f657b867cd21d898d4e779496cb18289acf",
+      "database/SeedData/007_ToolbarActions.sql": "727e99513ed40e2fb5f33287ea2ca80f3f12de89a0e4fd4d99bcc45dcacf4093",
+      "database/SeedData/009_ApplicationHierarchy.sql": "9c35b9925c0caf84ca894fd81fffc38a44dc2f94df13dcc2214457c741c52c35",
+      "database/SeedData/027_AppColumnMetadata.sql": "8f7683976345bba418c48304f2eae731a3f280828127018a450202ef71ee8ae9"
+    }
+  },
+  {
+    "module": "states",
+    "pageId": 1800,
+    "tableId": 8410,
+    "gridId": 1014,
+    "sectionId": 180201,
+    "sectionLayoutId": 930018,
+    "parentLayoutId": 2018000,
+    "controls": [
+      {
+        "field": "code",
+        "columnId": 84103,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 1,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "name",
+        "columnId": 84102,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 2,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "standard control candidate"
+      },
+      {
+        "field": "countryId",
+        "columnId": 84104,
+        "referenceComponent": "BsDropdownControl",
+        "referenceDisabled": "disabled || lockParent",
+        "row": 3,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "DRP",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "isActive",
+        "columnId": 84105,
+        "referenceComponent": "BsCheckboxControl",
+        "referenceDisabled": "disabled",
+        "row": 4,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "CHK",
+        "preCorrectionGuard": "standard control candidate"
+      }
+    ],
+    "missingRegisteredColumns": [],
+    "referenceSqlFacts": {
+      "Id": {
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": true,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      "CountryId": {
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      "Code": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 30
+      },
+      "Name": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 150
+      },
+      "IsActive": {
+        "SqlDataType": "bit",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "SqlDefaultExpression": "1"
+      }
+    },
+    "sourceSha256": {
+      "client/src/modules/states/form/StateDetailForm.tsx": "96a74f6a6e46e3879a9275c211e3d24e34e7510aa5ed8284c1ea5adf052659bd",
+      "client/src/modules/states/config/state.schema.ts": "840716f8a52390679fabff019dadedc684b0ad27a77c907b37d363a1ba65bb3e",
+      "client/src/modules/states/ids.ts": "5a051fb12948af2defebd6b6078c56785c8233de05589378781cc533338a98d7",
+      "database/Tables/029_State.sql": "0d1e146f981ef13d752eea488c3ff7d216f568d1ed5180466517b86cb41d3bd6",
+      "database/SeedData/005_GridMetadata.sql": "22e490c0ab56d9258bc9b19b61570f657b867cd21d898d4e779496cb18289acf",
+      "database/SeedData/007_ToolbarActions.sql": "727e99513ed40e2fb5f33287ea2ca80f3f12de89a0e4fd4d99bcc45dcacf4093",
+      "database/SeedData/009_ApplicationHierarchy.sql": "9c35b9925c0caf84ca894fd81fffc38a44dc2f94df13dcc2214457c741c52c35",
+      "database/SeedData/027_AppColumnMetadata.sql": "8f7683976345bba418c48304f2eae731a3f280828127018a450202ef71ee8ae9"
+    }
+  },
+  {
+    "module": "cities",
+    "pageId": 1900,
+    "tableId": 8420,
+    "gridId": 1015,
+    "sectionId": 190201,
+    "sectionLayoutId": 930019,
+    "parentLayoutId": 2019000,
+    "controls": [
+      {
+        "field": "code",
+        "columnId": 84203,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 1,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "name",
+        "columnId": 84202,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "disabled",
+        "row": 2,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "standard control candidate"
+      },
+      {
+        "field": "stateId",
+        "columnId": 84204,
+        "referenceComponent": "BsDropdownControl",
+        "referenceDisabled": "disabled || lockParent",
+        "row": 3,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "DRP",
+        "preCorrectionGuard": "placeholder"
+      },
+      {
+        "field": "isActive",
+        "columnId": 84205,
+        "referenceComponent": "BsCheckboxControl",
+        "referenceDisabled": "disabled",
+        "row": 4,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "CHK",
+        "preCorrectionGuard": "standard control candidate"
+      }
+    ],
+    "missingRegisteredColumns": [],
+    "referenceSqlFacts": {
+      "Id": {
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": true,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      "StateId": {
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      "Code": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 30
+      },
+      "Name": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 150
+      },
+      "IsActive": {
+        "SqlDataType": "bit",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "SqlDefaultExpression": "1"
+      }
+    },
+    "sourceSha256": {
+      "client/src/modules/cities/form/CityDetailForm.tsx": "766a1fb3dda524f7dc7542e5581e39cb7a297f4c02cbeddeea88fa73d67e0b62",
+      "client/src/modules/cities/config/city.schema.ts": "01e74e609c9a0d524e7f1b28b49098310ea7e438b0787d977c2022055f3f5ce2",
+      "client/src/modules/cities/ids.ts": "792b3d597b779330441e81d5978e584baa802d8bf55505f2b9a75589092e7237",
+      "database/Tables/047_City.sql": "a36d5a49a0ef607c2f966af1f769f442a89dd314f0ce865296fca2ce1ae48e24",
+      "database/SeedData/005_GridMetadata.sql": "22e490c0ab56d9258bc9b19b61570f657b867cd21d898d4e779496cb18289acf",
+      "database/SeedData/007_ToolbarActions.sql": "727e99513ed40e2fb5f33287ea2ca80f3f12de89a0e4fd4d99bcc45dcacf4093",
+      "database/SeedData/009_ApplicationHierarchy.sql": "9c35b9925c0caf84ca894fd81fffc38a44dc2f94df13dcc2214457c741c52c35",
+      "database/SeedData/027_AppColumnMetadata.sql": "8f7683976345bba418c48304f2eae731a3f280828127018a450202ef71ee8ae9"
+    }
+  }
+]

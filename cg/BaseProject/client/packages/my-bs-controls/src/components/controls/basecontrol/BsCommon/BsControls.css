@@ -1,0 +1,189 @@
+/* ==============================
+   BsControls.css (global chrome)
+   ============================== */
+
+@import "./BsVariables.css";
+
+.bs-field-wrapper[hidden],
+.profile-field.so-bs-pilot-field[hidden] {
+  display: none !important;
+}
+
+.bs-field-wrapper {
+  width: 100%;
+}
+
+.bs-field-control {
+  width: 100%;
+  min-width: 0;
+}
+
+/* floating w/out label */
+.bs-field-floating-no-label .form-control,
+.bs-field-floating-no-label .form-select {
+  padding-top: 0.5rem;
+}
+
+/* Layout hooks */
+.bs-field-wrapper.bs-layout-horizontal .row {
+  align-items: center;
+}
+
+/* Your custom adjustment (kept) */
+.bs-field-wrapper.bs-layout-horizontal .label-wrapper {
+  padding-top: 0px !important;
+}
+
+/* Label hooks */
+.bs-field-label {
+  margin: 0;
+  color: var(--bs-field-label-color);
+  line-height: 1.25;
+  font-size: var(--bs-field-label-font-md);
+  display: inline-flex;
+  align-items: center;
+  /* gap: 0.35rem; */
+}
+
+.bs-field-label-top {
+  /* margin-bottom: var(--bs-field-gap); */
+  margin-bottom: 0;
+}
+
+.bs-field-label-left {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bs-field-label-floating {
+  color: var(--bs-field-label-color-muted);
+}
+
+.bs-field-label-text {
+  min-width: 0;
+  font-size: inherit;
+}
+
+.bs-field-required {
+  color: var(--bs-field-required-color);
+  font-weight: 600;
+}
+
+/* Message hooks */
+.bs-field-message {
+  margin-top: var(--bs-field-message-margin-top);
+}
+
+.bs-field-message-space {
+  min-height: var(--bs-field-message-min-height);
+}
+
+.bs-field-message-text {
+  font-size: var(--bs-field-message-font-size);
+  line-height: var(--bs-field-message-line-height);
+}
+
+.bs-field-message-error {
+  color: var(--bs-danger);
+}
+
+.bs-field-message-success {
+  color: var(--bs-success);
+}
+
+.bs-field-message-help {
+  color: var(--bs-help);
+}
+
+/* Size hooks (label + message density) */
+.bs-field-wrapper.bs-size-xs .bs-field-label {
+  font-size: var(--bs-field-label-font-xs);
+}
+
+.bs-field-wrapper.bs-size-sm .bs-field-label {
+  font-size: var(--bs-field-label-font-sm);
+}
+
+.bs-field-wrapper.bs-size-md .bs-field-label {
+  font-size: var(--bs-field-label-font-md);
+  text-wrap-mode: wrap;
+}
+
+.bs-field-wrapper.bs-size-lg .bs-field-label {
+  font-size: var(--bs-field-label-font-lg);
+}
+
+.bs-field-wrapper.bs-size-xs .bs-field-message-space {
+  min-height: var(--bs-field-message-min-height-xs);
+}
+
+.bs-field-wrapper.bs-size-xs .bs-field-message-text {
+  font-size: var(--bs-field-message-font-size-xs);
+  line-height: var(--bs-field-message-line-height-xs);
+}
+
+.bs-field-wrapper.bs-layout-horizontal .label-wrapper.right-align {
+  padding-top: 0px !important;
+  text-align: end;
+  padding-right: 0;
+}
+
+/* XS: allow label wrap to avoid over-truncation */
+@media (max-width: 575.98px) {
+  .bs-field-wrapper.bs-layout-horizontal .bs-field-label-left {
+    white-space: normal;
+  }
+}
+
+
+/* Select Control */
+
+.form-select-sm {
+  padding-top: .25rem;
+  padding-bottom: .25rem;
+  padding-left: .5rem;
+  font-size: .875rem;
+  border-radius: var(--bs-border-radius-sm);
+}
+
+.bs-field-control > textarea,
+.bs-textarea-frame > textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  resize: vertical;
+}
+
+.app-bs-input-wrap .bs-textarea-frame > textarea {
+  padding-block: .25rem;
+  font-size: var(--app-user-input-font, var(--app-form-control-font-size, 12.5px));
+}
+
+.bs-textarea-frame .bs-affix-rail { align-items: flex-start; padding-block-start: .25rem; }
+
+.bs-field-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--bs-option-row-gap, .35rem) var(--bs-option-column-gap, .75rem);
+}
+
+/* Profile field settings apply to every selector in this field layout. */
+.app-bs-input-wrap .bs-dropdown-trigger {
+  min-height: var(--app-user-input-height, var(--app-form-control-height, 25px));
+}
+.app-bs-input-wrap :is(.bs-dropdown-value, .bs-dropdown-search-inline, .bs-select-frame .form-select, .bs-combobox-input) {
+  font-family: inherit;
+  font-size: var(--app-user-input-font, var(--app-form-control-font-size, 12.5px));
+  font-weight: var(--app-form-control-font-weight, 600);
+}
+
+/* Horizontal geometry is self-contained and does not require a Bootstrap reset. */
+.bs-field-wrapper.bs-layout-horizontal > .row { display:grid; grid-template-columns:var(--bs-field-label-width,30%) minmax(0,1fr); align-items:start; gap:var(--bs-field-column-gap,6px); margin:0; min-width:0; }
+.bs-field-wrapper.bs-layout-horizontal > .row > * { width:auto; min-width:0; padding:0; }
+.bs-field-wrapper.bs-layout-horizontal .bs-field-label-left { display:block; padding-block-start:var(--bs-field-label-offset,4px); text-align:var(--bs-field-label-align,end); white-space:normal; overflow-wrap:anywhere; overflow:visible; text-overflow:clip; }
+.bs-field-wrapper.bs-layout-horizontal:not(:has(.bs-field-label)) > .row { grid-template-columns:minmax(0,1fr); }
+.bs-field-wrapper.bs-layout-horizontal:not(:has(.bs-field-label)) > .row > .label-wrapper { display:none; }
+.bs-field-wrapper .bs-field-message { overflow-wrap:anywhere; }

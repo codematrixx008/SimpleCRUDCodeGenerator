@@ -1,0 +1,16 @@
+ID,Activity,Source verification,Runtime acceptance
+GR02-01,Hide Column,Helper: active visibility persists; final visible guard,Open — browser/API/SQL as applicable
+GR02-02,Restore Hidden Column,Helper: show restores; chooser approved snapshot,Open — browser/API/SQL as applicable
+GR02-03,Drag reorder both directions,Actual move helper tested left/right,Open — browser/API/SQL as applicable
+GR02-04,Column Chooser synchronization,Helper: apply/reset/active layout; chooser source review,Open — browser/API/SQL as applicable
+GR02-05,Resize,Helper width; pointer commit source contract,Open — browser/API/SQL as applicable
+GR02-06,Auto-fit,Width helper and existing auto-fit path; measured widths not executed,Open — browser/API/SQL as applicable
+GR02-07,Pin/unpin,Helper preserves explicit null; server pinning unchanged,Open — browser/API/SQL as applicable
+GR02-08,Reset,Full chooser reset helper; arrange-only retains selection,Open — browser/API/SQL as applicable
+GR02-09,Refresh / reopen,Hydration helper and explicit refresh routing contract,Open — browser/API/SQL as applicable
+GR02-10,User-specific preferences,Session guard/serialization and existing version contract reviewed,Open — browser/API/SQL as applicable
+GR02-11,Server export,Active visible order wired; server export runtime not run,Open — browser/API/SQL as applicable
+GR02-12,List / Section / Lookup,Shared adapter and module audit; mounted surfaces not run,Open — browser/API/SQL as applicable
+GR02-13,Sort / filter / pagination,Query state helper + prior regression suites,Open — browser/API/SQL as applicable
+GR02-14,UI-22 stretch-last,Existing regression checks passed,Open — browser/API/SQL as applicable
+GR02-15,Permanent rules and regression,Rules documented and 12 new tests pass,Source complete; runtime gate remains open

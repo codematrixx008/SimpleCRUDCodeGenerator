@@ -1,0 +1,5 @@
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public sealed record {{ model.module_name }}Dto(int Id, {{ model.dto_parameters }});
+public sealed record {{ model.module_name }}Write({{ model.dto_parameters }});
+public sealed record {{ model.module_name }}OptionsResult(IEnumerable<{{ model.module_name }}Dto> Items);

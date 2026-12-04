@@ -1,0 +1,5 @@
+export const {{ entity_constant }}_IDS = {
+  {{ entity_key }}: {{ parent_tab_id }},
+  {{ entity_key }}List: {{ list_tab_id }},
+  {{ entity_key }}Detail: {{ detail_tab_id }},
+} as const;

@@ -1,0 +1,88 @@
+[
+  {
+    "tableId": 9902,
+    "name": "Product",
+    "tableName": "FixtureProducts",
+    "dependencies": [
+      "Category"
+    ],
+    "fields": [
+      {
+        "columnId": 99021,
+        "physicalName": "Name",
+        "fieldName": "name",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": false,
+        "sqlDefinition": "Name NVARCHAR(100) NOT NULL",
+        "physicalMaxLength": 100,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 99022,
+        "physicalName": "CategoryId",
+        "fieldName": "categoryId",
+        "dataType": "integer",
+        "controlType": "DRP",
+        "nullable": true,
+        "source": "fixtureCategories",
+        "sqlDefinition": "CategoryId INT NULL REFERENCES dbo.FixtureCategories(Id)"
+      },
+      {
+        "columnId": 99023,
+        "physicalName": "RelatedProductId",
+        "fieldName": "relatedProductId",
+        "dataType": "integer",
+        "controlType": "DRP",
+        "nullable": true,
+        "source": "fixtureProducts",
+        "dependsOn": "{\"categoryId\":\"categoryId\"}",
+        "sqlDefinition": "RelatedProductId INT NULL REFERENCES dbo.FixtureProducts(Id)"
+      }
+    ],
+    "gridId": 1902,
+    "pageId": 6200
+  },
+  {
+    "tableId": 9901,
+    "name": "Category",
+    "tableName": "FixtureCategories",
+    "dependencies": [],
+    "fields": [
+      {
+        "columnId": 99011,
+        "physicalName": "Name",
+        "fieldName": "name",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": false,
+        "sqlDefinition": "Name NVARCHAR(100) NOT NULL",
+        "physicalMaxLength": 100,
+        "physicalMinLength": 1
+      }
+    ],
+    "gridId": 1901,
+    "pageId": 6100
+  },
+  {
+    "tableId": 9903,
+    "name": "Customer",
+    "tableName": "FixtureCustomers",
+    "dependencies": [],
+    "fields": [
+      {
+        "columnId": 99031,
+        "physicalName": "Name",
+        "fieldName": "name",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": false,
+        "sqlDefinition": "Name NVARCHAR(100) NOT NULL",
+        "physicalMaxLength": 100,
+        "physicalMinLength": 1
+      }
+    ],
+    "gridId": 1903,
+    "pageId": 6300
+  }
+]

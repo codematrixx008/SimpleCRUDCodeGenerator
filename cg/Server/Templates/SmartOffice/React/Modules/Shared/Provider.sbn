@@ -1,0 +1,13 @@
+import type { CrudService } from '{{ model.imports.i0 }}';
+import type {
+  {{ model.module_name }}Entity,
+  {{ model.module_name }}CreateRequest,
+  {{ model.module_name }}PatchRequest,
+} from '{{ model.imports.i1 }}';
+
+export type {{ model.module_name }}DataProvider = CrudService<
+  {{ model.module_name }}Entity,
+  number,
+  {{ model.module_name }}CreateRequest,
+  {{ model.module_name }}PatchRequest
+>;

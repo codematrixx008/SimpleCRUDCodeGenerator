@@ -1,0 +1,861 @@
+{
+  "SchemaVersion": 3,
+  "DeletedPageIDs": [],
+  "Revisions": {},
+  "AppLayoutMappings": [
+    {
+      "ClientKey": "page_yps37la",
+      "LayoutID": -1,
+      "LayoutType": "Page",
+      "ParentLayoutID": null,
+      "PageID": -2,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null
+    },
+    {
+      "ClientKey": "tab_tn23izq",
+      "LayoutID": -3,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -1,
+      "PageID": null,
+      "TabID": -4,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null
+    },
+    {
+      "ClientKey": "child_srhf6en",
+      "LayoutID": -5,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -3,
+      "PageID": null,
+      "TabID": -6,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null
+    },
+    {
+      "ClientKey": "child_m137dsd",
+      "LayoutID": -7,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -3,
+      "PageID": null,
+      "TabID": -8,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 1,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null
+    },
+    {
+      "ClientKey": "sec_5zfj74t",
+      "LayoutID": -9,
+      "LayoutType": "Section",
+      "ParentLayoutID": -7,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": -10,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 2,
+      "ColSpan": 4
+    },
+    {
+      "ClientKey": "ctl_g1tm684",
+      "LayoutID": -11,
+      "LayoutType": "Control",
+      "ParentLayoutID": -9,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 97002,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 4
+    },
+    {
+      "ClientKey": "ctl_tr2n4ku",
+      "LayoutID": -12,
+      "LayoutType": "Control",
+      "ParentLayoutID": -9,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 97003,
+      "PositionIndex": 1,
+      "RowNo": 2,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 4
+    },
+    {
+      "ClientKey": "ctl_pcrj14h",
+      "LayoutID": -13,
+      "LayoutType": "Control",
+      "ParentLayoutID": -9,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 97004,
+      "PositionIndex": 2,
+      "RowNo": 3,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 4
+    },
+    {
+      "ClientKey": "ctl_dk43p23",
+      "LayoutID": -14,
+      "LayoutType": "Control",
+      "ParentLayoutID": -9,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 97005,
+      "PositionIndex": 3,
+      "RowNo": 4,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 4
+    }
+  ],
+  "AppLayoutProperties": [
+    {
+      "LayoutID": -1,
+      "Settings": {
+        "DesignPurpose": "Main",
+        "LayoutUnits": 8,
+        "TabControl": true
+      }
+    },
+    {
+      "LayoutID": -3,
+      "Settings": {
+        "TableID": 9700,
+        "Locked": false
+      }
+    },
+    {
+      "LayoutID": -5,
+      "Settings": {
+        "Locked": false,
+        "ChildTabType": "List",
+        "GridReferenceOnly": false,
+        "MenuButtons": [
+          {
+            "id": "action-1",
+            "actionId": 1,
+            "label": "Add record",
+            "icon": "plus",
+            "visible": true
+          },
+          {
+            "id": "action-2",
+            "actionId": 2,
+            "label": "Edit selected",
+            "icon": "pencil",
+            "visible": true
+          },
+          {
+            "id": "action-3",
+            "actionId": 3,
+            "label": "Delete selected",
+            "icon": "trash",
+            "visible": true
+          },
+          {
+            "id": "action-8",
+            "actionId": 8,
+            "label": "Search rows",
+            "icon": "search",
+            "visible": false
+          },
+          {
+            "id": "action-9",
+            "actionId": 9,
+            "label": "Save",
+            "icon": "save",
+            "visible": false
+          },
+          {
+            "id": "action-10",
+            "actionId": 10,
+            "label": "Cancel",
+            "icon": "x",
+            "visible": false
+          },
+          {
+            "id": "action-11",
+            "actionId": 11,
+            "label": "Previous",
+            "icon": "arrowLeft",
+            "visible": false
+          },
+          {
+            "id": "action-12",
+            "actionId": 12,
+            "label": "Forward",
+            "icon": "arrowRight",
+            "visible": false
+          },
+          {
+            "id": "action-14",
+            "actionId": 14,
+            "label": "Clear filters",
+            "icon": "filter",
+            "visible": false
+          },
+          {
+            "id": "action-15",
+            "actionId": 15,
+            "label": "Sorting",
+            "icon": "sort",
+            "visible": false
+          },
+          {
+            "id": "action-16",
+            "actionId": 16,
+            "label": "Export CSV",
+            "icon": "download",
+            "visible": false
+          },
+          {
+            "id": "action-17",
+            "actionId": 17,
+            "label": "Export Excel XML (.xls)",
+            "icon": "fileSpreadsheet",
+            "visible": false
+          },
+          {
+            "id": "action-101",
+            "actionId": 101,
+            "label": "Choose Grid Columns",
+            "icon": "columns",
+            "visible": false
+          },
+          {
+            "id": "action-102",
+            "actionId": 102,
+            "label": "Grid settings",
+            "icon": "settings",
+            "visible": false
+          },
+          {
+            "id": "action-103",
+            "actionId": 103,
+            "label": "Print",
+            "icon": "printer",
+            "visible": false
+          },
+          {
+            "id": "action-104",
+            "actionId": 104,
+            "label": "Refresh",
+            "icon": "refresh",
+            "visible": true
+          },
+          {
+            "id": "action-105",
+            "actionId": 105,
+            "label": "Back to List",
+            "icon": "arrowLeft",
+            "visible": false
+          },
+          {
+            "id": "action-106",
+            "actionId": 106,
+            "label": "Advanced filters",
+            "icon": "sliders",
+            "visible": false
+          },
+          {
+            "id": "action-107",
+            "actionId": 107,
+            "label": "Export JSON",
+            "icon": "fileJson",
+            "visible": false
+          }
+        ]
+      }
+    },
+    {
+      "LayoutID": -7,
+      "Settings": {
+        "Locked": false,
+        "ChildTabType": "Detail",
+        "GridReferenceOnly": false,
+        "MenuButtons": [
+          {
+            "id": "action-1",
+            "actionId": 1,
+            "label": "Add record",
+            "icon": "plus",
+            "visible": false
+          },
+          {
+            "id": "action-2",
+            "actionId": 2,
+            "label": "Edit selected",
+            "icon": "pencil",
+            "visible": false
+          },
+          {
+            "id": "action-3",
+            "actionId": 3,
+            "label": "Delete selected",
+            "icon": "trash",
+            "visible": false
+          },
+          {
+            "id": "action-8",
+            "actionId": 8,
+            "label": "Search rows",
+            "icon": "search",
+            "visible": false
+          },
+          {
+            "id": "action-9",
+            "actionId": 9,
+            "label": "Save",
+            "icon": "save",
+            "visible": true
+          },
+          {
+            "id": "action-10",
+            "actionId": 10,
+            "label": "Cancel",
+            "icon": "x",
+            "visible": false
+          },
+          {
+            "id": "action-11",
+            "actionId": 11,
+            "label": "Previous",
+            "icon": "arrowLeft",
+            "visible": false
+          },
+          {
+            "id": "action-12",
+            "actionId": 12,
+            "label": "Forward",
+            "icon": "arrowRight",
+            "visible": false
+          },
+          {
+            "id": "action-14",
+            "actionId": 14,
+            "label": "Clear filters",
+            "icon": "filter",
+            "visible": false
+          },
+          {
+            "id": "action-15",
+            "actionId": 15,
+            "label": "Sorting",
+            "icon": "sort",
+            "visible": false
+          },
+          {
+            "id": "action-16",
+            "actionId": 16,
+            "label": "Export CSV",
+            "icon": "download",
+            "visible": false
+          },
+          {
+            "id": "action-17",
+            "actionId": 17,
+            "label": "Export Excel XML (.xls)",
+            "icon": "fileSpreadsheet",
+            "visible": false
+          },
+          {
+            "id": "action-101",
+            "actionId": 101,
+            "label": "Choose Grid Columns",
+            "icon": "columns",
+            "visible": false
+          },
+          {
+            "id": "action-102",
+            "actionId": 102,
+            "label": "Grid settings",
+            "icon": "settings",
+            "visible": false
+          },
+          {
+            "id": "action-103",
+            "actionId": 103,
+            "label": "Print",
+            "icon": "printer",
+            "visible": false
+          },
+          {
+            "id": "action-104",
+            "actionId": 104,
+            "label": "Refresh",
+            "icon": "refresh",
+            "visible": false
+          },
+          {
+            "id": "action-105",
+            "actionId": 105,
+            "label": "Back to List",
+            "icon": "arrowLeft",
+            "visible": true
+          },
+          {
+            "id": "action-106",
+            "actionId": 106,
+            "label": "Advanced filters",
+            "icon": "sliders",
+            "visible": false
+          },
+          {
+            "id": "action-107",
+            "actionId": 107,
+            "label": "Export JSON",
+            "icon": "fileJson",
+            "visible": false
+          }
+        ]
+      }
+    },
+    {
+      "LayoutID": -9,
+      "Settings": {
+        "SectionColumns": 4,
+        "AutoHeight": true,
+        "GridReferenceOnly": false,
+        "Locked": false,
+        "MenuButtons": [
+          {
+            "id": "action-1",
+            "actionId": 1,
+            "label": "Add record",
+            "icon": "plus",
+            "visible": false
+          },
+          {
+            "id": "action-2",
+            "actionId": 2,
+            "label": "Edit selected",
+            "icon": "pencil",
+            "visible": false
+          },
+          {
+            "id": "action-3",
+            "actionId": 3,
+            "label": "Delete selected",
+            "icon": "trash",
+            "visible": false
+          },
+          {
+            "id": "action-8",
+            "actionId": 8,
+            "label": "Search rows",
+            "icon": "search",
+            "visible": false
+          },
+          {
+            "id": "action-9",
+            "actionId": 9,
+            "label": "Save",
+            "icon": "save",
+            "visible": false
+          },
+          {
+            "id": "action-10",
+            "actionId": 10,
+            "label": "Cancel",
+            "icon": "x",
+            "visible": false
+          },
+          {
+            "id": "action-11",
+            "actionId": 11,
+            "label": "Previous",
+            "icon": "arrowLeft",
+            "visible": false
+          },
+          {
+            "id": "action-12",
+            "actionId": 12,
+            "label": "Forward",
+            "icon": "arrowRight",
+            "visible": false
+          },
+          {
+            "id": "action-14",
+            "actionId": 14,
+            "label": "Clear filters",
+            "icon": "filter",
+            "visible": false
+          },
+          {
+            "id": "action-15",
+            "actionId": 15,
+            "label": "Sorting",
+            "icon": "sort",
+            "visible": false
+          },
+          {
+            "id": "action-16",
+            "actionId": 16,
+            "label": "Export CSV",
+            "icon": "download",
+            "visible": false
+          },
+          {
+            "id": "action-17",
+            "actionId": 17,
+            "label": "Export Excel XML (.xls)",
+            "icon": "fileSpreadsheet",
+            "visible": false
+          },
+          {
+            "id": "action-101",
+            "actionId": 101,
+            "label": "Choose Grid Columns",
+            "icon": "columns",
+            "visible": false
+          },
+          {
+            "id": "action-102",
+            "actionId": 102,
+            "label": "Grid settings",
+            "icon": "settings",
+            "visible": false
+          },
+          {
+            "id": "action-103",
+            "actionId": 103,
+            "label": "Print",
+            "icon": "printer",
+            "visible": false
+          },
+          {
+            "id": "action-104",
+            "actionId": 104,
+            "label": "Refresh",
+            "icon": "refresh",
+            "visible": false
+          },
+          {
+            "id": "action-105",
+            "actionId": 105,
+            "label": "Back to List",
+            "icon": "arrowLeft",
+            "visible": false
+          },
+          {
+            "id": "action-106",
+            "actionId": 106,
+            "label": "Advanced filters",
+            "icon": "sliders",
+            "visible": false
+          },
+          {
+            "id": "action-107",
+            "actionId": 107,
+            "label": "Export JSON",
+            "icon": "fileJson",
+            "visible": false
+          }
+        ]
+      }
+    },
+    {
+      "LayoutID": -11,
+      "Settings": {
+        "Locked": false,
+        "Label": "Code"
+      }
+    },
+    {
+      "LayoutID": -12,
+      "Settings": {
+        "Locked": false,
+        "Label": "Name"
+      }
+    },
+    {
+      "LayoutID": -13,
+      "Settings": {
+        "Locked": false,
+        "Label": "Description"
+      }
+    },
+    {
+      "LayoutID": -14,
+      "Settings": {
+        "Locked": false,
+        "Label": "Active"
+      }
+    }
+  ],
+  "AppPages": [
+    {
+      "PageID": -2,
+      "PageName": "Designations",
+      "PageTitle": "Designations",
+      "PageKey": "designations",
+      "PrimaryTableID": 9700,
+      "ShowInMenu": true,
+      "SortOrder": 0,
+      "IsActive": true
+    }
+  ],
+  "AppTabs": {
+    "Tabs": [
+      {
+        "TabID": -4,
+        "TabName": "Designations",
+        "TabTitle": "Designations",
+        "TabType": "Tab",
+        "SortOrder": 0,
+        "FormID": null,
+        "GridID": null,
+        "IsVisible": true,
+        "IsActive": true
+      }
+    ],
+    "ChildTabs": [
+      {
+        "TabID": -6,
+        "TabName": "List",
+        "TabTitle": "List",
+        "TabType": "List",
+        "SortOrder": 0,
+        "FormID": null,
+        "GridID": -5,
+        "IsVisible": true,
+        "IsActive": true
+      },
+      {
+        "TabID": -8,
+        "TabName": "Detail",
+        "TabTitle": "Detail",
+        "TabType": "Detail",
+        "SortOrder": 1,
+        "FormID": null,
+        "GridID": null,
+        "IsVisible": true,
+        "IsActive": true
+      }
+    ]
+  },
+  "AppSections": [
+    {
+      "SectionID": -10,
+      "SectionName": "designer-sec_5zfj74t",
+      "SectionTitle": "Detail",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 0,
+      "IsCollapsible": true,
+      "DefaultExpanded": true,
+      "IsVisible": true
+    }
+  ],
+  "AppColumns": {
+    "DbColumns": [
+      {
+        "ColumnID": 97001,
+        "TableID": 9700
+      },
+      {
+        "ColumnID": 97002,
+        "TableID": 9700
+      },
+      {
+        "ColumnID": 97003,
+        "TableID": 9700
+      },
+      {
+        "ColumnID": 97004,
+        "TableID": 9700
+      },
+      {
+        "ColumnID": 97005,
+        "TableID": 9700
+      }
+    ]
+  },
+  "AppGrids": [
+    {
+      "GridID": -5,
+      "TableID": 9700,
+      "RowIdColumnId": 97001,
+      "OpenTabId": -8,
+      "SchemaVersion": 1,
+      "ExecutionMode": "Standard",
+      "ExecutionRouteKey": null
+    }
+  ],
+  "AppGridColumns": [
+    {
+      "GridID": -5,
+      "ColumnID": 97001,
+      "ColumnHeader": "ID",
+      "ColumnOrder": 0,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "Searchable": false,
+      "OptionsJson": null,
+      "Pinned": null,
+      "ValueKind": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -5,
+      "ColumnID": 97002,
+      "ColumnHeader": "Code",
+      "ColumnOrder": 1,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "Searchable": true,
+      "OptionsJson": null,
+      "Pinned": null,
+      "ValueKind": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -5,
+      "ColumnID": 97003,
+      "ColumnHeader": "Name",
+      "ColumnOrder": 2,
+      "IsHidden": false,
+      "IsLink": true,
+      "DisplayType": "text",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "Searchable": true,
+      "OptionsJson": null,
+      "Pinned": null,
+      "ValueKind": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -5,
+      "ColumnID": 97004,
+      "ColumnHeader": "Description",
+      "ColumnOrder": 3,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "Searchable": true,
+      "OptionsJson": null,
+      "Pinned": null,
+      "ValueKind": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -5,
+      "ColumnID": 97005,
+      "ColumnHeader": "Active",
+      "ColumnOrder": 4,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "boolean",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "Searchable": false,
+      "OptionsJson": null,
+      "Pinned": null,
+      "ValueKind": null,
+      "FormatJson": null
+    }
+  ],
+  "AppGridSources": [
+    {
+      "SourceID": -1,
+      "GridID": -5,
+      "TableID": 9700,
+      "ParentSourceId": null,
+      "RelationId": null
+    }
+  ],
+  "ToolbarActions": [
+    {
+      "ChildTabId": -6,
+      "SectionId": "",
+      "ActionId": 1,
+      "ActionOrder": 0
+    },
+    {
+      "ChildTabId": -6,
+      "SectionId": "",
+      "ActionId": 2,
+      "ActionOrder": 1
+    },
+    {
+      "ChildTabId": -6,
+      "SectionId": "",
+      "ActionId": 3,
+      "ActionOrder": 2
+    },
+    {
+      "ChildTabId": -6,
+      "SectionId": "",
+      "ActionId": 104,
+      "ActionOrder": 3
+    },
+    {
+      "ChildTabId": -8,
+      "SectionId": "",
+      "ActionId": 9,
+      "ActionOrder": 0
+    },
+    {
+      "ChildTabId": -8,
+      "SectionId": "",
+      "ActionId": 105,
+      "ActionOrder": 1
+    }
+  ]
+}

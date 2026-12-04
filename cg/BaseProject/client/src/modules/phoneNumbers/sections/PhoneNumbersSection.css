@@ -1,0 +1,148 @@
+/* Single Phone CRUD editor style for both popup and inline hosts. */
+.bs-phone-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 14px;
+}
+.bs-phone-editor {
+  position: relative;
+  background: var(--bs-body-bg, var(--app-color-surface));
+  color: var(--bs-body-color, var(--app-palette-212529));
+  border: 1px solid var(--bs-border-color, var(--app-palette-ced4da));
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+}
+.bs-phone-inline-editor {
+  border: 1px solid var(--bs-border-color, var(--app-palette-ced4da));
+  background: var(--bs-body-bg, var(--app-color-surface));
+  border-radius: 7px;
+  margin: 8px 0 12px;
+  min-width: 0;
+}
+.bs-phone-crud-form {
+  min-width: 0;
+}
+.bs-phone-crud-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--bs-border-color, var(--app-palette-dee2e6));
+  font-size: var(--app-font-size-13px);
+}
+.bs-phone-edit-id {
+  color: var(--bs-secondary-color, var(--app-palette-6c757d));
+  overflow-wrap: anywhere;
+  font-size: var(--app-font-size-11px);
+}
+.bs-phone-editor .bs-phone-crud-heading {
+  padding-right: 42px;
+}
+.bs-phone-dialog-close {
+  position: absolute;
+  right: 9px;
+  top: 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--app-font-size-23px);
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+  padding: 4px;
+}
+.bs-phone-crud-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 11px 14px;
+  border-top: 1px solid var(--bs-border-color, var(--app-palette-ddd));
+}
+.bs-phone-fields {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.bs-phone-fields label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--app-font-size-13px);
+}
+.bs-phone-fields > label > input:not([type='checkbox']) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--bs-body-bg, var(--app-color-surface));
+  color: inherit;
+  border: 1px solid var(--bs-border-color, var(--app-palette-ced4da));
+  border-radius: 5px;
+}
+.bs-phone-fields > label > input[aria-invalid='true'] {
+  border-color: var(--bs-danger, var(--app-palette-dc3545));
+}
+.bs-phone-fields .bs-phone-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+.bs-phone-error,
+.bs-phone-field-error {
+  color: var(--bs-danger, var(--app-palette-dc3545));
+  font-size: var(--app-font-caption);
+}
+.bs-phone-error {
+  margin: 8px 14px;
+}
+.bs-phone-field-error {
+  overflow-wrap: anywhere;
+}
+.bs-phone-load-state {
+  padding: 12px 14px;
+  margin: 0;
+  font-size: var(--app-font-size-13px);
+}
+/* Owner is a read-only context label, never a user-editable owner ID. */
+.bs-phone-owner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: baseline;
+  margin: 11px 14px 0;
+  padding: 8px 10px;
+  background: var(--bs-secondary-bg, var(--app-palette-f8f9fa));
+  border: 1px solid var(--bs-border-color, var(--app-palette-dee2e6));
+  border-radius: 5px;
+  font-size: var(--app-font-size-13px);
+  line-height: 1.4;
+}
+.bs-phone-owner-label {
+  font-weight: var(--app-font-weight-600);
+  flex-shrink: 0;
+}
+.bs-phone-owner-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.bs-phone-inline-editor {
+  container-type: inline-size;
+}
+@media (max-width: 500px) {
+  .bs-phone-editor {
+    max-height: calc(100vh - 24px);
+  }
+}

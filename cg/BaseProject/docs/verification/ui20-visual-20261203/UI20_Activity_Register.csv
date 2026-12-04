@@ -1,0 +1,130 @@
+ID,Phase,Activity,Status,Evidence / remaining gate
+UI20-P01-01,Baseline protection,Verify both original ZIP CRC and SHA-256,Done (source),Baseline inventory JSON
+UI20-P01-02,Baseline protection,Extract separately,Done (source),Separate old/base folders
+UI20-P01-03,Baseline protection,Create current working copy,Done (source),Separate work folder
+UI20-P01-04,Baseline protection,Record pre-change hashes,Done (source),Baseline inventory JSON
+UI20-P01-05,Baseline protection,Identify protected source,Done (source),source-protection.json
+UI20-P01-06,Baseline protection,Create implementation/verification register,Done (source),This register
+UI20-P02-01,Theme restoration,Restore navbar gradient,Done (source),Old palette token
+UI20-P02-02,Theme restoration,Restore Home button color,Done (source),Home bg token
+UI20-P02-03,Theme restoration,Restore white Home icon,Done (source),"White token, dark edge"
+UI20-P02-04,Theme restoration,Restore parent tab colors,Done (source),Active tab token
+UI20-P02-05,Theme restoration,Restore child tab colors,Done (source),Strip token
+UI20-P02-06,Theme restoration,Restore section header gradient,Done (source),Section token
+UI20-P02-07,Theme restoration,Restore application background,Done (source),Background/heading tokens
+UI20-P02-08,Theme restoration,Restore sidebar palette,Done (source),Sidebar token
+UI20-P02-09,Theme restoration,Restore detail canvas palette,Done (source),Scoped panel canvas token
+UI20-P02-10,Theme restoration,Verify dark/custom theme overrides,Blocked,Mounted browser unavailable; no new dark-mode feature
+UI20-P03-01,Application page layout,Restore desktop minimum 80px,Done (source),Page CSS/contract
+UI20-P03-02,Application page layout,Preserve narrow auto height,Done (source),1050px breakpoint
+UI20-P03-03,Application page layout,Restore colon title separator,Done (source),en/hi translations; shared colon retained
+UI20-P03-04,Application page layout,Verify long title wrapping,Blocked,Mounted visual gate
+UI20-P03-05,Application page layout,Verify Save/Back/All Menu alignment,Blocked,Mounted visual gate
+UI20-P03-06,Application page layout,Verify parent/child tab dimensions,Partial,Source unchanged; browser open
+UI20-P03-07,Application page layout,Preserve responsive Home behavior,Partial,Existing CSS unchanged; browser open
+UI20-P03-08,Application page layout,Preserve scroll ownership,Partial,UI13/UI14 tests passed; browser open
+UI20-P04-01,Section spacing,Shared 5px horizontal gutter,Done (source),Detail token
+UI20-P04-02,Section spacing,Apply existing BS page grid styling,Done (source),"Detail-only class, column-gap"
+UI20-P04-03,Section spacing,Preserve equal-width section columns,Done (source),All 15 DetailForms unchanged
+UI20-P04-04,Section spacing,Preserve collapse/expand,Partial,Phase5 tests; browser open
+UI20-P04-05,Section spacing,Preserve section toolbar,Partial,Source unchanged; browser open
+UI20-P04-06,Section spacing,Retain 34px header minimum,Done (source),BS CSS byte-identical
+UI20-P04-07,Section spacing,Retain section padding,Done (source),BS CSS byte-identical
+UI20-P04-08,Section spacing,Audit nested sections/embedded grids,Partial,Grid/section source untouched; browser open
+UI20-P05-01,Form alignment,Finalize responsive ratios,Done (source),"D02 37%, narrow mechanism retained"
+UI20-P05-02,Form alignment,Configure shared label width,Done (source),Ratio token
+UI20-P05-03,Form alignment,Equal-width internal columns,Done (source),Existing Employee CSS
+UI20-P05-04,Form alignment,Apply 5px internal column gap,Done (source),Shared paired token
+UI20-P05-05,Form alignment,Align labels and inputs vertically,Partial,Source formula and existing alignment; rendered edges open
+UI20-P05-06,Form alignment,Preserve default 25px controls,Done (source),Existing token
+UI20-P05-07,Form alignment,Establish compact 28px row rhythm,Done (source),"25px minimum + 3px gap, auto growth"
+UI20-P05-08,Form alignment,Remove duplicate row spacing,Done (source),Row budget subtracts gap
+UI20-P05-09,Form alignment,Preserve full-width calculation,Done (source),UI18 contract passed
+UI20-P05-10,Form alignment,Verify required indicator,Partial,Wrapper source unchanged; browser open
+UI20-P05-11,Form alignment,Verify validation message layout,Partial,Auto row growth/validation source; browser open
+UI20-P05-12,Form alignment,Verify long multilingual labels,Blocked,Mounted visual gate
+UI20-P05-13,Form alignment,Preserve responsive stacking,Partial,UI14/UI18 source tests; browser open
+UI20-P05-14,Form alignment,Preserve account preferences,Partial,Form/account preference tests passed; browser open
+UI20-P06-01,BS Control Library,Verify Text Input,Partial,BS source unchanged; mounted control behavior open
+UI20-P06-02,BS Control Library,Verify Numeric Input,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-03,BS Control Library,Verify Textarea,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-04,BS Control Library,Verify Dropdown,Partial,BS source unchanged; mounted control behavior open
+UI20-P06-05,BS Control Library,Verify Entity Lookup,Partial,BS source unchanged; mounted control behavior open
+UI20-P06-06,BS Control Library,Verify App Choice,Partial,BS source unchanged; mounted control behavior open
+UI20-P06-07,BS Control Library,Verify Date Picker,Partial,BS source unchanged; mounted control behavior open
+UI20-P06-08,BS Control Library,Verify Checkbox / Radio,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-09,BS Control Library,Verify Switch,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-10,BS Control Library,Verify Multi-select,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-11,BS Control Library,Verify File Upload,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-12,BS Control Library,Verify Prefix / Suffix controls,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-13,BS Control Library,Verify Validation states,Partial,BS source unchanged; mounted control behavior open
+UI20-P06-14,BS Control Library,Verify Disabled / Read-only,Blocked,BS source unchanged; mounted control behavior open
+UI20-P06-15,BS Control Library,Verify Control size variants,Partial,BS source unchanged; mounted control behavior open
+UI20-P06-16,BS Control Library,Verify Keyboard accessibility,Partial,BS source unchanged; mounted control behavior open
+UI20-P07-01,Global Search,Compare reference control proportions,Done (source),"Old 38px action, 13px module selector"
+UI20-P07-02,Global Search,Restore dropdown/input alignment,Done (source),Scoped search CSS
+UI20-P07-03,Global Search,Restore separator/border appearance,Done (source),Scoped border and radii
+UI20-P07-04,Global Search,Restore search button proportions,Done (source),38px token
+UI20-P07-05,Global Search,Preserve BS control implementation,Done (source),TSX byte-identical
+UI20-P07-06,Global Search,Preserve keyboard search behavior,Partial,Search handlers unchanged; browser open
+UI20-P07-07,Global Search,Preserve result grid/navigation,Partial,Search source contracts; actual flows open
+UI20-P07-08,Global Search,Verify small-window responsiveness,Blocked,Mounted visual gate
+UI20-P08-01,Detail page adoption,Employee reference form,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-02,Detail page adoption,Department,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-03,Detail page adoption,Country,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-04,Detail page adoption,State,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-05,Detail page adoption,City,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-06,Detail page adoption,Skill,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-07,Detail page adoption,Phone,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-08,Detail page adoption,Users and Roles,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-09,Detail page adoption,Application Logs,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-10,Detail page adoption,Remaining DetailForms,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-11,Detail page adoption,Documents and Notes,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-12,Detail page adoption,Embedded grids,Partial,Shared panel scope; module source unchanged; actual page visual open
+UI20-P08-13,Detail page adoption,Audit module-specific CSS,Done (source),No module CSS changed; retained approved geometry
+UI20-P09-01,Regression protection,Default horizontal layout,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-02,Regression protection,Explicit vertical layout,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-03,Regression protection,User-specific label width,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-04,Regression protection,Control size preferences,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-05,Regression protection,Theme preferences,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-06,Regression protection,Account configuration persistence,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-07,Regression protection,API contracts,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-08,Regression protection,Form validation,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-09,Regression protection,Save/Cancel workflows,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P09-10,Regression protection,Routing and GT-16,Partial,Existing source and related tests retained; actual browser/API flow open
+UI20-P10-01,Combined verification,V01 Theme and shared layout source audit,Passed (source),"7 UI20 tests, changed-source syntax"
+UI20-P10-02,Combined verification,V02 Employee reference form,Partial,UI14/UI18; mounted open
+UI20-P10-03,Combined verification,V03 All applicable DetailForms,Partial,15 forms inventoried; actual pages open
+UI20-P10-04,Combined verification,V04 BS functionality regressions,Partial,173 combined pass; 2 suite-load blockers; browser open
+UI20-P10-05,Combined verification,V05 Desktop and smaller-window layout,Blocked,Browser unavailable
+UI20-P10-06,Combined verification,V06 Light/dark and preferences,Partial,Preference units pass; browser open
+UI20-P10-07,Combined verification,V07 Global Search/navigation,Partial,Source checks; browser open
+UI20-P10-08,Combined verification,V08 Scrollbar ownership,Partial,UI13/UI14 source; browser open
+UI20-P10-09,Combined verification,V09 TypeScript compile and app build,Blocked,npm restore and missing dependencies
+UI20-P10-10,Combined verification,V10 Automated regressions,Partial,"173 pass, 2 esbuild load failures on both versions"
+UI20-P10-11,Combined verification,V11 Actual browser visual comparison,Blocked,No app host/browser
+UI20-P10-12,Combined verification,V12 Final architecture and source audit,Passed (source),"3 audits, protected hashes"
+UI20-P11-01,Documentation and delivery,Old/current comparison report,Done (source),Comparison MD
+UI20-P11-02,Documentation and delivery,Approved decision register,Done (source),Developer guide/approved decisions
+UI20-P11-03,Documentation and delivery,Implementation report,Done (source),Implementation MD
+UI20-P11-04,Documentation and delivery,File-wise change register,Done (source),Change manifest
+UI20-P11-05,Documentation and delivery,Developer guideline,Done (source),UI20_Developer_Guide.md
+UI20-P11-06,Documentation and delivery,Permanent rules,Done (source),"AGENTS, NAV/FS rules"
+UI20-P11-07,Documentation and delivery,Before/after actual screenshots,Blocked,No mounted browser
+UI20-P11-08,Documentation and delivery,Updated Master verification Excel,Done (artifact),"Updated master: 360 rows, one sheet, five columns; targeted status changes."
+UI20-P11-09,Documentation and delivery,Updated cumulative project ZIP,Prepared,Final archive packaging/integrity
+UI20-P11-10,Documentation and delivery,Updated clean source ZIP,Prepared,Exact subset check
+UI20-P11-11,Documentation and delivery,UI20 patch ZIP,Prepared,Hash-guarded manifest
+UI20-P11-12,Documentation and delivery,CRC/SHA and Library delivery,Prepared,Final archive verification and actual Library upload receipts
+UI20-FS01,Form Layout & Size,Preserve existing popup,Done (source),Existing BsFormSettingsButton byte-identical
+UI20-FS02,Form Layout & Size,Preserve visibility switch,Done (source),SHOW_FORM_LAYOUT_SETTINGS=false
+UI20-FS03,Form Layout & Size,Verify horizontal/vertical,Partial,"Preference tests, browser open"
+UI20-FS04,Form Layout & Size,Verify all label options,Partial,"2–6/12 contract, browser open"
+UI20-FS05,Form Layout & Size,Verify full-width alignment,Partial,"UI18 formula/contract, actual edges open"
+UI20-FS06,Form Layout & Size,Verify control size options,Partial,"Existing options/row budgets source, browser open"
+UI20-FS07,Form Layout & Size,Verify Reset and Done,Partial,"Source callbacks present, actual popup open"
+UI20-FS08,Form Layout & Size,Verify account persistence,Partial,Account preference unit tests pass; browser reload open
+UI20-FS09,Form Layout & Size,Verify existing BS usage,Done (source),Existing app wrapper calls BS; internal library native controls unchanged
+UI20-FS10,Form Layout & Size,Compare popup styling,Done (source),Portable CSS equal after Gc/Bs normalization; actual visual open
+UI20-FS11,Form Layout & Size,Verify application-wide preferences,Partial,"State/adapter unchanged, mounted verification open"
+UI20-FS12,Form Layout & Size,Document configuration rules,Done (source),UI20-R12

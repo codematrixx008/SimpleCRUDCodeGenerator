@@ -1,0 +1,30 @@
+import type { BsLookupQueryDefinition } from 'my-bs-controls';
+import { APPLICATION_GRID_IDS } from '{{ model.imports.i0 }}';
+import { GridQueryProvider } from '{{ model.imports.i1 }}';
+import { {{ model.module_name }}Service } from '{{ model.imports.i2 }}';
+
+export const {{ model.module_lower }}LookupDefinition: BsLookupQueryDefinition = {
+  querySource: {
+    mode: 'server',
+    async search({ text, page, pageSize, signal }) {
+      const result = await GridQueryProvider.query({
+        GridId: APPLICATION_GRID_IDS.{{ model.grid_key }},
+        PageNumber: page + 1,
+        PageSize: pageSize,
+        Search: text,
+        IncludeSchema: true,
+        ColumnIds: [{{ model.row_id_column_id }}, {{ model.search_column_id }}],
+        Sort: [{ ColumnId: {{ model.search_column_id }}, Direction: 'asc' }],
+        Filters: { Columns: {}, Advanced: { Id: 'root', Combinator: 'and', Rules: [] } },
+      }, signal);
+      return {
+        totalCount: result.Data.TotalCount,
+        items: result.Data.Rows.map(row => ({ id: Number(row['{{ model.row_id_column_id }}']), text: String(row['{{ model.search_column_id }}']) })),
+      };
+    },
+    async resolveById(id, signal) {
+      const row = await {{ model.module_name }}Service.get(Number(id), { signal });
+      return { id: row.id, text: row.name };
+    },
+  },
+};

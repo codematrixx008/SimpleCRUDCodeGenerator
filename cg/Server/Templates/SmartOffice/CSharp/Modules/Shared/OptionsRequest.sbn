@@ -1,0 +1,4 @@
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+/// <summary>Internal options query; constructed by the existing HTTP adapter.</summary>
+public sealed record {{ model.module_name }}OptionsRequest { }

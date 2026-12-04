@@ -1,0 +1,68 @@
+.bsnt-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.bsnt-parent-row,
+.bsnt-child-row {
+  display: flex;
+  align-items: center;
+}
+
+.bsnt-scroll-wrap {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.bsnt-tabs {
+  display: inline-flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bsnt-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.bsnt-tab-btn {
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  padding: 4px 10px;
+  margin-right: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bsnt-tab-btn.active {
+  background: #007bff;
+  color: white;
+}
+
+.bsnt-left-arrow,
+.bsnt-right-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(to left, rgba(255,255,255,0.9), transparent);
+}
+
+.bsnt-left-arrow {
+  left: 0;
+}
+
+.bsnt-right-arrow {
+  right: 0;
+  background: linear-gradient(to right, rgba(255,255,255,0.9), transparent);
+}
+
+.bsnt-content {
+  margin-top: 12px;
+}

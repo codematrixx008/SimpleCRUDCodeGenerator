@@ -1,0 +1,25 @@
+.bs-owned-record-owner, .bs-owned-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+.bs-owned-record-owner, .bs-owned-record-notice {
+  margin: .5rem .75rem;
+}
+.bs-owned-record-editor {
+  margin: .5rem .75rem .75rem;
+  padding: .75rem;
+  display: grid;
+  align-items: start;
+  gap: .65rem;
+  border: 1px solid var(--bs-border-color, var(--app-palette-d5dce5));
+  border-radius: .4rem;
+}
+.bs-owned-record-editor h3, .bs-owned-record-editor p {
+  margin: 0;
+}
+.bs-owned-record-editor h3 { font-size: var(--app-font-size-1rem); }
+.bs-owned-record-editor [role="alert"] {
+  color: var(--bs-danger-text-emphasis, var(--app-palette-a32025));
+}

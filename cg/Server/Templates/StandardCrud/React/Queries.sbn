@@ -1,0 +1,68 @@
+import { APPLICATION_GRID_IDS } from '../../../../packages/grid-query-core/src/application-grid-ids.mjs';
+import { crudQueryError } from '../../../framework/data/api/crudSaveFailure';
+import { appApi } from '../../../framework/data/api/appApi';
+import { {{ entity_name }}Service } from './{{ entity_key }}.service';
+import type {
+  {{ entity_name }}Entity,
+  {{ entity_name }}CreateRequest,
+  {{ entity_name }}PatchRequest,
+} from '../model/{{ entity_name }}Model';
+
+const grid = { type: 'GridById' as const, id: String(APPLICATION_GRID_IDS.{{ grid_key }}) };
+const detail = (id: number) => ({ type: 'BusinessDetail' as const, id: `{{ entity_key }}:${id}` });
+const failure = crudQueryError;
+
+export const {{ entity_key }}Api = appApi.injectEndpoints({
+  endpoints: (builder) => ({
+    get{{ entity_name }}: builder.query<{{ entity_name }}Entity, number>({
+      async queryFn(id, { signal }) {
+        try {
+          return { data: await {{ entity_name }}Service.get(id, { signal }) };
+        } catch (error) {
+          return { error: failure(error) };
+        }
+      },
+      providesTags: (_result, _error, id) => [detail(id)],
+    }),
+    add{{ entity_name }}: builder.mutation<{{ entity_name }}Entity, {{ entity_name }}CreateRequest>({
+      async queryFn(values, { signal }) {
+        try {
+          return { data: await {{ entity_name }}Service.create(values, { signal }) };
+        } catch (error) {
+          return { error: failure(error) };
+        }
+      },
+      invalidatesTags: (result) => (result ? [grid] : []),
+    }),
+    save{{ entity_name }}: builder.mutation<
+      {{ entity_name }}Entity,
+      { id: number; changes: {{ entity_name }}PatchRequest }
+    >({
+      async queryFn({ id, changes }, { signal }) {
+        try {
+          return { data: await {{ entity_name }}Service.update(id, changes, { signal }) };
+        } catch (error) {
+          return { error: failure(error) };
+        }
+      },
+      invalidatesTags: (result, _error, { id }) => (result ? [grid, detail(id)] : []),
+    }),
+    delete{{ entity_name }}: builder.mutation<{ ok: boolean }, number>({
+      async queryFn(id, { signal }) {
+        try {
+          return { data: await {{ entity_name }}Service.remove(id, { signal }) };
+        } catch (error) {
+          return { error: failure(error) };
+        }
+      },
+      invalidatesTags: (result, _error, id) => (result ? [grid, detail(id)] : []),
+    }),
+  }),
+});
+
+export const {
+  useGet{{ entity_name }}Query,
+  useAdd{{ entity_name }}Mutation,
+  useSave{{ entity_name }}Mutation,
+  useDelete{{ entity_name }}Mutation,
+} = {{ entity_key }}Api;

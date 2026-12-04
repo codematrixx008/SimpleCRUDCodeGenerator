@@ -1,0 +1,80 @@
+using Dapper;
+using {{ model.namespace }}.Infrastructure.Database;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.Departments;
+
+/// <summary>Department SQL projection and persistence; no HTTP request parsing.</summary>
+public sealed class DepartmentRepository(SqlConnectionFactory connections, IUtilLog? appLog = null)
+    : IDepartmentQueries, IDepartmentWriteRepository
+{
+    private const string Projection = "Id, Code, Name, IsActive, CityName, CreatedUtc, RowVersion, Category";
+
+    public async Task<DepartmentDto?> GetAsync(int id, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof(DepartmentRepository), "Get");
+        try
+        {
+            await using var db = connections.Create();
+            return MethodLogScope.Result<DepartmentDto?>(scope,
+                await DbExecutor.Borrow(db, null, ct).SingleOrDefaultAsync<DepartmentDto>($"SELECT {Projection} FROM dbo.Department WHERE Id=@Id", new { Id = id }));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public Task LockAsync(IWriteSession session, CancellationToken ct)
+    {
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        return MasterDataWrite.Lock(db, transaction, ct);
+    }
+
+    public async Task<DepartmentDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)
+    {
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        return await DbExecutor.Borrow(db, transaction, ct).SingleOrDefaultAsync<DepartmentDto>($"SELECT {Projection} FROM dbo.Department WITH (UPDLOCK) WHERE Id=@Id", new { Id = id });
+    }
+
+    public Task<DepartmentDto> CreateAsync(DepartmentWrite values, IWriteSession session, CancellationToken ct) =>
+        Save(null, values, session, ct);
+
+    public Task<DepartmentDto> PatchAsync(int id, DepartmentWrite values, IWriteSession session, CancellationToken ct) =>
+        Save(id, values, session, ct);
+
+    private async Task<DepartmentDto> Save(int? id, DepartmentWrite values,
+        IWriteSession session, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof(DepartmentRepository), nameof(Save));
+        try
+        {
+            var (db, transaction) = SqlWriteExecutor.Require(session);
+            var args = new
+            {
+                Id = id,
+                values.Code,
+                values.Name,
+                values.IsActive,
+                values.CityName,
+                values.Category
+            };
+            const string output = "INSERTED.Id, " +
+                "INSERTED.Code, INSERTED.Name, INSERTED.IsActive, INSERTED.CityName, INSERTED.CreatedUtc, INSERTED.RowVersion, INSERTED.Category";
+            var sql = id.HasValue
+                ? $"UPDATE dbo.Department SET Code=@Code, Name=@Name, IsActive=@IsActive, CityName=@CityName, Category=@Category OUTPUT {output} WHERE Id=@Id"
+                : $"INSERT dbo.Department(Code, Name, IsActive, CityName, Category) OUTPUT {output} VALUES(@Code, @Name, @IsActive, @CityName, @Category)";
+            return MethodLogScope.Result<DepartmentDto>(scope,
+                await DbExecutor.Borrow(db, transaction, ct).SingleAsync<DepartmentDto>(sql, args));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof(DepartmentRepository), "Delete");
+        try
+        {
+            await using var db = connections.Create();
+            return MethodLogScope.Result<bool>(scope, await DbExecutor.Borrow(db, null, ct).ExecuteAsync("DELETE dbo.Department WHERE Id=@Id", new { Id = id }) != 0);
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+}

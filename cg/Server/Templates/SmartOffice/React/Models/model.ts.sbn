@@ -1,0 +1,18 @@
+export interface {{ model.module_name }}FormValues {
+{{ for field in model.form_fields ~}}
+  {{ field.name }}: {{ field.type }};
+{{ end ~}}
+}
+
+export interface {{ model.module_name }}Entity extends {{ model.module_name }}FormValues {
+{{ for field in model.entity_fields ~}}
+  {{ field.name }}: {{ field.type }};
+{{ end ~}}
+}
+
+export type {{ model.module_name }}CreateRequest = {{ model.create_request_type }};
+export type {{ model.module_name }}PatchRequest = Partial<{{ model.module_name }}FormValues>{{ if model.has_row_version }} & { rowVersion: string }{{ end }};
+
+export function empty{{ model.module_name }}(): {{ model.create_request_type }} {
+  return { {{ model.defaults }} };
+}

@@ -1,0 +1,24 @@
+/* Shared status presentation. The spinner itself is provided by BsSpinner. */
+.bs-page-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: var(--bs-page-status-height, 72px);
+  padding: 16px;
+  color: var(--bs-page-status-color, #64748b);
+  font-size: var(--bs-page-status-font-size, 12px);
+  text-align: center;
+  white-space: normal;
+}
+.bs-page-status--error { color: var(--bs-page-status-error-color, #a11c27); }
+.bs-page-status__spinner { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+.bs-page-status__retry {
+  border: 1px solid var(--bs-page-status-track, #d5e0e8);
+  background: #fff;
+  color: var(--bs-page-status-accent, #338bc7);
+  border-radius: 3px;
+  padding: 4px 8px;
+  cursor: pointer;
+}

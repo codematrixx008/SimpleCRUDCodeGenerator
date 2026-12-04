@@ -1,0 +1,6 @@
+using System.Text.Json.Serialization;
+
+namespace {{ model.namespace }}.Modules.Countries;
+
+/// <summary>Stable options envelope; retains the existing entity DTO shape.</summary>
+public sealed record CountryOptionsResult([property: JsonPropertyName("items")] IEnumerable<CountryDto> Items);

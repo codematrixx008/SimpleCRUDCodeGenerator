@@ -1,0 +1,53 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFileSync}=require('node:child_process');
+const tsc = fs.realpathSync(process.env.TSC_PATH || require.resolve('typescript/bin/tsc'));
+const ts = require(path.resolve(path.dirname(tsc), '../lib/typescript.js'));
+const base = 'BaseProject/';
+const read = p => fs.readFileSync(p,'utf8');
+const sidebar = read(base+'client/src/app/config/sidebarMenu.ts');
+const runtime = read(base+'client/packages/grid-query-core/src/application-grid-ids.mjs');
+const decl = read(base+'client/packages/grid-query-core/src/application-grid-ids.d.mts');
+const parse = (s,pattern) => {
+ const values = [...s.matchAll(pattern)].map(m=>[m[1],Number(m[2])]);
+ assert.equal(new Set(values.map(p=>p[0])).size,values.length);
+ assert.equal(new Set(values.map(p=>p[1])).size,values.length);
+ return Object.fromEntries(values);
+};
+const rt=parse(runtime,/^\s*(\w+)\s*:\s*(\d+)\s*,\s*$/gm);
+const dt=parse(decl,/^\s*(\w+)\s*:\s*(\d+)\s*;\s*$/gm);
+assert.deepEqual(rt,dt); assert.equal(rt.departmentList,1011);
+assert.equal((sidebar.match(/from ['"]\.\.\/\.\.\/modules\/departments\/module['"]/g)||[]).length,1);
+assert.equal((sidebar.match(/key:\s*['"]departments['"]/g)||[]).length,1);
+assert.match(read(base+'server/ptsOffice.Api/Program.cs'),/AddScoped<IDepartmentRepository, DepartmentRepository>/);
+const insert = (s,anchor,region,body) => { assert.equal(s.split(anchor).length,2);return s.replace(anchor,`// <gmg:${region}>\n${body}\n// </gmg:${region}>\n${anchor}`); };
+// Independent expected-output example, NOT the C# composer; verify JS/TS syntax and host conventions.
+let menu=sidebar,grid=runtime,types=decl;
+for(const [entity,key,id] of [['AlphaProbe','alphaProbe',9001],['BetaProbe','betaProbe',9002]]) {
+ const ek=entity[0].toLowerCase()+entity.slice(1);
+ menu=insert(menu,'export interface RelatedModulePlacement',key+':import',`import { ${ek}Module } from '../../modules/${key}/module';`);
+ menu=insert(menu,'] satisfies readonly SidebarMenuItem[];',key+':menu',`  { key: '${key}', label: '${entity}', labelKey: '${entity}', icon: Menu, module: ${ek}Module, visible: false },`);
+ grid=insert(grid,'});','grid:'+ek+'List',`  ${ek}List: ${id},`);
+ types=insert(types,'}>;','grid:'+ek+'List',`  ${ek}List: ${id};`);
+}
+const inspect=(text,file)=>{const d=ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true).parseDiagnostics;assert.equal(d.length,0,JSON.stringify(d));};
+inspect(menu,'sidebarMenu.ts');inspect(types,'application-grid-ids.d.mts');inspect(grid,'application-grid-ids.mjs');
+const parsed=parse(grid,/^\s*(\w+)\s*:\s*(\d+)\s*,\s*$/gm);
+assert.deepEqual(parsed,{...rt,alphaProbeList:9001,betaProbeList:9002});
+assert.deepEqual(parsed,parse(types,/^\s*(\w+)\s*:\s*(\d+)\s*;\s*$/gm));
+assert.equal(execFileSync(process.execPath,['--input-type=module','-e',grid+'\nconsole.log(APPLICATION_GRID_IDS.betaProbeList)'],{encoding:'utf8'}).trim(),'9002');
+assert(menu.includes("key: 'departments'"));assert(menu.includes('alphaProbeModule'));assert(menu.includes('betaProbeModule'));
+for(const f of ['Module','ListPage','Queries']) assert.match(read(`Server/Templates/StandardCrud/React/${f}.sbn`),/APPLICATION_GRID_IDS\.{{ grid_key }}/);
+const composer=read('Server/CodeGeneration/Output/SharedRegistrationComposer.cs');
+assert.match(composer,/WorkspaceTargetContract\.IsBaseProject/);assert.match(composer,/WorkspacePathValidator\.CheckAncestors/);
+assert.match(composer,/Runtime and type GridId catalogs disagree/);assert.match(composer,/GridId already belongs/);
+assert.match(composer,/AR02 DI requires complete reviewed metadata/);assert.match(composer,/No invented translation/);
+assert.match(composer,/Owner AR02 clean source omits module structure audit/);assert.match(composer,/Incomplete sidebar registration region pair/);
+assert(!/File\.(Write|Copy|Delete)|Directory\.(Create|Delete|Move)/.test(composer));
+const gen=read('Server/CodeGeneration/Engine/ModuleCodeGenerator.cs');
+assert.match(gen,/individual\.Concat\(shared\.Files\)/);assert.match(gen,/STALE_HOST/);assert.match(gen,/STALE_METADATA/);assert.match(gen,/StagingFileWriter\.WriteAsync\(serverRoot, model with/);
+const ui=read('src/components/generation/FreshModelPreviewDialog.tsx');
+assert.match(ui,/preview\.registrations/);assert.match(ui,/disabled=\{!ready\}/);assert.match(ui,/!!preview\?\.canApply/);
+const cs=read('tests/CodeGenerator.Rebuild.Phase01/SharedRegistrationChecks.cs');assert.match(cs,/SharedRegistrationComposer\.Compose\(/);
+console.log('PASS reference menu/DI/grid pair; additive two-module syntax and JS runtime oracle; source guards and native fixture presence. Actual C# composer NOT executed.');

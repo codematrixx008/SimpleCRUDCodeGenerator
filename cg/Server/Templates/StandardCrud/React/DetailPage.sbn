@@ -1,0 +1,70 @@
+import { BsFormProvider, BsModuleDetailPage, useBsMessages } from 'my-bs-controls';
+{{ detail_adapter_import }}import { {{ entity_name }}DetailForm } from '../form/{{ entity_name }}DetailForm';
+import {
+  {{ entity_key }}Binding,
+  use{{ entity_name }}Actions,
+  use{{ entity_name }}CreateSession,
+  use{{ entity_name }}DetailPage,
+  use{{ entity_name }}EditSession,
+} from '../hooks/use{{ entity_name }}DetailPage';
+import type { {{ entity_name }}Entity, {{ entity_name }}FormValues } from '../model/{{ entity_name }}Model';
+
+export default function {{ entity_name }}Detail() {
+  const t = useBsMessages();
+  const detail = use{{ entity_name }}DetailPage();
+  if (detail.creating) return <Create{{ entity_name }} />;
+  if (detail.isLoading) return <p role="status">{t('LoadingProgress', 'Loading…')}</p>;
+  if (!detail.valid || detail.isError || !detail.data)
+    return <p role="alert">{t('RecordNotFoundMessage', 'Record not found.')}</p>;
+  return <Edit{{ entity_name }} key={detail.data.{{ primary_key_wire }}} record={detail.data} />;
+}
+
+function Create{{ entity_name }}() {
+  const session = use{{ entity_name }}CreateSession();
+  return (
+    <BsModuleDetailPage>
+      <BsFormProvider
+        form={session.form.validation}
+{{ detail_adapter_prop }}        idPrefix="{{ entity_key }}-detail"
+        recordKey={session.page.scopeKey}
+      >
+        <{{ entity_name }}DetailForm />
+      </BsFormProvider>
+
+    </BsModuleDetailPage>
+  );
+}
+
+function Edit{{ entity_name }}({ record }: { record: {{ entity_name }}Entity }) {
+  const session = use{{ entity_name }}EditSession(record);
+  const suppliedRecord = {{ detail_record_source }};
+  return (
+    <BsModuleDetailPage<{{ entity_name }}Entity, {{ entity_name }}FormValues>
+      source={ { kind: 'supplied', value: suppliedRecord } }
+      binding={ {{ entity_key }}Binding }
+      commit={session.commit}
+      invalid={session.feedback.invalid}
+      failed={session.feedback.failed}
+      render={({ form }) => (
+        <>
+          <{{ entity_name }}DetailForm{{ detail_saved_parent_prop }} />
+          <EditActions save={form.save} dirty={form.isDirty} saving={form.isSaving} />
+
+        </>
+      )}
+    />
+  );
+}
+
+function EditActions({
+  save,
+  dirty,
+  saving,
+}: {
+  save: () => Promise<boolean>;
+  dirty: boolean;
+  saving: boolean;
+}) {
+  use{{ entity_name }}Actions(save, dirty, saving);
+  return null;
+}

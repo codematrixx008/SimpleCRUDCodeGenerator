@@ -1,0 +1,92 @@
+/* Generic controls: CSS variables and slot classes are public style hooks. */
+:where(.bs-section) {
+  min-width: 0;
+  background: var(--bs-section-background, #fff);
+  border-bottom: var(--bs-section-gap, 5px) solid var(--bs-section-separator, #edf0f9);
+  box-shadow: 0 0 0 var(--bs-section-border-width, 0px) var(--bs-section-border-color, transparent);
+  border-radius: var(--bs-section-radius, 0px);
+}
+:where(.bs-section__header) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  justify-content: space-between;
+  min-height: var(--bs-section-header-height, 34px);
+  padding: var(--bs-section-header-padding, 1px 7px);
+  background: var(--bs-section-header-bg, linear-gradient(#f8fbfd, #e1e8eb 80%, #d1dee4));
+  color: var(--bs-section-header-color, #404248);
+  font-size: var(--bs-section-header-font-size, 16px);
+}
+.bs-section__heading-content { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; }
+.bs-section__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight:var(--bs-section-title-weight,800); }
+.bs-section__actions { flex: 0 0 auto; display: flex; align-items: center; min-width: 0; margin-left:6px; }
+.bs-section__toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 22px; min-height: 24px; padding: 2px;
+  border: 0; background: transparent; color: inherit; cursor: pointer;
+}
+.bs-section__toggle--with-title { flex: 1 1 auto; width: auto; min-width: 0; justify-content: flex-start; gap: 6px; text-align: left; }
+.bs-section__toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 3px; }
+.bs-section__toggle:disabled { cursor: default; opacity: .45; }
+.bs-section__chevron { flex:0 0 14px; transition: transform 150ms ease; }
+.bs-section__chevron--open { transform: rotate(90deg); }
+:where(.bs-section__body) { min-width: 0; padding: var(--bs-section-body-padding, 0); }
+.bs-section--form > .bs-section__body { padding:var(--bs-section-form-body-padding,var(--bs-section-body-padding,5px 6px 6px)); }
+.bs-section__body[hidden] { display: none !important; }
+@media (max-width:760px) { .bs-section__header { font-size:var(--bs-section-header-mobile-font-size,14px); } }
+@media (prefers-reduced-motion: reduce) { .bs-section__chevron { transition: none; } }
+/* Optional portable toolbar. */
+.bs-section-toolbar { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.bs-section-toolbar__button, .bs-section-toolbar__overflow > summary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; min-height: 26px; padding: 4px; border: 1px solid transparent;
+  border-radius: 4px; color: inherit; background: transparent; cursor: pointer;
+}
+.bs-section-toolbar__button:hover:not(:disabled), .bs-section-toolbar__overflow > summary:hover { background: var(--bs-section-action-hover, #e8edf2); }
+.bs-section-toolbar__button:disabled { opacity: .45; cursor: default; }
+.bs-section-toolbar__button--danger { color: var(--bs-section-action-danger, #b84242); }
+.bs-section-toolbar__overflow { position: relative; }
+.bs-section-toolbar__overflow > summary { list-style: none; }
+.bs-section-toolbar__overflow > summary::-webkit-details-marker { display: none; }
+.bs-section-toolbar__menu {
+  position: absolute; z-index: 60; right: 0; top: calc(100% + 3px);
+  min-width: 160px; max-width: min(340px, 80vw); padding: 4px;
+  border: 1px solid var(--bs-section-menu-border, #cdd5da); border-radius: 5px;
+  background: var(--bs-section-menu-bg, #fff); box-shadow: 0 3px 12px #0002;
+}
+.bs-section-toolbar__menu > button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 9px;
+  text-align: left; background: none; border: 0; border-radius: 3px; color: inherit;
+  cursor: pointer;
+}
+.bs-section-toolbar__menu > button:disabled { opacity: .45; cursor: default; }
+.bs-section-toolbar__menu > button:hover:not(:disabled) { background: var(--bs-section-action-hover, #e8edf2); }
+.bs-section-toolbar__menu > button:focus-visible, .bs-section-toolbar__button:focus-visible,
+.bs-section-toolbar__overflow > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* Optional status; no change to existing sections unless their owner supplies a state. */
+.bs-section-status{font-size:.7rem;white-space:nowrap;padding:2px 6px;border-radius:3px;color:var(--bs-section-status-color,#475569);background:var(--bs-section-status-bg,#f1f5f9)}
+.bs-section-status--invalid,.bs-section-status--error{--bs-section-status-color:#a11c27;--bs-section-status-bg:#fff0f0}
+.bs-section-status--dirty,.bs-section-status--local-only{--bs-section-status-color:#8a5a10;--bs-section-status-bg:#fff5d9}
+.bs-section-status--saved{--bs-section-status-color:#166534;--bs-section-status-bg:#e8f7ee}
+
+/* Toolbar placement is explicit; hiding a header never relocates it. */
+.bs-section__toolbar--inside { display: flex; align-items: center; min-width: 0; margin-bottom: 8px; }
+.bs-section__toolbar--outside { display: flex; align-items: center; min-width: 0; }
+.bs-section__headerless-status { margin-bottom: 8px; }
+
+/* Form headers may wrap long localized titles without hiding their action controls. */
+.bs-section--form > .bs-section__header .bs-section__title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+}
+.bs-section--form > .bs-section__header > .bs-section__actions {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.bs-section--form > .bs-section__body > .bs-section__toolbar--inside {
+  flex-wrap: wrap;
+}

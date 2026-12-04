@@ -1,0 +1,5 @@
+.edg-condition-controls{display:flex;flex-direction:column;gap:6px;min-width:0}
+.edg-condition-label{font-weight:600;font-size:11px;color:var(--edg-muted)}
+.edg-condition-input{box-sizing:border-box;display:block;width:100%;min-width:0;padding:7px 8px;border:1px solid var(--edg-border);border-radius:4px;background:var(--edg-panel);color:var(--edg-text);font:inherit}
+.edg-condition-input:focus{outline:2px solid var(--edg-primary);outline-offset:1px}
+.edg-condition-values{display:flex;flex-direction:column;gap:7px}

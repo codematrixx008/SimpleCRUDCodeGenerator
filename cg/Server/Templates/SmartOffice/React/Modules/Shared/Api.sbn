@@ -1,0 +1,15 @@
+import { {{ model.api_imports }} } from '{{ model.imports.i0 }}';
+import type {
+  {{ model.module_name }}Entity,
+  {{ model.module_name }}CreateRequest,
+  {{ model.module_name }}PatchRequest,
+} from '{{ model.imports.i1 }}';
+import type { {{ model.module_name }}DataProvider } from '{{ model.imports.i2 }}';
+
+export const {{ model.module_name }}ApiProvider: {{ model.module_name }}DataProvider = createCrudApi<
+  {{ model.module_name }}Entity,
+  number,
+  {{ model.module_name }}CreateRequest,
+  {{ model.module_name }}PatchRequest
+>('/{{ model.module_key }}');
+{{ model.options_loader }}

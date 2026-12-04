@@ -1,0 +1,9 @@
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+{{ model.write_doc }}
+public interface I{{ model.module_name }}WriteRepository
+{
+{{ model.write_operations }}
+}

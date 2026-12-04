@@ -1,0 +1,68 @@
+{{ model.imports }}
+
+export default function {{ model.module_name }}Detail() {
+  const t = useBsMessages();
+  const detail = use{{ model.module_name }}DetailPage();
+  if (detail.creating) return <Create{{ model.module_name }} />;
+  if (detail.isLoading) return <p role="status">{t('LoadingProgress', 'Loading…')}</p>;
+  if (!detail.valid || detail.isError || !detail.data)
+    return <p role="alert">{t('RecordNotFoundMessage', 'Record not found.')}</p>;
+  return <Edit{{ model.module_name }} key={detail.data.{{ model.record_key }}} record={detail.data} />;
+}
+
+function Create{{ model.module_name }}() {
+  const session = use{{ model.module_name }}CreateSession();
+  return (
+    <BsModuleDetailPage>
+      <BsFormProvider
+        form={session.form.validation}
+        idPrefix="{{ model.section_name }}"
+        recordKey={session.page.scopeKey}
+{{ model.field_adapter_prop }}      >
+        <{{ model.module_name }}DetailForm />
+      </BsFormProvider>
+{{ if model.use_operation_feedback != "yes" }}
+      {session.message && <p role="status">{session.message}</p>}
+{{ end }}
+    </BsModuleDetailPage>
+  );
+}
+
+function Edit{{ model.module_name }}({ record }: { record: {{ model.module_name }}Entity }) {
+  const session = use{{ model.module_name }}EditSession(record);
+  return (
+    <BsModuleDetailPage<{{ model.module_name }}Entity, {{ model.module_name }}FormValues>
+      source={{ model.source_binding }}
+      binding={{ model.binding_expression }}
+      commit={session.commit}
+{{ if model.use_operation_feedback == "yes" }}
+      invalid={session.feedback.invalid}
+      failed={session.feedback.failed}
+{{ else }}
+      invalid={() => session.setMessage('Correct the highlighted fields.')}
+{{ end }}
+      render={({ form }) => (
+        <>
+          <{{ model.module_name }}DetailForm />
+          <EditActions save={form.save} dirty={form.isDirty} saving={form.isSaving} />
+{{ if model.use_operation_feedback != "yes" }}
+          {session.message && <p role="status">{session.message}</p>}
+{{ end }}
+        </>
+      )}
+    />
+  );
+}
+
+function EditActions({
+  save,
+  dirty,
+  saving,
+}: {
+  save: () => Promise<boolean>;
+  dirty: boolean;
+  saving: boolean;
+}) {
+  use{{ model.module_name }}Actions(save, dirty, saving);
+  return null;
+}

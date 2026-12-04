@@ -1,0 +1,30 @@
+/* Opt-in generic skin; consuming applications can override each class via BsPageShell.classNames. */
+.bs-page-heading .bs-page-heading-node { flex:1 1 auto; min-width:0; }
+.bs-page-heading { display:flex; align-items:center; justify-content:space-between; gap:var(--bs-page-heading-gap,8px); min-height:var(--bs-page-heading-height,64px); }
+.bs-page-tab-layout { display:flex; flex-direction:column; min-width:0; min-height:0; flex:1 1 0; }
+.bs-page-work-area { display:flex; flex-direction:column; min-width:0; min-height:0; flex:1 1 0; overflow:hidden; }
+.bs-page-work-area > [role=tabpanel] { min-width:0; min-height:0; flex:1 1 0; }
+
+/* One viewport contract for all module pages, independent of route or entity names. */
+.bs-page[data-page-layout] { display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; }
+.bs-page[data-page-layout] > .bs-page-heading { flex:0 0 auto; }
+.bs-page[data-page-layout] > .bs-page-tab-layout { overflow:hidden; }
+.bs-page[data-page-layout] .so-tab-overflow { flex:0 0 auto; }
+.bs-page[data-page-layout] .so-tab-overflow > :is(.primary-tabs,.secondary-tabs) { flex:1 1 0; }
+.bs-page-panel { min-width:0; min-height:0; }
+.bs-page[data-page-layout="list"] .bs-page-panel { display:flex; flex-direction:column; flex:1 1 auto; overflow:hidden; }
+.bs-page[data-page-layout="detail"] .bs-page-panel { flex:1 1 0; overflow-x:hidden; overflow-y:auto; overscroll-behavior-y:contain; }
+/* CUSTOM_TAB_SCROLL — opt-in only; ordinary List/Grid pages keep grid-owned scrolling. */
+.bs-page[data-page-layout] .bs-page-panel.bs-page-panel--scrollable {
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+}
+.bs-page-panel--flush { padding:0; }
+@media print {
+  .bs-page[data-page-layout] .bs-page-panel.bs-page-panel--scrollable { overflow:visible; }
+  .bs-page[data-page-layout],
+  .bs-page[data-page-layout] > .bs-page-tab-layout,
+  .bs-page[data-page-layout] .bs-page-work-area,
+  .bs-page[data-page-layout] .bs-page-panel { display:block; height:auto; overflow:visible; }
+}

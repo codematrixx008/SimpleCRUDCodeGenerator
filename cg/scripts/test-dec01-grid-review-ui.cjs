@@ -1,0 +1,19 @@
+// Actual React dialog and API client with dependency doubles, not a native API/browser test.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const ts = require('typescript');
+const jsx = (type, props) => ({type,props});
+let states=[], cursor=0, effectDeps, cleanup, pending=[];
+const react={useState(initial){const i=cursor++;if(!(i in states))states[i]=initial;return [states[i],v=>{states[i]=v;}];},useEffect(fn,deps){if(!effectDeps||deps.some((v,i)=>v!==effectDeps[i]))pending.push(()=>{cleanup?.();effectDeps=deps;cleanup=fn();});}};
+function load(file, imports){const compiled=ts.transpileModule(fs.readFileSync(file,'utf8'),{reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});assert.equal(compiled.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);const mod={exports:{}};new Function('require','module','exports',compiled.outputText)(name=>{assert(Object.hasOwn(imports,name),name);return imports[name];},mod,mod.exports);return mod.exports;}
+const fixture=JSON.parse(fs.readFileSync('tests/fixtures/dec01-department/department.grid.reference.json','utf8'));
+const result={artifactType:'GridSchema',relativePath:'review/departments/grid-1011.schema.json',content:JSON.stringify(fixture),fieldCount:6,originalContent:null,diagnostics:[{code:'GRID_REVIEW_ONLY',severity:'info',message:'Review only'}]};
+const calls=[], downloads=[];
+const api=load('src/api/generationApi.ts',{'../util/httpClient':{default:{post:async(...args)=>{calls.push(args);return {data:result};}}}}).generationApi;
+const panel=()=>null;
+const Dialog=load('src/components/dialogs/FormSchemaDialog.tsx',{'../generation/WorkspaceSyncPanel':{default:panel},react,'react/jsx-runtime':{jsx,jsxs:jsx},'../../api/generationApi':{generationApi:api},'../../lib/download':{downloadBlob:(...a)=>downloads.push(a)},'../../util/httpClient':{getApiFailure:e=>({message:e.message})},'../ui/Modal':{default:()=>null},'../generation/GeneratedCodeDiff':{default:()=>null}}).default;
+const nodes=x=>!x||typeof x!=='object'?[]:Array.isArray(x)?x.flatMap(nodes):[x,...nodes(x.props?.children)];
+const text=x=>typeof x==='string'?x:Array.isArray(x)?x.map(text).join(''):x?.props?text(x.props.children):'';
+const button=(view,label)=>nodes(view).find(n=>n.type==='button'&&text(n)===label);
+function render(selection){cursor=0;const view=Dialog({selection,onClose(){}});const work=pending;pending=[];work.forEach(fn=>fn());return view;}
+(async()=>{const selection={pageId:1100,tabId:1101,revision:'committed',artifact:'GridSchema'};render(selection);await new Promise(r=>setImmediate(r));const view=render(selection);assert.equal(calls.length,1);assert.equal(calls[0][0],'/generation/grid-schema/preview');assert.deepEqual(calls[0][1],{pageId:1100,childTabId:1101,expectedRevision:'committed'});assert(text(view).includes('Preview Grid Schema (Review Only)'));assert(!nodes(view).some(n=>n.type===panel));assert(!button(view,'Original')&&!button(view,'Compare'));button(view,'Download Grid Metadata JSON').props.onClick();assert.equal(downloads[0][0],'grid-1011.schema.json');assert.deepEqual(JSON.parse(await downloads[0][1].text()),fixture);const source=fs.readFileSync('Server/Generation/Services/ProjectGenerationService.cs','utf8').split('PreviewGridSchemaAsync')[1].split('public async Task<IReadOnlyList<RenderedArtifact>> PreviewDec01DepartmentReactAsync')[0];assert(source.includes('LoadModelAsync')&&source.includes('lists.Resolve')&&source.includes('GridSchemaReview.Render'));assert(!source.includes('ExecuteAsync')&&!source.includes('WriteAsync'));console.log('PASS actual grid review dialog + client: committed List request, read-only UI, JSON download, no workspace Apply; mock API.');})().catch(e=>{console.error(e);process.exitCode=1;});

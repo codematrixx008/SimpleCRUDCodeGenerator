@@ -1,0 +1,174 @@
+{
+  "status": "review-only; not committed or SQL-executed; explicit DatabaseForeignKey policy for basic CRUD",
+  "TableId": 8370,
+  "columns": [
+    {
+      "ColumnId": 83717,
+      "ColumnName": "BirthDate",
+      "SqlDataType": "date",
+      "SqlScale": null,
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValueKind": "date",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "ColumnId": 83718,
+      "ColumnName": "WorkStartTime",
+      "SqlDataType": "time",
+      "SqlScale": 0,
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValueKind": "time",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "ColumnId": 83719,
+      "ColumnName": "MeetingLocalAt",
+      "SqlDataType": "datetime2",
+      "SqlScale": 3,
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValueKind": "localDateTime",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "ColumnId": 83725,
+      "ColumnName": "DepartmentId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"Reference\":{\"TableId\":8380,\"KeyColumnId\":83801}}}"
+    },
+    {
+      "ColumnId": 83727,
+      "ColumnName": "CountryId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"Reference\":{\"TableId\":8400,\"KeyColumnId\":84001}}}"
+    },
+    {
+      "ColumnId": 83728,
+      "ColumnName": "StateId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"Reference\":{\"TableId\":8410,\"KeyColumnId\":84101,\"MatchColumnId\":84104,\"LocalColumnId\":83727}}}"
+    },
+    {
+      "ColumnId": 83729,
+      "ColumnName": "CityId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"Reference\":{\"TableId\":8420,\"KeyColumnId\":84201,\"MatchColumnId\":84204,\"LocalColumnId\":83728}}}"
+    },
+    {
+      "ColumnId": 83730,
+      "ColumnName": "GenderChoiceId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"ChoiceSelection\":\"allowPriorInactiveNotDeleted\"}}"
+    },
+    {
+      "ColumnId": 83731,
+      "ColumnName": "StatusChoiceId",
+      "SqlDataType": "int",
+      "SqlIsNullable": false,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"ChoiceSelection\":\"allowPriorInactiveNotDeleted\"}}"
+    },
+    {
+      "ColumnId": 83732,
+      "ColumnName": "EmploymentTypeChoiceId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"ChoiceSelection\":\"allowPriorInactiveNotDeleted\"}}"
+    },
+    {
+      "ColumnId": 83733,
+      "ColumnName": "SourceChoiceId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"ChoiceSelection\":\"allowPriorInactiveNotDeleted\"}}"
+    },
+    {
+      "ColumnId": 83714,
+      "ColumnName": "SalaryCurrencyId",
+      "SqlDataType": "int",
+      "SqlIsNullable": false,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"DatabaseForeignKey\":true}}",
+      "source": "051_Employee.sql: existing FK dbo.Currency(Id)"
+    },
+    {
+      "ColumnId": 83720,
+      "ColumnName": "MeetingTimeZoneId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"DatabaseForeignKey\":true},\"EmptyValue\":null}",
+      "source": "051_Employee.sql: existing FK dbo.TimeZoneCatalog(Id)"
+    },
+    {
+      "ColumnId": 83726,
+      "ColumnName": "ManagerEmployeeId",
+      "SqlDataType": "int",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "ValidationSettingsJson": "{\"WritePolicy\":{\"DatabaseForeignKey\":true}}",
+      "source": "051_Employee.sql: existing FK dbo.Employee(EmployeeId)"
+    }
+  ],
+  "unresolved": [
+    {
+      "ColumnName": "RowVersion",
+      "ColumnId": null,
+      "reason": "Physical RowVersion verified; allocate metadata identity using existing Designer in isolated DB before enabling full Employee writes."
+    },
+    {
+      "ColumnName": "MeetingLocalAt/MeetingTimeZoneId",
+      "reason": "Existing CK_Employee_Meeting enforces paired values in SQL; no additional generated cross-field validation."
+    }
+  ],
+  "sources": [
+    "027_AppColumnMetadata.sql",
+    "005_GridMetadata.sql",
+    "051_Employee.sql",
+    "EmployeeRepository.ValidateReferencesAsync",
+    "AppChoiceReferenceValidator.IsValidAsync",
+    "LocationHierarchyValidator.CheckAsync"
+  ]
+}

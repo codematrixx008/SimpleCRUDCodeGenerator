@@ -1,0 +1,80 @@
+# BsRichTextEditor dependency notices
+
+P1 reviewed the installed editor dependency metadata against the workspace lockfile. Tiptap and ProseMirror provide editing, schema and history primitives. DOMPurify is selected for HTML sanitization under its Apache-2.0 license option. React and React DOM remain existing consumer peers. Retain upstream license and copyright notices, and include Apache notices where required. These license choices apply to the planned editor dependencies.
+
+| Package | Locked version | License | Use | Repository |
+| --- | --- | --- | --- | --- |
+| @floating-ui/core | 1.8.0 | MIT | Transitive | https://github.com/floating-ui/floating-ui.git |
+| @floating-ui/dom | 1.8.0 | MIT | Transitive | https://github.com/floating-ui/floating-ui.git |
+| @floating-ui/utils | 0.2.12 | MIT | Transitive | https://github.com/floating-ui/floating-ui.git |
+| @tiptap/core | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-blockquote | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-bold | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-bubble-menu | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-bullet-list | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-code | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-code-block | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-document | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-dropcursor | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-file-handler | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-find-and-replace | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-floating-menu | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-gapcursor | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-hard-break | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-heading | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-highlight | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-horizontal-rule | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-image | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-italic | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-link | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-list | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-list-item | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-list-keymap | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-ordered-list | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-paragraph | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-strike | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-subscript | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-superscript | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-table | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-text | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-text-align | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-text-style | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/extension-underline | 3.32.2 | MIT | Transitive | https://github.com/ueberdosis/tiptap |
+| @tiptap/extensions | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/pm | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/react | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @tiptap/starter-kit | 3.32.2 | MIT | Direct | https://github.com/ueberdosis/tiptap |
+| @types/prop-types | 15.7.15 | MIT | Transitive | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| @types/react | 18.3.31 | MIT | Transitive | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| @types/react-dom | 18.3.7 | MIT | Transitive | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| @types/trusted-types | 2.0.7 | MIT | Transitive | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| @types/use-sync-external-store | 0.0.6 | MIT | Transitive | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| csstype | 3.2.3 | MIT | Transitive | https://github.com/frenic/csstype |
+| dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) | Direct | git://github.com/cure53/DOMPurify.git |
+| fast-equals | 5.4.5 | MIT | Transitive | git+https://github.com/planttheidea/fast-equals.git |
+| linkifyjs | 4.4.0 | MIT | Transitive | git+https://github.com/nfrasser/linkifyjs.git |
+| orderedmap | 2.1.1 | MIT | Transitive | git+https://github.com/marijnh/orderedmap.git |
+| prosemirror-changeset | 2.4.6 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-changeset.git |
+| prosemirror-commands | 1.7.2 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-commands.git |
+| prosemirror-dropcursor | 1.8.4 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-dropcursor.git |
+| prosemirror-gapcursor | 1.4.1 | MIT | Transitive | git://github.com/prosemirror/prosemirror-gapcursor.git |
+| prosemirror-history | 1.5.1 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-history.git |
+| prosemirror-inputrules | 1.5.1 | MIT | Transitive | git://github.com/prosemirror/prosemirror-inputrules.git |
+| prosemirror-keymap | 1.2.3 | MIT | Transitive | git://github.com/prosemirror/prosemirror-keymap.git |
+| prosemirror-model | 1.25.12 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-model.git |
+| prosemirror-schema-list | 1.6.0 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-schema-list.git |
+| prosemirror-state | 1.4.4 | MIT | Transitive | git://github.com/prosemirror/prosemirror-state.git |
+| prosemirror-tables | 1.8.5 | MIT | Transitive | https://github.com/ProseMirror/prosemirror-tables.git |
+| prosemirror-transform | 1.12.4 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-transform.git |
+| prosemirror-view | 1.42.9 | MIT | Transitive | git+https://code.haverbeke.berlin/prosemirror/prosemirror-view.git |
+| re2js | 2.9.1 | MIT | Transitive | git+https://github.com/le0pard/re2js.git |
+| rope-sequence | 1.3.4 | MIT | Transitive | git+https://github.com/marijnh/rope-sequence.git |
+| use-sync-external-store | 1.7.0 | MIT | Transitive | https://github.com/react/react.git |
+| w3c-keyname | 2.2.8 | MIT | Transitive | git+https://github.com/marijnh/w3c-keyname.git |
+
+P4 adds parse5 for identical HTML parsing in the browser and in headless form validation. The parser reads an inert tree for text metrics. HTML sanitization remains an independent editor boundary.
+
+| Package | Locked version | License | Use | Repository |
+| --- | --- | --- | --- | --- |
+| parse5 | 8.0.0 | MIT | Direct | https://github.com/inikulin/parse5 |
+| entities | 6.0.1 | BSD-2-Clause | Transitive | https://github.com/fb55/entities |

@@ -1,0 +1,130 @@
+[
+  {
+    "module": "skills",
+    "pageId": 1600,
+    "tableId": 8390,
+    "gridId": 1012,
+    "sectionId": 160201,
+    "sectionLayoutId": 930016,
+    "parentLayoutId": 2016000,
+    "controls": [
+      {
+        "field": "code",
+        "columnId": 83903,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "",
+        "row": 1,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "standard control candidate"
+      },
+      {
+        "field": "name",
+        "columnId": 83902,
+        "referenceComponent": "BsInputControl",
+        "referenceDisabled": "",
+        "row": 2,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "TXT",
+        "preCorrectionGuard": "standard control candidate"
+      },
+      {
+        "field": "applicationAreas",
+        "columnId": 83905,
+        "referenceComponent": "BsDropdownControl",
+        "referenceDisabled": "",
+        "row": 3,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "MCB",
+        "preCorrectionGuard": "standard control candidate"
+      },
+      {
+        "field": "isActive",
+        "columnId": 83904,
+        "referenceComponent": "BsCheckboxControl",
+        "referenceDisabled": "",
+        "row": 4,
+        "column": 1,
+        "colSpan": 6,
+        "metadataControl": "CHK",
+        "preCorrectionGuard": "standard control candidate"
+      }
+    ],
+    "missingRegisteredColumns": [],
+    "referenceSqlFacts": {
+      "Id": {
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": true,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      "Code": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 30
+      },
+      "Name": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 150
+      },
+      "IsActive": {
+        "SqlDataType": "bit",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "SqlDefaultExpression": "1"
+      },
+      "ApplicationAreasJson": {
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "Length": 200,
+        "SqlDefaultExpression": "N'[]'"
+      }
+    },
+    "sourceSha256": {
+      "client/src/modules/skills/form/SkillDetailForm.tsx": "992c683a187f281bfe290399bdcb3eb7243c944fb54262b5a854836e5e852578",
+      "client/src/modules/skills/config/skill.schema.ts": "9e14270de1a9145523b5a26f1f6e26bdbe20752f657593c846eac74c4c5b5ed2",
+      "client/src/modules/skills/ids.ts": "5f4cbafe85b270296db5356ff15b5e827125d9857fcdc45efc00a40db73f77cf",
+      "database/Tables/Skill.sql": "75902d414daa94f9fbcf95eb9656bfbc70b89355b01165061f0d4eadba18f70d",
+      "database/SeedData/005_GridMetadata.sql": "22e490c0ab56d9258bc9b19b61570f657b867cd21d898d4e779496cb18289acf",
+      "database/SeedData/007_ToolbarActions.sql": "727e99513ed40e2fb5f33287ea2ca80f3f12de89a0e4fd4d99bcc45dcacf4093",
+      "database/SeedData/009_ApplicationHierarchy.sql": "9c35b9925c0caf84ca894fd81fffc38a44dc2f94df13dcc2214457c741c52c35",
+      "database/SeedData/027_AppColumnMetadata.sql": "8f7683976345bba418c48304f2eae731a3f280828127018a450202ef71ee8ae9",
+      "client/src/modules/skills/model/SkillModel.ts": "efc5293fcf0ff3bc6c6408066ccd85bf6df133bf11e8c91ea6c5707af8f8ec1e",
+      "client/src/modules/skills/hooks/useSkillListPage.ts": "b3937e9898a1c2265aa8b5e37aef9af38c7915d689479fa1855b8d307fd44ae5",
+      "client/src/modules/skills/hooks/useSkillDetailPage.ts": "80945e985e429d10b3170172d24e600a6e690e61fac479bd6c6405ec180941e8",
+      "client/src/modules/skills/data/skill.provider.ts": "30ab5b1e491f31799ac83d0c2b6c6fd30ed407f074bf09241ace4fd57181c51a",
+      "client/src/modules/skills/data/skill.route.ts": "6d4c3a3ca1f92e2c7b44e8ebc09c114072fac3a4e3dfe1304ab664e8ae3f6026",
+      "client/src/modules/skills/data/skill.queries.ts": "1910d4fa7088fe4502b2d688600f343f1e5cfcdf735795f7aeb8d08933d4ade5",
+      "client/src/modules/skills/data/skill.service.ts": "43971ead29877d3afd166ca34b5b16bcdf9fcd8cbe1fc0e67b513bb74303b706",
+      "client/src/modules/skills/data/skill.api.ts": "b3bca6e280157ccf4efb2777462291a7064eff65aa7a613b8942a307a860d03b",
+      "server/ptsOffice.Api/Modules/Skills/Infrastructure/SkillHttpRequestReader.cs": "78ca74a806ea7455fae5f788a403392e7a139f009dee4bbc43bb313df3d818c7",
+      "server/ptsOffice.Api/Modules/Skills/Controllers/SkillsController.cs": "70cfc93a98e47267dd21207668521683dc7bf2608c870fbca57c070a20c043bd",
+      "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs": "b952c13ce32f8fd292eb8740ac3c8965955675864e2cb0f6a1efa5104f272b97",
+      "server/ptsOffice.Api/Modules/Skills/Data/ISkillRepository.cs": "be8c0cba580ab6fb977f5876d02ffd7bcb17304bae16bd6aaefcddcfa1d97cd5",
+      "server/ptsOffice.Api/Modules/Skills/Models/SkillModels.cs": "8df8769f7d4ac65229f34f8e2b3be541f81010807ee3f320e0d8705c6ffdea9b",
+      "server/ptsOffice.Api/Modules/Skills/Services/SkillWriteParser.cs": "2bbfe74a0008676d5505b03f81b436d6e717f37157f9c9601f8002a1c653daaa",
+      "server/ptsOffice.Api/Modules/Skills/Services/SkillService.cs": "61b122173966ebadfe66bdc8c2a49ad202a733ca487bc78381a252b6e70caad1",
+      "server/ptsOffice.Api/Modules/Skills/Services/SkillWriteRules.cs": "058214648a47df86648550e37d1f1113d28584f2ef9247a38188c4f09efec335",
+      "server/ptsOffice.Api/Modules/Skills/Services/ISkillService.cs": "b844f6a9f5fdb6f396cd57d3680908d430e0ec79a17661cb321a539a759b86df",
+      "server/ptsOffice.Api/Modules/Skills/Models/Requests/SkillRequests.cs": "4d4d1ba78dc327aae2c0afcd64d4295a75abcc262a2f5c8b39abe46b69e99cd2",
+      "server/ptsOffice.Api/Infrastructure/Http/Validation/MasterDataJsonReader.cs": "d4f76c862aec67445e595b95899ae758cb2ea9d7a71d497b24a46b68f054572e",
+      "client/packages/my-bs-controls/src/components/controls/shared/BsControlType.ts": "3a5ee1167ae5d97ebfd42447f7e700b834b2f8dca6ef7405d18c11b6e81b1e26"
+    }
+  }
+]

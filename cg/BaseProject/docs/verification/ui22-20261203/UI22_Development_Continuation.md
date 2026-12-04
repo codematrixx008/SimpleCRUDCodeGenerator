@@ -1,0 +1,3 @@
+# UI-22 — Latest source checkpoint continuation
+
+Use SmartOffice_UI22_20261203_SourceImplemented_VisualAcceptanceOpen_Cumulative.zip. Verify the delivered Integrity JSON for exact entry count, SHA-256 and CRC. Do not reapply the patch to cumulative. Previous UI-21B source is historical parent. Read START_HERE, AGENTS, GT-17, FS-18, BS rules and UI22 guide. Restore locked dependencies without modifying lockfiles, run typecheck, BS library and production builds, complete the eight blocked suites, and execute browser checks in the developer guide. Preserve prior open runtime gates and all held items; no meeting-time logic change. No database migration needed for UI-22. Update the living register and 360-case checklist only with executed evidence.

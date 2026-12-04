@@ -1,0 +1,27 @@
+/* App-scoped EDG bridge: don't change the reusable BsBaseDataGrid defaults. */
+.app-shell .edg-root {
+  --edg-panel: var(--app-grid-panel, var(--app-color-surface));
+  --edg-border: var(--app-grid-border, var(--app-color-border));
+  --edg-selected: var(--app-grid-selected, var(--app-palette-ddf1ff));
+}
+/* Reference light palette only; keep reusable library defaults unchanged. */
+.app-shell .edg-root:not(.edg-dark) {
+  --edg-header: var(--app-grid-header-gradient, var(--app-grid-header));
+  --edg-subtle: var(--app-grid-row-alt-bg);
+}
+.app-shell .edg-root:not(.edg-dark) .edg-footer {
+  background: var(--app-grid-footer-bg);
+  color: var(--app-grid-footer-text);
+}
+.app-shell .edg-root[data-density="normal"] {
+  --edg-row-height: var(--app-grid-row-height, 34px);
+  --edg-font-size: var(--app-grid-font-size, 12px);
+}
+.app-shell .edg-root[data-density="compact"] {
+  --edg-row-height: var(--app-grid-compact-row-height, 21px);
+  --edg-font-size: var(--app-grid-compact-font-size, 11px);
+}
+.app-shell .edg-root[data-density="comfortable"] {
+  --edg-row-height: var(--app-grid-comfortable-row-height, 44px);
+  --edg-font-size: var(--app-grid-comfortable-font-size, 13px);
+}

@@ -1,0 +1,10 @@
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+/// <summary>Typed {{ entity_name }} read/write use cases; no HTTP/SQL types.</summary>
+public interface I{{ entity_name }}Service
+{
+    Task<{{ entity_name }}Dto?> GetAsync(int id, CancellationToken ct);
+    Task<{{ entity_name }}Dto> CreateAsync(Create{{ entity_name }}Command command, CancellationToken ct);
+    Task<{{ entity_name }}Dto?> PatchAsync(int id, Patch{{ entity_name }}Command command, CancellationToken ct);
+    Task<bool> DeleteAsync(int id, CancellationToken ct);
+}

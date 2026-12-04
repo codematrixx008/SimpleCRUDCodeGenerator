@@ -1,0 +1,93 @@
+[
+  {
+    "tableId": 9941,
+    "gridId": 1941,
+    "pageId": 6600,
+    "name": "Designation",
+    "tableName": "Designation",
+    "dependencies": [],
+    "fields": [
+      {
+        "columnId": 99411,
+        "physicalName": "Name",
+        "fieldName": "name",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": false,
+        "sqlDefinition": "Name NVARCHAR(120) NOT NULL",
+        "physicalMaxLength": 120,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 99412,
+        "physicalName": "ShortLabel",
+        "fieldName": "shortLabel",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": false,
+        "sqlDefinition": "ShortLabel NVARCHAR(24) NOT NULL",
+        "physicalMaxLength": 24,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 99413,
+        "physicalName": "Description",
+        "fieldName": "description",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": true,
+        "sqlDefinition": "Description NVARCHAR(250) NULL",
+        "physicalMaxLength": 250,
+        "physicalMinLength": 1
+      }
+    ],
+    "reviewIdentity": {
+      "primaryKeyColumnId": 99419,
+      "parentTabId": 6600,
+      "listTabId": 6607,
+      "detailTabId": 6608,
+      "sectionId": 660081,
+      "sectionLayoutId": 1994104
+    }
+  },
+  {
+    "tableId": 9942,
+    "gridId": 1942,
+    "pageId": 6700,
+    "name": "Grade",
+    "tableName": "Grade",
+    "dependencies": [],
+    "fields": [
+      {
+        "columnId": 99421,
+        "physicalName": "Name",
+        "fieldName": "name",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": false,
+        "sqlDefinition": "Name NVARCHAR(80) NOT NULL",
+        "physicalMaxLength": 80,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 99422,
+        "physicalName": "Band",
+        "fieldName": "band",
+        "dataType": "text",
+        "controlType": "TXT",
+        "nullable": false,
+        "sqlDefinition": "Band NVARCHAR(12) NOT NULL",
+        "physicalMaxLength": 12,
+        "physicalMinLength": 1
+      }
+    ],
+    "reviewIdentity": {
+      "primaryKeyColumnId": 99429,
+      "parentTabId": 6700,
+      "listTabId": 6707,
+      "detailTabId": 6708,
+      "sectionId": 670081,
+      "sectionLayoutId": 1994204
+    }
+  }
+]

@@ -1,0 +1,68 @@
+import { confirmApp } from '{{ model.imports.i4 }}';
+{{ if model.use_operation_feedback == "yes" }}
+import { failureMessage } from '{{ model.imports.i5 }}';
+{{ end }}
+import { useRef, useState } from 'react';
+import { useBsMessages, useBsPageHeader } from 'my-bs-controls';
+import type { BsEnterpriseColumnConfig } from 'my-bs-controls/enterprise-grid';
+import { useAppPageGrid } from '{{ model.imports.i0 }}';
+import { useWorkspaceCommands } from '{{ model.imports.i1 }}';
+import { {{ model.ids_export }} } from '{{ model.imports.i2 }}';
+import { useDelete{{ model.module_name }}Mutation } from '{{ model.imports.i3 }}';
+
+export function use{{ model.module_name }}ListPage() {
+  useBsPageHeader();
+  const t = useBsMessages();
+  const { navigateWithinWorkspace } = useWorkspaceCommands();
+  const [remove] = useDelete{{ model.module_name }}Mutation();
+  const deleting = useRef(false);
+  const [columns, setColumns] = useState<BsEnterpriseColumnConfig[]>([]);
+  const open = (id: string, tab = {{ model.ids_export }}.{{ model.module_lower }}Detail as number) =>
+    void navigateWithinWorkspace({{ model.ids_export }}.{{ model.module_lower }}, tab, id);
+  const startAdd = () =>
+    void navigateWithinWorkspace({{ model.ids_export }}.{{ model.module_lower }}, {{ model.ids_export }}.{{ model.module_lower }}Detail, null);
+  const grid = useAppPageGrid(columns, undefined, {
+    add: startAdd,
+    edit: open,
+    delete: async (ids) => void await deleteRows(ids),
+  });
+
+  async function deleteRows(ids: string[], confirmed = false) {
+    if (!ids.length || deleting.current) return false;
+    deleting.current = true;
+    const removed: string[] = [];
+    try {
+      if (!confirmed && !await confirmApp(t('ConfirmDeleteSelected', 'Delete selected?'))) return false;
+      for (const id of ids) {
+        await remove(Number(id)).unwrap();
+        removed.push(id);
+      }
+{{ if model.use_operation_feedback == "yes" }}
+      grid.notify.success(t('RecordsDeletedCount', '{{ "{{count}}" }} record(s) deleted.', { count: removed.length }));
+{{ end }}
+      return true;
+    } catch (error) {
+{{ if model.use_operation_feedback == "yes" }}
+      const message = failureMessage(error);
+      if (removed.length) grid.notify.warning(t('PartialDeleteUnconfirmed', '{{ "{{done}}" }} deleted; {{ "{{remaining}}" }} unconfirmed. {{ "{{message}}" }}',
+        { done: removed.length, remaining: ids.length - removed.length, message }));
+      else grid.notify.error(message);
+{{ else }}
+      grid.notify(
+        typeof error === 'object' && error && 'error' in error
+          ? String(error.error)
+          : String(error),
+      );
+{{ end }}
+      return false;
+    } finally {
+      if (removed.length) {
+        const target = grid.gridRef.current;
+        target?.setSelectedRowIds(target.getSelectedRowIds().filter((id) => !removed.includes(id)));
+        target?.refresh();
+      }
+      deleting.current = false;
+    }
+  }
+  return { ...grid, setColumns, open, startAdd, deleteRows };
+}

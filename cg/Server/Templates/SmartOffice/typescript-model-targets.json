@@ -1,0 +1,119 @@
+[
+  {
+    "tableId": 8400,
+    "moduleName": "Country",
+    "relativePath": "client/src/modules/countries/model/CountryModel.ts",
+    "formFields": [
+      {
+        "columnId": 84003,
+        "physicalName": "IsoCode",
+        "fieldName": "isoCode",
+        "dataType": "text",
+        "nullable": false,
+        "defaultKind": "emptyString",
+        "physicalMaxLength": 2,
+        "physicalMinLength": 2
+      },
+      {
+        "columnId": 84002,
+        "physicalName": "Name",
+        "fieldName": "name",
+        "dataType": "text",
+        "nullable": false,
+        "defaultKind": "emptyString",
+        "physicalMaxLength": 150,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 84004,
+        "physicalName": "IsActive",
+        "fieldName": "isActive",
+        "dataType": "boolean",
+        "nullable": false,
+        "defaultKind": "true"
+      }
+    ],
+    "entityFields": [
+      {
+        "columnId": 84001,
+        "physicalName": "Id",
+        "fieldName": "id",
+        "dataType": "integer",
+        "nullable": false
+      }
+    ],
+    "hasRowVersion": false
+  },
+  {
+    "tableId": 8380,
+    "moduleName": "Department",
+    "relativePath": "client/src/modules/departments/model/DepartmentModel.ts",
+    "formFields": [
+      {
+        "columnId": 83803,
+        "physicalName": "Code",
+        "fieldName": "code",
+        "dataType": "text",
+        "nullable": false,
+        "defaultKind": "emptyString",
+        "physicalMaxLength": 30,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 83802,
+        "physicalName": "Name",
+        "fieldName": "name",
+        "dataType": "text",
+        "nullable": false,
+        "defaultKind": "emptyString",
+        "physicalMaxLength": 150,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 83805,
+        "physicalName": "IsActive",
+        "fieldName": "isActive",
+        "dataType": "boolean",
+        "nullable": false,
+        "defaultKind": "true"
+      },
+      {
+        "columnId": 83804,
+        "physicalName": "CityName",
+        "fieldName": "cityName",
+        "dataType": "text",
+        "nullable": true,
+        "defaultKind": "null",
+        "physicalMaxLength": 150,
+        "physicalMinLength": 1
+      },
+      {
+        "columnId": 83807,
+        "physicalName": "Category",
+        "fieldName": "category",
+        "dataType": "text",
+        "nullable": true,
+        "defaultKind": "null",
+        "physicalMaxLength": 150,
+        "physicalMinLength": 1
+      }
+    ],
+    "entityFields": [
+      {
+        "columnId": 83801,
+        "physicalName": "Id",
+        "fieldName": "id",
+        "dataType": "integer",
+        "nullable": false
+      },
+      {
+        "columnId": 83806,
+        "physicalName": "CreatedUtc",
+        "fieldName": "createdUtc",
+        "dataType": "datetime",
+        "nullable": false
+      }
+    ],
+    "hasRowVersion": true
+  }
+]

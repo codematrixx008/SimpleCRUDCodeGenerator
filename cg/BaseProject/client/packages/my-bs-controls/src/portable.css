@@ -1,0 +1,92 @@
+@import "./components/controls/css/BsAccessibility.css";
+
+/* Portable control defaults; consuming applications own theme overrides. */
+
+.page-heading-levels { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--app-page-heading-level-gap, 2px); min-width: 0; overflow: hidden; }
+.heading-tools { align-self: flex-start; display: flex; gap: var(--bs-page-toolbar-gap, 4px); align-items: center; }
+.small-tool { color: var(--bs-page-toolbar-icon-color, #404145); border: 1px solid var(--bs-page-toolbar-button-border-color, transparent); background: var(--bs-page-toolbar-button-bg, transparent); width: 36px; height: 36px; border-radius: var(--bs-page-toolbar-button-radius, 20px); display: flex; align-items: center; justify-content: center; transition: background-color .12s, border-color .12s; }
+.small-tool:not(:disabled):hover { background: var(--bs-page-toolbar-button-hover-bg, #e6edf3); border-color: var(--bs-page-toolbar-button-hover-border-color, transparent); }
+.small-tool.yellow, .small-tool.violet, .small-tool.red, .small-tool.green, .small-tool.light-violet { color: var(--bs-page-toolbar-icon-color, #404145); }
+
+.action-menu { position: relative; }
+.main-menu-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 15px; border: 1px solid #9dd5f0; background: #77bee5; color: white; border-radius: 3px; height: 37px; font-size: 18px; font-weight: bold; white-space: nowrap; }
+.main-menu-button:hover { background: #48a6dc; }
+.dropdown-menu-panel { position: absolute; z-index: 110; top: calc(100% + 2px); min-width: 195px; background: white; border: 1px solid #c9d5de; box-shadow: 0 5px 19px #0003; padding: 5px 0; color: #202020; }
+.dropdown-menu-panel.align-right { right: 0; }
+.dropdown-menu-panel.align-left { left: 0; }
+.dropdown-menu-panel button { display: flex; align-items: center; width: 100%; white-space: nowrap; border: 0; color: #333; background: white; padding: 8px 13px; text-align: left; font-size: 13px; }
+.dropdown-menu-panel button:hover { background: #e6f3fd; }
+.dropdown-menu-panel button.danger-text { color: #c43939; }
+.section-menu-button { display: flex; align-items: center; background: transparent; color: #6f848e; height: 20px; border: 0; padding: 0 2px; opacity: 0; }
+.section-menu-button:focus-visible { opacity: 1; }
+.primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 3px; border: 1px solid #2b8fc4; height: 33px; padding: 0 14px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.primary-button { color: white; background: #398fc6; }
+.primary-button:hover { background: #1f75b0; }
+.secondary-button { color: #3b5c70; background: #f2f7fa; border-color: #b1c9d8; }
+.secondary-button:hover { background: #e2f0fa; }
+.danger-text { color: #c52d2d; }
+/* Shared compact operation feedback; portal is independent of the page scroll owner. */
+.bs-toast-host { position: fixed; z-index: var(--bs-toast-z-index, 13000); bottom: max(25px, env(safe-area-inset-bottom)); right: max(27px, env(safe-area-inset-right)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: calc(100vw - 40px); pointer-events: none; }
+.toast-message { position: fixed; z-index: 180; bottom: 25px; right: 27px; background: var(--bs-toast-info, #2e596e); color: var(--bs-toast-foreground, white); border-radius: 5px; padding: 13px 14px; display: flex; gap: 10px; align-items: center; box-shadow: 0 5px 20px #0003; font-size: 13px; max-width: min(540px, calc(100vw - 40px)); box-sizing: border-box; pointer-events: auto; }
+.bs-toast-host .toast-message { position: static; }
+.toast-message--success { background: var(--bs-toast-success, #2f7350); }
+.toast-message--error { background: var(--bs-toast-error, #aa3838); }
+.toast-message--warning { background: var(--bs-toast-warning, #95651c); }
+.toast-message > svg, .toast-message button { flex-shrink: 0; }
+.bs-toast-text { min-width: 0; overflow-wrap: anywhere; }
+.toast-message button { background: none; border: 0; color: inherit; margin-left: 5px; display: flex; cursor: pointer; padding: 3px; }
+.toast-message button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media print { .bs-toast-host { display: none !important; } }
+.modal-backdrop { position: fixed; inset: 0; z-index: 160; background: #0c223e99; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.editor-modal { background: #fff; border: 1px solid #96bcda; border-radius: 3px; box-shadow: 0 14px 50px #0005; width: min(550px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+.modal-heading { flex: 0 0 45px; background: linear-gradient(#e6f6ff, #c9e0ef); border-bottom: 1px solid #abccdc; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; color: #3c596b; font-size: 16px; }
+.modal-heading strong { display: flex; align-items: center; gap: 8px; }
+.icon-button { border: 0; background: none; color: #4d6572; padding: 6px; display: inline-flex; }
+.modal-form-fields { padding: 21px; overflow-y: auto; display: flex; flex-direction: column; gap: 13px; max-height: 65vh; }
+.modal-field { display: flex; flex-direction: column; gap: 5px; font-size: var(--app-form-modal-font-size, 13px); color: #505b64; font-weight: 600; }
+.modal-field input, .modal-field textarea, .modal-field select { border: 1px solid #bfcbd3; border-radius: 2px; background: white; min-height: var(--app-form-modal-control-min-height, 34px); padding: 7px 9px; color: #292929; font-size: 13px; font-weight: 400; }
+.modal-field textarea { resize: vertical; }
+.modal-actions { flex: 0 0 auto; padding: 13px 18px; display: flex; justify-content: flex-end; align-items: center; gap: 10px; border-top: 1px solid #e1eaf0; background: #f8fafc; }
+@media (max-width: 760px) {
+  .heading-tools { justify-content: flex-end; gap: var(--bs-page-toolbar-gap, 4px); }
+}
+@media (max-width: 760px) { .small-tool { width: 29px; height: 29px; }
+}
+@media (max-width: 760px) { .small-tool svg { width: 16px; }
+}
+@media (max-width: 760px) {
+  .main-menu-button { height: 29px; font-size: 13px; padding: 0 7px; }
+}
+@media print { .heading-tools, .toast-message { display: none !important; } }
+@media(max-width:1050px){.heading-tools{width:100%;}}
+.heading-tools { margin-left:auto; }
+.heading-tools > .action-menu { order:100; margin-left:auto; }
+.heading-tools > .page-grid-toolbar { order:50; }
+.bs-form-settings-parent { position: relative; }
+.bs-form-settings-popover { position: absolute; top: calc(100% + 7px); right: 0; width: 275px; padding: 13px; color: #263e4e; background: #fff; border: 1px solid #9fbfd4; border-radius: 3px; box-shadow: 0 8px 22px #0003; z-index: 160; font-family: var(--app-font-family, Arial, sans-serif); font-size: 12px; }
+.bs-form-settings-popover h2 { margin: 0 0 9px; font-size: 14px; }
+.bs-form-settings-popover label { display: flex; flex-direction: column; gap: 4px; margin-block: 9px; font-weight: 600; }
+.bs-form-settings-popover select { min-height: 30px; border: 1px solid #b8cbd7; border-radius: 2px; padding: 3px 6px; background: white; color: #22313a; }
+.bs-form-settings-popover select:disabled { opacity: .5; }
+.bs-form-settings-popover p { color: #5c7481; line-height: 1.35; margin: 9px 0; }
+.bs-form-settings-popover .bs-pref-buttons { display: flex; gap: 8px; justify-content: flex-end; padding-top: 5px; }
+.bs-form-settings-popover .bs-pref-buttons button { border: 1px solid #b3cadb; padding: 5px 11px; background: #f0f7fb; color: #34576c; font-size: 12px; }
+@media (max-width:760px) {
+  .bs-form-settings-popover { right: -56px; width: min(275px, 92vw); }
+}
+.bs-form-settings-popover .bs-form-validation-preference { margin:12px 0 8px; padding:8px 0 4px; border:0; border-top:1px solid #dbe5ec; }
+.bs-form-settings-popover .bs-form-validation-preference legend { float:none; font-size:12px; font-weight:700; padding:0 0 3px; margin:0; }
+.bs-form-settings-popover label.bs-form-settings-check { flex-direction:row; gap:8px; align-items:center; cursor:pointer; font-size:12px; }
+.bs-form-settings-popover .bs-form-settings-check input { width:15px; height:15px; margin:0; accent-color:#258aca; }
+.bs-form-settings-popover .bs-form-validation-preference p { margin:5px 0; font-weight:400; }
+@media print { .bs-form-settings-parent { display: none !important; } }
+
+.bs-form-settings-parent { position:relative; }
+.bs-form-settings-trigger { display:inline-flex; align-items:center; justify-content:center; padding:6px; border:1px solid #b1c9d8; border-radius:4px; background:transparent; color:inherit; cursor:pointer; }
+
+/* Multiple custom forms occupy the same icon slot as a single search form. */
+.bs-custom-search-menu { flex:0 0 auto; min-width:0; }
+.bs-custom-search-menu .small-tool { padding:0; flex-shrink:0; }
+.bs-custom-search-menu .small-tool:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.bs-custom-search-menu .dropdown-menu-panel { max-width:calc(100vw - 16px); max-height:min(60vh, 420px); overflow-y:auto; }
+.bs-custom-search-menu .dropdown-menu-panel button { white-space:normal; overflow-wrap:anywhere; }

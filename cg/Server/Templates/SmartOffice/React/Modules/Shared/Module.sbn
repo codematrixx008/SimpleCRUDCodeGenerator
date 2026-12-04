@@ -1,0 +1,53 @@
+{{ model.toolbar_defaults_import }}import { APPLICATION_GRID_IDS } from '{{ model.imports.i0 }}';
+import type { AppModuleDefinition } from '{{ model.imports.i1 }}';
+import { {{ model.ids_export }} as ID } from '{{ model.imports.i2 }}';
+
+export const {{ model.module_lower }}Module: AppModuleDefinition = {
+  key: '{{ model.module_key }}',
+  capability: 'crud',
+  id: ID.{{ model.module_lower }},
+  routeKey: '{{ model.module_key }}',
+  label: '{{ model.module_name }}',
+  labelKey: '{{ model.module_name }}',
+  dataKey: '{{ model.module_name }}',
+  contextKey: '{{ model.module_lower }}',
+  recordLabel: '{{ model.module_name }}',
+  defaultChildId: ID.{{ model.module_lower }}List,
+  listScope: 'collection',
+  useGlobalActions: false,
+  listSearchEnabled: false,
+  presentation: { nestedTabs: true },
+  toolbar: { gridTitle: {{ model.title_literal }} },
+  loadRecords: () => import('{{ model.imports.i3 }}').then((module) => module.{{ model.module_lower }}Records),
+  children: [
+    {
+      id: ID.{{ model.module_lower }}List,
+      routeKey: 'list',
+      label: 'List',
+      labelKey: 'List',
+      kind: 'list',
+{{ model.list_toolbar_actions }}      componentId: '{{ model.module_lower }}.list',
+      requiresRecord: false,
+      styleKey: 'List',
+      topSearch: {
+        kind: 'gridId',
+        gridId: APPLICATION_GRID_IDS.{{ model.grid_key }},
+        searchFields: [{{ model.search_column_id }}],
+      },
+      load: () => import('{{ model.imports.i4 }}'),
+    },
+    {
+      id: ID.{{ model.module_lower }}Detail,
+      routeKey: 'detail',
+      label: 'Detail',
+      labelKey: 'Detail',
+      kind: 'details',
+{{ model.detail_toolbar_actions }}      componentId: '{{ model.module_lower }}.detail',
+      requiresRecord: false,
+      allowsCreate: true,
+      useSingleListSelection: true,
+      panelClassName: 'bs-page-panel--flush',
+      load: () => import('{{ model.imports.i5 }}'),
+    },
+  ],
+};

@@ -1,0 +1,46 @@
+using System.Text.Json;
+using {{ model.namespace }}.Infrastructure.Http.Validation;
+using {{ model.namespace }}.Infrastructure.Text;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public static class {{ model.module_name }}HttpRequestReader
+{
+    private static readonly string[] Fields = [{{ model.backend_allowed_fields }}];
+
+    public static Create{{ model.module_name }}Command Create(JsonElement input)
+    {
+        var (changes, state, _) = Read(input, false);
+        return new(changes, state);
+    }
+
+    public static Patch{{ model.module_name }}Command Patch(JsonElement input)
+    {
+        var (changes, state, version) = Read(input, true);
+        return new(state, version, changes);
+    }
+
+    private static ({{ model.module_name }}Write Changes, MasterDataInputState State, string? Version) Read(JsonElement input, bool patch)
+    {
+        // Existing shared reader owns object, duplicate and unexpected-field checking.
+        var read = new MasterDataJsonReader(input, "{{ model.module_lower }}", patch ? [.. Fields{{ model.backend_version_field }}] : Fields);
+        var errors = new Dictionary<string, string>(StringComparer.Ordinal);
+{{ model.backend_reader_fields }}
+        var state = read.State;
+        foreach (var error in state.TokenErrors) errors[error.Key] = error.Value;
+        return (new({{ model.backend_reader_values }}), state with { TokenErrors = errors }, patch ? read.RowVersion() : null);
+    }
+
+    private static FieldChange<T> ReadValue<T>(JsonElement input, string field, bool allowNull, Dictionary<string, string> errors)
+    {
+        if (input.ValueKind != JsonValueKind.Object || !input.TryGetProperty(field, out var token)) return default;
+        if (token.ValueKind == JsonValueKind.Null)
+        {
+            if (!allowNull) errors[field] = "A value is required.";
+            return FieldChange<T>.Set(default);
+        }
+        try { return FieldChange<T>.Set(token.Deserialize<T>()); }
+        catch (JsonException) { errors[field] = "Invalid field value."; return FieldChange<T>.Set(default); }
+    }
+}

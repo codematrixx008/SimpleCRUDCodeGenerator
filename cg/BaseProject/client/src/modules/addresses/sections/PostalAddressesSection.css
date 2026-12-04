@@ -1,0 +1,142 @@
+/* One Address CRUD editor shared by popup and inline hosts; no new theme/framework. */
+.bs-address-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 14px;
+}
+.bs-address-editor {
+  position: relative;
+  background: var(--bs-body-bg, var(--app-color-surface));
+  color: var(--bs-body-color, var(--app-palette-212529));
+  border: 1px solid var(--bs-border-color, var(--app-palette-ced4da));
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+}
+.bs-address-inline-editor {
+  container-type: inline-size;
+  min-width: 0;
+  border: 1px solid var(--bs-border-color, var(--app-palette-ced4da));
+  background: var(--bs-body-bg, var(--app-color-surface));
+  border-radius: 7px;
+  margin: 8px 0 12px;
+}
+.bs-address-crud-form {
+  min-width: 0;
+}
+.bs-address-crud-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 14px 0;
+  font-size: var(--app-font-size-14px);
+}
+.bs-address-edit-id {
+  color: var(--bs-secondary-color, var(--app-palette-6c757d));
+  font-size: var(--app-font-size-11px);
+  overflow-wrap: anywhere;
+}
+.bs-address-dialog-close {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  z-index: 1;
+  font-size: var(--app-font-size-20px);
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.bs-address-editor .bs-address-crud-heading {
+  padding-right: 40px;
+}
+.bs-address-crud-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 10px 14px 13px;
+  border-top: 1px solid var(--bs-border-color, var(--app-palette-ddd));
+}
+.bs-address-fields {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.bs-address-fields label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: var(--app-font-size-13px);
+  min-width: 0;
+}
+.bs-address-fields textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--bs-body-bg, var(--app-color-surface));
+  color: inherit;
+  border: 1px solid var(--bs-border-color, var(--app-palette-ced4da));
+  border-radius: 5px;
+}
+.bs-address-fields textarea[aria-invalid='true'] {
+  border-color: var(--bs-danger, var(--app-palette-dc3545));
+}
+.bs-address-fields .bs-address-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+.bs-address-error,
+.bs-address-field-error {
+  color: var(--bs-danger, var(--app-palette-dc3545));
+  font-size: var(--app-font-caption);
+}
+.bs-address-error {
+  margin: 8px 14px;
+}
+.bs-address-field-error {
+  overflow-wrap: anywhere;
+}
+.bs-address-load-state {
+  padding: 12px 14px;
+  margin: 0;
+  font-size: var(--app-font-size-13px);
+}
+/* Owner is a read-only context label, never technical IDs or editable controls. */
+.bs-address-owner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: baseline;
+  margin: 11px 14px 0;
+  padding: 8px 10px;
+  background: var(--bs-secondary-bg, var(--app-palette-f8f9fa));
+  border: 1px solid var(--bs-border-color, var(--app-palette-dee2e6));
+  border-radius: 5px;
+  font-size: var(--app-font-size-13px);
+  line-height: 1.4;
+}
+.bs-address-owner-label {
+  font-weight: var(--app-font-weight-600);
+  flex-shrink: 0;
+}
+.bs-address-owner-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@media (max-width: 500px) {
+  .bs-address-editor {
+    max-height: calc(100vh - 24px);
+  }
+}

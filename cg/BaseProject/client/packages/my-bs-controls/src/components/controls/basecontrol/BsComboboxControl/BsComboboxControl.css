@@ -1,0 +1,207 @@
+@import "../BsCommon/BsVariables.css";
+
+/*
+ * Editable combobox uses the SAME chrome and sizing as BsDropdownControl.
+ * The arrow and optional lookup action are part of a single outlined field.
+ * Popup uses a portal to avoid clipping inside form cards.
+ */
+.bs-combobox {
+  width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  text-align: left;
+  color: var(--bs-field-label-color);
+  font-size: 0.875rem;
+}
+
+.bs-combobox-frame {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: var(--bs-control-height-md);
+  padding: 0;
+  border: 1px solid var(--bs-control-border);
+  border-radius: var(--bs-control-radius);
+  background: var(--bs-control-bg);
+  color: inherit;
+  overflow: hidden;
+  transition: border-color 120ms ease, box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+.bs-combobox-frame:hover:not(:focus-within) {
+  border-color: var(--bs-control-border-hover);
+}
+.bs-combobox-frame:focus-within {
+  border-color: var(--bs-control-focus-border);
+  box-shadow: var(--bs-control-focus-shadow);
+}
+
+/* BS Dropdown size presets: md intentionally compact (25px). */
+.bs-combobox-xs .bs-combobox-frame { min-height: var(--bs-control-height-xs); }
+.bs-combobox-sm .bs-combobox-frame { min-height: var(--bs-control-height-sm); }
+.bs-combobox-md .bs-combobox-frame { min-height: var(--bs-control-height-md); }
+.bs-combobox-lg .bs-combobox-frame { min-height: var(--bs-control-height-lg); }
+.bs-combobox-lg { font-size: 1.125rem; }
+
+.bs-combobox-input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 8px;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent;
+  color: inherit;
+  outline: none !important;
+  box-shadow: none !important;
+  font: inherit;
+  line-height: 1.25;
+}
+.bs-combobox-sm .bs-combobox-input { padding: 0 10px; }
+.bs-combobox-lg .bs-combobox-input { padding: 0 14px; }
+.bs-combobox-input::placeholder { color: var(--bs-control-placeholder-color); opacity: 1; }
+.bs-combobox-input:disabled { cursor: not-allowed; }
+
+/* Same muted icons as BsDropdown. No disconnected standalone buttons. */
+.bs-combobox-action,
+.bs-combobox-trailing > button {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 27px;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bs-control-icon-color);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.bs-combobox-action:hover:not(:disabled),
+.bs-combobox-trailing > button:hover:not(:disabled) {
+  background: var(--bs-control-option-hover);
+}
+.bs-combobox-action:focus-visible,
+.bs-combobox-trailing > button:focus-visible {
+  outline: 2px solid var(--bs-control-focus-border);
+  outline-offset: -3px;
+}
+.bs-combobox-action:disabled,
+.bs-combobox-trailing > button:disabled { opacity: .5; cursor: not-allowed; }
+.bs-combobox-clear { font-size: 1rem; }
+.bs-combobox-frame .bs-clear-on-focus { color: var(--bs-control-clear-color, #c62828); }
+.bs-combobox-frame .bs-clear-on-focus:hover:not(:disabled) {
+  color: var(--bs-control-clear-hover-color, #a51f1f);
+  background: var(--bs-control-clear-hover-bg, #fff1f1);
+  border-radius: 4px;
+}
+.bs-combobox-toggle svg { flex-shrink: 0; }
+.bs-combobox-trailing { display: inline-flex; align-items: stretch; flex: 0 0 auto; }
+.bs-combobox-trailing > button {
+  border-left: 1px solid var(--bs-control-menu-border);
+  min-width: 29px;
+}
+
+/* Match BS Dropdown disabled and validation styles: no layout shift. */
+.bs-combobox--disabled .bs-combobox-frame {
+  background: var(--bs-control-disabled-bg);
+  opacity: .75;
+  cursor: not-allowed;
+}
+.bs-combobox--disabled .bs-combobox-frame:hover { border-color: var(--bs-control-border); }
+.bs-combobox--invalid .bs-combobox-frame {
+  border-color: var(--bs-control-border);
+  box-shadow: inset 4px 0 0 var(--bs-danger);
+}
+.bs-combobox--invalid .bs-combobox-frame:focus-within {
+  border-color: var(--bs-control-focus-border);
+  box-shadow: inset 4px 0 0 var(--bs-danger), var(--bs-control-focus-shadow);
+}
+
+/* Same menu surface, text density and selection states as BS Dropdown. */
+.bs-combobox-popup {
+  position: fixed;
+  z-index: 1200;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--bs-control-menu-border);
+  border-radius: 6px;
+  background: var(--bs-control-bg);
+  color: var(--bs-field-label-color);
+  box-shadow: var(--bs-control-menu-shadow);
+  padding: 4px 0;
+  font-size: .875rem;
+}
+.bs-combobox-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.bs-combobox-option:hover:not(.bs-combobox-option--disabled) {
+  background: var(--bs-control-option-hover);
+}
+.bs-combobox-option[aria-selected="true"] {
+  background: var(--bs-control-option-selected);
+}
+.bs-combobox-option--active,
+.bs-combobox-option--active:hover:not(.bs-combobox-option--disabled) {
+  background: var(--bs-control-option-active);
+}
+.bs-combobox-option--disabled { opacity: .5; cursor: not-allowed; }
+.bs-combobox-option[aria-selected="true"] > span:last-child {
+  color: var(--bs-primary, #0d6efd);
+  font-weight: 700;
+}
+.bs-combobox-notice {
+  padding: 16px;
+  text-align: center;
+  color: var(--bs-control-icon-color);
+  font-size: .875rem;
+}
+
+/* A trailing BsButtonControl renders a wrapper. Style its actual button as
+   a compact integrated action, without changing independent action semantics. */
+.bs-combobox-trailing { align-self:stretch; min-width:0; }
+.bs-combobox-trailing > .bs-btn-wrapper { align-self:stretch; align-items:stretch; }
+.bs-combobox-trailing > .bs-btn-wrapper > .bs-btn,
+.bs-combobox-trailing > button:not(.bs-combobox-clear) {
+  box-sizing:border-box;
+  align-self:stretch;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:24px;
+  min-height:0;
+  height:auto;
+  margin:0;
+  padding:0 4px;
+  border:0;
+  border-inline-start:1px solid var(--bs-control-menu-border);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:var(--bs-control-icon-color);
+  line-height:1;
+}
+.bs-combobox-trailing > .bs-btn-wrapper > .bs-btn:hover:not(:disabled),
+.bs-combobox-trailing > button:not(:disabled):hover { background:var(--bs-control-option-hover); }
+.bs-combobox-trailing > .bs-btn-wrapper > .bs-btn:focus-visible,
+.bs-combobox-trailing > button:focus-visible { outline:1px solid var(--bs-control-focus-border); outline-offset:-2px; }
+

@@ -1,0 +1,282 @@
+{
+  "Document": {
+    "SchemaVersion": 3,
+    "Revisions": {
+      "1": "fixture-revision"
+    },
+    "AppPages": [
+      {
+        "PageID": 1,
+        "PageName": "documents",
+        "PageTitle": "documents",
+        "PageKey": "documents",
+        "PrimaryTableID": 8430,
+        "ShowInMenu": true,
+        "SortOrder": 0,
+        "IsActive": true
+      }
+    ],
+    "AppTabs": {
+      "Tabs": [
+        {
+          "TabID": 2,
+          "TabName": "Parent",
+          "TabTitle": "Parent",
+          "TabType": "Parent",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ],
+      "ChildTabs": [
+        {
+          "TabID": 3,
+          "TabName": "Detail",
+          "TabTitle": "Detail",
+          "TabType": "Detail",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ]
+    },
+    "AppSections": [
+      {
+        "SectionID": 4,
+        "SectionName": "Details",
+        "SectionTitle": "Details",
+        "SectionType": "Form",
+        "FormID": null,
+        "GridID": null,
+        "SortOrder": 0,
+        "IsCollapsible": false,
+        "DefaultExpanded": true,
+        "IsVisible": true
+      }
+    ],
+    "AppColumns": {
+      "DbColumns": [
+        {
+          "ColumnID": 84301,
+          "TableID": 8430
+        },
+        {
+          "ColumnID": 84302,
+          "TableID": 8430
+        },
+        {
+          "ColumnID": 84303,
+          "TableID": 8430
+        },
+        {
+          "ColumnID": 84304,
+          "TableID": 8430
+        },
+        {
+          "ColumnID": 84305,
+          "TableID": 8430
+        },
+        {
+          "ColumnID": 84307,
+          "TableID": 8430
+        },
+        {
+          "ColumnID": 84308,
+          "TableID": 8430
+        }
+      ]
+    },
+    "AppLayoutMappings": [
+      {
+        "LayoutID": 1,
+        "LayoutType": "Page",
+        "ParentLayoutID": null,
+        "PageID": 1,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-1"
+      },
+      {
+        "LayoutID": 2,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 1,
+        "PageID": null,
+        "TabID": 2,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-2"
+      },
+      {
+        "LayoutID": 3,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 2,
+        "PageID": null,
+        "TabID": 3,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-3"
+      },
+      {
+        "LayoutID": 4,
+        "LayoutType": "Section",
+        "ParentLayoutID": 3,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": 4,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-4"
+      },
+      {
+        "LayoutID": 5,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84302,
+        "PositionIndex": 0,
+        "RowNo": 0,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-5"
+      },
+      {
+        "LayoutID": 6,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84303,
+        "PositionIndex": 1,
+        "RowNo": 1,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-6"
+      },
+      {
+        "LayoutID": 7,
+        "LayoutType": "CustomControl",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 2,
+        "RowNo": 2,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-7"
+      }
+    ],
+    "AppLayoutProperties": [
+      {
+        "LayoutID": 7,
+        "Settings": {
+          "CustomControl": {
+            "name": "file",
+            "field": "file",
+            "dataType": "text"
+          },
+          "Label": "Document file"
+        }
+      }
+    ],
+    "AppGrids": [],
+    "AppGridColumns": [],
+    "AppGridSources": [],
+    "ToolbarActions": []
+  },
+  "Columns": [
+    {
+      "TableId": 8430,
+      "ColumnId": 84301,
+      "ColumnName": "DocumentId",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8430,
+      "ColumnId": 84302,
+      "ColumnName": "Title",
+      "FieldName": "title",
+      "DataType": "text",
+      "ColumnHeader": "Document title",
+      "LabelKey": "DocumentTitle",
+      "ControlType": "TXT",
+      "IsRequired": true,
+      "Length": 200
+    },
+    {
+      "TableId": 8430,
+      "ColumnId": 84303,
+      "ColumnName": "DocumentTypeChoiceId",
+      "FieldName": "documentTypeChoiceId",
+      "DataType": "integer",
+      "ColumnHeader": "Document type",
+      "LabelKey": "DocumentType",
+      "ControlType": "CMB",
+      "ChoiceGroup": "document-type",
+      "ChoiceValueMode": "id",
+      "ActionKey": "manage.appChoices",
+      "Placeholder": "No document type",
+      "PlaceholderKey": "NoDocumentType"
+    },
+    {
+      "TableId": 8430,
+      "ColumnId": 84304,
+      "ColumnName": "CreatedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8430,
+      "ColumnId": 84305,
+      "ColumnName": "ModifiedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8430,
+      "ColumnId": 84307,
+      "ColumnName": "DeletedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8430,
+      "ColumnId": 84308,
+      "ColumnName": "RestoreUntilUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    }
+  ]
+}

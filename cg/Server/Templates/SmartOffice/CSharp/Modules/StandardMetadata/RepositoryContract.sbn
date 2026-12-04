@@ -1,0 +1,12 @@
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public interface I{{ model.module_name }}Repository
+{
+    // Read Operations
+{{ model.query_operations }}
+
+    // Write Operations
+{{ model.write_operations }}
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "schemaExport": "DEPARTMENT_FORM_SCHEMA",
+    "relativePath": "client/src/modules/departments/form/DepartmentDetailForm.tsx",
+    "componentName": "DepartmentDetailForm",
+    "sectionName": "department-detail",
+    "titleKey": "Department",
+    "title": "Department",
+    "sectionId": 110201,
+    "layoutId": 930010,
+    "supportsDisabled": true
+  },
+  {
+    "schemaExport": "COUNTRY_FORM_SCHEMA",
+    "relativePath": "client/src/modules/countries/form/CountryDetailForm.tsx",
+    "componentName": "CountryDetailForm",
+    "sectionName": "country-detail",
+    "titleKey": "Country",
+    "title": "Country",
+    "sectionId": 170201,
+    "layoutId": 930017
+  },
+  {
+    "schemaExport": "ROLE_FORM_SCHEMA",
+    "relativePath": "client/src/modules/roles/form/RoleDetailForm.tsx",
+    "componentName": "RoleDetailForm",
+    "sectionName": "role-detail",
+    "titleKey": "Role",
+    "title": "Role",
+    "sectionId": 220201,
+    "layoutId": 930030
+  },
+  {
+    "schemaExport": "SKILL_FORM_SCHEMA",
+    "relativePath": "client/src/modules/skills/form/SkillDetailForm.tsx",
+    "componentName": "SkillDetailForm",
+    "sectionName": "skill-detail",
+    "titleKey": "Skill",
+    "title": "Skill",
+    "sectionId": 160201,
+    "layoutId": 930016
+  },
+  {
+    "schemaExport": "STATE_FORM_SCHEMA",
+    "relativePath": "client/src/modules/states/form/StateDetailForm.tsx",
+    "componentName": "StateDetailForm",
+    "sectionName": "state-detail",
+    "titleKey": "State",
+    "title": "State",
+    "sectionId": 180201,
+    "layoutId": 930018
+  },
+  {
+    "schemaExport": "CITY_FORM_SCHEMA",
+    "relativePath": "client/src/modules/cities/form/CityDetailForm.tsx",
+    "componentName": "CityDetailForm",
+    "sectionName": "city-detail",
+    "titleKey": "City",
+    "title": "City",
+    "sectionId": 190201,
+    "layoutId": 930019
+  }
+]

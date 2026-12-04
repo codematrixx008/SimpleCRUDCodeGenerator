@@ -1,0 +1,52 @@
+.bs-option-table-popup {
+  z-index: 1200;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--bs-control-menu-border);
+  border-radius: 6px;
+  background: var(--bs-control-bg);
+  color: var(--bs-field-label-color);
+  box-shadow: var(--bs-control-menu-shadow);
+  font-size: .875rem;
+}
+.bs-option-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.bs-option-table th,
+.bs-option-table td {
+  padding: 5px 9px;
+  border-block-end: 1px solid var(--bs-control-menu-border);
+  overflow-wrap: anywhere;
+}
+.bs-option-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bs-control-bg);
+  z-index: 1;
+  font-weight: 600;
+}
+.bs-option-table tbody tr[aria-selected] { cursor: pointer; }
+.bs-option-table tbody tr[aria-selected="true"] { background: var(--bs-control-option-selected); }
+.bs-option-table tbody tr[data-active]:not([aria-disabled="true"]) { background: var(--bs-control-option-active); }
+.bs-option-table tbody tr[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.bs-option-table-group td { font-weight: 600; background: var(--bs-control-disabled-bg); }
+.bs-option-table-search { padding: 6px 8px; }
+.bs-option-table-search input { box-sizing: border-box; width: 100%; }
+.bs-option-table-scroll { max-block-size: 190px; overflow: auto; }
+.bs-option-table-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px; }
+
+.bs-option-table-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

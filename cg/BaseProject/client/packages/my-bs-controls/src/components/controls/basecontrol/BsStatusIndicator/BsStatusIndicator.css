@@ -1,0 +1,16 @@
+.bs-status-indicator {
+  display: inline-block;
+  max-width: 100%;
+  padding: .2em .6em;
+  border-radius: 1rem;
+  color: var(--bs-secondary-text-emphasis);
+  background: var(--bs-secondary-bg-subtle);
+  font-size: .8em;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.bs-status-indicator-success { color: var(--bs-success-text-emphasis); background: var(--bs-success-bg-subtle); }
+.bs-status-indicator-warning { color: var(--bs-warning-text-emphasis); background: var(--bs-warning-bg-subtle); }
+.bs-status-indicator-danger { color: var(--bs-danger-text-emphasis); background: var(--bs-danger-bg-subtle); }
+.bs-status-indicator-info { color: var(--bs-info-text-emphasis); background: var(--bs-info-bg-subtle); }

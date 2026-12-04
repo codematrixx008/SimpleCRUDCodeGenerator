@@ -1,0 +1,548 @@
+{
+  "templatePackId": "SmartOffice",
+  "version": "1.13.0-ac01",
+  "targetContract": "SmartOffice-Employee-20261130-BSYNC-V1",
+  "controlLibrary": "my-bs-controls@0.12.1",
+  "artifacts": [
+    {
+      "artifactType": "FormSchema",
+      "templateKey": "react.form-schema",
+      "template": "React/FormSchema/form-schema.ts.sbn"
+    },
+    {
+      "artifactType": "FormSchemaRegion",
+      "templateKey": "react.form-schema-array",
+      "template": "React/FormSchema/form-array.ts.sbn"
+    },
+    {
+      "artifactType": "FormTsx",
+      "templateKey": "react.form-tsx",
+      "template": "React/Forms/detail-form.tsx.sbn"
+    },
+    {
+      "artifactType": "TypeScriptModel",
+      "templateKey": "react.typescript-model",
+      "template": "React/Models/model.ts.sbn"
+    },
+    {
+      "artifactType": "ReactList",
+      "templateKey": "react.list-page",
+      "template": "React/Pages/list-page.tsx.sbn"
+    },
+    {
+      "artifactType": "ReactDetail",
+      "templateKey": "react.detail-page",
+      "template": "React/Pages/detail-page.tsx.sbn"
+    },
+    {
+      "artifactType": "ReactRegistration",
+      "templateKey": "registration.react",
+      "template": "React/Registration/generated-modules.ts.sbn"
+    },
+    {
+      "artifactType": "CSharpRegistration",
+      "templateKey": "registration.csharp",
+      "template": "CSharp/Registration/generated-modules.cs.sbn"
+    },
+    {
+      "artifactType": "ListHook",
+      "templateKey": "countries.ListHook",
+      "template": "React/Modules/Shared/ListHook.sbn"
+    },
+    {
+      "artifactType": "DetailHook",
+      "templateKey": "countries.DetailHook",
+      "template": "React/Modules/Shared/DetailHook.sbn"
+    },
+    {
+      "artifactType": "Ids",
+      "templateKey": "countries.Ids",
+      "template": "React/Modules/Shared/Ids.sbn"
+    },
+    {
+      "artifactType": "Api",
+      "templateKey": "countries.Api",
+      "template": "React/Modules/Shared/Api.sbn"
+    },
+    {
+      "artifactType": "Provider",
+      "templateKey": "countries.Provider",
+      "template": "React/Modules/Shared/Provider.sbn"
+    },
+    {
+      "artifactType": "Queries",
+      "templateKey": "countries.Queries",
+      "template": "React/Modules/Shared/Queries.sbn"
+    },
+    {
+      "artifactType": "Service",
+      "templateKey": "countries.Service",
+      "template": "React/Modules/Shared/Service.sbn"
+    },
+    {
+      "artifactType": "Route",
+      "templateKey": "countries.Route",
+      "template": "React/Modules/Shared/Route.sbn"
+    },
+    {
+      "artifactType": "Lookup",
+      "templateKey": "countries.Lookup",
+      "template": "React/Modules/countries/Lookup.sbn"
+    },
+    {
+      "artifactType": "Module",
+      "templateKey": "countries.Module",
+      "template": "React/Modules/Shared/Module.sbn"
+    },
+    {
+      "artifactType": "LookupPopup",
+      "templateKey": "countries.LookupPopup",
+      "template": "React/Modules/countries/LookupPopup.sbn"
+    },
+    {
+      "artifactType": "CSharpControllersCountriesController",
+      "templateKey": "countries.CSharpControllersCountriesController",
+      "template": "CSharp/Modules/Shared/CrudController.sbn"
+    },
+    {
+      "artifactType": "CSharpDataCountryRepository",
+      "templateKey": "countries.CSharpDataCountryRepository",
+      "template": "CSharp/Modules/countries/CSharpDataCountryRepository.sbn"
+    },
+    {
+      "artifactType": "CSharpDataIAppCountryQueries",
+      "templateKey": "countries.CSharpDataIAppCountryQueries",
+      "template": "CSharp/Modules/Shared/QueryContract.sbn"
+    },
+    {
+      "artifactType": "CSharpDataIAppCountryWriteRepository",
+      "templateKey": "countries.CSharpDataIAppCountryWriteRepository",
+      "template": "CSharp/Modules/Shared/WriteContract.sbn"
+    },
+    {
+      "artifactType": "CSharpInfrastructureCountryHttpRequestReader",
+      "templateKey": "countries.CSharpInfrastructureCountryHttpRequestReader",
+      "template": "CSharp/Modules/countries/CSharpInfrastructureCountryHttpRequestReader.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsCountryModels",
+      "templateKey": "countries.CSharpModelsCountryModels",
+      "template": "CSharp/Modules/countries/CSharpModelsCountryModels.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsCountryOptionsResult",
+      "templateKey": "countries.CSharpModelsCountryOptionsResult",
+      "template": "CSharp/Modules/countries/CSharpModelsCountryOptionsResult.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsRequestsCountryOptionsRequest",
+      "templateKey": "countries.CSharpModelsRequestsCountryOptionsRequest",
+      "template": "CSharp/Modules/Shared/OptionsRequest.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsRequestsCountryRequests",
+      "templateKey": "countries.CSharpModelsRequestsCountryRequests",
+      "template": "CSharp/Modules/countries/CSharpModelsRequestsCountryRequests.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesCountryService",
+      "templateKey": "countries.CSharpServicesCountryService",
+      "template": "CSharp/Modules/Shared/TransactionalService.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesCountryWriteParser",
+      "templateKey": "countries.CSharpServicesCountryWriteParser",
+      "template": "CSharp/Modules/countries/CSharpServicesCountryWriteParser.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesCountryWriteRules",
+      "templateKey": "countries.CSharpServicesCountryWriteRules",
+      "template": "CSharp/Modules/countries/CSharpServicesCountryWriteRules.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesICountryService",
+      "templateKey": "countries.CSharpServicesICountryService",
+      "template": "CSharp/Modules/Shared/ServiceContract.sbn"
+    },
+    {
+      "artifactType": "ListHook",
+      "templateKey": "departments.ListHook",
+      "template": "React/Modules/Shared/ListHook.sbn"
+    },
+    {
+      "artifactType": "DetailHook",
+      "templateKey": "departments.DetailHook",
+      "template": "React/Modules/Shared/DetailHook.sbn"
+    },
+    {
+      "artifactType": "Ids",
+      "templateKey": "departments.Ids",
+      "template": "React/Modules/Shared/Ids.sbn"
+    },
+    {
+      "artifactType": "Api",
+      "templateKey": "departments.Api",
+      "template": "React/Modules/Shared/Api.sbn"
+    },
+    {
+      "artifactType": "Provider",
+      "templateKey": "departments.Provider",
+      "template": "React/Modules/Shared/Provider.sbn"
+    },
+    {
+      "artifactType": "Queries",
+      "templateKey": "departments.Queries",
+      "template": "React/Modules/Shared/Queries.sbn"
+    },
+    {
+      "artifactType": "Service",
+      "templateKey": "departments.Service",
+      "template": "React/Modules/Shared/Service.sbn"
+    },
+    {
+      "artifactType": "Route",
+      "templateKey": "departments.Route",
+      "template": "React/Modules/Shared/Route.sbn"
+    },
+    {
+      "artifactType": "Lookup",
+      "templateKey": "departments.Lookup",
+      "template": "React/Modules/departments/Lookup.sbn"
+    },
+    {
+      "artifactType": "Module",
+      "templateKey": "departments.Module",
+      "template": "React/Modules/Shared/Module.sbn"
+    },
+    {
+      "artifactType": "LookupPopup",
+      "templateKey": "departments.LookupPopup",
+      "template": "React/Modules/departments/LookupPopup.sbn"
+    },
+    {
+      "artifactType": "CSharpControllersDepartmentsController",
+      "templateKey": "departments.CSharpControllersDepartmentsController",
+      "template": "CSharp/Modules/departments/CSharpControllersDepartmentsController.sbn"
+    },
+    {
+      "artifactType": "CSharpDataDepartmentRepository",
+      "templateKey": "departments.CSharpDataDepartmentRepository",
+      "template": "CSharp/Modules/departments/CSharpDataDepartmentRepository.sbn"
+    },
+    {
+      "artifactType": "CSharpDataIAppDepartmentQueries",
+      "templateKey": "departments.CSharpDataIAppDepartmentQueries",
+      "template": "CSharp/Modules/Shared/QueryContract.sbn"
+    },
+    {
+      "artifactType": "CSharpDataIAppDepartmentWriteRepository",
+      "templateKey": "departments.CSharpDataIAppDepartmentWriteRepository",
+      "template": "CSharp/Modules/Shared/WriteContract.sbn"
+    },
+    {
+      "artifactType": "CSharpInfrastructureDepartmentHttpRequestReader",
+      "templateKey": "departments.CSharpInfrastructureDepartmentHttpRequestReader",
+      "template": "CSharp/Modules/departments/CSharpInfrastructureDepartmentHttpRequestReader.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsDepartmentModels",
+      "templateKey": "departments.CSharpModelsDepartmentModels",
+      "template": "CSharp/Modules/departments/CSharpModelsDepartmentModels.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsRequestsDepartmentOptionsRequest",
+      "templateKey": "departments.CSharpModelsRequestsDepartmentOptionsRequest",
+      "template": "CSharp/Modules/Shared/OptionsRequest.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsRequestsDepartmentRequests",
+      "templateKey": "departments.CSharpModelsRequestsDepartmentRequests",
+      "template": "CSharp/Modules/departments/CSharpModelsRequestsDepartmentRequests.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesDepartmentService",
+      "templateKey": "departments.CSharpServicesDepartmentService",
+      "template": "CSharp/Modules/departments/CSharpServicesDepartmentService.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesDepartmentWriteParser",
+      "templateKey": "departments.CSharpServicesDepartmentWriteParser",
+      "template": "CSharp/Modules/departments/CSharpServicesDepartmentWriteParser.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesDepartmentWriteRules",
+      "templateKey": "departments.CSharpServicesDepartmentWriteRules",
+      "template": "CSharp/Modules/departments/CSharpServicesDepartmentWriteRules.sbn"
+    },
+    {
+      "artifactType": "CSharpServicesIDepartmentService",
+      "templateKey": "departments.CSharpServicesIDepartmentService",
+      "template": "CSharp/Modules/Shared/ServiceContract.sbn"
+    },
+    {
+      "artifactType": "SqlTable",
+      "templateKey": "sql.table",
+      "template": "Sql/Tables/table.sql.sbn"
+    },
+    {
+      "artifactType": "SqlGridMetadata",
+      "templateKey": "sql.grid-metadata",
+      "template": "Sql/Metadata/grid-metadata.sql.sbn"
+    },
+    {
+      "artifactType": "Api",
+      "templateKey": "shared.Api",
+      "template": "React/Modules/Shared/Api.sbn"
+    },
+    {
+      "artifactType": "DetailHook",
+      "templateKey": "shared.DetailHook",
+      "template": "React/Modules/Shared/DetailHook.sbn"
+    },
+    {
+      "artifactType": "Ids",
+      "templateKey": "shared.Ids",
+      "template": "React/Modules/Shared/Ids.sbn"
+    },
+    {
+      "artifactType": "ListHook",
+      "templateKey": "shared.ListHook",
+      "template": "React/Modules/Shared/ListHook.sbn"
+    },
+    {
+      "artifactType": "Module",
+      "templateKey": "shared.Module",
+      "template": "React/Modules/Shared/Module.sbn"
+    },
+    {
+      "artifactType": "OptionsRequest",
+      "templateKey": "shared.OptionsRequest",
+      "template": "CSharp/Modules/Shared/OptionsRequest.sbn"
+    },
+    {
+      "artifactType": "Provider",
+      "templateKey": "shared.Provider",
+      "template": "React/Modules/Shared/Provider.sbn"
+    },
+    {
+      "artifactType": "Queries",
+      "templateKey": "shared.Queries",
+      "template": "React/Modules/Shared/Queries.sbn"
+    },
+    {
+      "artifactType": "QueryContract",
+      "templateKey": "shared.QueryContract",
+      "template": "CSharp/Modules/Shared/QueryContract.sbn"
+    },
+    {
+      "artifactType": "Route",
+      "templateKey": "shared.Route",
+      "template": "React/Modules/Shared/Route.sbn"
+    },
+    {
+      "artifactType": "Service",
+      "templateKey": "shared.Service",
+      "template": "React/Modules/Shared/Service.sbn"
+    },
+    {
+      "artifactType": "ServiceContract",
+      "templateKey": "shared.ServiceContract",
+      "template": "CSharp/Modules/Shared/ServiceContract.sbn"
+    },
+    {
+      "artifactType": "WriteContract",
+      "templateKey": "shared.WriteContract",
+      "template": "CSharp/Modules/Shared/WriteContract.sbn"
+    },
+    {
+      "artifactType": "CrudController",
+      "templateKey": "shared.CrudController",
+      "template": "CSharp/Modules/Shared/CrudController.sbn"
+    },
+    {
+      "artifactType": "TransactionalService",
+      "templateKey": "shared.TransactionalService",
+      "template": "CSharp/Modules/Shared/TransactionalService.sbn"
+    },
+    {
+      "artifactType": "SimpleModels",
+      "templateKey": "shared.SimpleModels",
+      "template": "CSharp/Modules/Shared/SimpleModels.sbn"
+    },
+    {
+      "artifactType": "SimpleRequests",
+      "templateKey": "shared.SimpleRequests",
+      "template": "CSharp/Modules/Shared/SimpleRequests.sbn"
+    },
+    {
+      "artifactType": "SimpleReader",
+      "templateKey": "shared.SimpleReader",
+      "template": "CSharp/Modules/Shared/SimpleReader.sbn"
+    },
+    {
+      "artifactType": "SimpleRules",
+      "templateKey": "shared.SimpleRules",
+      "template": "CSharp/Modules/Shared/SimpleRules.sbn"
+    },
+    {
+      "artifactType": "SimpleRepository",
+      "templateKey": "shared.SimpleRepository",
+      "template": "CSharp/Modules/Shared/SimpleRepository.sbn"
+    },
+    {
+      "artifactType": "SimpleLookup",
+      "templateKey": "shared.SimpleLookup",
+      "template": "React/Modules/Shared/SimpleLookup.sbn"
+    },
+    {
+      "artifactType": "SimpleLookupPopup",
+      "templateKey": "shared.SimpleLookupPopup",
+      "template": "React/Modules/Shared/SimpleLookupPopup.sbn"
+    },
+    {
+      "artifactType": "CSharpControllersDepartmentsController",
+      "templateKey": "dec01.departments.CSharpControllersDepartmentsController",
+      "template": "CSharp/Modules/departments/Dec01/CSharpControllersDepartmentsController.sbn"
+    },
+    {
+      "artifactType": "CSharpDataDepartmentRepository",
+      "templateKey": "dec01.departments.CSharpDataDepartmentRepository",
+      "template": "CSharp/Modules/departments/Dec01/CSharpDataDepartmentRepository.sbn"
+    },
+    {
+      "artifactType": "CSharpDataIAppDepartmentQueries",
+      "templateKey": "dec01.departments.CSharpDataIAppDepartmentQueries",
+      "template": "CSharp/Modules/departments/Dec01/CSharpDataIAppDepartmentQueries.sbn"
+    },
+    {
+      "artifactType": "CSharpModelsDepartmentModels",
+      "templateKey": "dec01.departments.CSharpModelsDepartmentModels",
+      "template": "CSharp/Modules/departments/Dec01/CSharpModelsDepartmentModels.sbn"
+    },
+    {
+      "artifactType": "Dec01StandardCrudController",
+      "templateKey": "dec01.standard.CrudController",
+      "template": "CSharp/Modules/Dec01Standard/CrudController.sbn"
+    },
+    {
+      "artifactType": "Dec01StandardQueryContract",
+      "templateKey": "dec01.standard.QueryContract",
+      "template": "CSharp/Modules/Dec01Standard/QueryContract.sbn"
+    },
+    {
+      "artifactType": "Dec01StandardSimpleModels",
+      "templateKey": "dec01.standard.SimpleModels",
+      "template": "CSharp/Modules/Dec01Standard/SimpleModels.sbn"
+    },
+    {
+      "artifactType": "Dec01StandardSimpleReader",
+      "templateKey": "dec01.standard.SimpleReader",
+      "template": "CSharp/Modules/Dec01Standard/SimpleReader.sbn"
+    },
+    {
+      "artifactType": "Dec01StandardSimpleRepository",
+      "templateKey": "dec01.standard.SimpleRepository",
+      "template": "CSharp/Modules/Dec01Standard/SimpleRepository.sbn"
+    },
+    {
+      "artifactType": "Dec01StandardSimpleRequests",
+      "templateKey": "dec01.standard.SimpleRequests",
+      "template": "CSharp/Modules/Dec01Standard/SimpleRequests.sbn"
+    },
+    {
+      "artifactType": "Dec01StandardTransactionalService",
+      "templateKey": "dec01.standard.TransactionalService",
+      "template": "CSharp/Modules/Dec01Standard/TransactionalService.sbn"
+    },
+    {
+      "artifactType": "Ids",
+      "templateKey": "standard.react.Ids",
+      "template": "React/Modules/Shared/Ids.sbn"
+    },
+    {
+      "artifactType": "ListHook",
+      "templateKey": "standard.react.ListHook",
+      "template": "React/Modules/Shared/ListHook.sbn"
+    },
+    {
+      "artifactType": "DetailHook",
+      "templateKey": "standard.react.DetailHook",
+      "template": "React/Modules/Shared/DetailHook.sbn"
+    },
+    {
+      "artifactType": "Api",
+      "templateKey": "standard.react.Api",
+      "template": "React/Modules/Shared/Api.sbn"
+    },
+    {
+      "artifactType": "Provider",
+      "templateKey": "standard.react.Provider",
+      "template": "React/Modules/Shared/Provider.sbn"
+    },
+    {
+      "artifactType": "Queries",
+      "templateKey": "standard.react.Queries",
+      "template": "React/Modules/Shared/Queries.sbn"
+    },
+    {
+      "artifactType": "Service",
+      "templateKey": "standard.react.Service",
+      "template": "React/Modules/Shared/Service.sbn"
+    },
+    {
+      "artifactType": "Route",
+      "templateKey": "standard.react.Route",
+      "template": "React/Modules/Shared/Route.sbn"
+    },
+    {
+      "artifactType": "Module",
+      "templateKey": "standard.react.Module",
+      "template": "React/Modules/Shared/Module.sbn"
+    },
+    {
+      "artifactType": "Controller",
+      "templateKey": "standard.csharp.Controller",
+      "template": "CSharp/Modules/StandardMetadata/CrudController.sbn"
+    },
+    {
+      "artifactType": "CSharpModels",
+      "templateKey": "standard.csharp.CSharpModels",
+      "template": "CSharp/Modules/StandardMetadata/Models.sbn"
+    },
+    {
+      "artifactType": "Requests",
+      "templateKey": "standard.csharp.Requests",
+      "template": "CSharp/Modules/StandardMetadata/Requests.sbn"
+    },
+    {
+      "artifactType": "Repository",
+      "templateKey": "standard.csharp.Repository",
+      "template": "CSharp/Modules/StandardMetadata/Repository.sbn"
+    },
+    {
+      "artifactType": "ServiceInterface",
+      "templateKey": "standard.csharp.ServiceInterface",
+      "template": "CSharp/Modules/Shared/ServiceContract.sbn"
+    },
+    {
+      "artifactType": "CSharpService",
+      "templateKey": "standard.csharp.CSharpService",
+      "template": "CSharp/Modules/StandardMetadata/TransactionalService.sbn"
+    },
+    {
+      "artifactType": "WriteRules",
+      "templateKey": "standard.csharp.WriteRules",
+      "template": "CSharp/Modules/StandardMetadata/WriteRules.sbn"
+    },
+    {
+      "artifactType": "HttpRequestReader",
+      "templateKey": "standard.csharp.HttpRequestReader",
+      "template": "CSharp/Modules/StandardMetadata/Reader.sbn"
+    },
+    {
+      "artifactType": "RepositoryInterface",
+      "templateKey": "standard.csharp.RepositoryInterface",
+      "template": "CSharp/Modules/StandardMetadata/RepositoryContract.sbn"
+    }
+  ]
+}

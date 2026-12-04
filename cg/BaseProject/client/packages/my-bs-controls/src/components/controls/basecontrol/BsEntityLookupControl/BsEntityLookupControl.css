@@ -1,0 +1,33 @@
+/* Lightweight layout around the existing BS dropdown; uses inherited application theme. */
+.bs-entity-lookup-main { display:flex; gap:.4rem; align-items:flex-end; min-width:0; }
+.bs-entity-lookup-field { flex:1 1 auto; min-width:0; }
+.bs-entity-lookup-actions { display:flex; align-items:center; gap:.25rem; padding-bottom:.25rem; }
+.bs-entity-lookup-actions button { color:inherit; background:transparent; border:1px solid var(--bs-border-color,#cdd3d9); border-radius:.35rem; padding:.25rem .55rem; min-height:2rem; cursor:pointer; }
+.bs-entity-lookup-actions button:hover:not(:disabled) { background:var(--bs-secondary-bg,#f0f3f6); }
+.bs-entity-lookup-actions button:disabled { opacity:.4; cursor:not-allowed; }
+.bs-entity-lookup-retry { border:0; background:transparent; color:var(--bs-danger,#c33); text-decoration:underline; padding:0; font-size:.85rem; }
+.bs-entity-lookup-overlay { position:fixed; inset:0; z-index:1100; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.48); padding:1rem; }
+.bs-entity-lookup-dialog { background:var(--bs-body-bg,#fff); color:var(--bs-body-color,#222); border-radius:.75rem; padding:1.25rem; max-width:min(95vw,560px); width:100%; max-height:85vh; overflow:auto; box-shadow:0 1rem 3rem rgba(0,0,0,.2); }
+@media (max-width:575px) { .bs-entity-lookup-main { align-items:stretch; flex-direction:column; } .bs-entity-lookup-actions { padding-bottom:0; justify-content:flex-start; } }
+
+/* Opt-in picker: legacy inline mode remains unchanged. */
+.bs-entity-picker-overlay {position:fixed;inset:0;z-index:1050;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.45)}
+.bs-entity-picker-dialog {background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#222);border-radius:.7rem;width:min(96vw,720px);max-height:90vh;display:flex;flex-direction:column;gap:.65rem;padding:1rem;box-shadow:0 1rem 3rem rgba(0,0,0,.2)}
+.bs-entity-picker-header,.bs-entity-picker-actions,.bs-entity-picker-pages {display:flex;align-items:center;gap:.5rem}
+.bs-entity-picker-header,.bs-entity-picker-pages {justify-content:space-between}
+.bs-entity-picker-header button {border:0;background:transparent;font-size:1.5rem;cursor:pointer}
+.bs-entity-picker-dialog input[type=search] {min-height:2.3rem;padding:.45rem;border:1px solid var(--bs-border-color,#ccd);border-radius:.4rem}
+.bs-entity-picker-list {min-height:8rem;overflow:auto;border:1px solid var(--bs-border-color,#ccd);border-radius:.4rem}
+.bs-entity-picker-row {display:flex;gap:.8rem;align-items:center;padding:.6rem;border-bottom:1px solid var(--bs-border-color,#ddd);cursor:pointer}
+.bs-entity-picker-row:hover {background:var(--bs-secondary-bg,#f6f6f6)}
+.bs-entity-picker-actions button,.bs-entity-picker-pages button {border-radius:.35rem;border:1px solid var(--bs-border-color,#ccd);background:var(--bs-body-bg,#fff);padding:.45rem .8rem;cursor:pointer}
+.bs-entity-picker-actions button:disabled,.bs-entity-picker-pages button:disabled {opacity:.5;cursor:not-allowed}
+.bs-entity-picker-spacer {flex:1}
+.bs-entity-picker-error {color:var(--bs-danger,#c33)}
+
+/* Search action belongs to the BS combobox outline and must never increase its height. */
+.bs-combobox-trailing > .bs-entity-lookup-browse {
+  height: 100%;
+  min-height: 0;
+  padding: 0 6px;
+}

@@ -1,0 +1,439 @@
+@import "../BsCommon/BsVariables.css";
+
+/* ==============================
+   BsDropdownControl.css
+   - Visual-only (label/messages come from BsControls.css)
+   - No layout shift on invalid: inset shadow indicator
+   ============================== */
+
+.bs-dropdown {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  text-align: left;
+  width: 100%;
+}
+
+.bs-dropdown-full-width {
+  width: 100%;
+}
+
+/* Trigger */
+.bs-dropdown-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--bs-control-bg);
+  border: 1px solid var(--bs-control-border);
+  border-radius: var(--bs-control-radius);
+  padding: 0 12px;
+  min-height: 40px;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease,
+    background-color 120ms ease;
+  user-select: none;
+  width: 100%;
+}
+
+.bs-dropdown-trigger:hover {
+  border-color: var(--bs-control-border-hover);
+}
+
+.bs-dropdown-trigger:focus {
+  outline: none;
+  /* border-color: rgba(13, 110, 253, .55);
+  box-shadow: var(--bs-focus-ring); */
+
+  border-color: var(--bs-control-focus-border);
+  box-shadow: var(--bs-control-focus-shadow);
+}
+
+/* show focus when inner input is focused */
+.bs-dropdown-trigger:focus-within {
+  border-color: var(--bs-control-focus-border);
+  box-shadow: var(--bs-control-focus-shadow);
+}
+
+/* Sizes */
+.bs-dropdown-xs .bs-dropdown-trigger {
+  min-height: var(--bs-control-height-xs);
+  font-size: 0.875rem;
+  padding: 0 8px;
+}
+.bs-dropdown-sm .bs-dropdown-trigger {
+  min-height: var(--bs-control-height-sm);
+  font-size: 0.875rem;
+  padding: 0 10px;
+}
+.bs-dropdown-md .bs-dropdown-trigger {
+  min-height: var(--bs-control-height-md);
+  font-size: 0.875rem;
+  padding: 0 8px;
+}
+.bs-dropdown-lg .bs-dropdown-trigger {
+  min-height: var(--bs-control-height-lg);
+  font-size: 1.125rem;
+  padding: 0 14px;
+}
+
+/* Variants */
+.bs-dropdown-outline .bs-dropdown-trigger {
+  background: #fff;
+}
+.bs-dropdown-filled .bs-dropdown-trigger {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+.bs-dropdown-underlined .bs-dropdown-trigger {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.bs-dropdown-underlined .bs-dropdown-trigger:focus {
+  border-bottom-color: rgba(13, 110, 253, 0.7);
+  box-shadow: none;
+}
+
+/* Value */
+.bs-dropdown-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.bs-dropdown-placeholder {
+  color: var(--bs-control-placeholder-color);
+}
+
+/* Icons */
+.bs-dropdown-prefix-icon,
+.bs-dropdown-suffix-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+}
+.bs-dropdown-prefix-icon {
+  margin-right: 8px;
+}
+.bs-dropdown-suffix-icon {
+  margin-left: 8px;
+}
+
+/* Clear */
+.bs-dropdown-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+  margin-left: 8px;
+  color: var(--bs-control-clear-color, #c62828);
+  cursor: pointer;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.bs-dropdown-clear-btn:hover {
+  background: var(--bs-control-clear-hover-bg, #fff1f1);
+  color: var(--bs-control-clear-hover-color, #a51f1f);
+}
+
+/* Arrow */
+.bs-dropdown-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.55);
+  margin-left: 8px;
+  transition: transform 120ms ease;
+  flex-shrink: 0;
+}
+/* .bs-dropdown-open .bs-dropdown-arrow { transform: rotate(180deg); } */
+
+/* Menu */
+.bs-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bs-control-bg);
+  border: 1px solid var(--bs-control-menu-border);
+  border-radius: 6px;
+  box-shadow: var(--bs-control-menu-shadow);
+  z-index: 50;
+  margin-top: 4px;
+  max-height: 300px;
+  overflow: hidden;
+}
+
+/* Search */
+.bs-dropdown-search {
+  padding: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.bs-dropdown-search-input {
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  outline: none;
+}
+.bs-dropdown-search-input:focus {
+  border-color: rgba(13, 110, 253, 0.55);
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.1);
+}
+
+/* Add option */
+.bs-dropdown-add-option {
+  display: flex;
+  padding: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  gap: 8px;
+}
+.bs-dropdown-add-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  outline: none;
+}
+.bs-dropdown-add-btn {
+  padding: 8px 12px;
+  background: var(--bs-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.bs-dropdown-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Options */
+.bs-dropdown-options {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.bs-dropdown-option {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  cursor: pointer;
+  gap: 8px;
+}
+.bs-dropdown-option:hover:not(.bs-dropdown-option-disabled) {
+  background: var(--bs-control-option-hover);
+}
+.bs-dropdown-option-selected {
+  background: var(--bs-control-option-selected);
+}
+.bs-dropdown-option-focused {
+  background: var(--bs-control-option-active);
+}
+.bs-dropdown-option-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bs-dropdown-checkbox-input {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  appearance: none;
+  position: relative;
+}
+.bs-dropdown-checkbox-input:checked {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+.bs-dropdown-checkbox-input:checked::after {
+  content: "✓";
+  position: absolute;
+  color: white;
+  font-size: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bs-dropdown-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.55);
+}
+.bs-dropdown-option-content {
+  flex: 1;
+  min-width: 0;
+}
+.bs-dropdown-option-label {
+  line-height: 1.4;
+  color: var(--bs-field-label-color);
+}
+.bs-dropdown-option-description {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.55);
+  margin-top: 2px;
+}
+.bs-dropdown-option-checkmark {
+  color: var(--bs-primary);
+  font-weight: 700;
+}
+
+/* Groups */
+.bs-dropdown-group {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.bs-dropdown-group:last-child {
+  border-bottom: none;
+}
+.bs-dropdown-group-label {
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Loading / empty */
+.bs-dropdown-loading,
+.bs-dropdown-no-options {
+  padding: 16px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 0.875rem;
+}
+
+/* States */
+.bs-dropdown-disabled .bs-dropdown-trigger {
+  background: rgba(0, 0, 0, 0.03);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+.bs-dropdown-readonly .bs-dropdown-trigger {
+  background: rgba(0, 0, 0, 0.03);
+  cursor: default;
+}
+
+/* Error: NO layout shift (left indicator via inset shadow) */
+.bs-dropdown-error .bs-dropdown-trigger {
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: inset 4px 0 0 var(--bs-danger);
+}
+.bs-dropdown-error .bs-dropdown-trigger:focus {
+  box-shadow: inset 4px 0 0 var(--bs-danger), var(--bs-focus-ring);
+}
+
+/* Underline error: bottom indicator */
+.bs-dropdown-error.bs-dropdown-underlined .bs-dropdown-trigger {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 -2px 0 var(--bs-danger);
+}
+.bs-dropdown-error.bs-dropdown-underlined .bs-dropdown-trigger:focus {
+  box-shadow: inset 0 -2px 0 var(--bs-danger);
+}
+
+/* Success (optional) */
+.bs-dropdown-success .bs-dropdown-trigger {
+  box-shadow: inset 4px 0 0 var(--bs-success);
+}
+
+/* Rounded */
+.bs-dropdown-rounded .bs-dropdown-trigger {
+  border-radius: 24px;
+}
+.bs-dropdown-rounded .bs-dropdown-menu {
+  border-radius: 12px;
+}
+
+/* Select2 tags */
+.bs-dropdown-select2 .bs-dropdown-multiple-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.bs-dropdown-select2 .bs-dropdown-tag {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.75);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  gap: 4px;
+}
+.bs-dropdown-select2 .bs-dropdown-tag-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.bs-dropdown-select2 .bs-dropdown-more {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 0.875rem;
+}
+/* Inline search inside trigger */
+
+.bs-dropdown-search-inline {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+
+.bs-dropdown-search-inline::placeholder { color: var(--bs-control-placeholder-color); opacity: 1; }
+.bs-dropdown-search-selected::placeholder { color: inherit; }
+
+.bs-dropdown-arrow-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  margin-left: 8px;
+  color: rgba(0, 0, 0, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.bs-dropdown-arrow-btn:focus {
+  outline: none;
+}
+
+/* Keep the trailing action flush with the existing unified border. */
+.bs-dropdown-trigger:has(> .bs-combobox-trailing) { padding-inline-end:0; }
+.bs-dropdown-trigger > .bs-combobox-trailing { margin-block:0; }
+
+
+/* Portal avoids clipping by the child tab or a form section. The shared
+   Floating UI hook owns the actual offset, dimensions and flip placement. */
+.bs-dropdown-menu--anchored {
+  position:fixed;
+  right:auto;
+  margin:0;
+  box-sizing:border-box;
+  overflow:auto;
+  overscroll-behavior:contain;
+  z-index:1200;
+}
+.bs-dropdown-menu--anchored .bs-dropdown-options { max-height:none; overflow:visible; }

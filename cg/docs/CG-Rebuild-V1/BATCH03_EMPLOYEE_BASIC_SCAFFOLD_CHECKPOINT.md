@@ -1,0 +1,22 @@
+# Batch 03 — Employee basic scaffold continuation (3 December 2026)
+
+## Owner decision
+Employee RowVersion metadata registration and live Designer metadata Save/Reload are ON HOLD. Continue the standard scaffold, not full authored Employee parity. No invented production ColumnId or loss of existing Employee concurrency/security/business logic. AR02 and previously applied target remain unchanged. Related sections, popups, file workflows, Relationship Designer and Phase 07 legacy cleanup remain held. No ZIP or Apply in this continuation.
+
+## Actual implementation
+- Consolidated reviewed Employee reverse inventory, Designer basic layout and existing control/option supplements into `tests/fixtures/ar02-reverse/employee-basic-scaffold.json`. 40 actual registered columns; 33 editable control placements across 6 sections; GridId 1010 with 34 columns; 43 layout/property rows; 11 explicit option policies; 4 registered reference table snapshots. Production IDs preserved. Parent Tab 1000 and positive layout surrogates are test-only allocations satisfying the existing host block contract, not actual DB identities. Physical facts were extracted from immutable AR02 SQL only to prepare this offline test metadata; runtime generation remains App-metadata-only.
+- Corrected legacy `text` metadata for WorkStartTime and MeetingLocalAt to time/datetime; read-only RecordedAt is datetime/datetimeoffset. Technical read-only ExternalGuid uses an explicit `uniqueidentifier` SQL type and nullable string projection. Server validation supports GUID only for explicit read-only/excluded non-key metadata; repository projects with CONVERT(nvarchar(36), ...). No GUID writes or new type inference. Existing metadata editor SQL type choices include uniqueidentifier; server still rejects writable use.
+- Native test-only `--scaffold-fixture` command uses existing `GenerationMetadataBuilder` and `ModuleCodeGenerator.RenderAsync` (not a separate generator), requires offline marker, rejects missing form schemas/placeholders, verifies all scoped write parameters, request names, list GridId token, deterministic 23 files, GUID write rejection, Roslyn C# syntax and absence of read-only parameters. It does not compare advanced authored behavior, write SQL, compose shared registrations or Apply. Expected result is not yet observed. This command's output must be kept separate from the real application.
+- Physical RowVersion, UserId, CreatedByUserId and ModifiedByUserId are absent from registered AppColumns and were not assigned new IDs. Existing SQL supplies RowVersion automatically, but scaffold intentionally does not claim Employee optimistic concurrency or replacement readiness. Do not apply the fixture to the authored Employee module; no approval gates have been relaxed.
+- Original advanced Employee account management, custom validation, notification, currency formatting, file workflows and related grids remain developer-owned. The native fixture retains static collection, exact numbers, nullable radio, local datetime, choice and reference policies implemented in preceding batches. SQL FK/CHECK and basic data integrity remain in force.
+
+## Executed verification
+See `batch03-evidence/employee-scaffold-checks.txt`: verified eight pinned reference source files; normalized JSON against actual AppColumn properties and types; layout hierarchy/geometry; source guards; existing AR02 TypeScript option binding on all 11 source-backed options; TypeScript compile of changed SQL type metadata choices. No native build/render/CRUD execution: `dotnet: command not found`; SDK download DNS failed (`curl: (6) Could not resolve host: dotnetcli.blob.core.windows.net`). No actual generated TSX/C# files were produced in this continuation.
+
+## Next acceptance (when native environment available)
+From generator root, with .NET 8 and dependencies installed:
+```
+dotnet build Server/CodeGenerator.Api.csproj
+dotnet run --project tests/CodeGenerator.Rebuild.Phase01 -- --scaffold-fixture Server tests/fixtures/ar02-reverse/employee-basic-scaffold.json Employee-Basic-Test-Output
+```
+Choose a new output folder; do not target a real workspace. Then native Skill fixture, combined generated-app build and isolated CRUD/Grid tests. Do not restart held Save/Reload or RowVersion registration without owner approval. Other validation/Apply gates stay intact. The current source is ready for the first native scaffold attempt, not a verified Employee release. Any issues identified by native rendering, build or runtime testing still require generic corrections.

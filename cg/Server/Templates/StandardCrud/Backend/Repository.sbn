@@ -1,0 +1,51 @@
+using ptsOffice.Api.Infrastructure.Database;
+
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+/// <summary>AR02 standard master-data persistence. SQL identifiers derive from App metadata.</summary>
+public sealed class {{ entity_name }}Repository(DbExecutor db{{ repository_choice_dependency }}{{ repository_audit_dependency }}, IUtilLog? appLog = null) : I{{ entity_name }}Repository
+{
+    private static void RequireWriteReady()
+    {
+{{ repository_write_guard }}
+    }
+
+    public async Task<{{ entity_name }}Dto?> GetAsync(int id, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Repository), nameof(GetAsync));
+        try { return MethodLogScope.Result<{{ entity_name }}Dto?>(scope, await db.QuerySingleOrDefaultAsync<{{ entity_name }}Dto>({{ repository_select }}, new { KeyValue = id }, ct)); }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<{{ entity_name }}Dto?> GetForUpdateAsync(int id, CancellationToken ct)
+    {
+        db.EnsureTransaction(masterData: true);
+        return await db.QuerySingleOrDefaultAsync<{{ entity_name }}Dto>({{ repository_select_locked }}, new { KeyValue = id }, ct);
+    }
+
+    public Task<{{ entity_name }}Dto> CreateAsync({{ entity_name }}Write values, CancellationToken ct) => Save(null, values, ct);
+    public Task<{{ entity_name }}Dto> PatchAsync(int id, {{ entity_name }}Write values, CancellationToken ct) => Save(id, values, ct);
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    {
+        RequireWriteReady();
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Repository), nameof(DeleteAsync));
+        try { return MethodLogScope.Result<bool>(scope, await db.ExecuteAsync({{ repository_delete }}, new { KeyValue = id }, ct) != 0); }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+{{ repository_policy_implementation }}
+    private async Task<{{ entity_name }}Dto> Save(int? id, {{ entity_name }}Write values, CancellationToken ct)
+    {
+        RequireWriteReady();
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Repository), nameof(Save));
+        try
+        {
+            db.EnsureTransaction(masterData: true);
+{{ repository_audit_actor_guard }}            var args = new { KeyValue = id{{ repository_parameters }} };
+            var sql = id.HasValue ? {{ repository_update }} : {{ repository_insert }};
+            return MethodLogScope.Result<{{ entity_name }}Dto>(scope, await db.QuerySingleAsync<{{ entity_name }}Dto>(sql, args, ct));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+}
