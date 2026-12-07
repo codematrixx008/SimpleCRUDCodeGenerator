@@ -38,7 +38,7 @@ export default function Modal({ labelId, compact, wide, className, maximized, on
         onKeyDown={(event) => {
           if (event.key !== 'Tab') return;
           const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
-            'button, input, select, textarea, a[href], [tabindex]'
+            'button, input, select, textarea, summary, a[href], [tabindex]'
           )).filter((item) => item.tabIndex >= 0 && !item.matches(':disabled') && item.getClientRects().length > 0);
           const first = items[0] ?? event.currentTarget;
           const last = items[items.length - 1] ?? first;

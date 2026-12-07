@@ -62,3 +62,52 @@
 .generation-content > .review-dock-workspace { flex: 1 1 0; }
 .review-output-content .fresh-registrations { max-height: none; }
 .generation-content:has(> .review-dock-workspace) { overflow: hidden; }
+/* GUX-V1 — progressive disclosure; shared CDS sizing and colors unchanged. */
+.gux-workspace .gux-main-toolbar { flex-wrap:wrap; }
+.gux-target { display:flex; align-items:center; gap:var(--sp-4); min-width:140px; max-width:36%; }
+.gux-target svg { flex:none; width:var(--icon-size); height:var(--icon-size); color:var(--folder-fg); }
+.gux-target strong { white-space:nowrap; }
+.gux-target code { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:var(--code-size)/var(--lh-normal) var(--font-mono); }
+.gux-operation-status { font-size:var(--fs-sm); color:var(--muted); }
+.gux-menu { position:relative; flex:none; }
+.gux-menu > summary { display:flex; align-items:center; justify-content:center; min-height:var(--control-h); min-width:var(--control-h); padding:0 var(--sp-6); cursor:pointer; border:1px solid var(--line); background:var(--panel); border-radius:var(--r-sm); list-style:none; white-space:nowrap; }
+.gux-menu > summary::-webkit-details-marker { display:none; }
+.gux-menu > summary:hover { background:var(--hover-bg); }
+.gux-menu > summary svg { width:var(--icon-size); height:var(--icon-size); }
+.gux-menu-content { position:absolute; top:calc(100% + 2px); left:0; z-index:15; min-width:190px; max-width:340px; padding:var(--sp-6); display:flex; flex-direction:column; gap:var(--sp-4); border:1px solid var(--line); background:var(--panel); box-shadow:0 4px 10px #0003; color:var(--fg); overflow-wrap:anywhere; }
+.gux-align-right .gux-menu-content { right:0; left:auto; }
+.gux-main-toolbar > .gux-align-right { margin-left:auto; }
+.gux-menu-up .gux-menu-content { top:auto; bottom:calc(100% + 2px); }
+.gux-menu-content .btn { text-align:left; justify-content:flex-start; white-space:normal; }
+.gux-menu-content label { display:flex; align-items:center; gap:4px; }
+.gux-tree-tools { display:flex; flex:none; gap:var(--sp-4); padding:var(--sp-4); border-bottom:1px solid var(--line); align-items:center; }
+.gux-tree-tools > input { flex:1; min-width:0; width:0; height:var(--control-h); }
+.gux-tree-tools > .icon-btn { flex:none; width:var(--control-h); height:var(--control-h); }
+.gux-tree-tools .gux-menu-content { right:0; left:auto; }
+.gux-workspace .gux-file-head { flex-wrap:nowrap; align-items:center; justify-content:flex-start; }
+.gux-file-head strong { flex:1; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.gux-file-head > span { flex:none; }
+.gux-source-toolbar .gux-spacer { flex:1; }
+.gux-source-toolbar .btn svg { width:12px; height:12px; }
+.gux-include { display:flex; gap:4px; align-items:center; white-space:nowrap; }
+.gux-copy-message { color:var(--muted); font-size:var(--fs-sm); }
+.gux-file-review { background:var(--panel-2); }
+.gux-file-review select { max-width:100%; }
+.gux-review-summary { display:grid; gap:var(--sp-4); }
+.gux-issues { display:grid; gap:var(--sp-4); }
+.gux-issue { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--sp-4); align-items:center; padding:var(--sp-6) 0; border-bottom:1px solid var(--line); }
+.gux-issue > strong,.gux-issue > code { grid-column:1/-1; }
+.gux-issue > span { min-width:0; }
+.gux-severity-blocking { color:var(--diff-removed-fg); }
+.gux-severity-action,.gux-severity-warning { color:#c48a32; }
+[data-theme="light"] .gux-severity-action,[data-theme="light"] .gux-severity-warning { color:#87550b; }
+.gux-details > details { border-bottom:1px solid var(--line); padding:var(--sp-4); }
+.gux-details summary { cursor:pointer; font-weight:var(--fw-medium); }
+.gux-history { flex:none; max-height:35%; overflow:auto; padding:var(--sp-8); border-top:1px solid var(--line); }
+.gux-history-head { display:flex; align-items:center; justify-content:space-between; }
+.gux-workspace .fresh-footer > span { min-width:0; }
+/* Native disclosures stay within their host. Allow menu overlays above source/tree without changing dock sizing. */
+.gux-workspace .fresh-inspector:has(.gux-menu[open]),.gux-workspace .review-dock-document:has(.gux-menu[open]),.gux-workspace .fresh-tree:has(.gux-menu[open]),.gux-workspace .review-explorer-content:has(.gux-menu[open]),.gux-workspace .review-dock-left:has(.gux-menu[open]) { overflow:visible; }
+.gux-workspace .fresh-toolbar { position:relative; z-index:6; }
+.gux-workspace .fresh-footer { position:relative; z-index:6; }
+@media(max-width:850px) { .gux-target { max-width:100%; } .gux-workspace .fresh-toolbar select { min-width:120px; } }

@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1]
 server=root/'Server'; fresh=server/'CodeGeneration'; templates=server/'Templates/StandardCrud/React'
 builder=(fresh/'TokenBuilders/DetailFormTokenBuilder.cs').read_text()
 flow=(fresh/'TokenBuilders/GroupedFormLayout.cs').read_text()
-engine=(fresh/'Engine/ModuleCodeGenerator.cs').read_text()
+engine=(fresh/'Engine/ModuleCodeGenerator.cs').read_text() + (Path(__file__).resolve().parents[1]/'Server/ChangeManagement/Review/WorkspaceGenerationPreview.cs').read_text()
 assert all(x in flow for x in ('g.RowSpan != 1','g.Row != row','g.Column != column','g.ColSpan * 12 % width != 0','controls[start..index]'))
 assert all(x in builder for x in ('GroupedFormLayout.CanFlow','GroupedFormLayout.Groups','Placement(control.Geometry)','AR03 exact geometry fallback','pairedLabel','responsive=\\"container\\"','css.Length == 0 ? ""'))
 assert 'bodyClassName=\\"app-section-fields\\"' in builder

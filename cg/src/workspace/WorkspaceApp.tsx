@@ -5,7 +5,7 @@ import WorkspaceShell from './WorkspaceShell';
 import { getDesignerSchema, loadMetadataCatalog } from '../services/metadataService';
 import type { MetadataCatalog } from '../services/metadataService';
 import { getApiFailure } from '../util/httpClient';
-import { ColumnsPage, TableDetail, TablesList } from './MetadataPages';
+import { ColumnsPage, TableDetail, TablesList } from '../metadata/MetadataPages';
 import { NavigationGuardProvider, useNavigationGuard } from './NavigationGuard';
 
 const defaultRoute = '/app-tables';
@@ -128,6 +128,8 @@ function Workspace() {
     return (
       <DesignerApp
         tables={designer.tables}
+        metadataCatalog={catalog}
+        onMetadataCatalogChange={setCatalog}
         workspaceId={session.active?.workspaceId ?? 'default'}
         onBackToWorkspace={() => navigate(lastWorkspace.current)}
       />

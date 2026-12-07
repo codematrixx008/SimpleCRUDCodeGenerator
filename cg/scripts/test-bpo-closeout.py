@@ -6,28 +6,28 @@ from pathlib import Path
 import json, tempfile, uuid, hashlib
 root=Path(__file__).resolve().parents[1]
 read=lambda p:(root/p).read_text(encoding='utf-8')
-fresh=read('Server/CodeGeneration/Output/FreshWorkspaceLifecycle.cs')
-model=read('Server/CodeGeneration/Output/WorkspaceModelPreview.cs')
+fresh=read('Server/ChangeManagement/Review/FreshWorkspaceLifecycle.cs')
+model=read('Server/ChangeManagement/Review/WorkspaceModelPreview.cs')
 assert 'advisoryComparison: true' in fresh and 'advisoryComparison: false' in fresh
 assert 'advisory ? sources.ReadForPreview' in model and ': sources.Read(' in model
 assert 'InvalidatePreviewIndex()' in fresh
-assert 'artifact.Ownership != "BaseCopy"' in read('Server/Projects/WorkspaceManifestStore.cs')
-receipt=read('Server/Bootstrap/BootstrapPortableReceipt.cs')
-publication=read('Server/Bootstrap/BootstrapPublication.cs')
+assert 'artifact.Ownership != "BaseCopy"' in read('Server/ChangeManagement/History/WorkspaceManifestStore.cs')
+receipt=read('Server/Workspace/Bootstrap/BootstrapPortableReceipt.cs')
+publication=read('Server/Workspace/Bootstrap/BootstrapPublication.cs')
 assert 'plan.WithFirstFile(IntentPath' in receipt
 assert 'intent.SequenceEqual(receipt)' in receipt and 'File.Move(temp, path, false)' in receipt
 assert 'BootstrapPortableReceipt.Complete(root, operation)' in publication
 assert publication.index('BootstrapPortableReceipt.Complete(root, operation)') < publication.index('operations.Transition(operation, "Committed")')
 assert 'BootstrapDirectoryIdentity.Hold(stage, operation.DirectoryIdentity)' in publication
 assert 'BootstrapDirectoryIdentity.Hold(root, operation.DirectoryIdentity)' in publication
-assert 'ReadCommitted' in read('Server/Projects/WorkspaceService.cs')
-assert 'BootstrapImported' in read('Server/Controllers/WorkspacesController.cs')
-assert 'RejectImportedBootstrap' in read('Server/Output/Writers/WorkspaceRollbackService.cs')
+assert 'ReadCommitted' in read('Server/Workspace/Services/WorkspaceService.cs')
+assert 'BootstrapImported' in read('Server/Workspace/Api/WorkspacesController.cs')
+assert 'RejectImportedBootstrap' in read('Server/ChangeManagement/Apply/WorkspaceRollbackService.cs')
 for host in ['FreshModelPreviewDialog','WorkspaceSyncPanel']:
-    ui=read('src/components/generation/'+host+'.tsx')
-    assert '<FileReviewWorkspace' in ui and '<FileExplorer' in ui and 'workspaceApi.downloadFile' in ui
-assert '<FileComparer' in read('src/components/generation/WorkspaceConflictReview.tsx')
-controller=read('Server/Controllers/WorkspaceGenerationController.cs')
+    ui=read('src/components/'+('generation' if host == 'FreshModelPreviewDialog' else 'changeManagement')+'/'+host+'.tsx')
+    assert ('<ReviewDockWorkspace' if host == 'FreshModelPreviewDialog' else '<FileReviewWorkspace') in ui and '<FileExplorer' in ui and 'workspaceApi.downloadFile' in ui
+assert '<FileComparer' in read('src/components/changeManagement/WorkspaceConflictReview.tsx')
+controller=read('Server/ChangeManagement/Api/WorkspaceGenerationController.cs')
 assert 'ExactGenerated(preview, change)' in controller and 'change.GeneratedHash' in controller
 assert controller.index('if (preview.FreshPageId is not null)') < controller.index('await previews.RevalidateAsync(preview, ct)')
 print('PASS advisory-only Fresh comparison, authoritative revalidation, portable commit ordering, imported history, shared review and exact export source wiring.')

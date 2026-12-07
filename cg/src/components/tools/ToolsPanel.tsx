@@ -1,9 +1,10 @@
+import { designChoices } from '../../model/relatedDesignPlan';
 import { isRootKind } from '../../model/designerRootRules';
 import SavedPagesPanel, { type SavedPagesPanelProps } from './SavedPagesPanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Doc, TableColumn, TableSchemaItem } from '../../types/model';
-import type { SchemaModalTab, ToolKey, ToolsAvailability } from '../../types/ui';
+import type { DragPayload, SchemaModalTab, ToolKey, ToolsAvailability } from '../../types/ui';
 import { startDrag } from '../../lib/dnd';
 import { SearchBox } from '../inspector/shared';
 import { Icon } from '../ui/icons';
@@ -68,6 +69,7 @@ interface ToolsPanelProps {
   selectedSectionName: string | null;
   selectedTableName?: string | null;
   selectedDbColumn: SelectedDbColumn | null;
+  onRelatedSource?: (payload: Extract<DragPayload,{source:'related'}>) => void;
   onTool: (tool: ToolKey) => void;
   onOpenSchemas: (tab?: SchemaModalTab) => void;
   onSelectDbColumn: (table: TableSchemaItem, column: TableColumn) => void;
@@ -88,6 +90,7 @@ export default function ToolsPanel({
   selectedTableName,
   selectedDbColumn,
   onTool,
+  onRelatedSource,
   onOpenSchemas,
   onSelectDbColumn,
   onAddDbColumn,
@@ -95,6 +98,7 @@ export default function ToolsPanel({
 }: ToolsPanelProps) {
   const [navigationTab, setNavigationTab] = useState<NavigationTab>('modules');
   const [toolsTab, setToolsTab] = useState<ToolsTab>('structure');
+  const [relatedExpanded, setRelatedExpanded] = useState({tables:false,components:false});
   const [navigationPinned, setNavigationPinned] = useState(() => storedPin('designer-navigation-pinned'));
   const [toolsPinned, setToolsPinned] = useState(() => storedPin('designer-tools-pinned'));
   const [flyout, setFlyout] = useState<DockGroup | null>(null);
@@ -184,6 +188,18 @@ export default function ToolsPanel({
       onSelect: () => onTool(tool.key),
     };
   });
+  const workspaceId=savedPages.workspaceId??'default';
+  const relatedItems:TreeItem[] = onRelatedSource ? [
+    {id:'drd-tables',label:'Registered Tables',icon:'schema',expanded:relatedExpanded.tables,onToggle:()=>setRelatedExpanded(old=>({...old,tables:!old.tables})),children:tables.map(t=>{
+      const payload={source:'related',kind:'table',tableId:t.id,workspaceId} as const;
+      return {id:`drd-table:${t.id}`,label:t.metadata?.tableLabel||t.name,icon:'schema',draggable:true,
+        title:`Drag ${t.name} onto a Detail tab or empty SectionList`,onDragStart:e=>startDrag(e,payload),onSelect:()=>onRelatedSource(payload)};
+    })},
+    {id:'drd-components',label:'Reusable Components',icon:'folder',expanded:relatedExpanded.components,onToggle:()=>setRelatedExpanded(old=>({...old,components:!old.components})),children:tables.flatMap(t=>designChoices(doc,savedPages.pages,t.id,'Component').map(c=>{
+      const payload={source:'related',kind:'component',tableId:t.id,workspaceId,component:c.value} as const;
+      return {id:`drd-component:${c.value}`,label:c.label,icon:'fieldLayout',draggable:true,title:`Add ${c.label} to current Detail tab`,onDragStart:e=>startDrag(e,payload),onSelect:()=>onRelatedSource(payload)};
+    }))},
+  ]:[];
   const columnItems: TreeItem[] = columns.map((col) => {
     const active = !!(table && selectedDbColumn && selectedDbColumn.tableKey === table.key && selectedDbColumn.columnKey === col.key);
     return {
@@ -241,7 +257,7 @@ export default function ToolsPanel({
             <DockPinButton label="module and page explorer" pinned={navigationPinned} onToggle={() => togglePin('navigation')} />
           </div>
           <div className="panel-tab-body" role="tabpanel" aria-label={navigationTab === 'modules' ? 'Modules' : 'Pages'}>
-            <SavedPagesPanel {...savedPages} tables={tables} view={navigationTab} onViewChange={setNavigationTab} />
+            <SavedPagesPanel {...savedPages} relatedChoices={Object.fromEntries(tables.flatMap(t=>designChoices(doc,savedPages.pages,t.id,'Component').flatMap(c=>{const id=c.pageId??(c.clientKey?doc.persistence?.identities[c.clientKey]?.entityId:undefined);return id==null?[]:[[id,c.value]];})))} tables={tables} view={navigationTab} onViewChange={setNavigationTab} />
           </div>
         </section>
         {navigationPinned && toolsPinned && <div className="dock-splitter" role="separator" aria-label="Resize left dock groups" aria-orientation="horizontal" aria-valuemin={20} aria-valuemax={80} aria-valuenow={split} tabIndex={0}
@@ -261,6 +277,7 @@ export default function ToolsPanel({
           {toolsTab === 'structure' ? (
         <div className="panel-tab-body" role="tabpanel" aria-label="UI Structure">
           <TreeView items={toolItems} label="UI structure tools" className="structure-tree" />
+          {!!relatedItems.length && <TreeView items={relatedItems} label="Related design sources" /> }
 
           <section className="schema-group compact-schema" aria-label="Schemas">
             <span className="tool-icon" aria-hidden="true"><Icon name="schema" /></span>
@@ -315,6 +332,7 @@ export default function ToolsPanel({
             </select>
           </label>
 
+          {!!relatedItems.length && <details className="drd-sources"><summary>Related tables / components</summary><TreeView items={relatedItems} label="Related design sources" /></details>}
           <p className="db-target muted small">
             Drop into: <b>{selectedSectionName || 'Select a section first'}</b>
           </p>

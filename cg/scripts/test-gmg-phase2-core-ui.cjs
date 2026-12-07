@@ -40,9 +40,9 @@ const api = load('src/api/generationApi.ts', { '../util/httpClient': { default: 
   return { data: { artifacts: [{ artifactType: 'TypeScriptModel', relativePath: `${prefix}/model/Model.ts`, content: `// ${selection.moduleId} core fixture` }, { artifactType: 'FormTsx', relativePath: `${prefix}/form/Form.tsx`, content: '// Form fixture' }] } };
 } } } }).generationApi;
 const Dialog = load('src/components/generation/ProjectGenerationDialog.tsx', {
-  '../../api/workspaceApi': { workspaceApi: {} }, '../../workspace/WorkspaceSession': { useWorkspaceSession: () => ({ active: null }) }, './WorkspaceSyncPanel': { default: () => null }, react, 'react/jsx-runtime': { jsx, jsxs: jsx },
+  '../../api/workspaceApi': { workspaceApi: {} }, '../../workspace/WorkspaceSession': { useWorkspaceSession: () => ({ active: null }) }, '../changeManagement/WorkspaceSyncPanel': { default: () => null }, react, 'react/jsx-runtime': { jsx, jsxs: jsx },
   '../../api/referenceModuleApi': { referenceModules: [], loadStandardModuleCandidates: async () => pages, loadReferenceModules: async () => [], loadStandardModuleSelection: async p => ({ moduleId: p.PageKey, pageId: p.PageID, expectedRevision: currentRevision }) },
-  '../../api/generationApi': { generationApi: api }, '../../lib/download': { downloadBlob: (...args) => downloads.push(args) }, '../../util/httpClient': { getApiFailure: e => ({ message: e.message }) }, '../ui/Modal': { default: () => null }, './GeneratedCodeDiff': { default: () => null },
+  '../../api/generationApi': { generationApi: api }, '../../lib/download': { downloadBlob: (...args) => downloads.push(args) }, '../../util/httpClient': { getApiFailure: e => ({ message: e.message }) }, '../ui/Modal': { default: () => null }, '../changeManagement/GeneratedCodeDiff': { default: () => null },
 }).default;
 const nodes = x => !x || typeof x !== 'object' ? [] : Array.isArray(x) ? x.flatMap(nodes) : [x, ...nodes(x.props?.children)];
 const text = x => typeof x === 'string' || typeof x === 'number' ? String(x) : Array.isArray(x) ? x.map(text).join('') : x?.props ? text(x.props.children) : '';

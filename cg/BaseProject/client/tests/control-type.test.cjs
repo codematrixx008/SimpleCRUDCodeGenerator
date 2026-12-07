@@ -1,18 +1,24 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { test } = require('node:test');
+const { test, after } = require('node:test');
 const { buildSync } = require('esbuild');
 const { JSDOM } = require('jsdom');
 const { act, createElement: h } = require('react');
 
 // ReactDOM detects native input events when it loads.
-const eventDetectionDom = new JSDOM('');
+const eventDetectionDom = new JSDOM('<div id="root"></div>', {
+  url: 'http://localhost', pretendToBeVisual: true,
+});
 global.window = eventDetectionDom.window;
 global.document = eventDetectionDom.window.document;
+global.HTMLElement = eventDetectionDom.window.HTMLElement;
+global.Element = eventDetectionDom.window.Element;
+global.Node = eventDetectionDom.window.Node;
+global.getComputedStyle = eventDetectionDom.window.getComputedStyle.bind(eventDetectionDom.window);
+global.MutationObserver = eventDetectionDom.window.MutationObserver;
 const { createRoot } = require('react-dom/client');
-delete global.window;
-delete global.document;
-eventDetectionDom.window.close();
+// Floating UI selects its browser lifecycle hooks when the bundle initializes.
+after(() => eventDetectionDom.window.close());
 
 const { renderToStaticMarkup } = require('react-dom/server');
 
@@ -58,12 +64,30 @@ function markup(element) {
 }
 
 async function withDom(run) {
-  const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost', pretendToBeVisual: true });
+  // Portals and React event detection share one document, as in a mounted app.
+  const dom = eventDetectionDom;
+  // JSDOM has no layout. Supply visible anchor geometry for the real popup
+  // clipping policy; selection, keyboard and callback assertions remain real.
+  dom.window.HTMLElement.prototype.getBoundingClientRect = () => ({
+    x: 20, y: 20, top: 20, left: 20, right: 240, bottom: 48,
+    width: 220, height: 28, toJSON() { return this; },
+  });
+  dom.window.HTMLElement.prototype.getClientRects = function () {
+    return this.isConnected && !this.closest('[hidden], [aria-hidden="true"]')
+      ? [this.getBoundingClientRect()]
+      : [];
+  };
+  Object.defineProperties(dom.window.document.documentElement, {
+    clientWidth: { value: 1024 },
+    clientHeight: { value: 768 },
+  });
   const globals = {
     window: dom.window,
     document: dom.window.document,
     HTMLElement: dom.window.HTMLElement,
     Element: dom.window.Element,
+    getComputedStyle: dom.window.getComputedStyle.bind(dom.window),
+    MutationObserver: dom.window.MutationObserver,
     IS_REACT_ACT_ENVIRONMENT: true,
   };
   const previous = new Map();
@@ -76,7 +100,6 @@ async function withDom(run) {
     await run(element => act(async () => root.render(element)), dom.window);
   } finally {
     await act(async () => root.unmount());
-    dom.window.close();
     for (const [key, descriptor] of previous) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor);
       else delete globalThis[key];
@@ -571,7 +594,8 @@ test('autocomplete: default, explicit, schema and nested provider precedence ren
     const doc = markup(h(BsControlProvider, { defaults: { autoComplete: 'on' } }, h(Control, { ...(Control === BsSelectControl || Control === BsComboboxControl ? { options: [] } : {}), autoComplete: 'email' })));
     const fields = [...doc.querySelectorAll('input, textarea, select')];
     assert.ok(fields.length, Control.name);
-    for (const field of fields) assert.equal(field.autocomplete, field.classList.contains('bs-temporal-picker-native') ? 'off' : 'email');
+    // JSDOM does not expose the reflected autocomplete property on every control.
+    for (const field of fields) assert.equal(field.getAttribute('autocomplete'), field.classList.contains('bs-temporal-picker-native') ? 'off' : 'email');
   }
   const dropdown = markup(h(BsDropdownControl, { options: [], searchableDropdown: true, autoComplete: 'on' }));
   assert.equal(dropdown.querySelector('input').autocomplete, 'on');

@@ -21,7 +21,7 @@ source = lambda path: path.read_text(encoding='utf-8-sig')
 assert sha(old.read_bytes()) == '711689d4869fb2ecc8b2b0b1250f4205ac442920d84bfcb71228215586a6b32c'
 assert sha(raw.read_bytes()) == 'fd8477b0b5f45a0cf22a2596a90eac63ca80debe79ed0d67918cd2ba4552c290'
 pin = sha(archive.read_bytes())
-reader = source(root / 'Server/Output/Diff/BaselineSourceReader.cs')
+reader = source(root / 'Server/ChangeManagement/Comparison/BaselineSourceReader.cs')
 assert f'ExpectedHash = "{pin}"' in reader and f'ArchiveName = "{archive.name}"' in reader
 assert json.loads(source(pack / 'Configuration/target-consumers.json'))['baselineHash'] == pin
 print('PASS: exact historical and incoming archives; active baseline reader and AST contract pins agree.')

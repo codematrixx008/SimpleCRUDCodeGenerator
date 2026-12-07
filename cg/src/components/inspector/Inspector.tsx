@@ -1,3 +1,4 @@
+import { relatedDesignUsages } from '../../model/relatedDesignUsage';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { ControlNode, Doc, LocateEntry, PageNode, TableColumn, TableSchemaItem } from '../../types/model';
@@ -89,6 +90,8 @@ export default function Inspector({ doc, entry, selectedControls, maxControlColu
       <ValidationList warnings={warnings} />
     </Panel>
   ); */
+  const sharedPage=headEntry?.page;
+  const usages=sharedPage&&(sharedPage.sectionComponent||sharedPage.rootKind==='Popup')?relatedDesignUsages(doc,api.relatedCatalog?.pages??[],sharedPage):[];
   const validation = null;
   const panelWidth = Math.max(minWidth, Math.min(maxWidth, width ?? (compact ? 272 : 264)));
   return (
@@ -200,8 +203,14 @@ export default function Inspector({ doc, entry, selectedControls, maxControlColu
           <Breadcrumb entry={headEntry} api={api} />
         </div>
       )}
-      <div className={'p-body' + (headEntry || dbColumn || multi ? ' has-breadcrumb' : '') + (tabbed ? ' has-inspector-tabs' : '')}>
-        {dbColumn && <DbColumnInspector table={dbColumn.table} column={dbColumn.column} />}
+      {!dbColumn&&sharedPage&&(sharedPage.sectionComponent||sharedPage.rootKind==='Popup')&&<details className="drd-shared-usages">
+        <summary>{usages.length} known usages · Shared definition</summary>
+        <p className="small">Grid and form edits affect every linked placement. Use a separate variant for independent fields.</p>
+        {api.relatedCatalog?.loading||api.relatedCatalog?.error?<p role="status">Saved usage catalog unavailable or loading. Refresh before deleting.</p>:null}
+        {usages.map(u=><button type="button" key={u.key} className="btn sm wide" title={`${u.role}: ${u.label}`} onClick={()=>u.clientKey?api.select(u.nodeKind??'Page',u.clientKey):u.pageId&&api.openDesignUsage?.(u.pageId,u.layoutId)}>{u.label}</button>)}
+      </details>}
+      <div className={'p-body'  + (headEntry || dbColumn || multi ? ' has-breadcrumb' : '') + (tabbed ? ' has-inspector-tabs' : '')}>
+        {dbColumn && <DbColumnInspector table={dbColumn.table} column={dbColumn.column} onEdit={api.editGlobalColumn?()=>api.editGlobalColumn?.(dbColumn.table.id,dbColumn.column.id):undefined} />}
         {!dbColumn && multi && (
           <MultiControlEditor
             controls={selectedControls}
@@ -219,7 +228,7 @@ export default function Inspector({ doc, entry, selectedControls, maxControlColu
           <PageListEditor key={headEntry.child.id} child={headEntry.child} tab={headEntry.tab} api={api} />
         )}
         {!dbColumn && !pageListSelected && headEntry?.kind === 'Child' && <ChildEditor entry={headEntry} api={api} footer={validation} />}
-        {!dbColumn && headEntry?.kind === 'Section' && <SectionEditor entry={headEntry} api={api} footer={validation} />}
+        {!dbColumn && headEntry?.kind === 'Section' && <SectionEditor key={headEntry.node.id} entry={headEntry} api={api} footer={validation} />}
         {!dbColumn && headEntry?.kind === 'Control' && <ControlEditor entry={headEntry} doc={doc} api={api} footer={validation} />}
         {!dbColumn && !tabbed && !multi && validation}
       </div>

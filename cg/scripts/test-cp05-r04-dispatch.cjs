@@ -3,7 +3,7 @@ const fs=require('node:fs'), assert=require('node:assert/strict');
 const read=p=>fs.readFileSync(p,'utf8');
 const metadata=read('Server/CodeGeneration/Metadata/SectionGridMetadata.cs');
 const builder=read('Server/CodeGeneration/Metadata/GenerationMetadataBuilder.cs');
-const engine=read('Server/CodeGeneration/Engine/ModuleCodeGenerator.cs');
+const engine=read('Server/CodeGeneration/Engine/ModuleCodeGenerator.cs')+read('Server/ChangeManagement/Review/WorkspaceGenerationPreview.cs');
 const token=read('Server/CodeGeneration/TokenBuilders/SectionGridTokenBuilder.cs');
 const sql=read('Server/CodeGeneration/Output/CommittedMetadataSql.cs');
 for(const s of [metadata,builder,engine,token,sql]) assert.doesNotMatch(s,/AuthoredSectionContract|\.Definition\.Authored|\.Definition\.ContextKey|Authored\{authored/);

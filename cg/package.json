@@ -11,6 +11,7 @@
     "format": "prettier --write src vite.config.ts",
     "format:check": "prettier --check src vite.config.ts",
     "lint": "eslint src vite.config.ts",
+    "test:drd-v1": "node scripts/test-drd-v1.cjs",
     "test:metadata": "node scripts/test-metadata.cjs",
     "test:validation": "node scripts/test-validation.cjs",
     "test:column-properties": "node scripts/test-column-properties.cjs",

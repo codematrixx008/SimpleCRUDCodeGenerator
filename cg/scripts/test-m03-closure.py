@@ -92,7 +92,7 @@ for entry in pack:
 print(f'PASS: {len(pack)} current reviewed module catalog entries — production scope, language area, destination and recorded import paths.')
 
 # Confirm end-to-end recovery and generation route names on both sides.
-controller = source(ROOT / 'Server/Controllers/WorkspacesController.cs')
+controller = source(ROOT / 'Server/Workspace/Api/WorkspacesController.cs')
 api_client = source(ROOT / 'src/api/workspaceApi.ts')
 for route in ('recover', 'rollback/preview', 'rollback/apply', 'history'):
     assert '"{id}/' + route + '"' in controller and '/${id}/' + route in api_client

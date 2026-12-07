@@ -4,15 +4,15 @@ from pathlib import Path
 import tempfile, hashlib, json, shutil
 root=Path(__file__).resolve().parents[1]
 read=lambda p:(root/p).read_text(encoding='utf-8')
-service=read('Server/Bootstrap/BootstrapLifecycleService.cs')
-runner=read('Server/Bootstrap/BootstrapOperationRunner.cs')
-controller=read('Server/Controllers/WorkspaceBootstrapController.cs')
-store=read('Server/Bootstrap/BootstrapOperationStore.cs')
-publication=read('Server/Bootstrap/BootstrapPublication.cs')
-rollback=read('Server/Bootstrap/BootstrapRollback.cs')
-workspace=read('Server/Projects/WorkspaceService.cs')
-rollbackService=read('Server/Output/Writers/WorkspaceRollbackService.cs')
-program=read('Server/Program.cs')
+service=read('Server/Workspace/Bootstrap/BootstrapLifecycleService.cs')
+runner=read('Server/Workspace/Bootstrap/BootstrapOperationRunner.cs')
+controller=read('Server/Workspace/Api/WorkspaceBootstrapController.cs')
+store=read('Server/Workspace/Bootstrap/BootstrapOperationStore.cs')
+publication=read('Server/Workspace/Bootstrap/BootstrapPublication.cs')
+rollback=read('Server/Workspace/Bootstrap/BootstrapRollback.cs')
+workspace=read('Server/Workspace/Services/WorkspaceService.cs')
+rollbackService=read('Server/ChangeManagement/Apply/WorkspaceRollbackService.cs')
+program=read('Server/Program.cs') + '\n'.join(p.read_text() for p in sorted(root.glob('Server/**/*Registration.cs')))
 assert '[ServiceFilter(typeof(WorkspaceAccessFilter))]' in controller
 for path in ['prepare','plans/{planId}/files','plans/{planId}/files/{fileId:int}','plans/{planId}/files/{fileId:int}/download','plans/{planId}/download','start','active','operations/{operationId}','operations/{operationId}/cancel','recover']:
     assert f'"{path}"' in controller, path
@@ -21,7 +21,7 @@ assert service.index('operations.Create(plan, request.OperationId') < service.in
 assert 'Channel.CreateBounded' in runner and 'BackgroundService' in runner and 'job.Lease.Dispose()' in runner
 assert 'publication.Recover(job.Plan' in runner and 'ProgressKnown' in service
 assert workspace.index('bootstrap?.Read(workspace)') < workspace.index('var identity = ReadPortableIdentity(workspace.RootPath)')
-assert 'GetForSession' in read('Server/Projects/LocalWorkspaceSetupService.cs')
+assert 'GetForSession' in read('Server/Workspace/Services/LocalWorkspaceSetupService.cs')
 assert 'BOOTSTRAP_PENDING' in workspace and 'if (!allowPending)' in workspace
 assert 'WorkspaceAccessFilter' in controller and 'registrations.ReadActiveId() != id' in service
 assert 'Fingerprint(plan, targetExists, directoryIdentity) != request.Fingerprint' in service and 'SequenceEqual(plan.Files.Select' in publication
@@ -29,7 +29,7 @@ assert 'File.Move(from, to, false)' in rollback and 'File.Delete(' not in rollba
 assert rollback.index('operations.BeginRollback') < rollback.index('File.Move(from, to, false)')
 assert 'source.Overlaps(saved)' in rollback and 'InspectDigests(files, archive' in rollback
 assert 'bootstrapRollback.Apply' in rollbackService and 'bootstrapRollback.Resume' in rollbackService
-assert 'BootstrapCopy' in read('Server/Controllers/WorkspacesController.cs') and 'BootstrapRollback' in read('Server/Controllers/WorkspacesController.cs')
+assert 'BootstrapCopy' in read('Server/Workspace/Api/WorkspacesController.cs') and 'BootstrapRollback' in read('Server/Workspace/Api/WorkspacesController.cs')
 assert 'AddHostedService<CodeGenerator.Api.Bootstrap.BootstrapOperationRunner>' in program
 assert 'AddSingleton<CodeGenerator.Api.Bootstrap.BootstrapLifecycleService>' in program
 assert 'WorkspaceStore.AtomicBytes' in store and 'CopyStarted' in store

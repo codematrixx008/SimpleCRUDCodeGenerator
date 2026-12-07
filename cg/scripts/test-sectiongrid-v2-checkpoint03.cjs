@@ -25,14 +25,14 @@ for(const f of ['src/components/inspector/editors/RelatedGridEditor.tsx','src/ap
  assert.deepEqual(result.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).map(d=>d.messageText),[],f);
 }
 const checks={
- 'Server/Controllers/DesignerController.cs':['HttpGet("entity-types")','reader.ListEntityTypesAsync'],
- 'Server/Repositories/DesignerReadRepository.cs':['FROM dbo.EntityTypes WHERE isActive=1'],
- 'Server/Repositories/DesignerRelatedGridWriter.cs':['entityTypeCode=@Code AND isActive=1','typeColumn == relatedId','SectionOwnerBindingTypes.IsCompatible'],
+ 'Server/Designer/Api/DesignerController.cs':['HttpGet("entity-types")','reader.ListEntityTypesAsync'],
+ 'Server/Designer/Persistence/DesignerReadRepository.cs':['FROM dbo.EntityTypes WHERE isActive=1'],
+ 'Server/Designer/Persistence/DesignerRelatedGridWriter.cs':['entityTypeCode=@Code AND isActive=1','typeColumn == relatedId','SectionOwnerBindingTypes.IsCompatible'],
  'Server/CodeGeneration/Metadata/GenerationMetadataReader.cs':['linkedComponents.Length == 0','owners.Length != 1','pending.Add(owners[0])'],
  'Server/CodeGeneration/Metadata/GenerationMetadataBuilder.cs':['BuildOwnerModel(snapshot,owner)','BuildFormPlan(snapshot,definition,ownerModel)','IndependentFormOnly=true','Specialized SectionGrid requires a declared compatible context/dependency contract'],
- 'Server/CodeGeneration/Engine/ModuleCodeGenerator.cs':['RenderWorkspaceFilesAsync(model,workspace,sources,ct)','OrdinaryPaths(owner,ct)','RenderAsync(owner with','OwnerDesignPageId=owner.PageId','SharedRegistrationComposer.Compose(module,workspace,sources,own,serverRoot,ct,combined)','hashes[path]=source.Hash'],
- 'Server/CodeGeneration/Output/SharedRegistrationComposer.cs':['priorShared.TryGetValue(path','FreshWorkspacePolicy.IsShared(path)'],
- 'Server/CodeGeneration/Output/FreshWorkspacePolicy.cs':['ArtifactId(ownerDesignPageId.Value, templateId, path)','fresh.design.'],
+ 'Server/ChangeManagement/Review/WorkspaceGenerationPreview.cs':['RenderWorkspaceFilesAsync(model,workspace,sources,ct)','OrdinaryPaths(owner,ct)','RenderAsync(owner with','OwnerDesignPageId=owner.PageId','SharedRegistrationComposer.Compose(module,workspace,sources,own,serverRoot,ct,combined)','hashes[path]=source.Hash'],
+ 'Server/ChangeManagement/Review/SharedRegistrationComposer.cs':['priorShared.TryGetValue(path','FreshWorkspacePolicy.IsShared(path)'],
+ 'Server/ChangeManagement/Review/FreshWorkspacePolicy.cs':['ArtifactId(ownerDesignPageId.Value, templateId, path)','fresh.design.'],
  'Server/Templates/StandardCrud/React/SectionCrudForm.sbn':['useAdd{{ entity_name }}Mutation','useSave{{ entity_name }}Mutation','.unwrap()','matchesOwner'],
  'Server/Templates/StandardCrud/React/SectionList.sbn':['useDelete{{ entity_name }}Mutation','await remove(id).unwrap()','criteriaAdvanced','Object.entries(owner)'],
 };

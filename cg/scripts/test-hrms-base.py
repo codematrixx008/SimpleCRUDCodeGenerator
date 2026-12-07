@@ -48,9 +48,9 @@ class BasePackTests(unittest.TestCase):
             identity=json.loads((target/'.codegen/project.json').read_text())
             self.assertEqual(identity['targetContract'],base.CONTRACT)
             # The native workspace now recognizes the separate copy-only contract.
-            contracts=(ROOT/'Server/Projects/WorkspaceContracts.cs').read_text()
+            contracts=(ROOT/'Server/Workspace/Contracts/WorkspaceContracts.cs').read_text()
             self.assertIn(base.CONTRACT,contracts)
-            guard=(ROOT/'Server/Generation/Services/WorkspacePreviewService.cs').read_text()
+            guard=(ROOT/'Server/ChangeManagement/Review/WorkspacePreviewService.cs').read_text()
             self.assertIn('HRMS_BASE_ONLY',guard)
             self.assertEqual(json.loads((target/'.codegen/hrms-base-manifest.json').read_text()),self.manifest)
             with self.assertRaises(ValueError): base.initialize(target)

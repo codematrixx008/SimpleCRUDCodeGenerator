@@ -114,7 +114,7 @@ assert "@Mode='Standard' AND @Route IS NULL" in wrapper and 'usp_Grid_ExecuteCor
 assert 'IsStandardGridSource' in loader and 'IsProtectedRoot' in loader
 assert 'internal string? RowVersion()' in reader and 'internal FieldChange<string?> Text' in reader
 assert (base/'client/src/framework/pageFramework/toolbar/toolbarDefaults.ts').exists()
-service=(root/'Server/Generation/Services/SimpleModuleProjectService.cs').read_text(); renderer=(root/'Server/Generation/Services/SimpleModulePackRenderer.cs').read_text(); registration=(root/'Server/Generation/Services/Dec01StandardModuleRegistration.cs').read_text()
+service=(root/'Server/Compatibility/Generation/Services/SimpleModuleProjectService.cs').read_text(); renderer=(root/'Server/Compatibility/Generation/Services/SimpleModulePackRenderer.cs').read_text(); registration=(root/'Server/Compatibility/Generation/Services/Dec01StandardModuleRegistration.cs').read_text()
 assert 'bool dec01StandardReview = false' in service and 'if (dec01StandardReview)' in service and 'RowVersion ROWVERSION NOT NULL' in service
 assert 'dec01.standard.' in renderer and 'if (!model.HasRowVersion)' in renderer and 'types.Where(t => t.Kind != "OptionsRequest")' in renderer
 assert 'Explicit distinct committed-review identities' in service and 'e.ReviewIdentity!.PrimaryKeyColumnId' in service

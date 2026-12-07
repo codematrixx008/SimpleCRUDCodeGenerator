@@ -23,17 +23,17 @@ assert all(sha((BASE / path).read_bytes()) == e['sha256'] for path, e in expecte
 assert all((BASE / path).stat().st_size == e['sizeBytes'] for path, e in expected.items())
 
 # Verify the implementation connections and critical boundaries, without claiming a C# run.
-provider = read('Server/Projects/BaseProjectProvider.cs')
-skeleton = read('Server/Projects/ProjectSkeletonProvider.cs').split('public ProjectGenerationResult PlanBaseProject', 1)[1].split('public ProjectGenerationResult Plan(', 1)[0]
-plan = read('Server/Bootstrap/BootstrapCopyPlan.cs')
-writer = read('Server/Bootstrap/BootstrapFileWriter.cs')
-publication = read('Server/Bootstrap/BootstrapPublication.cs')
-journal = read('Server/Bootstrap/BootstrapOperationStore.cs')
-preview = read('Server/Generation/Services/WorkspacePreviewService.cs')
+provider = read('Server/Workspace/Services/BaseProjectProvider.cs')
+skeleton = read('Server/Workspace/Services/ProjectSkeletonProvider.cs').split('public ProjectGenerationResult PlanBaseProject', 1)[1].split('public ProjectGenerationResult Plan(', 1)[0]
+plan = read('Server/Workspace/Bootstrap/BootstrapCopyPlan.cs')
+writer = read('Server/Workspace/Bootstrap/BootstrapFileWriter.cs')
+publication = read('Server/Workspace/Bootstrap/BootstrapPublication.cs')
+journal = read('Server/Workspace/Bootstrap/BootstrapOperationStore.cs')
+preview = read('Server/ChangeManagement/Review/WorkspacePreviewService.cs')
 revalidate = preview.split('public async Task RevalidateAsync', 1)[1]
-apply = read('Server/Output/Writers/WorkspaceChangeApplyService.cs')
-index = read('Server/Projects/WorkspaceFileIndex.cs')
-source = read('Server/Output/Diff/WorkspaceSourceReader.cs')
+apply = read('Server/ChangeManagement/Apply/WorkspaceChangeApplyService.cs')
+index = read('Server/Workspace/FileInventory/WorkspaceFileIndex.cs')
+source = read('Server/Workspace/FileInventory/WorkspaceSourceReader.cs')
 assert 'ReadVerifiedSnapshot' in provider and 'ReadVerifiedSnapshot' in skeleton and 'ReadVerifiedSnapshot' in plan
 assert 'ReadVerifiedFile(' not in skeleton and 'BaseProjectProvider.Verify(' not in skeleton
 assert '"skeleton." + GenerationPlanner.Fingerprint(entry.RelativePath)' in plan and '"BaseCopy"' in plan
@@ -48,8 +48,8 @@ assert 'ReadForPreview' in preview and 'ReadForPreview' not in revalidate and 's
 assert 'ReadForPreview' not in apply and apply.count('await previews.RevalidateAsync(preview, ct)') == 2
 assert 'FileSystemWatcher' in index and 'watcher.Error' in index and 'Clear()' in index and 'MaxBytes' in index
 assert 'paths.Source(workspace, relative)' in source and 'index.Read(workspace.RootPath, path' in source
-assert 'AddSingleton<WorkspaceFileIndex>()' in read('Server/Program.cs')
-assert read('Server/Output/Writers/WorkspaceTransactionExecutor.cs').count('finally { fileIndex?.InvalidateAll(); }') == 2
+assert 'AddSingleton<WorkspaceFileIndex>()' in read('Server/Workspace/WorkspaceRegistration.cs')
+assert read('Server/ChangeManagement/Apply/WorkspaceTransactionExecutor.cs').count('finally { fileIndex?.InvalidateAll(); }') == 2
 assert '--bpo-copy-core' in read('tests/CodeGenerator.Generation.Tests/Program.cs')
 assert 'BaseProjectProvider.ManifestHash' in plan and 'BaseProjectProvider.ManifestHash' in skeleton
 print('PASS source connectivity: trusted snapshot, portable-state parity, single-write copy, durable intent, no-overwrite publication, cache boundaries, two authoritative Apply revalidations.')

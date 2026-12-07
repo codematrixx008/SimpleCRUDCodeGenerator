@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const s=fs.readFileSync('Server/Generation/Services/ProjectGenerationService.cs','utf8');
+const s=fs.readFileSync('Server/Compatibility/Generation/Services/ProjectGenerationService.cs','utf8');
 assert.match(s,/var requestOverrides = workspaceOverrides\?\.Copy\(\)/);
 assert.match(s,/var overrides = requestOverrides \?\? planner\.ReadOverrides\(\)/);
 assert.match(s,/var inventory = planner\.Build\(\[\], "selection", overrides\)/);

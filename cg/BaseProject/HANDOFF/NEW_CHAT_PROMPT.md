@@ -1,3 +1,17 @@
+# AR-03 — Runtime-checked consolidation (4 December 2026)
+
+**Current authoritative project:** `SmartOffice_AR03_20261204_RuntimeMerged_OpenHistoricalGates_Cumulative.zip`. Clean development package: `SmartOffice_AR03_20261204_RuntimeMerged_OpenHistoricalGates_CleanSource.zip`.
+
+Merged the original complete AR-03 cumulative source with the returned Work Mode test updates. No production source, server, database, config or lockfile changes. Restored 90 files excluded from the Work Mode clean archive; historical records remain intact.
+
+Work Mode **reported** 525 application + 50 BS automated checks, 91 focused mounted browser cases, 34 smoke builds, and successful client/library/API builds. The original execution logs and referenced detailed Work Mode report were not supplied; this consolidation validates archive integrity and source preservation, not an independent re-execution of those runtime results. Broad historical acceptance remains open.
+
+Read `docs/verification/ar03-runtime-merge-20261204/AR03_Runtime_Merge_Report.md` and `docs/verification/ar03-runtime-merge-20261204/SmartOffice_Master_Verification_Checklist_AR03_TargetedRuntime_20261204.xlsx` (latest master workbook). Prior AR-03 activity/acceptance registers remain historical snapshots, not automatically promoted to Passed. Preserve all Pending Hold items and PM-01 V1; no permission enforcement introduced. The exact Work Mode README is archived alongside the merge report. Use only authorized disposable SQL/test accounts for runtime smoke tests.
+
+All earlier checkpoint instructions below are historical.
+
+---
+
 # AR-03 — TSX-first and permission-ready identities (4 December 2026)
 
 Latest source checkpoint: `SmartOffice_AR03_20261204_SourceImplemented_VisualAcceptanceOpen_Cumulative.zip`. 498 source/helper checks passed, eight suite loads blocked as on exact GR-03 parent. 42 isolated Chromium scenarios/504 measurements, legacy UI-22R 12 scenarios/36 measurements, 52 syntax checks, 59 section and 15 page/49 tab identities matched. Full build and mounted SQL/API/React acceptance remain open. Read `docs/architecture/AR03_Developer_Guide.md`, `docs/verification/ar03-20261204/AR03_Implementation_Report.md`, activity and acceptance registers. Remove retired files when patching, per deletion-aware manifest. Preserve PM-01 V1 locked Library document, all prior checkpoints, database/Server and existing security. Verify delivered integrity JSON; do not redo completed source work or claim production acceptance. Earlier checkpoint instructions below are historical.

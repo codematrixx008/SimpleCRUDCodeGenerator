@@ -23,9 +23,9 @@ if (args.Length == 4 && args[0] == "--reverse-fixture")
 }
 
 // Standard CRUD pair: generated-code consistency, not handwritten source parity.
-if (args.Length == 4 && args[0] is ("--standard-crud-pair" or "--standard-crud-trio" or "--contact-v1"))
+if (args.Length == 4 && args[0] is ("--standard-crud-pair" or "--standard-crud-trio" or "--contact-v1" or "--department-pilot"))
 {
-    await StandardCrudPairChecks.RunAsync(args[1], args[2], args[3], includeState: args[0] == "--standard-crud-trio", contact: args[0] == "--contact-v1");
+    await StandardCrudPairChecks.RunAsync(args[1], args[2], args[3], includeState: args[0] == "--standard-crud-trio", contact: args[0] == "--contact-v1", departmentOnly: args[0] == "--department-pilot");
     return;
 }
 

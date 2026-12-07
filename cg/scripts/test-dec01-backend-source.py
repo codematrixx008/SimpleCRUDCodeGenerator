@@ -3,12 +3,12 @@ from pathlib import Path
 import json,re
 root=Path(__file__).resolve().parents[1]
 read=lambda f:(root/f).read_text()
-review=read('Server/Generation/Services/Dec01DepartmentBackendReview.cs')
-services=read('Server/Generation/Services/ProjectGenerationService.cs')
-mod=read('Server/Generation/Services/ModuleArtifactService.cs')
-controller=read('Server/Controllers/GenerationController.cs')
+review=read('Server/Compatibility/Generation/Services/Dec01DepartmentBackendReview.cs')
+services=read('Server/Compatibility/Generation/Services/ProjectGenerationService.cs')
+mod=read('Server/Compatibility/Generation/Services/ModuleArtifactService.cs')
+controller=read('Server/CodeGeneration/Api/GenerationController.cs')
 client=read('src/api/generationApi.ts')
-sql=read('Server/Generation/Services/SqlGenerationService.cs')
+sql=read('Server/Compatibility/Generation/Services/SqlGenerationService.cs')
 allowed=dict(re.findall(r'\["(CSharp\w+)"\] = "([^"]+)"',review));assert len(allowed)==11
 assert 'DepartmentOptionsRequest' not in '\n'.join(allowed.values())
 for route in ['backend','table']:

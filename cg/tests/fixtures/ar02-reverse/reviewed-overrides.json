@@ -78,7 +78,6 @@
       "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
     }
   ],
-  "deferred": [
-    "Department RowVersion registration deferred by owner; preserve authored module"
-  ]
+  "deferred": [],
+  "pilotRegistrationNote": "Department RowVersion represented in current offline fixture only (83808); actual live registration requires verified unused or existing ColumnId."
 }

@@ -56,7 +56,7 @@ export default function TopBar({
         <button
           className={'autosave' + (autosave ? '' : ' off')}
           onClick={onToggleAutosave}
-          title="Toggle Auto Save (File → Auto Save)"
+          title="Toggle automatic local draft saving"
         >
           Autosave {autosave ? 'on' : 'off'}
         </button>

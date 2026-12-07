@@ -4,7 +4,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const root = join(__dirname, '..');
 const read = path => readFileSync(join(root, path), 'utf8');
-const repo = name => read(`Server/Repositories/${name}.cs`);
+const repo = name => read(name === "MetadataTransactionLock" ? "Server/Infrastructure/Database/MetadataTransactionLock.cs" : name === "MetadataWriteRepository" ? "Server/Metadata/Persistence/MetadataWriteRepository.cs" : `Server/Designer/Persistence/${name}.cs`);
 const test = (label, predicate) => {
   assert(predicate, label);
   console.log(`PASS: ${label}`);
@@ -14,7 +14,7 @@ const hierarchy = repo('DesignerHierarchyWriter');
 const grids = repo('DesignerGridWriter');
 const lock = repo('MetadataTransactionLock');
 const receipt = repo('DesignerSaveReceipt');
-const validator = read('Server/Services/Designer/DesignerSchemaValidator.cs');
+const validator = read('Server/Designer/Validation/DesignerSchemaValidator.cs');
 const migration = read('database/58_Designer_Layout_Extensions.sql');
 test('single serializable transaction and metadata application lock',
   writer.includes('IsolationLevel.Serializable') && writer.includes('SET XACT_ABORT ON;') &&

@@ -6,7 +6,7 @@ import InspectorTabs from '../InspectorTabs';
 import OrderList from '../OrderList';
 import { ColumnList } from '../schemaLists';
 import { GridFields, IndexControl, Panel, Row } from '../shared';
-import { controlLabel } from '../../../workspace/columnOptions';
+import { controlLabel } from '../../../metadata/columnOptions';
 import { isIncludedInForm } from '../../../model/databaseMetadata';
 
 interface ControlEditorProps {

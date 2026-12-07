@@ -27,14 +27,14 @@ assert.throws(()=>resolve(section(8320,{AddEditDesignPageID:undefined})),/Add\/E
 console.log('PASS: 6 module/mode combinations, legacy default and 5 negative binding cases.');
 const checks = {
  'src/components/inspector/editors/RelatedGridEditor.tsx':['generateRelatedSection(section.id)','EditorMode','OwnerTypeBinding'],
- 'src/App.tsx':['Link this placement to a reusable SectionList design','hasPendingDesignerChanges(doc)'],
+ 'src/App.tsx':['Link this placement to a valid reusable SectionList design','hasPendingDesignerChanges(doc)','setExplorerGenerationPage(component.PageID)',"setFreshArtifact('SG01')"],
  'src/components/dialogs/FormSchemaDialog.tsx':['relatedSection: selection.relatedSection','WorkspaceSyncPanel'],
- 'Server/Repositories/DesignerRepository.cs':['DesignerRelatedGridWriter.ValidateAsync','DesignerReadbackVerifier'],
- 'Server/Repositories/FormSchemaReadRepository.cs':['LoadRelatedAsync','IsolationLevel.Serializable','ReadPageAsync(connection, tx, id'],
- 'Server/Generation/Services/DesignComponentGenerationService.cs':['RelatedSectionGeneration.Render','repository.LoadRelatedAsync','RelatedWorkspaceAsync','STALE_PLAN','FileDependencies'],
- 'Server/Generation/Services/RelatedSectionGeneration.cs':['FormComponent=','RenderForm(','renderPair(child, childRequest)','SaveEmployeeFirst','RELATED_TARGET_NOT_REVIEWED','GridID 1005 or 1006'],
- 'Server/Generation/Services/WorkspacePreviewService.cs':['RelatedSectionRegistration','RequiredChangeIds','RevalidateAsync'],
- 'Server/Output/Writers/WorkspaceChangeApplyService.cs':['DEPENDENCY_SELECTION','RevalidateAsync','executor.Apply'],
+ 'Server/Designer/Persistence/DesignerRepository.cs':['DesignerRelatedGridWriter.ValidateAsync','DesignerReadbackVerifier'],
+ 'Server/Compatibility/Repositories/FormSchemaReadRepository.cs':['LoadRelatedAsync','IsolationLevel.Serializable','ReadPageAsync(connection, tx, id'],
+ 'Server/Compatibility/Generation/Services/DesignComponentGenerationService.cs':['RelatedSectionGeneration.Render','repository.LoadRelatedAsync','RelatedWorkspaceAsync','STALE_PLAN','FileDependencies'],
+ 'Server/Compatibility/Generation/Services/RelatedSectionGeneration.cs':['FormComponent=','RenderForm(','renderPair(child, childRequest)','SaveEmployeeFirst','RELATED_TARGET_NOT_REVIEWED','GridID 1005 or 1006'],
+ 'Server/ChangeManagement/Review/WorkspacePreviewService.cs':['RelatedSectionRegistration','RequiredChangeIds','RevalidateAsync'],
+ 'Server/ChangeManagement/Apply/WorkspaceChangeApplyService.cs':['DEPENDENCY_SELECTION','RevalidateAsync','executor.Apply'],
 };
 for (const [file,tokens] of Object.entries(checks)) for(const token of tokens) assert(fs.readFileSync(file,'utf8').includes(token),`${file}: ${token}`);
 console.log('PASS: 9 source connectivity groups (source inspection only, not native execution).');

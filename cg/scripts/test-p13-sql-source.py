@@ -7,7 +7,7 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 read = lambda path: (root / path).read_text(encoding='utf-8-sig')
-resolver = read('Server/Generation/Resolvers/SqlGenerationResolver.cs')
+resolver = read('Server/Compatibility/Generation/Resolvers/SqlGenerationResolver.cs')
 physical = {entry['tableName']: entry for entry in json.loads(read('Server/Templates/SmartOffice/sql-physical-targets.json'))}
 archive, = (root / 'baseline').glob('*.zip')
 with zipfile.ZipFile(archive) as baseline:
@@ -41,19 +41,19 @@ manifest = json.loads(read('Server/Templates/SmartOffice/manifest.json'))
 for key in ['sql.table', 'sql.grid-metadata']:
     entry, = [e for e in manifest['artifacts'] if e['templateKey'] == key]
     assert (root/'Server/Templates/SmartOffice'/entry['template']).is_file()
-    assert key in read('Server/Generation/Renderers/SqlGenerationRenderer.cs')
+    assert key in read('Server/Compatibility/Generation/Renderers/SqlGenerationRenderer.cs')
 for component in ['SqlGenerationResolver', 'SqlGenerationRenderer', 'SqlGenerationService']:
     assert f'<{component}>()' in read('Server/Program.cs')
-project = read('Server/Generation/Services/ProjectGenerationService.cs')
+project = read('Server/Compatibility/Generation/Services/ProjectGenerationService.cs')
 assert 'repository.LoadProjectAsync' in project and 'sql.Render(result, snapshots, request.Modules, ct, sqlPreparation)' in project
 assert 'sqlSelected && request.OutputMode is not ("GeneratedFilesOnly" or "CuratedProject")' in project
 assert 'expectedExtendedFingerprint != result.Plan.Fingerprint' in project
-assert 'BaselineBacked: false' in read('Server/Generation/Services/SqlGenerationService.cs')
+assert 'BaselineBacked: false' in read('Server/Compatibility/Generation/Services/SqlGenerationService.cs')
 assert 'SqlModule' in read('src/components/generation/ProjectGenerationDialog.tsx')
-assert 'SqlReviewSourceValidator.Validate' in read('Server/Output/Validators/WorkspaceSourceValidator.cs')
-assert 'SQL_DEFERRED' in read('Server/Output/Validators/SqlReviewSourceValidator.cs')
+assert 'SqlReviewSourceValidator.Validate' in read('Server/ChangeManagement/Validation/WorkspaceSourceValidator.cs')
+assert 'SQL_DEFERRED' in read('Server/CodeGeneration/Validation/SqlReviewSourceValidator.cs')
 assert 'models.Resolve(snapshot' in resolver and 'SqlLiteralSerializer.Text' in resolver
-assert 'value.Contains("$("' in read('Server/Generation/Serializers/SqlLiteralSerializer.cs')
+assert 'value.Contains("$("' in read('Server/Compatibility/Generation/Serializers/SqlLiteralSerializer.cs')
 assert 'BEGIN TRANSACTION;' in read('Server/Templates/SmartOffice/Sql/Metadata/grid-metadata.sql.sbn')
 assert 'ROLLBACK TRANSACTION;' in read('Server/Templates/SmartOffice/Sql/Metadata/grid-metadata.sql.sbn')
 print('PASS existing project API/DI/renderer/template/UI wiring, revision flow, SQLCMD isolation source, transaction and review-only boundary.')

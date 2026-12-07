@@ -4,8 +4,8 @@ import re
 r=Path(__file__).resolve().parents[1]
 s=r/'Server'; cg=s/'CodeGeneration'; base=r/'BaseProject/database'
 source=(cg/'Output/CommittedMetadataSql.cs').read_text()
-engine=(cg/'Engine/ModuleCodeGenerator.cs').read_text()
-writer=(s/'Repositories/DesignerGridWriter.cs').read_text()
+engine=(cg/'Engine/ModuleCodeGenerator.cs').read_text() + (Path(__file__).resolve().parents[1]/'Server/ChangeManagement/Review/WorkspaceGenerationPreview.cs').read_text()
+writer=(s/'Designer/Persistence/DesignerGridWriter.cs').read_text()
 reader=(cg/'Metadata/GenerationMetadataReader.cs').read_text()
 ui=(r/'src/components/generation/FreshModelPreviewDialog.tsx').read_text()
 expected={'AppPages','AppGrids','AppGridSources','AppGridColumns','AppTabs','AppSections','AppLayoutMappings','AppLayoutProperties','ToolbarActions'}

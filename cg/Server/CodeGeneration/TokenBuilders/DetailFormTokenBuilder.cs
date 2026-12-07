@@ -65,7 +65,12 @@ internal static class DetailFormTokenBuilder
                 body.AppendLine($"                editorMode={Literal(related.EditorMode)} allowAdd={{{Bool(related.AllowAdd)}}} allowEdit={{{Bool(related.AllowEdit)}}} allowDelete={{{Bool(related.AllowDelete)}}} collapsible={{{Bool(section.Collapsible)}}} defaultOpen={{{Bool(section.DefaultOpen)}}}/>");
                 body.AppendLine("            ) : (");
                 body.AppendLine($"              <UnavailableOwnerSectionGrid gridId={{{definition.GridId}}} sectionId={Literal(section.Name)} appSectionId={{{section.SectionId}}} title={{t({Quote(section.Title)},{Quote(section.Title)})}}");
-                body.AppendLine($"                collapsible={{{Bool(section.Collapsible)}}} defaultOpen={{{Bool(section.DefaultOpen)}}} sectionMutationVisibility={{{{ add: {Bool(related.AllowAdd)}, edit: {Bool(related.AllowEdit)}, delete: {Bool(related.AllowDelete)} }}}} hasDownloadExports={{{Bool(definition.Dependencies is { Length: > 0 })}}} message={{t({Quote("Save" + model.EntityName + "First")}, {Quote("Save " + model.PageTitle + " first.")})}}/>");
+                // The authoritative Real Project helper already defaults to collapsible with disabled actions.
+                // Emit extensions only when required; workspace preview must verify those capabilities.
+                var unavailableCollapse = section.Collapsible ? "" : " collapsible={false}";
+                var unavailableActions = related.AllowAdd && related.AllowEdit && related.AllowDelete ? "" :
+                    $" sectionMutationVisibility={{{{ add: {Bool(related.AllowAdd)}, edit: {Bool(related.AllowEdit)}, delete: {Bool(related.AllowDelete)} }}}}";
+                body.AppendLine($"                defaultOpen={{{Bool(section.DefaultOpen)}}}{unavailableCollapse}{unavailableActions} hasDownloadExports={{{Bool(definition.Dependencies is { Length: > 0 })}}} message={{t({Quote("Save" + model.EntityName + "First")}, {Quote("Save " + model.PageTitle + " first.")})}}/>");
                 body.AppendLine("            )}");
                 body.AppendLine("          </BsPageColumn>");
                 continue;

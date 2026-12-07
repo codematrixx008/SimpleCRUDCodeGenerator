@@ -1,11 +1,11 @@
-import WorkspaceSyncPanel from '../generation/WorkspaceSyncPanel';
+import WorkspaceSyncPanel from '../changeManagement/WorkspaceSyncPanel';
 import { useEffect, useState } from 'react';
 import { generationApi } from '../../api/generationApi';
 import { downloadBlob } from '../../lib/download';
 import type { GeneratedArtifact, GenerationArtifactType } from '../../models/generation/Generation';
 import { getApiFailure } from '../../util/httpClient';
 import Modal from '../ui/Modal';
-import GeneratedCodeDiff from '../generation/GeneratedCodeDiff';
+import GeneratedCodeDiff from '../changeManagement/GeneratedCodeDiff';
 
 export interface FormSchemaSelection {
   pageId: number;

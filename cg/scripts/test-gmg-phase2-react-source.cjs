@@ -7,10 +7,10 @@ const root = 'Server/Templates/SmartOffice/';
 const read = p => fs.readFileSync(p, 'utf8');
 const manifest = JSON.parse(read(root+'manifest.json'));
 const kinds = ['Ids','ListHook','DetailHook','Api','Provider','Queries','Service','Route','Module'];
-const catalog = read('Server/Generation/Contracts/ReviewedArtifactCatalog.cs');
-const preview = read('Server/Generation/Services/ProjectGenerationService.cs');
-const contextSource = read('Server/Templating/ReviewedModuleContext.cs');
-const pageContext = read('Server/Templating/TemplateContextFactory.cs');
+const catalog = read('Server/Compatibility/Generation/Contracts/ReviewedArtifactCatalog.cs');
+const preview = read('Server/Compatibility/Generation/Services/ProjectGenerationService.cs');
+const contextSource = read('Server/Compatibility/Templating/ReviewedModuleContext.cs');
+const pageContext = read('Server/Compatibility/Templating/TemplateContextFactory.cs');
 assert(preview.includes('DependencyGraph.ValidateCuratedFiles(preflight'));
 assert(preview.includes('STANDARD_RENDERERS_PENDING'));
 for (const kind of kinds) {

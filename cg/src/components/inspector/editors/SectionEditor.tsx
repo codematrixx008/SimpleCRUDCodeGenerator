@@ -1,3 +1,5 @@
+import RelatedSectionSetup from './RelatedSectionSetup';
+import { canSetupRelated } from '../../../model/relatedSectionSetup';
 import RelatedGridEditor from './RelatedGridEditor';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -19,14 +21,17 @@ interface SectionEditorProps {
 
 export default function SectionEditor({ entry, api, footer }: SectionEditorProps) {
   const section = entry.node as SectionNode;
-  const [tabName, setTabName] = useState('Settings');
+  const rapid=canSetupRelated(entry)&&!!api.createRelatedBundle;
+  const [tabName, setTabName] = useState(rapid?'Setup':'Settings');
   const table = entry.tab ? findModuleTable(entry.tab, api.doc.schemas.tables) : api.doc.schemas.tables.tables.find((item) => item.id === entry.page.primaryTableId);
   const grid = section.gridSettings ?? (table ? newGridSettings(table) : undefined);
   const linkedComponent = !!(section.relatedGrid?.ComponentDesignPageID || section.relatedGrid?.componentDesignClientKey);
-  const activeTab = (tabName === 'Grid' && section.sectionType !== 'List') || (tabName === 'Controls' && section.sectionType === 'List') ? 'Settings' : tabName;
+  const tabs=rapid?['Setup','Fields','Advanced','Settings','Menu']:['Settings', ...(section.sectionType === 'List' ? ['Grid'] : ['Controls']), ...(entry.child ? ['Menu'] : [])];
+  const activeTab=tabs.includes(tabName)?tabName:'Settings';
 
   return (
-    <InspectorTabs tabs={['Settings', ...(section.sectionType === 'List' ? ['Grid'] : ['Controls']), ...(entry.child ? ['Menu'] : [])]} active={activeTab} onChange={setTabName} footer={footer}>
+    <InspectorTabs tabs={tabs} active={activeTab} onChange={setTabName} footer={footer}>
+      {rapid&&<div hidden={activeTab!=='Setup'&&activeTab!=='Fields'}><RelatedSectionSetup key={`${section.id}:${section.gridSettings?.tableId??0}`} entry={entry} api={api} tab={activeTab} onFields={()=>setTabName('Fields')} onAdvanced={()=>setTabName('Advanced')}/></div>}
       {activeTab === 'Settings' && (
         <>
           <Panel title="Section">
@@ -81,7 +86,7 @@ export default function SectionEditor({ entry, api, footer }: SectionEditorProps
           </div>
         </>
       )}
-      {activeTab === 'Grid' && grid && <>{linkedComponent ? <Panel title="Grid configuration"><Row label="GridId"><span>{grid.gridId}</span></Row></Panel> : <GridSettingsEditor key={section.id} value={grid} tables={api.doc.schemas.tables}
+      {(activeTab === 'Grid'||activeTab==='Advanced') && grid && <>{linkedComponent ? <Panel title="Grid configuration"><Row label="GridId"><span>{grid.gridId}</span></Row></Panel> : <GridSettingsEditor key={section.id} value={grid} tables={api.doc.schemas.tables}
         onChange={(gridSettings) => api.update(section.id, { gridSettings, ...(gridSettings.tableId !== section.gridSettings?.tableId ? { relatedGrid: undefined } : {}) })} />}
         {entry.child && <RelatedGridEditor entry={entry} api={api} />}</>}
       {activeTab === 'Menu' && <SectionToolbarEditor key={section.id} section={section} api={api} />}

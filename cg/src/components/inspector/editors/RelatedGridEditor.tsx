@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { designerApi, type DesignerEntityType } from '../../../api/designerApi';
-import { settingsFromDocument } from '../../../model/designerGridSettings';
+import { componentSnapshot, linkComponentPatch, validateComponentReferences } from '../../../model/relatedComponentLink';
+import { designChoices } from '../../../model/relatedDesignPlan';
+import { confirmedMappings } from '../../../model/relatedSectionSetup';
 import { defaultSectionGridBinding, isParentDisplayColumn, type SectionGridDraft, type SectionEditorMode } from '../../../model/sectionGridBinding';
 import type { DesignerPage } from '../../../models/designer/DesignerDocument';
 import type { LocateEntry, SectionNode } from '../../../types/model';
@@ -19,6 +21,9 @@ export default function RelatedGridEditor({ entry, api }: { entry: LocateEntry; 
   const [name, setName] = useState('');
   const [componentName, setComponentName] = useState('');
   const [linkBusy, setLinkBusy] = useState(false);
+  const current=useRef(api.doc);current.current=api.doc;
+  const mounted=useRef(true);
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
   useEffect(() => {
     let active = true;
     designerApi.designs().then(rows => { if (active) setCatalog(rows); })
@@ -43,30 +48,31 @@ export default function RelatedGridEditor({ entry, api }: { entry: LocateEntry; 
   const components = catalog.filter(p => p.IsActive && p.PrimaryTableID === source?.id && p.LayoutType === 'Component' && p.DesignPurpose === 'Custom');
   const componentValue = binding?.componentDesignClientKey ? `draft:${binding.componentDesignClientKey}` : String(binding?.ComponentDesignPageID ?? '');
   async function linkComponent(id: number) {
-    if (!binding || !id || linkBusy) return;
+    if (!binding || !id || linkBusy || !parent || !source) return;
+    const before=current.current;
     setLinkBusy(true); setError('');
     try {
-      const saved = await designerApi.load(id);
-      const root = saved.AppLayoutMappings.find(r=>r.PageID===id&&r.ParentLayoutID===null&&r.LayoutType==='Component');
-      const rootSettings = saved.AppLayoutProperties.find(p=>p.LayoutID===root?.LayoutID)?.Settings;
-      const direct = saved.AppLayoutMappings.filter(r=>r.ParentLayoutID===root?.LayoutID);
-      const definition = saved.AppSections.find(s=>direct.length===1&&s.SectionID===direct[0].SectionID&&s.SectionType==='Grid');
-      const settings = settingsFromDocument(saved, definition?.GridID ?? null);
-      if (!root || !rootSettings?.ComponentName || !rootSettings.OwningModulePageID || !settings || settings.tableId!==source?.id ||
-          !rootSettings.AddEditDesignPageID && (binding.AllowAdd || binding.AllowEdit)) throw new Error('Incompatible reusable SectionList design.');
-      api.update(section.id,{gridSettings:{...settings,referenceOnly:true},relatedGrid:{...binding,ComponentDesignPageID:id,componentDesignClientKey:undefined,
-        AddEditDesignPageID:rootSettings.AddEditDesignPageID,designClientKey:undefined, ParentDisplayColumnID:rootSettings.Dependencies?.length ? binding.ParentDisplayColumnID : undefined}});
-    } catch (failure) { setError(failure instanceof Error ? failure.message : 'SectionList could not be linked.'); }
-    finally { setLinkBusy(false); }
+      const ref=designChoices(before,catalog,source.id,'Component').find(c=>c.pageId===id||!!c.clientKey&&before.persistence?.identities[c.clientKey]?.entityId===id);
+      if(!ref)throw Error('The selected component is no longer available.');
+      const saved=ref.pageId?await designerApi.load(ref.pageId):undefined;
+      if(!mounted.current||current.current!==before)return;
+      const snapshot=componentSnapshot(before,ref,saved);
+      validateComponentReferences(before,catalog,source.id,snapshot.definition);
+      if(binding.OwnerTypeBinding&&!entityTypes.some(e=>e.EntityTypeCode===binding.OwnerTypeBinding!.EntityTypeCode))throw Error('Select a registered entity type.');
+      const prior=confirmedMappings(before,parent.id,source.id).some(b=>b.RelatedColumnID===binding.RelatedColumnID&&!b.OwnerTypeBinding);
+      const patch=linkComponentPatch(parent,source,binding,snapshot,prior);
+      api.update(section.id,patch);
+    } catch (failure) { if(mounted.current)setError(failure instanceof Error ? failure.message : 'SectionList could not be linked.'); }
+    finally { if(mounted.current)setLinkBusy(false); }
   }
   const value = binding?.designClientKey ? `draft:${binding.designClientKey}` : binding?.AddEditDesignPageID ? String(binding.AddEditDesignPageID) : '';
   return <Panel title="Related records">
-    <Check label="Bind to parent record" checked={!!binding} onChange={enabled => api.update(section.id, {
-      relatedGrid: enabled ? { ...defaultSectionGridBinding(), ParentColumnID: parent?.metadata?.primaryKeyColumnId } : undefined,
+    <Check label="Bind to parent record" checked={!!binding} disabled={linked} onChange={enabled => api.update(section.id, {
+      relatedGrid: linked ? binding : enabled ? { ...defaultSectionGridBinding(), ParentColumnID: parent?.metadata?.primaryKeyColumnId } : undefined,
     })} />
     {binding && <>
-      <Row label="Section Component"><select className="select" aria-label="Section Component" value={componentValue} disabled={linkBusy} onChange={e=>{
-        if (!e.target.value) change({ComponentDesignPageID:undefined,componentDesignClientKey:undefined,ParentDisplayColumnID:undefined});
+      <Row label="Section Component"><select className="select" aria-label="Section Component" value={componentValue} disabled={linkBusy||linked} onChange={e=>{
+        if (!e.target.value) return;
         else void linkComponent(Number(e.target.value));
       }}>
         <option value="">Independent placement (legacy)</option>

@@ -129,15 +129,16 @@ export function NumInput({ value, onChange, min = 0, max = 9999 }: NumInputProps
 }
 
 interface CheckProps {
+  disabled?: boolean;
   checked?: boolean;
   onChange: (checked: boolean) => void;
   label: string;
 }
 
-export function Check({ checked, onChange, label }: CheckProps) {
+export function Check({ checked, onChange, label, disabled }: CheckProps) {
   return (
     <label className="check">
-      <input type="checkbox" checked={!!checked} onChange={(e) => onChange(e.target.checked)} />
+      <input type="checkbox" checked={!!checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
       <span>{label}</span>
     </label>
   );

@@ -21,7 +21,7 @@ reserved = {f['relativePath'] for f in manifest['files'] if f['operation'] == 'M
 react_prefix = 'client/src/modules/departments/'
 popup = react_prefix + 'popups/DepartmentManagePopup.tsx'
 shared = ['client/src/app/config/sidebarMenu.ts','client/src/app/providers/AppOptionActions.tsx','server/ptsOffice.Api/Program.cs']
-review_source = (ROOT/'Server/Generation/Services/Dec01DepartmentIntegrationReview.cs').read_text()
+review_source = (ROOT/'Server/Compatibility/Generation/Services/Dec01DepartmentIntegrationReview.cs').read_text()
 assert len(reserved) == 26 and popup in reserved
 outputs = {}
 for folder in ['p05-react','p06']:
@@ -88,5 +88,5 @@ with zipfile.ZipFile(REF) as z:
             assert archive.testzip() is None and len(archive.namelist())==1734
             assert all(H(archive.read(p))==H(b) for p,b in result.items())
 assert 'CreateFreshZip' in review_source and 'expectedFingerprint' in review_source
-assert 'HRMS_BASE_ONLY' in (ROOT/'Server/Generation/Services/WorkspaceGenerationSource.cs').read_text()
+assert 'HRMS_BASE_ONLY' in (ROOT/'Server/CodeGeneration/Adapters/WorkspaceGenerationSource.cs').read_text()
 print('PASS: 25 independently expanded artifacts, 1 protected popup, 3 exact shared restorations; 1,733-file disposable source; imports, original module structure, controls and inverse restoration. Native ZIP/Apply not executed.')

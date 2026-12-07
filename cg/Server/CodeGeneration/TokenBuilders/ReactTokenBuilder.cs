@@ -26,7 +26,10 @@ public static class ReactTokenBuilder
         var initial = model.Fields.Where(f => f.FormCandidate)
             .Select(f => f.StringArray is not null ? $"{f.WireName}: []" : f.SqlDefaultExpression is not null
                 ? (FormInitialValues.TryLiteral(f.DataType, f.SqlDataType, f.SqlDefaultExpression, out var value) ? $"{f.WireName}: {value}" : null)
-                : f.ValueAdapterKey == "NullableNumericOption" ? $"{f.WireName}: null" : null)
+                : f.ValueAdapterKey == "NullableNumericOption" ||
+                    (f.SqlIsNullable == true && f.FormSchema is not null &&
+                     f.FormSchema.TryGetValue("EmptyValue", out var empty) && empty is null)
+                    ? $"{f.WireName}: null" : null)
             .Where(x => x is not null);
         tokens.Add("initial_values", string.Join(", ", initial));
         tokens.Add("detail_record_source", rowVersion is null || rowVersion.WireName == "recordVersion" ? "record" : $"{{ ...record, recordVersion: record.{rowVersion.WireName} ?? undefined }}");

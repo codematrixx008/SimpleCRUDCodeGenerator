@@ -60,7 +60,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
   let metadataCalls = 0;
   const Boot = load('src/workspace/LegacyWorkspaceBootstrapPage.tsx', {
     '../api/referenceModuleApi': { loadReferenceModules: async () => { metadataCalls++; return []; }, referenceModules: [] },
-    '../components/generation/WorkspaceSyncPanel': { default: panelStub },
+    '../components/changeManagement/WorkspaceSyncPanel': { default: panelStub },
     '../util/httpClient': { getApiFailure: e => ({ message: e.message }) }, './WorkspaceSession': session,
     '../models/generation/Workspace': { HRMS_BASE_CONTRACT: contract, AC01_CONTRACT: 'SmartOffice-HRMS-AC01-20261202', BASE_PROJECT_CONTRACT: 'SmartOffice-BaseProject-v1', isHrmsBaseContract: value => [contract, 'SmartOffice-HRMS-AC01-20261202', 'SmartOffice-BaseProject-v1'].includes(value) },
   });
@@ -71,7 +71,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(generation, { modules: [], artifactTypes: [], outputMode: 'GeneratedFilesOnly', scope: 'SkeletonOnly' });
   assert.equal(metadataCalls, 0);
   console.log('PASS: New HRMS UI requests SkeletonOnly and never requests legacy module metadata');
-  const Panel = load('src/components/generation/WorkspaceSyncPanel.tsx', {
+  const Panel = load('src/components/changeManagement/WorkspaceSyncPanel.tsx', {
     '../../lib/download': { downloadBlob() {} }, '../../api/workspaceApi': { workspaceApi: api },
     '../../util/httpClient': { getApiFailure: e => ({ message: e.message }) }, '../../workspace/WorkspaceSession': session,
     '../../models/generation/Workspace': { HRMS_BASE_CONTRACT: contract, AC01_CONTRACT: 'SmartOffice-HRMS-AC01-20261202', BASE_PROJECT_CONTRACT: 'SmartOffice-BaseProject-v1', isHrmsBaseContract: value => [contract, 'SmartOffice-HRMS-AC01-20261202', 'SmartOffice-BaseProject-v1'].includes(value) }, './WorkspaceConflictReview': { default: () => null }, '../fileReview/FileExplorer': {default: () => null}, '../fileReview/FileReviewWorkspace': {default: () => null},

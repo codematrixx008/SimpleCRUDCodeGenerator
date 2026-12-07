@@ -33,10 +33,12 @@ core='TableId ColumnId ColumnName FieldName DataType ColumnHeader LabelKey Contr
 ext='TableId ColumnId ValueAdapterKey Placeholder PlaceholderKey HelpText HelpTextKey Min Max Step IsDisabled Clearable Searchable Creatable OptionLoadingMode OptionSearchMode OptionColumnsJson OptionDependsOnJson OptionsJson FormatJson ControlSettingsJson ValidationSettingsJson'
 lkeys='LayoutID LayoutType ParentLayoutID PageID TabID SectionID ColumnID PositionIndex RowNo ColumnNo RowSpan ColSpan'
 summary=[]
-assert sys.argv[1:] in ([], ['--skill']), "Usage: build-ar02-reverse-fixtures.py [--skill]"
+assert sys.argv[1:] in ([], ['--skill'], ['--department']), "Usage: build-ar02-reverse-fixtures.py [--skill|--department]"
+department_only = sys.argv[1:] == ['--department']
 skill_only = sys.argv[1:] == ['--skill']
 modules = [('Department','departments',1100,8380,1011),('Country','countries',1700,8400,1013),('State','states',1800,8410,1014),('City','cities',1900,8420,1015)]
 if skill_only: modules = [('Skill','skills',1600,8390,1012)]
+if department_only: modules = [m for m in modules if m[1]=='departments']
 for entity,module,page,table,gridid in modules:
     base=REF/'client/src/modules'/module
     form=base/'form'/f'{entity}DetailForm.tsx'; schema=base/'config'/f'{entity.lower()}.schema.ts'; ids=base/'ids.ts'
@@ -53,18 +55,28 @@ for entity,module,page,table,gridid in modules:
     columns.sort(key=lambda x:x['ColumnId']); bywire={x['FieldName']:x for x in columns if x['FieldName']}
     ddl=one(p for p in (REF/'database/Tables').glob('*.sql') if p.stem==entity or p.stem.endswith('_'+entity)); dt=ddl.read_text(); missing=[]
     # Read DDL as offline evidence for proposed AppColumns SQL properties. Never allocate missing ColumnId.
-    sqlfacts={}
+    sqlfacts={}; fixture_only=[]
     for m in re.finditer(r'^\s+(\w+)\s+(INT|NVARCHAR\(\d+\)|CHAR\(\d+\)|BIT|DATETIME2\(\d+\)|ROWVERSION)\s+([^\n]+)',dt,re.M):
         name,typ,tail=m.groups(); kind=typ.split('(')[0].lower(); facts=dict(SqlDataType=kind,SqlIsNullable='NOT NULL' not in tail,SqlIsIdentity='IDENTITY(' in tail,SqlIsComputed=False,SqlIsRowVersion=kind=='rowversion')
         if kind in ('nvarchar','char'):facts['Length']=int(re.search(r'\d+',typ)[0])
         default=re.search(r"\bDEFAULT\s*(?:\(\s*)?(1|SYSUTCDATETIME\(\)|N?'\[\]')(?=\s|\)|,|$)",tail)
         if default:facts['SqlDefaultExpression']=default[1]
-        if kind=='datetime2':facts['SqlScale']=int(re.search(r'\d+',typ)[0])
+        if kind=='datetime2':facts['SqlScale']=int(re.search(r'\((\d+)\)',typ)[1])
         sqlfacts[name]=facts
         match=[x for x in columns if x['ColumnName']==name]
         if not match:missing.append(name)
         else:match[0].update(facts)
     assert set(sqlfacts)=={x['ColumnName'] for x in columns}|set(missing)
+    # The Department pilot's ID is test-only, not a proposed live allocator.
+    # Live registration must use the actual existing ID or an explicitly chosen unused ID.
+    if module=='departments' and 'RowVersion' in missing:
+        fixture_id=83808
+        assert not any((len(r)==len(core.split()) and r[1]==fixture_id) or (len(r)==4 and r[0]==fixture_id) for r in c+g), 'Offline fixture ID collides with seed'
+        columns.append(dict(TableId=table,ColumnId=fixture_id,ColumnName='RowVersion',FieldName='rowVersion',DataType='text',IsRequired=False,IsReadOnly=True,IsHidden=True,IncludedInForm=False,**sqlfacts['RowVersion']))
+        columns.sort(key=lambda x:x['ColumnId'])
+        fixture_only.append({'ColumnName':'RowVersion','ColumnId':fixture_id,'LiveRegistration':'Not verified; use existing or explicitly allocated ID'})
+        # Keep the real seed omission visible in evidence; this is NOT a live registration.
+
     page_row=bools(rec('PageID PageName PageTitle PageKey PrimaryTableID ShowInMenu SortOrder IsActive',one(r for r in h if len(r)==8 and r[0]==page)),'ShowInMenu','IsActive')
     tabs=[bools(rec('TabID TabName TabTitle TabType SortOrder FormID GridID IsVisible IsActive',one(r for r in h if len(r)==9 and r[0]==t)),'IsVisible','IsActive') for t in (page+1,page+2)]
     sec=bools(rec('SectionID SectionName SectionTitle SectionType FormID GridID SortOrder IsCollapsible DefaultExpanded IsVisible',one(r for r in h if len(r)==10 and r[1]==section_name)),'IsCollapsible','DefaultExpanded','IsVisible')
@@ -100,10 +112,18 @@ for entity,module,page,table,gridid in modules:
     if skill_only:
         sources += list((base/'model').glob('*.ts')) + list((base/'hooks').glob('*.ts')) + list((base/'data').glob('*.ts')) + list((REF/'server/ptsOffice.Api/Modules/Skills').rglob('*.cs')) + [REF/'server/ptsOffice.Api/Infrastructure/Http/Validation/MasterDataJsonReader.cs',REF/'client/packages/my-bs-controls/src/components/controls/shared/BsControlType.ts']
     summary.append(dict(module=module,pageId=page,tableId=table,gridId=gridid,sectionId=sec['SectionID'],sectionLayoutId=section['LayoutID'],parentLayoutId=parentid,controls=compare,missingRegisteredColumns=missing,referenceSqlFacts=sqlfacts,sourceSha256={str(p.relative_to(REF)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}))
+    if fixture_only: summary[-1]['fixtureOnlyRegisteredColumns']=fixture_only
     print(f'PASS {entity}: {len(controls)} mapped controls; section 6/12; grid {gridid}; {len(gc)} grid columns; missing registered SQL fields: {missing}')
 module_keys=[m[1] for m in modules]
 assert len({r['LayoutID'] for p in OUT.glob('*.json') if p.stem in module_keys for r in json.loads(p.read_text())['Layout']['Document']['AppLayoutMappings']})==sum(5+len(x['controls']) for x in summary)
-(OUT/('skill-reverse-evidence.json' if skill_only else 'reverse-evidence.json')).write_text(json.dumps(summary,indent=2)+'\n')
+evidence_path=OUT/('skill-reverse-evidence.json' if skill_only else 'reverse-evidence.json')
+if department_only:
+    old=json.loads(evidence_path.read_text())
+    assert len(summary)==1
+    updated=[summary[0] if e['module']=='departments' else e for e in old]
+else:
+    updated=summary
+evidence_path.write_text(json.dumps(updated,indent=2)+'\n')
 for module in module_keys:
     path=OUT/f'{module}.json';snapshot=json.loads(path.read_text());registered=[]
     for c in snapshot['Layout']['Columns']:

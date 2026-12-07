@@ -89,10 +89,13 @@ for (const [folder, stem, label] of [
       assert.equal(sessions, 2, 'exactly one session owner per render');
       assert.equal(suppliedValidation, validation, 'the existing validation/draft object is passed intact');
       assert.match(document.body.textContent, /Server rejection/);
-      assert.equal(document.querySelectorAll('.bs-page-columns--grid > .bs-page-column').length, 2,
+      const pageColumns = document.querySelector('#root > .bs-page-columns--grid');
+      assert.ok(pageColumns, 'the page retains its outer grid');
+      assert.equal(pageColumns.querySelectorAll(':scope > .bs-page-column').length, 2,
         'UI-21B keeps the related column visible before Save');
       assert.equal(document.querySelector('[data-related]').dataset.available, 'false');
-      assert.ok(document.querySelector('.app-section-fields > [data-field]'), 'fields stay direct children of the stacked block');
+      assert.ok(document.querySelector('.app-section-fields > .bs-page-columns--grid > .bs-page-column > [data-field]'),
+        'AR-03 fields stay direct children of the authored grouped column');
       assert.equal(document.querySelectorAll('button').length, 0, 'no duplicate inline page actions');
       const hookSource = require('node:fs').readFileSync(path.join(clientRoot, `src/modules/${folder}/hooks/use${stem}DetailPage.ts`), 'utf8');
       assert.match(hookSource, /bsStandardAction\(ActionId.Save/);
@@ -105,7 +108,7 @@ for (const [folder, stem, label] of [
       session.id = 7;
       session.savedOwnerId = 7;
       await React.act(async () => root.render(React.createElement(output.exports.default)));
-      const columns = [...document.querySelectorAll('.bs-page-columns--grid > .bs-page-column')];
+      const columns = [...document.querySelector('#root > .bs-page-columns--grid').querySelectorAll(':scope > .bs-page-column')];
       assert.equal(columns.length, 2, 'persisted records keep form and related content in separate page blocks');
       assert.ok(columns[0].querySelector('.app-section-fields'));
       assert.equal(columns[1].querySelector('[data-related]').dataset.available, 'true');

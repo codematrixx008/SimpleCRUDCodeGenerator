@@ -1,6 +1,6 @@
 import { workspaceApi } from '../../api/workspaceApi';
 import { useWorkspaceSession } from '../../workspace/WorkspaceSession';
-import WorkspaceSyncPanel from './WorkspaceSyncPanel';
+import WorkspaceSyncPanel from '../changeManagement/WorkspaceSyncPanel';
 import { useEffect, useRef, useState } from 'react';
 import { loadReferenceModules, loadStandardModuleCandidates, loadStandardModuleSelection, referenceModules as supported } from '../../api/referenceModuleApi';
 import type { DesignerPage } from '../../models/designer/DesignerDocument';
@@ -18,7 +18,7 @@ import type {
 import type { DepartmentWorkspaceReview, WorkspaceReceipt } from '../../models/generation/Workspace';
 import { getApiFailure } from '../../util/httpClient';
 import Modal from '../ui/Modal';
-import GeneratedCodeDiff from './GeneratedCodeDiff';
+import GeneratedCodeDiff from '../changeManagement/GeneratedCodeDiff';
 
 const types: GenerationArtifactType[] = [
   'TypeScriptModel',

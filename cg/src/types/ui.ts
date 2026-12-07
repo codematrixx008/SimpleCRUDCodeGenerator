@@ -95,7 +95,9 @@ export type DragPayload =
   | { source: 'schema'; kind: 'tab'; key: string }
   | { source: 'schema'; kind: 'child'; tabKey: string; key: string }
   | { source: 'schema'; kind: 'section'; key: string }
-  | { source: 'schema'; kind: 'column'; table: string; field: string; label?: string };
+  | { source: 'schema'; kind: 'column'; table: string; field: string; label?: string }
+  | { source: 'related'; kind: 'table'; tableId: number; workspaceId: string }
+  | { source: 'related'; kind: 'component'; tableId: number; workspaceId: string; component: string };
 
 export interface DropTarget {
   kind?: 'page' | 'tab' | 'child' | 'section';
@@ -133,6 +135,14 @@ export interface EditorApi {
   createRelatedDesign: (sectionId: string, name: string) => void;
   returnToRelatedSection: () => void;
   generateRelatedSection: (sectionId: string) => void;
+  generateHostRelated?: (sectionId: string) => void;
+  relatedCatalog?: { pages: import('../models/designer/DesignerDocument').DesignerPage[]; loading: boolean; error: string; refresh: () => Promise<import('../models/designer/DesignerDocument').DesignerPage[] | null> };
+  relatedHint?: { sectionId: string; component?: string } | null;
+  createRelatedBundle?: (request: import('../model/relatedDesignDraft').RelatedDraftRequest) => boolean;
+  openDesignUsage?: (pageId:number,layoutId?:number)=>void;
+  openRelatedDesign?: (sectionId: string, clientKey?: string, pageId?: number) => void;
+  editGlobalColumn?: (tableId: number, columnId: number) => void;
+  editGlobalTable?: (tableId: number) => void;
   addTabControl: (pageId?: string | null) => string | null;
   addTab: (pageId?: string | null) => string | null;
   addChild: (tabId?: string | null) => string | null;

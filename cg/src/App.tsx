@@ -1,10 +1,20 @@
+import { relatedDesignUsages } from './model/relatedDesignUsage';
+import { pendingRelatedMetadata } from './services/relatedMetadataGuard';
+import { synchronizeRelatedPlacements } from './model/relatedComponentLink';
+import EmbeddedColumnProperties from './metadata/EmbeddedColumnProperties';
+import EmbeddedTableProperties from './metadata/EmbeddedTableProperties';
+import { getDesignerSchema, type MetadataCatalog } from './services/metadataService';
+import { createRelatedBundle, type RelatedDraftRequest } from './model/relatedDesignDraft';
+import { canSetupRelated, draftSource } from './model/relatedSectionSetup';
+import { designChoices } from './model/relatedDesignPlan';
 import { defaultGridColumn, newGridSettings } from './model/designerGridSettings';
 import { defaultSectionGridBinding } from './model/sectionGridBinding';
 import { defaultSectionComponentName } from './model/sectionComponentIdentity';
 import { effectiveRootKind, hasDirectSections, isRootKind } from './model/designerRootRules';
 import FreshModelPreviewDialog from './components/generation/FreshModelPreviewDialog';
 import DesignSourceDialog from './components/tools/DesignSourceDialog';
-import type { GenerationArtifactType } from './models/generation/Generation';
+import { designerFileMenu } from './model/designerFileMenu';
+import { supportsGeneration } from './model/designExplorer';
 import { hasPendingDesignerChanges } from './model/designerPendingState';
 import { canReloadSavedPage, describeLocation, readPageLocation, rememberPageLocation, resolvePageLocation } from './model/designerPageNavigation';
 import { useSavedPageCatalog } from './hooks/useSavedPageCatalog';
@@ -120,7 +130,7 @@ interface ChildDraft {
   existingNames: string[];
 }
 
-export default function App({ tables, workspaceId = 'default', onBackToWorkspace }: { tables: TableSchema; workspaceId?: string; onBackToWorkspace?: () => void }) {
+export default function App({ tables, workspaceId = 'default', onBackToWorkspace, metadataCatalog, onMetadataCatalogChange }: { tables: TableSchema; workspaceId?: string; onBackToWorkspace?: () => void; metadataCatalog?:MetadataCatalog; onMetadataCatalogChange?:(catalog:MetadataCatalog)=>void }) {
   const { proceed } = useNavigationGuard();
   const [autosave, setAutosave] = useState<boolean>(() => {
     try {
@@ -136,7 +146,8 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   const [startupPending, setStartupPending] = useState(true);
   const [loadingPage, setLoadingPage] = useState(false);
   const [initialLocation] = useState(() => readPageLocation(workspaceId));
-  useGuardDocument({ dirty: store.dirty, busy: persistence.busy || startupPending || loadingPage, saveDraft: store.saveNow, discard: store.discard });
+  const [metadataEdit,setMetadataEdit]=useState<{tableId:number;columnId?:number}|null>(null);
+  useGuardDocument({ dirty: store.dirty, busy: persistence.busy || startupPending || loadingPage || !!metadataEdit, saveDraft: store.saveNow, discard: store.discard });
   const [savedPagesOpen, setSavedPagesOpen] = useState(false);
   const [projectGenerationOpen, setProjectGenerationOpen] = useState(false);
   const [freshArtifact, setFreshArtifact] = useState<string | undefined>();
@@ -313,6 +324,23 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
     }
   }, [autosave]);
 
+  const editGlobalMetadata=(tableId:number,columnId?:number)=>{
+    if(!metadataCatalog||!onMetadataCatalogChange||startupPending||loadingPage||persistence.busy||persistence.hasUncertainSave||metadataEdit)return;
+    if(!metadataCatalog.tables.some(t=>t.tableId===tableId)||columnId!=null&&!metadataCatalog.columns.some(c=>c.columnId===columnId&&c.tableId===tableId))return;
+    setMetadataEdit({tableId,columnId});
+  };
+  const committedMetadata=(next:MetadataCatalog)=>{
+    const refreshed=getDesignerSchema(next);
+    const durable=store.refreshMetadata(refreshed);
+    onMetadataCatalogChange?.(next);
+    setDbColumnSelection(old=>{
+      if(!old)return null;
+      const table=refreshed.tables.find(t=>t.id===old.table.id);const column=table?.columns.find(c=>c.id===old.column.id);
+      return table&&column?{table,column}:null;
+    });
+    notify(durable?'Global metadata saved. Designer layout draft retained.':'Global metadata saved, but browser checkpoint could not be updated. Export the current draft.',durable?'ok':'warn');
+  };
+
   const toggleAutosave = () => {
     const next = !autosave;
     setAutosave(next);
@@ -420,6 +448,26 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   };
 
   const [relatedReturn, setRelatedReturn] = useState<string | null>(null);
+  const [relatedHint, setRelatedHint] = useState<{sectionId:string;component?:string}|null>(null);
+  const createRapidBundle = (request: RelatedDraftRequest) => {
+    if (metadataEdit || startupPending || loadingPage || persistence.busy || persistence.hasUncertainSave || catalog.loading || catalog.error) {
+      notify('Resolve the pending Designer or catalog operation first.', 'warn'); return false;
+    }
+    try {
+      const pending=pendingRelatedMetadata(store.ref.current,catalog.pages);if(pending)throw Error(pending);
+      const next=createRelatedBundle(store.ref.current,catalog.pages,request);
+      store.commit(()=>next);
+      notify('Related design ready. Final Save to commit the module, form and placement.');
+      return true;
+    } catch (failure) { notify(failure instanceof Error?failure.message:'Related design could not be prepared.', 'warn'); return false; }
+  };
+  const openRelatedDesign = (sectionId:string, clientKey?:string, pageId?:number) => {
+    const current=store.ref.current;
+    const target=current.pages.find(p=>p.id===clientKey||pageId!=null&&current.persistence?.identities[p.id]?.entityId===pageId);
+    if (target) {
+      setRelatedReturn(sectionId); selectNow('Page',target.id); setShowRight(true);
+    } else if(pageId) void openPageFromSidebar(pageId);
+  };
   const createRelatedDesign = (sectionId: string, name: string) => {
     const found = locate(store.ref.current, sectionId);
     if (!found?.section?.gridSettings || !found.section.relatedGrid) return;
@@ -988,7 +1036,11 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
       }
     }
     store.commit((d) => {
-      if (key !== 'grid') return updateNode(d, id, patch);
+      if (key !== 'grid') {
+        const found=locate(d,id,active.pageId);
+        const next=updateNode(d,id,patch);
+        return found?.page.rootKind==='Component' && (patch.gridSettings!==undefined||patch.sectionComponent!==undefined)?synchronizeRelatedPlacements(next,found.page.id):next;
+      }
       const kind = locate(d, id, active.pageId)?.kind;
       if (kind === 'Section') return placeSection(d, id, patch);
       if (kind === 'Control') return placeControl(d, id, patch);
@@ -1018,8 +1070,13 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
       return false;
     }
     if (found.kind === 'Page') {
+      if (catalog.loading || catalog.error) { notify('Refresh the design catalog before deleting a definition.', 'warn'); return false; }
+      const usages=relatedDesignUsages(store.ref.current,catalog.pages,found.page);
+      if(usages.length){notify(`Cannot delete a referenced design. Used by ${usages[0].label}${usages.length>1?` and ${usages.length-1} more`:''}. Remove the references first.`, 'warn');return false;}
       askConfirm(`Delete page “${found.page.name}” and all its contents?`, 'Delete page').then((ok) => {
         if (!ok) return;
+        const current=store.ref.current.pages.find(p=>p.id===id);
+        if(!current || catalog.loading || catalog.error || relatedDesignUsages(store.ref.current,catalog.pages,current).length){notify('Design references changed. Review usages before deleting.', 'warn');return;}
         store.commit((d) => {
           const next = removeNode(d, id);
           const pageID = d.persistence?.identities[id]?.entityId;
@@ -1340,7 +1397,17 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
     const isPage = found.kind === 'Page';
     const groupDelete = found.kind === 'Control' && selectedControlIds.length > 1 &&
       selectedControlIds.includes(found.node.id);
+    const pageId = doc.persistence?.identities[found.page.id]?.entityId;
+    const savedDesign = catalog.pages.find(p => p.PageID === pageId);
+    const contextual: MenuItem[] = [];
+    if (isPage && savedDesign && supportsGeneration(savedDesign))
+      contextual.push({ label: 'Generate Code…', onClick: () => generateFromExplorer(savedDesign.PageID) });
+    if (found.kind === 'Child' && found.child?.childTabType === 'List' && effectiveRootKind(found.page) === 'Page')
+      contextual.push({ label: 'Preview Grid Schema…', onClick: () => openGridSchema(found.page, found.child ?? null) });
+    if (found.kind === 'Section' && (found.section?.relatedGrid?.ComponentDesignPageID || found.section?.relatedGrid?.componentDesignClientKey))
+      contextual.push({ label: 'Generate Related Section…', onClick: () => openRelatedGeneration(found.node.id) });
     return [
+      ...contextual, ...(contextual.length ? [{ separator: true } as const] : []),
       { label: 'Cut', shortcut: 'Ctrl+X', disabled: locked, onClick: () => cutNode(found) },
       { label: 'Copy', shortcut: 'Ctrl+C', onClick: () => copyNode(found) },
       { label: 'Paste', shortcut: 'Ctrl+V', disabled: !clipboard, onClick: pasteNode },
@@ -1450,6 +1517,36 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   /* ---------------- drag & drop routing ---------------- */
   const dropPayload = (payload: DragPayload | null, target?: DropTarget): unknown => {
     if (!payload) return;
+    if (payload.source === 'related') {
+      if(payload.workspaceId!==workspaceId || startupPending || loadingPage || metadataEdit || persistence.busy || persistence.hasUncertainSave) return;
+      const current=store.ref.current;
+      const id=target?.kind==='section'?target.sectionId:target?.kind==='child'?target.childId:undefined;
+      const found=id?locate(current,id):null;
+      const child=found?.child;
+      const table=current.schemas.tables.tables.find(t=>t.id===payload.tableId);
+      const parent=current.schemas.tables.tables.find(t=>t.id===found?.page.primaryTableId);
+      if(!canSetupRelated(found)||!child||!table||!parent||table.id===parent.id || found?.tab?.tableId!=null && found.tab.tableId!==parent.id){
+        notify('Drop a different registered table or component on an unlocked Detail tab or empty SectionList.', 'warn');return;
+      }
+      if(payload.kind==='component'&&!designChoices(current,catalog.pages,table.id,'Component').some(c=>c.value===payload.component)){
+        notify('The reusable component is no longer available. Refresh the catalog.', 'warn');return;
+      }
+      let section=target?.kind==='section'?found?.section:undefined;
+      if(section&&(section.gridSettings||section.relatedGrid||section.controls.length)){
+        notify('Drop onto an empty SectionList or the Detail canvas. Existing configurations are protected.', 'warn');return;
+      }
+      let next=current;
+      if(!section){
+        const names=new Set(child.sections.map(s=>s.name.toLowerCase()));
+        let name=table.metadata?.tableLabel||table.name; const base=name;
+        for(let n=2;names.has(name.toLowerCase());n++)name=`${base} ${n}`;
+        section=makeSection({name},child.sections.length,'List');
+        next=insertSection(next,child.id,section);
+      }
+      next=updateNode(next,section.id,draftSource(table,parent));
+      store.commit(()=>next);setRelatedHint({sectionId:section.id,component:payload.kind==='component'?payload.component:undefined});
+      setSelection({kind:'Section',id:section.id});setActive({pageId:found!.page.id,tabId:found!.tab?.id??null,childId:child.id});setDbColumnSelection(null);setSelectedControlIds([]);setShowRight(true);return section.id;
+    }
     if (payload.source === 'canvas') {
       if (target?.row == null || target.col == null) return;
       const row = Math.max(0, target.row - payload.rowOffset);
@@ -1529,8 +1626,9 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   };
 
   const finalSave = async () => {
-    if (startupPending || loadingPage || persistence.busy) return;
+    if (startupPending || loadingPage || persistence.busy || metadataEdit) return;
     const reconcilePrevious = persistence.hasUncertainSave;
+    if(!reconcilePrevious){const pending=pendingRelatedMetadata(store.ref.current,catalog.pages);if(pending){notify(pending,'warn');return;}}
     if (reconcilePrevious && !(await askConfirm(
       'Retry the exact earlier Final Save request? Its committed response will replace the current working design. Export any newer local edits first.',
       'Reconcile Previous Final Save',
@@ -1667,7 +1765,8 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   };
 
   const generateFromExplorer = (pageId:number) => {
-    if (persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(store.ref.current)) { notify('Final Save the current design before generating code.');return; }
+    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if (metadataEdit || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(store.ref.current)) { notify('Final Save the current design before generating code.');return; }
     setExplorerGenerationPage(pageId);setFreshArtifact(undefined);setProjectGenerationOpen(true);
   };
 
@@ -1751,6 +1850,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   /* ---------------- keyboard shortcuts ---------------- */
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (metadataEdit) return;
       if (explorerSourcePage) {
         if (e.key === 'Escape') setExplorerSourcePage(null);
         return;
@@ -1866,6 +1966,14 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
     createSectionComponent,
     returnToRelatedSection,
     generateRelatedSection: openRelatedGeneration,
+    generateHostRelated: openHostRelatedGeneration,
+    relatedCatalog:catalog,
+    relatedHint,
+    createRelatedBundle:createRapidBundle,
+    openRelatedDesign,
+    openDesignUsage: (pageId,layoutId)=>{void openPageFromSidebar(pageId,layoutId);},
+    editGlobalColumn:metadataCatalog&&onMetadataCatalogChange?(tableId,columnId)=>editGlobalMetadata(tableId,columnId):undefined,
+    editGlobalTable:metadataCatalog&&onMetadataCatalogChange?tableId=>editGlobalMetadata(tableId):undefined,
     addTabControl,
     addTab,
     addChild,
@@ -1884,61 +1992,65 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
 
   /* ---------------- menus ---------------- */
   function openRelatedGeneration(sectionId: string) {
+    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
     const found = locate(doc, sectionId);
-    if (!found?.section?.relatedGrid || !doc.persistence || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
+    if (metadataEdit || !found?.section?.relatedGrid || !doc.persistence || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
       notify('Final Save the related section and its Add/Edit design before generation.'); return;
     }
-    if (found.section.relatedGrid.ComponentDesignPageID || found.section.relatedGrid.componentDesignClientKey) {
-      setFreshArtifact('SG01'); setProjectGenerationOpen(true); return;
+    const binding = found.section.relatedGrid;
+    const componentId = binding.ComponentDesignPageID ?? (binding.componentDesignClientKey ? doc.persistence.identities[binding.componentDesignClientKey]?.entityId : undefined);
+    const component = catalog.pages.find(p => p.PageID === componentId);
+    if (!component || !supportsGeneration(component) || component.LayoutType !== 'Component') {
+      notify('Link this placement to a valid reusable SectionList design and Final Save before generation.'); return;
     }
-    notify('Link this placement to a reusable SectionList design and Final Save before generation.');
+    // Target the independent component, not the host page (which may have several SG01 outputs).
+    setExplorerGenerationPage(component.PageID); setFreshArtifact('SG01'); setProjectGenerationOpen(true);
   }
 
-  function openFormSchema(artifact: GenerationArtifactType = 'FormSchema') {
-    if (!page || !doc.persistence || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
+  function openHostRelatedGeneration(sectionId:string) {
+    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    const current=store.ref.current;
+    const found=locate(current,sectionId);
+    const binding=found?.section?.relatedGrid;
+    const hostId=found&&current.persistence?.identities[found.page.id]?.entityId;
+    if(metadataEdit||!hostId||!binding||!(binding.ComponentDesignPageID||binding.componentDesignClientKey)||persistence.busy||persistence.hasUncertainSave||hasPendingDesignerChanges(current)) {
+      notify('Final Save the host and related designs before generation.','warn');return;
+    }
+    setExplorerGenerationPage(hostId);setFreshArtifact(undefined);setProjectGenerationOpen(true);
+  }
+
+  function openGridSchema(targetPage: PageNode | null = page, targetChild: ChildNode | null = activeChild) {
+    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if (metadataEdit || !targetPage || !doc.persistence || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
       notify('Final Save the design before generation.'); return;
     }
-    const identity = doc.persistence.identities[page.id];
+    const identity = doc.persistence.identities[targetPage.id];
     const revision = identity?.entityId && doc.persistence.committed.Revisions[String(identity.entityId)];
     if (!identity?.entityId || !revision) { notify('Final Save the design before generation.'); return; }
-    if (artifact === 'GridSchema') {
-      if (effectiveRootKind(page) !== 'Page' || !activeChild || activeChild.childTabType !== 'List') { notify('Select the committed List tab for Grid Schema review.'); return; }
-      const tabId = doc.persistence.identities[activeChild.id]?.entityId;
-      if (!tabId) { notify('Final Save the List tab first.'); return; }
-      setFormSchemaSelection({pageId:identity.entityId,tabId,revision,artifact}); return;
+    if (effectiveRootKind(targetPage) !== 'Page' || !targetChild || targetChild.childTabType !== 'List' ||
+        !targetPage.tabs.some(t => t.children.some(c => c.id === targetChild.id))) {
+      notify('Select the committed List tab for Grid Schema review.'); return;
     }
-    const root = effectiveRootKind(page);
-    const target = root === 'Page' ? ({FormSchema:'R04',FormTsx:'R05',TypeScriptModel:'R03',ReactList:'R06',ReactDetail:'R07'} as Record<string,string>)[artifact]
-      : root === 'Popup' && page.purpose === 'AddEdit' ? ({FormSchema:'SG02',FormTsx:'SG03'} as Record<string,string>)[artifact]
-      : page.sectionComponent && artifact === 'FormTsx' ? 'SG01' : undefined;
-    if (!target) { notify('This artifact is not supported by the fresh generator for the selected design.'); return; }
-    setFreshArtifact(target); setProjectGenerationOpen(true);
+    const tabId = doc.persistence.identities[targetChild.id]?.entityId;
+    if (!tabId) { notify('Final Save the List tab first.'); return; }
+    setFormSchemaSelection({pageId:identity.entityId,tabId,revision,artifact:'GridSchema'});
   }
 
-  const fileMenu: MenuEntry[] = [
-    { label: 'New Design', shortcut: 'Ctrl+Shift+N', onClick: addPage },
-    { label: 'Open Saved Page…', onClick: openSavedPages },
-    { label: 'Preview / Export JSON…', onClick: previewFinalSchema },
-    { label: 'Generate Project…', onClick: () => {
-      if (persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) { notify('Final Save the current design before generating a project.'); return; }
-      setFreshArtifact(undefined); setProjectGenerationOpen(true);
-    } },
-    { label: 'Generate Form Schema…', onClick: () => openFormSchema() },
-    { label: 'Generate Form TSX…', onClick: () => openFormSchema('FormTsx') },
-    { label: 'Generate TypeScript Model…', onClick: () => openFormSchema('TypeScriptModel') },
-    { label: 'Preview Grid Schema…', onClick: () => openFormSchema('GridSchema') },
-    { label: 'Generate React List Page…', onClick: () => openFormSchema('ReactList') },
-    { label: 'Generate React Detail Page…', onClick: () => openFormSchema('ReactDetail') },
-    { label: 'Open draft (.json)…', onClick: () => openRef.current && openRef.current.click() },
-    '-',
-    { label: 'Auto Save', checked: autosave, onClick: toggleAutosave },
-    { label: 'Save Draft', shortcut: 'Ctrl+S', onClick: saveDraft },
-    { label: 'Final Save', shortcut: 'Ctrl+Enter', onClick: finalSave },
-    '-',
-    { label: 'Import schemas…', onClick: () => setSchemaModal({ open: true, tab: 'tabs' }) },
-    '-',
-    { label: 'Reset document', onClick: resetDocument },
-  ];
+  function openProjectGeneration() {
+    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if (metadataEdit || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
+      notify('Final Save the current design before generating a project.'); return;
+    }
+    setExplorerGenerationPage(null); setFreshArtifact(undefined); setProjectGenerationOpen(true);
+  }
+
+  const fileMenu = designerFileMenu({
+    newDesign: addPage, openSaved: openSavedPages, saveDraft, finalSave,
+    generateProject: openProjectGeneration, previewMetadata: previewFinalSchema,
+    openDraft: () => openRef.current?.click(),
+    importSchemas: () => setSchemaModal({ open: true, tab: 'tabs' }),
+    previewGrid: () => openGridSchema(), resetDocument,
+  });
   const editMenu: MenuEntry[] = [
     { label: 'Undo', shortcut: 'Ctrl+Z', disabled: !store.canUndo, onClick: undoAll },
     { label: 'Redo', shortcut: 'Ctrl+Shift+Z', disabled: !store.canRedo, onClick: redoAll },
@@ -1950,8 +2062,6 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
       onClick: deleteSelection,
     },
     { label: 'Auto layout grid', onClick: doAutoLayout },
-    '-',
-    { label: 'Show hidden tabs', checked: showHidden, onClick: () => setShowHidden((v) => !v) },
   ];
   const viewMenu: MenuEntry[] = [
     { label: 'Tools panel', checked: showLeft, onClick: () => setShowLeft((v) => !v) },
@@ -2022,6 +2132,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
             savedPages={{ workspaceId, pages: catalog.pages, selectedId: page ? doc.persistence?.identities[page.id]?.entityId ?? null : null,
               loading: catalog.loading, error: catalog.error, busy: startupPending || loadingPage || persistence.busy,
               selectedLayoutId: selection ? doc.persistence?.identities[selection.id]?.layoutId ?? null : null,
+              onRelatedSource: (payload)=>dropPayload(payload, selectedSection?.sectionType==='List'&&!selectedSection.gridSettings&&!selectedSection.relatedGrid ? {kind:'section',sectionId:selectedSection.id} : {kind:'child',childId:activeChild?.id}),
               onSource: (pageId,relativePath)=>setExplorerSourcePage({pageId,relativePath}), onGenerate: generateFromExplorer, onOpen: (id, layoutId) => { void openPageFromSidebar(id, layoutId); }, onRefresh: () => { void catalog.refresh(); }, onNewPage: addPage }}
             can={can}
             sectionsBlocked={sectionsBlocked}
@@ -2032,6 +2143,8 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
               tableKey: dbColumnSelection.table.key,
               columnKey: dbColumnSelection.column.key,
             } : null}
+            onRelatedSource={(payload)=>dropPayload(payload, selectedSection?.sectionType==='List'&&!selectedSection.gridSettings&&!selectedSection.relatedGrid
+              ? {kind:'section',sectionId:selectedSection.id} : {kind:'child',childId:activeChild?.id})}
             onTool={toolAction}
             onOpenSchemas={(tab) => setSchemaModal({ open: true, tab: tab ?? 'tabs' })}
             onSelectDbColumn={selectDbColumn}
@@ -2148,6 +2261,9 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
         onClose={() => closeConfirm(false)}
       />
 
+      {metadataEdit&&metadataCatalog&&(metadataEdit.columnId!=null?
+        <EmbeddedColumnProperties key={`${metadataEdit.tableId}:${metadataEdit.columnId}`} catalog={metadataCatalog} tableId={metadataEdit.tableId} columnId={metadataEdit.columnId} onCommit={committedMetadata} onClose={()=>setMetadataEdit(null)}/>:
+        <EmbeddedTableProperties key={metadataEdit.tableId} catalog={metadataCatalog} tableId={metadataEdit.tableId} onCommit={committedMetadata} onClose={()=>setMetadataEdit(null)}/>)}
       {projectGenerationOpen && <FreshModelPreviewDialog initialTemplateId={freshArtifact} initialPageId={explorerGenerationPage ?? (page && doc.persistence?.identities[page.id]?.entityId)} onClose={() => {setProjectGenerationOpen(false);setExplorerGenerationPage(null);}} />}
       <FormSchemaDialog key={formSchemaSelection ? `${formSchemaSelection.pageId}-${formSchemaSelection.tabId}-${formSchemaSelection.artifact}` : 'closed'} selection={formSchemaSelection} onClose={() => setFormSchemaSelection(null)} />
       {explorerSourcePage!=null&&<DesignSourceDialog workspaceId={workspaceId} pageId={explorerSourcePage.pageId} initialPath={explorerSourcePage.relativePath} onClose={()=>setExplorerSourcePage(null)}/>}

@@ -1,3 +1,4 @@
+import { refreshDesignerMetadata } from '../model/refreshDesignerMetadata';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Doc, TableSchema } from '../types/model';
 import { createDoc, restoreDoc } from '../model';
@@ -148,6 +149,22 @@ export function useDoc(autosave: boolean, tables: TableSchema) {
     } catch { return false; }
   }, [saved, set]);
 
+  // Global metadata commits are not layout Undo operations. Rebase every snapshot.
+  const refreshMetadata = useCallback((tables: TableSchema): boolean => {
+    const next = refreshDesignerMetadata(ref.current,tables);
+    const checkpoint = refreshDesignerMetadata(saved,tables);
+    undoStack.current=undoStack.current.map(d=>refreshDesignerMetadata(d,tables));
+    redoStack.current=redoStack.current.map(d=>refreshDesignerMetadata(d,tables));
+    last.current={key:null,t:0};
+    set(next);setSaved(checkpoint);
+    try {
+      localStorage.setItem(DOC_KEY,JSON.stringify(checkpoint));
+      if(JSON.stringify(next)!==JSON.stringify(checkpoint))localStorage.setItem(RECOVERY_KEY,JSON.stringify(next));
+      else localStorage.removeItem(RECOVERY_KEY);
+      return true;
+    }catch{return false;}
+  },[saved,set]);
+
   /* Autosave is crash recovery only. Explicit Save Draft is the navigation checkpoint. */
   useEffect(() => {
     if (!dirty) {
@@ -190,6 +207,7 @@ export function useDoc(autosave: boolean, tables: TableSchema) {
     redo,
     saveNow,
     persistRecovery,
+    refreshMetadata,
     acceptCommitted,
     canUndo: undoStack.current.length > 0,
     canRedo: redoStack.current.length > 0,

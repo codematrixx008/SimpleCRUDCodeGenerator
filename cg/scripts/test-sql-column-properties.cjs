@@ -9,9 +9,9 @@ const compiler = process.env.TSC_PATH || require.resolve('typescript/bin/tsc');
 const ts = require(path.resolve(path.dirname(compiler), '../lib/typescript.js'));
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cg-sql-column-'));
 try {
-  execFileSync(process.execPath, [compiler, '--strict', '--skipLibCheck', '--target', 'ES2020', '--module', 'commonjs', '--outDir', out, 'src/workspace/columnOptions.ts', 'src/model/validationRules.ts', 'src/model/metadataChanges.ts'], {stdio:'inherit'});
+  execFileSync(process.execPath, [compiler, '--strict', '--skipLibCheck', '--target', 'ES2020', '--module', 'commonjs', '--outDir', out, 'src/metadata/columnOptions.ts', 'src/model/validationRules.ts', 'src/model/metadataChanges.ts'], {stdio:'inherit'});
   const props = require(path.join(out, 'model/sqlColumnProperties.js'));
-  const {emptyColumn} = require(path.join(out, 'workspace/columnOptions.js'));
+  const {emptyColumn} = require(path.join(out, 'metadata/columnOptions.js'));
   const {upgradeColumnDraft} = require(path.join(out, 'model/validationRules.js'));
   const {getColumnChanges} = require(path.join(out, 'model/metadataChanges.js'));
   const row = {...emptyColumn(1234), columnId:12341, columnName:'Example', isRequired:true};
@@ -33,7 +33,7 @@ try {
   console.log('PASS AppColumns SQL properties: new row, old draft upgrade, explicit false/zero/null, original-vs-value and JSON payload');
   // Transpile and exercise the actual TSX component with a small JSX element recorder.
   // This checks field wiring, not browser behavior, CSS, or full application type checking.
-  const source = fs.readFileSync('src/workspace/SqlColumnProperties.tsx','utf8');
+  const source = fs.readFileSync('src/metadata/SqlColumnProperties.tsx','utf8');
   const transpiled = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2020,strict:true},reportDiagnostics:true});
   assert.equal(transpiled.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);
   const jsx = (type, props) => ({type,props});
@@ -41,7 +41,7 @@ try {
   vm.runInNewContext(transpiled.outputText,{exports:mod.exports,require(name){
     if(name==='react/jsx-runtime')return {jsx,jsxs:jsx};
     if(name==='../model/sqlColumnProperties')return props;
-    if(name==='./WorkspaceControls')return {Field:'Field',Section:'Section'};
+    if(name==='../workspace/WorkspaceControls')return {Field:'Field',Section:'Section'};
     throw Error(name);
   }});
   const patches=[];
@@ -58,8 +58,8 @@ try {
   trigger('SQL Default Expression','(0)'); trigger('SQL Computed','yes'); trigger('SQL Computed Expression','[Amount]*2');
   trigger('SQL RowVersion',''); trigger('SQL Scale','0');
   assert.deepEqual(patches,[{sqlDataType:'varchar'},{sqlIsNullable:true},{sqlIsIdentity:false},{sqlDefaultExpression:'(0)'},{sqlIsComputed:true},{sqlComputedExpression:'[Amount]*2'},{sqlIsRowVersion:null},{sqlScale:0}]);
-  assert.match(fs.readFileSync('src/workspace/MetadataPages.tsx','utf8'),/<SqlColumnProperties column=\{target\} onChange=\{updateTarget\}/);
-  assert.match(fs.readFileSync('src/workspace/MetadataPages.tsx','utf8'),/appColumnsApi\.saveByTableId\(table\.tableId, changes\)/);
+  assert.match(fs.readFileSync('src/metadata/MetadataPages.tsx','utf8'),/<SqlColumnProperties column=\{target\} onChange=\{updateTarget\}/);
+  assert.match(fs.readFileSync('src/metadata/MetadataPages.tsx','utf8'),/appColumnsApi\.saveByTableId\(table\.tableId, changes\)/);
   trigger('Audit Role','CreatedByUserId');
   assert.deepEqual(patches.at(-1),{validationSettingsJson:'{"AuditRole":"CreatedByUserId"}'});
   const configured={...explicit,validationSettingsJson:'{"AuditRole":"CreatedByUserId"}'};

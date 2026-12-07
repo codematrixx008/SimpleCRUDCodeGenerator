@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "sourceArchive": "SmartOffice_AR03_20261204_SourceImplemented_VisualAcceptanceOpen_CleanSource.zip",
+  "sourceArchive": "SmartOffice_AR03_20261204_RuntimeMerged_OpenHistoricalGates_Cumulative (1).zip",
   "fileCount": 1870,
   "files": [
     {
@@ -45,23 +45,23 @@
     },
     {
       "relativePath": "HANDOFF/DEVELOPMENT_CONTINUATION.md",
-      "sha256": "43024e6f0dcbcf1d43ae7357edceada277e9df38fe4eed4777a30f93426436e9",
-      "sizeBytes": 37115
+      "sha256": "dcd321dc3168538772bcb031a7272e8f287efbcbfc64d3a1e3eaf7edcc68fe05",
+      "sizeBytes": 38710
     },
     {
       "relativePath": "HANDOFF/NEW_CHAT_PROMPT.md",
-      "sha256": "34e71e01ade681a6652d958653e3f15468b238f4191e158cc7e931160d3cdfca",
-      "sizeBytes": 26981
+      "sha256": "ec595b4aba9da3cff5850c7cb69313954114d1513a3374eb718b057586a73c7f",
+      "sizeBytes": 28576
     },
     {
       "relativePath": "README.md",
-      "sha256": "05f065cc010bdbc66327e40d4795e91d665f587588c05d9ecddaae665d9e2c7b",
-      "sizeBytes": 38219
+      "sha256": "cf512adcdd38ed15248fbd72db80f5a998dbd50e3b3764450c07fe30a01c35ed",
+      "sizeBytes": 39814
     },
     {
       "relativePath": "START_HERE.md",
-      "sha256": "2cb1d1706db4b5ecddbb3eb720f1ceafccc98c1652756984852de14013e6ce9e",
-      "sizeBytes": 14696
+      "sha256": "f035a89d3c14d8db0b8101913e7de5f9cf7cc1eef7b508e6b2379d9bdf4da644",
+      "sizeBytes": 16291
     },
     {
       "relativePath": "client/.env.example",
@@ -3130,8 +3130,8 @@
     },
     {
       "relativePath": "client/src/framework/gridById/UnavailableOwnerSectionGrid.tsx",
-      "sha256": "bc38ed7898d6b676471d00b989af402fd60dacfd1494637427c37a1d5dd541ef",
-      "sizeBytes": 6034
+      "sha256": "d87457ad14c0237959c320353184c8036e2cd775643226c3a5da3c6494d9fae9",
+      "sizeBytes": 5797
     },
     {
       "relativePath": "client/src/framework/gridById/gridQuery.mapping.ts",
@@ -5515,8 +5515,8 @@
     },
     {
       "relativePath": "client/tests/control-type.test.cjs",
-      "sha256": "ff9afa4fd416e7b3a40142ae882787364ac6c066c010dd0140a24b4efe05aa22",
-      "sizeBytes": 33837
+      "sha256": "d7abd0a7a72fbab5adc6febf2ed47d3093d9cede948f0ed2b219c377a2847535",
+      "sizeBytes": 35181
     },
     {
       "relativePath": "client/tests/credential-crypto.unit.cjs",
@@ -5710,8 +5710,8 @@
     },
     {
       "relativePath": "client/tests/module-session-wiring.test.cjs",
-      "sha256": "3b85e2b77a4991bc448eb07660e180f608d813442e04d9b407fc1dfbe355a22d",
-      "sizeBytes": 6992
+      "sha256": "b61927f815b5101395b5b0b052c55aa07df05b3064122272131859185ab2d73f",
+      "sizeBytes": 7227
     },
     {
       "relativePath": "client/tests/module-viewport.smoke.cjs",
@@ -10489,32 +10489,21 @@
       "sizeBytes": 10321
     }
   ],
-  "sourceRevision": "AR03-20261204+BSYNC-V3-B01",
-  "sourceArchiveFileCount": 1881,
+  "sourceRevision": "AR03-20261204-RuntimeMerged",
+  "sourceArchiveFileCount": 3752,
   "excludedNonDeploymentFiles": [
+    "client/tests/ar03-employee-submit.smoke.cjs",
+    "client/tests/ar03-layout-interactions.smoke.cjs",
     "client/tests/ar03-layout.browser.py",
+    "client/tests/ar03-mounted-runtime.smoke.cjs",
     "client/tests/gr03-viewport.browser.py",
-    "client/tests/ui22r-css.browser.py",
-    "docs/verification/ar03-20261204/SmartOffice_Master_Verification_Checklist_AR03_20261204.xlsx",
-    "docs/verification/dn01-20261203/DN01_Activity_Register.xlsx",
-    "docs/verification/dn01-20261203/SmartOffice_Master_Verification_Checklist_DN01_20261203.xlsx",
-    "docs/verification/dt01-20261203/SmartOffice_Master_Verification_Checklist_DT01_20261203.xlsx",
-    "docs/verification/ui21-20261203/SmartOffice_Master_Verification_Checklist_UI21_20261203.xlsx",
-    "docs/verification/ui21-20261203/UI21_Activity_Register.xlsx",
-    "docs/verification/ui21b-20261203/SmartOffice_Master_Verification_Checklist_UI21B_20261203.xlsx",
-    "docs/verification/ui21b-20261203/UI21B_Activity_Register.xlsx"
+    "client/tests/ui22r-css.browser.py"
   ],
-  "staticCompatibilityOverlay": [
-    {
-      "relativePath": "client/src/framework/gridById/UnavailableOwnerSectionGrid.tsx",
-      "originalAr03Sha256": "d87457ad14c0237959c320353184c8036e2cd775643226c3a5da3c6494d9fae9",
-      "overlaySha256": "bc38ed7898d6b676471d00b989af402fd60dacfd1494637427c37a1d5dd541ef",
-      "reason": "Retain B02 configurable collapse and disabled action visibility using direct AR03 section identity. No runtime layoutId or retired metadata map. Generated unavailable helper call updated accordingly."
-    }
-  ],
+  "staticCompatibilityOverlay": [],
   "baseProjectVersion": "AR03",
-  "generatorCompatibilityRevision": "BSYNC-V3-B03+BaseProject-v1",
+  "generatorCompatibilityRevision": "DPA-V1+BaseProject-v1",
   "baseProjectContract": "SmartOffice-BaseProject-v1",
-  "sourceArchiveSha256": "19121020e48cc5fb53fdd83c9dc7a807c08efd16a785f669137262b60e49993d",
-  "projectName": "SmartOffice"
+  "sourceArchiveSha256": "21e028a0c9c992ac86e55ec02f845a76ba34e4507e3163393352a3ef3281f276",
+  "projectName": "SmartOffice",
+  "excludedHistoricalFileCount": 1876
 }

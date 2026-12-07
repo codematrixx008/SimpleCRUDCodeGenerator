@@ -1,14 +1,15 @@
 import type { TableColumn, TableSchemaItem } from '../../types/model';
 import { Panel, Row } from './shared';
-import { controlLabel } from '../../workspace/columnOptions';
+import { controlLabel } from '../../metadata/columnOptions';
 
 interface DbColumnInspectorProps {
   table: TableSchemaItem;
   column: TableColumn;
+  onEdit?: () => void;
 }
 
 /** Read-only properties for a column selected in the left DbColumn list. */
-export default function DbColumnInspector({ table, column }: DbColumnInspectorProps) {
+export default function DbColumnInspector({ table, column, onEdit }: DbColumnInspectorProps) {
   return (
     <>
       <Panel title="DbColumn properties">
@@ -20,6 +21,7 @@ export default function DbColumnInspector({ table, column }: DbColumnInspectorPr
         <Row label="Table"><span className="readonly-value">{table.name}</span></Row>
         <Row label="Label"><span className="readonly-value">{column.label}</span></Row>
         <Row label="Type"><span className="readonly-value">{column.type || 'text'}</span></Row>
+        {onEdit&&column.metadata&&<button type="button" className="btn sm wide" onClick={onEdit}>Edit global column metadata…</button>}
       </Panel>
     </>
   );

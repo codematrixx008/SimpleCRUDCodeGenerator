@@ -16,9 +16,9 @@ assert "IF @source = N'Department'" in options and 'FROM dbo.Department' in opti
 assert (base/'Views/vw_AppColumnMetadata.sql').is_file()
 assert (base/'StoredProcedures/usp_AppColumnMetadata_Get.sql').is_file()
 print('PASS actual Dec01 standard grid, table source authorization, central Grid/DropdownOptions and metadata view/procedure contracts')
-renderer=read('Server/Generation/Resolvers/SqlMetadataDeployment.cs')
-wrapper=read('Server/Generation/Services/Dec01DepartmentMetadataReview.cs')
-service=read('Server/Generation/Services/SqlGenerationService.cs')
+renderer=read('Server/Compatibility/Generation/Resolvers/SqlMetadataDeployment.cs')
+wrapper=read('Server/Compatibility/Generation/Services/Dec01DepartmentMetadataReview.cs')
+service=read('Server/Compatibility/Generation/Services/SqlGenerationService.cs')
 # Match renderer's explicit presentation fields against actual target column declarations.
 tables={p.name.split('_',1)[-1].removesuffix('.sql'):p for p in (base/'Tables').glob('*.sql')}
 for table,fields in re.findall(r'(?:Update|UpsertProperties)\(statements, "(App\w+)", [^\n]*?, \[[^\]]*\], "([\w ]+)"\)',renderer):
@@ -48,7 +48,7 @@ assert 'CREATE TABLE' not in wrapper and 'ALTER TABLE' not in wrapper
 assert 'dec01Existing: true' in service and 'PreviewDec01DepartmentTable(snapshot, selection, ct)' in service
 assert 'ValidateSql(path, content, ct)' in service
 assert 'DEC01_METADATA_MANUAL_ONLY' in service
-assert 'dec01-department-metadata/preview' in read('Server/Controllers/GenerationController.cs')
+assert 'dec01-department-metadata/preview' in read('Server/CodeGeneration/Api/GenerationController.cs')
 assert 'dec01-department-metadata/preview' in read('src/api/generationApi.ts')
 assert 'Preview Department SQL Metadata (Dec01)' in read('src/components/generation/ProjectGenerationDialog.tsx')
 assert 'Shared database: Final Save is sufficient' in read('src/components/generation/ProjectGenerationDialog.tsx')

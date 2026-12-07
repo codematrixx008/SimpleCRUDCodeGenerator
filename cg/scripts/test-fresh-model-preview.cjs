@@ -36,10 +36,10 @@ try {
   assert.match(read('src/components/fileReview/FileExplorer.tsx'),/<TreeView /);assert.match(read('src/components/ui/TreeView.tsx'),/aria-expanded=\{hasChildren \? open : undefined\}/);assert.match(ui,/disabled=\{!ready\}/);assert.match(ui,/Apply Selected/);
   assert.match(ui,/!!preview\?\.canApply/);assert.match(ui,/selectionReady\(approval, approvedIds, choices\)/);assert.match(ui,/count\('Retire'\)\} Removed/);assert.match(read('src/components/fileReview/FileComparer.tsx'),/Original — selected project/); assert.match(ui,/<FileComparer /); assert.match(ui,/<FileExplorer /);
   assert.match(read('src/api/freshModelPreviewApi.ts'),/workspaceRevision: workspace\.revision, pageId/);
-  const endpoint=read('Server/Controllers/FreshModelPreviewController.cs');
+  const endpoint=read('Server/ChangeManagement/Api/FreshModelPreviewController.cs');
   assert.match(endpoint,/ServiceFilter\(typeof\(WorkspaceAccessFilter\)\)/);assert.match(endpoint,/setup\.Status\(\)\.ActiveWorkspace/);assert.match(endpoint,/workspaces\.Get\(request\.WorkspaceId, request\.WorkspaceRevision\)/);assert.match(endpoint,/lifecycle\.PreviewAsync/);assert.match(endpoint,/freshOnly: true/);
   assert(!/HttpPut|HttpDelete|WriteAllText|File\.Copy/.test(endpoint));assert.match(endpoint,/HttpPost\("apply"\)/);
-  const comparison=read('Server/CodeGeneration/Output/WorkspaceModelPreview.cs');
+  const comparison=read('Server/ChangeManagement/Review/WorkspaceModelPreview.cs');
   assert.match(comparison,/sources\.Read\(workspace, file\.RelativePath\)/);assert.match(comparison,/!original\.Exists \? "New" : original\.Hash == generatedHash \? "Unchanged" : "Modified"/);
   assert(!/File\.Copy|File\.Delete|WriteAllText|Directory\.Delete/.test(comparison));
   console.log('PASS source wiring and TSX syntax probes: active workspace, fresh endpoint, read-only comparator, fresh gated apply route, no direct write or remove');

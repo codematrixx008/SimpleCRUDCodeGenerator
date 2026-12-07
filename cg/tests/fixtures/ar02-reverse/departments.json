@@ -99,6 +99,10 @@
           {
             "ColumnID": 83807,
             "TableID": 8380
+          },
+          {
+            "ColumnID": 83808,
+            "TableID": 8380
           }
         ]
       },
@@ -668,7 +672,7 @@
         "SqlIsComputed": false,
         "SqlIsRowVersion": false,
         "SqlDefaultExpression": "SYSUTCDATETIME()",
-        "SqlScale": 2
+        "SqlScale": 3
       },
       {
         "TableId": 8380,
@@ -715,6 +719,22 @@
         "SqlIsIdentity": false,
         "SqlIsComputed": false,
         "SqlIsRowVersion": false
+      },
+      {
+        "TableId": 8380,
+        "ColumnId": 83808,
+        "ColumnName": "RowVersion",
+        "FieldName": "rowVersion",
+        "DataType": "text",
+        "IsRequired": false,
+        "IsReadOnly": true,
+        "IsHidden": true,
+        "IncludedInForm": false,
+        "SqlDataType": "rowversion",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": true
       }
     ]
   },

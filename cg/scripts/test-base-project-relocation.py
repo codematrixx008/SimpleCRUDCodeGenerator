@@ -11,7 +11,7 @@ assert len(files)==m['fileCount']==1870 and set(files)=={e['relativePath'] for e
 assert all(sha(files[e['relativePath']])==e['sha256'] and files[e['relativePath']].stat().st_size==e['sizeBytes'] for e in m['files'])
 assert (base/'database/Utilities/Combined_Setup.sql').is_file()
 assert not (server/'Templates/SmartOffice/Reference/HRMS-AR02').exists()
-provider = (server/'Projects/BaseProjectProvider.cs').read_text()
+provider = (server/'Workspace/Services/BaseProjectProvider.cs').read_text()
 assert sha(manifest) in provider and 'Path.Combine(root, "..", "BaseProject")' in provider and 'Path.Combine(root, "BaseProject")' in provider
 assert m['sourceArchiveSha256'] in provider and 'inventory.BaseProjectContract != Contract' in provider
 assert 'Path.Combine(source, "base-project-manifest.json")' in provider
@@ -22,16 +22,16 @@ assert item.get('Link') == 'BaseProject/%(RecursiveDir)%(Filename)%(Extension)'
 assert item.get('TargetPath') == item.get('Link')
 assert item.get('CopyToOutputDirectory') == item.get('CopyToPublishDirectory') == 'PreserveNewest'
 assert not any('BaseProject' in (x.get('Include') or '') for x in project.iter('Compile'))
-contracts = (server/'Projects/WorkspaceContracts.cs').read_text()
+contracts = (server/'Workspace/Contracts/WorkspaceContracts.cs').read_text()
 assert 'value is BaseProject or LegacyAr02' in contracts
 assert 'SmartOffice-HRMS-AR02-20261202' in contracts
-assert 'Mode == "New" ? WorkspaceTargetContract.BaseProject' in (server/'Projects/LocalWorkspaceSetupService.cs').read_text()
-assert 'skeleton.PlanBaseProject' in (server/'Generation/Services/WorkspaceGenerationSource.cs').read_text()
-assert 'BaseProjectProvider.SourceRoot(serverRoot)' in (server/'CodeGeneration/Engine/ModuleCodeGenerator.cs').read_text()
-paths = (server/'Projects/WorkspacePathValidator.cs').read_text()
+assert 'Mode == "New" ? WorkspaceTargetContract.BaseProject' in (server/'Workspace/Services/LocalWorkspaceSetupService.cs').read_text()
+assert 'skeleton.PlanBaseProject' in (server/'CodeGeneration/Adapters/WorkspaceGenerationSource.cs').read_text()
+assert 'BaseProjectProvider.SourceRoot(serverRoot)' in (server/'ChangeManagement/Review/WorkspaceGenerationPreview.cs').read_text()
+paths = (server/'Workspace/Services/WorkspacePathValidator.cs').read_text()
 assert 'IsWithin(root, generator)' in paths and 'IsWithin(generator, root)' in paths
 assert 'WORKSPACE_PROTECTED' in paths
-assert 'BaseProjectProvider.ReadVerifiedSnapshot' in (server/'Projects/ProjectSkeletonProvider.cs').read_text()
-assert 'FreshAR02' in (server/'CodeGeneration/Output/FreshWorkspacePolicy.cs').read_text()
+assert 'BaseProjectProvider.ReadVerifiedSnapshot' in (server/'Workspace/Services/ProjectSkeletonProvider.cs').read_text()
+assert 'FreshAR02' in (server/'ChangeManagement/Review/FreshWorkspacePolicy.cs').read_text()
 assert 'SmartOffice-BaseProject-v1' in (root/'src/models/generation/Workspace.ts').read_text()
 print('PASS: 1870 BaseProject source hashes, version/contract, root SQL path, relocated provider, build/publish asset mapping, external target guard, legacy compatibility and initialization wiring (source checks only).')

@@ -56,12 +56,12 @@ try {
   console.log('PASS: dynamic table discovery, optional explicit allowlist, independent Page candidates, hidden Parent Tab, new Standard execution metadata, existing specialized route roundtrip.');
   const read = f => fs.readFileSync(f,'utf8');
   const contains = (f, values) => values.forEach(v=>assert(read(f).includes(v),`${f}: missing ${v}`));
-  contains('Server/Repositories/DesignerRepository.cs',['1042, 1999','DesignerSaveReceipt.Stamp','DesignerReadbackVerifier','CommitAsync']);
-  contains('Server/Repositories/DesignerGridWriter.cs',['StandardGridSourcePolicy.ValidateNewGridAsync','@ExecutionMode, @ExecutionRouteKey','Existing grid execution routes cannot be changed']);
-  contains('Server/Repositories/MetadataWriteRepository.cs',['ValidateStandardSourceAsync','IsStandardGridSource=@IsStandardGridSource']);
-  contains('Server/Repositories/FormSchemaReadRepository.cs',['LoadModuleMetadataAsync','sys.columns','sys.default_constraints','PhysicalEligibilitySql','IsolationLevel.Serializable']);
-  contains('Server/Generation/Services/ProjectGenerationService.cs',['PrepareStandardContractAsync','ModuleContractResolver.Resolve','planner.PreviewStandardContract','STANDARD_RENDERERS_PENDING','REVIEWED_MODULE_PROTECTED','STATIC_MODULE_PROTECTED']);
-  contains('Server/Generation/Planners/GenerationPlanner.cs',['PreviewStandardContract','ArtifactPathResolver.Resolve','BaselineBacked: standard is null']);
-  contains('Server/Controllers/GenerationController.cs',['standard-contract/preview','PrepareStandardContractAsync']);
+  contains('Server/Designer/Persistence/DesignerRepository.cs',['1042, 1999','DesignerSaveReceipt.Stamp','DesignerReadbackVerifier','CommitAsync']);
+  contains('Server/Designer/Persistence/DesignerGridWriter.cs',['StandardGridSourcePolicy.ValidateNewGridAsync','@ExecutionMode, @ExecutionRouteKey','Existing grid execution routes cannot be changed']);
+  contains('Server/Metadata/Persistence/MetadataWriteRepository.cs',['ValidateStandardSourceAsync','IsStandardGridSource=@IsStandardGridSource']);
+  contains('Server/Compatibility/Repositories/FormSchemaReadRepository.cs',['LoadModuleMetadataAsync','sys.columns','sys.default_constraints','PhysicalEligibilitySql','IsolationLevel.Serializable']);
+  contains('Server/Compatibility/Generation/Services/ProjectGenerationService.cs',['PrepareStandardContractAsync','ModuleContractResolver.Resolve','planner.PreviewStandardContract','STANDARD_RENDERERS_PENDING','REVIEWED_MODULE_PROTECTED','STATIC_MODULE_PROTECTED']);
+  contains('Server/Compatibility/Generation/Planners/GenerationPlanner.cs',['PreviewStandardContract','ArtifactPathResolver.Resolve','BaselineBacked: standard is null']);
+  contains('Server/CodeGeneration/Api/GenerationController.cs',['standard-contract/preview','PrepareStandardContractAsync']);
   console.log('PASS: source connectivity checks (not native execution).');
 } finally {fs.rmSync(out,{recursive:true,force:true});}

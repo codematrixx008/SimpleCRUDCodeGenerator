@@ -9,7 +9,7 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 lf = lambda b: b.replace(b'\r\n', b'\n')
 raw_manifest = (base/'base-project-manifest.json').read_bytes()
 manifest = json.loads(raw_manifest)
-provider = (root/'Server/Projects/BaseProjectProvider.cs').read_text()
+provider = (root/'Server/Workspace/Services/BaseProjectProvider.cs').read_text()
 assert manifest['version'] == 2 and sha(raw_manifest) in provider
 assert sha(lf(raw_manifest.replace(b'\n',b'\r\n'))) == sha(raw_manifest)
 assert sha(lf(raw_manifest + b' ')) != sha(raw_manifest)

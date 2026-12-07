@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadReferenceModules, referenceModules } from '../api/referenceModuleApi';
-import WorkspaceSyncPanel from '../components/generation/WorkspaceSyncPanel';
+import WorkspaceSyncPanel from '../components/changeManagement/WorkspaceSyncPanel';
 import type { ModuleGenerationSelection, ProjectGenerationRequest } from '../models/generation/ProjectGeneration';
 import { getApiFailure } from '../util/httpClient';
 import { useWorkspaceSession } from './WorkspaceSession';

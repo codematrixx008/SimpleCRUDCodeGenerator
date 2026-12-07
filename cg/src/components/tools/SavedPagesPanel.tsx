@@ -5,7 +5,8 @@ import { buildDesignExplorer, findExplorerPath, supportsGeneration, type Explore
 import { Icon } from '../ui/icons';
 import TreeView, { type TreeItem } from '../ui/TreeView';
 import ContextMenu from '../ui/ContextMenu';
-import type { MenuItem } from '../../types/ui';
+import { startDrag } from '../../lib/dnd';
+import type { MenuItem, DragPayload } from '../../types/ui';
 
 export interface SavedPagesPanelProps {
   pages: DesignerPage[];
@@ -21,13 +22,15 @@ export interface SavedPagesPanelProps {
   onNewPage: () => void;
   onSource?: (pageId: number, relativePath?: string) => void;
   onGenerate?: (pageId: number) => void;
+  onRelatedSource?: (payload: Extract<DragPayload,{source:'related'}>) => void;
+  relatedChoices?: Record<number,string>;
   view?: ExplorerView;
   onViewChange?: (view: ExplorerView) => void;
 }
 function allNodes(nodes: ExplorerNode[]): ExplorerNode[] { return nodes.flatMap(n=>[n,...allNodes(n.children??[])]); }
 const EMPTY_TABLES: TableSchemaItem[] = [];
 export default function SavedPagesPanel({ pages, tables = EMPTY_TABLES, workspaceId = 'default', selectedId, selectedLayoutId, loading, error, busy,
-  onOpen, onRefresh, onNewPage, onSource, onGenerate, view='modules', onViewChange }: SavedPagesPanelProps) {
+  onOpen, onRefresh, onNewPage, onSource, onGenerate, onRelatedSource, relatedChoices, view='modules', onViewChange }: SavedPagesPanelProps) {
   const [query, setQuery] = useState('');
   const [usage, setUsage] = useState<number | null>(null);
   const [menu, setMenu] = useState<{node:ExplorerNode;x:number;y:number}|null>(null);
@@ -51,8 +54,16 @@ export default function SavedPagesPanel({ pages, tables = EMPTY_TABLES, workspac
   // Cross navigation expands the actual destination, not just the first matching reference.
   useEffect(()=>{if(!focus)return;const path=findExplorerPath(roots,focus.pageId,focus.layoutId)??findExplorerPath(roots,focus.pageId);if(path)updateExpanded(Object.fromEntries(path.map(id=>[id,true])));},[view,focus,roots]); // eslint-disable-line react-hooks/exhaustive-deps
   const reveal=(n:ExplorerNode,next:ExplorerView)=>{const id=next==='pages'?(n.hostPageId??n.pageId):n.pageId; if(id==null)return;setQuery('');setUsage(null);setFocus({pageId:id,layoutId:next==='pages'?(n.hostLayoutId??n.layoutId):n.layoutId});onViewChange?.(next);};
+  const reusePayload=(n:ExplorerNode):Extract<DragPayload,{source:'related'}>|undefined=>{
+    const p=pages.find(p=>p.PageID===n.pageId);
+    if(!p||n.layoutId!=null||!onRelatedSource||!p.IsActive||p.LayoutType!=='Component'||p.DesignPurpose!=='Custom'||!p.ComponentName||!p.OwningModulePageID||p.PrimaryTableID==null||loading||error)return;
+    const choice=relatedChoices?.[p.PageID];
+    if(!choice)return;
+    return {source:'related',kind:'component',tableId:p.PrimaryTableID,workspaceId,component:choice};
+  };
   const actions=(n:ExplorerNode):MenuItem[]=>{
     const result:MenuItem[]=[]; const p=pages.find(p=>p.PageID===n.pageId);
+    const reuse=reusePayload(n);if(reuse)result.push({label:'Add to current Detail',onClick:()=>onRelatedSource?.(reuse)});
     const placement=n.hostPageId!=null&&n.hostLayoutId!=null;
     if(n.pageId!=null)result.push({label:n.layoutId!=null?'Go to placement':n.kind==='reference'?'Open Component / Design':'Open Design',onClick:()=>onOpen(n.pageId!,n.layoutId)});
     if(placement&&n.layoutId==null)result.push({label:'Go to Section',onClick:()=>onOpen(n.hostPageId!,n.hostLayoutId)});
@@ -72,11 +83,12 @@ export default function SavedPagesPanel({ pages, tables = EMPTY_TABLES, workspac
   const toItem=(n:ExplorerNode):TreeItem=>{
     const open=expanded[n.id]??activePath.includes(n.id);
     const select=()=>{setFocus(null);setDiagnostic(n.diagnostic??'');if(n.kind==='source'&&n.sourcePageId!=null)onSource?.(n.sourcePageId,n.sourcePath);else if(n.pageId!=null)onOpen(n.pageId,n.layoutId);else if(n.hostPageId!=null&&n.hostLayoutId!=null)onOpen(n.hostPageId,n.hostLayoutId);};
-    const options=actions(n);
+    const options=actions(n);const reuse=reusePayload(n);
     return {id:n.id,label:n.label,title:[n.title??n.label,n.diagnostic].filter(Boolean).join(' — '),searchText:`${n.label} ${n.title??''} ${n.diagnostic??''}`,
       icon:n.kind==='folder'?'folder':n.kind==='tab'?'tabLayout':n.kind==='section'?'listLayout':n.kind==='warning'?'eyeOff':n.kind==='reference'?'arrowRight':'file',
       iconClassName:n.kind==='folder'?'folder':n.kind==='reference'?'module':'design',expanded:open,onToggle:()=>updateExpanded({[n.id]:!open}),
       selected:activePath[activePath.length-1]===n.id, disabled:busy,children:n.children?.map(toItem),
+      draggable:!!reuse&&!busy,onDragStart:reuse&&!busy?e=>startDrag(e,reuse):undefined,
       onSelect:n.kind!=='folder'?select:undefined,
       onContextMenu:options.length&&!busy?e=>{e.preventDefault();e.stopPropagation();setMenu({node:n,x:e.clientX,y:e.clientY});}:undefined,
       trailing:options.length>0&&!busy?<button type="button" className="icon-mini dne-menu-trigger" title={`Actions for ${n.label}`} aria-label={`Actions for ${n.label}`} onClick={e=>{const r=e.currentTarget.getBoundingClientRect();setMenu({node:n,x:r.left,y:r.bottom});}}>⋯</button>:undefined,

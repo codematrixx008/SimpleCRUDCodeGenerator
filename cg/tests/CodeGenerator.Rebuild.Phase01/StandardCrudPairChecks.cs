@@ -16,7 +16,7 @@ using Microsoft.Extensions.Hosting;
 // directory. Existing target is read-only; no legacy renderer or business tests.
 internal static class StandardCrudPairChecks
 {
-    internal static async Task RunAsync(string serverPath, string targetPath, string outputPath, bool includeState = false, bool contact = false)
+    internal static async Task RunAsync(string serverPath, string targetPath, string outputPath, bool includeState = false, bool contact = false, bool departmentOnly = false)
     {
         var server = Path.GetFullPath(serverPath);
         var generator = Directory.GetParent(server)!.FullName;
@@ -46,7 +46,7 @@ internal static class StandardCrudPairChecks
         var allPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var blocked = false;
         var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-        foreach (var fixture in contact ? new[] { "contact-native-fixture" } : includeState ? new[] { "departments", "countries", "states" } : new[] { "departments", "countries" })
+        foreach (var fixture in contact ? new[] { "contact-native-fixture" } : departmentOnly ? new[] { "departments" } : includeState ? new[] { "departments", "countries", "states" } : new[] { "departments", "countries" })
         {
             var snapshot = JsonSerializer.Deserialize<AppGenerationSnapshot>(await File.ReadAllTextAsync(Path.Combine(generator,"tests","fixtures",contact ? "contact-v1" : "ar02-reverse",fixture+".json")))
                 ?? throw new InvalidOperationException("Missing pilot metadata snapshot.");
@@ -62,6 +62,15 @@ internal static class StandardCrudPairChecks
                 validator.Validate(draft);
             }
             var model = GenerationMetadataBuilder.Build(snapshot,page.PageID);
+            if (departmentOnly)
+            {
+                Require(model.Fields.Length == 8, "All eight reviewed physical fields are registered in the offline pilot");
+                var version = model.Fields.Single(f => f.SqlIsRowVersion == true);
+                Require(version.WireName == "rowVersion" && version.CSharpType == "byte[]" && version.TypeScriptType == "string" && !version.FormCandidate && version.FormSchema is null,
+                    "Version is a binary record field, not a form/create input");
+                Require(model.Fields.Single(f => f.WireName == "category").Length == 30 && model.Fields.Single(f => f.WireName == "createdUtc").SqlScale == 3,
+                    "Reviewed physical SQL facts");
+            }
             if (contact)
             {
                 var writable = model.Fields.Where(f=>f.FormCandidate).ToArray();
@@ -108,6 +117,14 @@ internal static class StandardCrudPairChecks
 
             Require(!model.IndependentOnly && model.SectionPlans is not { Length: > 0 },"Standard CRUD only");
             var files = await engine.RenderAsync(model);
+            if (departmentOnly)
+            {
+                string Artifact(string id) => files.Single(f => f.TemplateId == id).Content;
+                Require(Artifact("R03").Contains("rowVersion: string") && Artifact("R03").Contains("isActive: true") && Artifact("R03").Contains("category: null") && Artifact("R03").Contains("cityName: null"), "Version wire and explicit create defaults");
+                Require(Artifact("R09").Contains("context.expectedVersion") && Artifact("R09").Contains("rowVersion: revision"), "Captured edit revision used for sparse patch");
+                Require(Artifact("B05").Contains("[RowVersion]") && Artifact("B07").Contains("ROW_VERSION_CONFLICT"), "Native repository and service version contract");
+                Require(Artifact("B08").Contains("operations") && Artifact("B08").Contains("support") && Artifact("B08").Contains("management"), "Static category validation");
+            }
             Require(files.Count==23 && files.Select(f=>f.TemplateId).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(expectedIds),"Complete standard artifact set");
             Require(files.All(f=>allPaths.Add(f.RelativePath)),"Unique output paths across pilot modules");
             Require(files.SequenceEqual(await engine.RenderAsync(model)),"Deterministic output");

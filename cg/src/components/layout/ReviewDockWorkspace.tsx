@@ -9,17 +9,22 @@ interface ReviewDockWorkspaceProps {
   explorer: ReactNode;
   children: ReactNode;
   panels: ReviewPanel[];
+  defaultBottomPinned?: boolean;
+  attentionPanel?: string;
+  attentionRevision?: number;
+  explorerLabel?: string;
+  outputLabel?: string;
 }
 
 /** Presentation only: hosts a file explorer, document area and tabbed output dock. */
-export default function ReviewDockWorkspace({ storageKey, explorer, children, panels }: ReviewDockWorkspaceProps) {
+export default function ReviewDockWorkspace({ storageKey, explorer, children, panels, defaultBottomPinned = true, attentionPanel, attentionRevision, explorerLabel = "File Explorer", outputLabel = "Output" }: ReviewDockWorkspaceProps) {
   const read = (suffix: string, fallback: number) => {
     try { const value = Number(localStorage.getItem(`${storageKey}:${suffix}`)); return Number.isFinite(value) && value > 0 ? value : fallback; } catch { return fallback; }
   };
   const [leftWidth, setLeftWidth] = useState(() => Math.max(18, Math.min(50, read('width', 29))));
   const [bottomHeight, setBottomHeight] = useState(() => Math.max(20, Math.min(65, read('height', 32))));
   const [leftPinned, setLeftPinned] = useState(() => read('leftPinned', 1) !== 2);
-  const [bottomPinned, setBottomPinned] = useState(() => read('bottomPinned', 1) !== 2);
+  const [bottomPinned, setBottomPinned] = useState(() => read('bottomPinned', defaultBottomPinned ? 1 : 2) !== 2);
   const [active, setActive] = useState(panels[0]?.id ?? '');
   const [flyout, setFlyout] = useState<'left' | 'bottom' | null>(null);
   const workspace = useRef<HTMLDivElement>(null);
@@ -29,6 +34,7 @@ export default function ReviewDockWorkspace({ storageKey, explorer, children, pa
     else setBottomPinned(value => !value);
     setFlyout(null);
   };
+  useEffect(() => { if (attentionPanel) { setActive(attentionPanel); setBottomPinned(true); setFlyout(null); } }, [attentionPanel, attentionRevision]);
   const prefix = storageKey.replace(/[^a-z0-9-]/gi, '-');
   useEffect(() => {
     try { for (const [key, value] of Object.entries({ width: leftWidth, height: bottomHeight, leftPinned: leftPinned ? 1 : 2, bottomPinned: bottomPinned ? 1 : 2 })) localStorage.setItem(`${storageKey}:${key}`, String(value)); } catch { /* optional layout preferences */ }
@@ -52,7 +58,7 @@ export default function ReviewDockWorkspace({ storageKey, explorer, children, pa
     {!leftPinned && <div className="review-rail-left"><button type="button" aria-expanded={flyout === 'left'} title="Double-click to pin Files" onDoubleClick={() => togglePin('left')} onMouseEnter={() => setFlyout('left')} onClick={() => setFlyout('left')}>Files</button></div>}
     <section className={'review-dock-left' + (!leftPinned ? ' review-flyout' : '') + (flyout === 'left' ? ' open' : '')} aria-label="Files dock"
       onMouseLeave={() => { if (!leftPinned && !workspace.current?.querySelector('.review-dock-left')?.contains(document.activeElement)) setFlyout(null); }}>
-      <header className="review-dock-head" title="Double-click to pin or auto-hide this panel" onDoubleClick={event => { if (!(event.target as Element).closest('.dock-pin')) togglePin('left'); }}><strong>File Explorer</strong><DockPinButton label="preview files" pinned={leftPinned} onToggle={() => togglePin('left')} /></header>
+      <header className="review-dock-head" title="Double-click to pin or auto-hide this panel" onDoubleClick={event => { if (!(event.target as Element).closest('.dock-pin')) togglePin('left'); }}><strong>{explorerLabel}</strong><DockPinButton label="preview files" pinned={leftPinned} onToggle={() => togglePin('left')} /></header>
       <div className="review-explorer-content">{explorer}</div>
     </section>
     {leftPinned && <div className="review-resizer-left" role="separator" aria-label="Preview explorer width" aria-orientation="vertical" aria-valuemin={18} aria-valuemax={50} aria-valuenow={leftWidth} tabIndex={0}
@@ -69,6 +75,6 @@ export default function ReviewDockWorkspace({ storageKey, explorer, children, pa
       <header className="review-dock-head" title="Double-click to pin or auto-hide this panel" onDoubleClick={event => { if (!(event.target as Element).closest('.dock-pin')) togglePin('bottom'); }}><div role="tablist" aria-label="Preview output panels">{panels.map(tab)}</div><DockPinButton label="preview output" pinned={bottomPinned} onToggle={() => togglePin('bottom')} /></header>
       <div className="review-output-content" role="tabpanel" id={`${prefix}-output`} aria-labelledby={`${prefix}-tab-${output?.id}`} tabIndex={0}>{output?.content}</div>
     </section>
-    {!bottomPinned && <div className="review-rail-bottom"><span>Output</span>{panels.map(panel => <button type="button" key={panel.id} title="Double-click to pin this panel" onDoubleClick={() => { setActive(panel.id); togglePin('bottom'); }} aria-expanded={flyout === 'bottom' && output?.id === panel.id} onMouseEnter={() => { setActive(panel.id); setFlyout('bottom'); }} onClick={() => { setActive(panel.id); setFlyout('bottom'); }}>{panel.label}</button>)}</div>}
+    {!bottomPinned && <div className="review-rail-bottom"><span>{outputLabel}</span>{panels.map(panel => <button type="button" key={panel.id} title="Double-click to pin this panel" onDoubleClick={() => { setActive(panel.id); togglePin('bottom'); }} aria-expanded={flyout === 'bottom' && output?.id === panel.id} onMouseEnter={() => { setActive(panel.id); setFlyout('bottom'); }} onClick={() => { setActive(panel.id); setFlyout('bottom'); }}>{panel.label}</button>)}</div>}
   </div>;
 }

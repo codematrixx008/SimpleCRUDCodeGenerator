@@ -21,15 +21,13 @@ const emptyRows: BsEnterpriseGridRow[] = [];
  */
 export function UnavailableOwnerSectionGrid({
   gridId, sectionId, title, message, appSectionId, defaultOpen = true,
-  columnWidthMode, sectionActions, hasDownloadExports = true, collapsible = true, sectionMutationVisibility,
+  columnWidthMode, sectionActions, hasDownloadExports = true,
 }: Pick<BsSectionShellProps, 'appSectionId'> & {
   gridId: number;
   sectionId: string;
   title: string;
   message: string;
   defaultOpen?: boolean;
-  collapsible?: boolean;
-  sectionMutationVisibility?: ComponentProps<typeof BsGridToolbar>['sectionMutationVisibility'];
   columnWidthMode?: 'stretch-last' | 'fit-last';
   sectionActions?: SectionActions;
   hasDownloadExports?: boolean;
@@ -81,10 +79,10 @@ export function UnavailableOwnerSectionGrid({
   return (
     <BsSectionGrid<{ id: string }>
       title={title} sectionId={sectionId} appSectionId={appSectionId}
-      rows={[]} readOnly collapsible={collapsible} defaultOpen={defaultOpen} keepMounted
+      rows={[]} readOnly collapsible defaultOpen={defaultOpen} keepMounted
       renderToolbar={() => (
         <BsGridToolbar variant="section" title={title} gridRef={gridRef} state={null} columns={columns}
-          disabled toolbarActionIds={toolbarActionIds} sectionMutationVisibility={sectionMutationVisibility} allowEdit={false} allowExport={false}
+          disabled toolbarActionIds={toolbarActionIds} allowEdit={false} allowExport={false}
           onAdd={noAction} onEdit={noAction} onDelete={noAction}
           onDownloadExport={hasDownloadExports ? noAction : undefined} sectionActions={sectionActions} />
       )}

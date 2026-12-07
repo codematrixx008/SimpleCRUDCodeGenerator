@@ -114,7 +114,7 @@
         "SqlIsComputed": false,
         "SqlIsRowVersion": false,
         "SqlDefaultExpression": "SYSUTCDATETIME()",
-        "SqlScale": 2
+        "SqlScale": 3
       },
       "RowVersion": {
         "SqlDataType": "rowversion",
@@ -133,7 +133,7 @@
       }
     },
     "sourceSha256": {
-      "client/src/modules/departments/form/DepartmentDetailForm.tsx": "fcadbce86404a508d2b5a6ad2609cbfdf516f4274ac47550555e66c18cc03d96",
+      "client/src/modules/departments/form/DepartmentDetailForm.tsx": "4b15b90779bdc52c5a09a464210a4c91efa68d859523f6d5cc08dcda9892535f",
       "client/src/modules/departments/config/department.schema.ts": "2a80238337a07f6b55e1b0f3b29bad175941785d25957795e005567f86ffc984",
       "client/src/modules/departments/ids.ts": "91881f38667b8ea588a29802dd9ffdb872cc736abb7d6b78feaab2efa5cd162b",
       "database/Tables/011_Department.sql": "0758dd8e9d1a972ab5346aa97c0c5403639295e296c1a4abce008dd8dd09f06d",
@@ -141,7 +141,14 @@
       "database/SeedData/007_ToolbarActions.sql": "727e99513ed40e2fb5f33287ea2ca80f3f12de89a0e4fd4d99bcc45dcacf4093",
       "database/SeedData/009_ApplicationHierarchy.sql": "9c35b9925c0caf84ca894fd81fffc38a44dc2f94df13dcc2214457c741c52c35",
       "database/SeedData/027_AppColumnMetadata.sql": "8f7683976345bba418c48304f2eae731a3f280828127018a450202ef71ee8ae9"
-    }
+    },
+    "fixtureOnlyRegisteredColumns": [
+      {
+        "ColumnName": "RowVersion",
+        "ColumnId": 83808,
+        "LiveRegistration": "Not verified; use existing or explicitly allocated ID"
+      }
+    ]
   },
   {
     "module": "countries",

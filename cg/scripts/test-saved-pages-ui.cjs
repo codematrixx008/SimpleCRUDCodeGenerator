@@ -47,7 +47,7 @@ const TreeView = () => null;
 const fixture = [ { PageID: 901, PageName: 'Fresh Department', PageTitle: 'Department detail' }, { PageID: 902, PageName: 'Fresh Country', PageTitle: 'Country detail' } ];
 const h = harness();
 const explorer = load('src/model/designExplorer.ts', {'./sectionComponentIdentity':{defaultSectionComponentName:s=>s.replaceAll(' ','')+'Section'}});
-const Panel = load('src/components/tools/SavedPagesPanel.tsx', {react: h.react, 'react/jsx-runtime': {jsx, jsxs: jsx}, '../ui/icons': {Icon: () => null}, '../ui/TreeView': {default: TreeView, __esModule: true}, '../../model/designExplorer': explorer, '../ui/ContextMenu': {default:()=>null,__esModule:true}}).default;
+const Panel = load('src/components/tools/SavedPagesPanel.tsx', {react: h.react, 'react/jsx-runtime': {jsx, jsxs: jsx}, '../ui/icons': {Icon: () => null}, '../ui/TreeView': {default: TreeView, __esModule: true}, '../../model/designExplorer': explorer, '../../lib/dnd': {startDrag:()=>{}}, '../ui/ContextMenu': {default:()=>null,__esModule:true}}).default;
 const events = [];
 const props = {pages: fixture, selectedId: 901, loading: false, error: '', busy: false,
   onOpen: (id) => events.push(['open', id]), onRefresh: () => events.push(['refresh']), onNewPage: () => events.push(['new'])};
@@ -71,6 +71,7 @@ const sidebar = harness();
 const ToolsPanel = load('src/components/tools/ToolsPanel.tsx', {
   react: sidebar.react, 'react/jsx-runtime': {jsx, jsxs: jsx},
   './SavedPagesPanel': {default: Panel, __esModule: true},
+  '../../model/relatedDesignPlan': {designChoices:()=>[]},
   '../../model/designerRootRules': {isRootKind: value => ['Page','Popup','Component','Drawer'].includes(value)},
   '../../lib/dnd': {startDrag: () => {}}, '../inspector/shared': {SearchBox: () => null},
   '../ui/icons': {Icon: () => null}, '../ui/TreeView': {default: TreeView, __esModule: true},

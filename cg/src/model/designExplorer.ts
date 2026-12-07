@@ -93,10 +93,13 @@ export function buildDesignExplorer(pages: DesignerPage[], tables: TableSchemaIt
     if (used.length) children.push(folder(`used:${p.PageID}`,'Used By',sort(used)));
     return design(p,`design:${p.PageID}`,children);
   };
+  const reusable = pages.filter(p=>isSectionDesign(p)&&p.IsActive&&p.PrimaryTableID!=null&&!!ownerOf(p)&&(p.AddEditDesignPageID==null||pages.some(f=>f.PageID===p.AddEditDesignPageID&&f.IsActive&&f.LayoutType==='Popup'&&f.DesignPurpose==='AddEdit'&&f.PrimaryTableID===p.PrimaryTableID)));
+  const reusableFolder = () => folder('reusable-components','Reusable Components',sort(reusable.map(p=>{const n=ownDesign(p);return {...n,id:`reusable:${p.PageID}`,kind:'reference' as const,title:`Drag to a Detail section · ${n.title??n.label}`,children:undefined};})));
   if (view === 'pages') {
     const roots = sort(main.map(p=>design(p,`page:${p.PageID}`,hierarchy(p))));
     const independent = pages.filter(p=>!isMainDesign(p) && !(usages.get(p.PageID)?.length));
     if(independent.length) roots.push(folder('pages:independent','Independent Designs',sort(independent.map(ownDesign))));
+    if(reusable.length)roots.push(reusableFolder());
     return roots;
   }
   const groups = new Map<string,{label:string; categories:Map<string,ExplorerNode[]>}>();
@@ -114,7 +117,9 @@ export function buildDesignExplorer(pages: DesignerPage[], tables: TableSchemaIt
     }
   }
   const categories=['Pages','Sections','Forms / Popups','Lookups','Search Designs','Other Designs','Inline Sections','Used Components'];
-  return sort([...groups].map(([id,g])=>folder(id,g.label,categories.filter(c=>g.categories.has(c)).map(c=>folder(`${id}:${c}`,c,sort(g.categories.get(c)!))))));
+  const roots=sort([...groups].map(([id,g])=>folder(id,g.label,categories.filter(c=>g.categories.has(c)).map(c=>folder(`${id}:${c}`,c,sort(g.categories.get(c)!))))));
+  if(reusable.length)roots.push(reusableFolder());
+  return roots;
 }
 
 export function findExplorerPath(nodes: ExplorerNode[], pageId: number, layoutId?: number): string[] | null {

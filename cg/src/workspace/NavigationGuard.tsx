@@ -21,9 +21,10 @@ export function useNavigationGuard() {
   return useContext(Context);
 }
 
-export function useGuardDocument(document: GuardDocument) {
+export function useGuardDocument(document: GuardDocument, enabled = true) {
   const { register } = useNavigationGuard();
   useLayoutEffect(() => {
+    if (!enabled) return;
     register(document);
     return () => register(null);
   });

@@ -20,9 +20,9 @@ try {
  assert(!selectionReady({...view,diagnostics:[{severity:'error'}]},['sql'],{}));
  console.log('PASS actual strict-compiled TypeScript selection predicate: dependencies, explicit adoption/merge, no unscoped retirement, coherent section rename, SQL independent, diagnostics');
  const read=p=>fs.readFileSync(p,'utf8');
- const policy=read('Server/CodeGeneration/Output/FreshWorkspacePolicy.cs'), life=read('Server/CodeGeneration/Output/FreshWorkspaceLifecycle.cs');
- const apply=read('Server/Output/Writers/WorkspaceChangeApplyService.cs'), backup=read('Server/Output/Writers/WorkspaceBackupService.cs'), journal=read('Server/Output/Writers/WorkspaceTransactionJournal.cs'), rollback=read('Server/Output/Writers/WorkspaceRollbackService.cs');
- const preview=read('Server/Generation/Services/WorkspacePreviewService.cs');
+ const policy=read('Server/ChangeManagement/Review/FreshWorkspacePolicy.cs'), life=read('Server/ChangeManagement/Review/FreshWorkspaceLifecycle.cs');
+ const apply=read('Server/ChangeManagement/Apply/WorkspaceChangeApplyService.cs'), backup=read('Server/ChangeManagement/Apply/WorkspaceBackupService.cs'), journal=read('Server/ChangeManagement/Apply/WorkspaceTransactionJournal.cs'), rollback=read('Server/ChangeManagement/Apply/WorkspaceRollbackService.cs');
+ const preview=read('Server/ChangeManagement/Review/WorkspacePreviewService.cs');
  for(const token of ['EnableFreshTestApply','FreshApplyTestRoot','IsDevelopment()','LocalApproval','WorkspaceTargetContract.IsBaseProject','FreshAR02']) assert(policy.includes(token),token);
  for(const token of ['manifests.Read','snapshots.Read','comparison.Compare','cache.AddFresh','FreshPageId: pageId','stage: false','preview.ManifestHash','preview.DependencyHashes','RequireActive','ValidateBatchAsync','RequiredChangeIds']) assert(life.includes(token),token);
  for(const token of ['freshApply != freshOnly','PREVIEW_DIAGNOSTICS','FRESH_SELECTION','DEPENDENCY_SELECTION','CONFLICT_UNRESOLVED','executor.RecoverPending','backups.Preflight','snapshots.ValidatePending','backups.Prepare','executor.Apply','executor.Commit','FreshWorkspacePolicy.Scope']) assert(apply.includes(token),token);
