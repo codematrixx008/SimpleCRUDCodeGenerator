@@ -933,7 +933,7 @@ button:disabled { cursor: default; opacity: 0.42; }
   color: #dbeaff;
 }
 .tab-chip.selected { box-shadow: inset 0 0 0 1px var(--accent); }
-.tab-chip.is-hidden { opacity: 0.45; border-style: dashed; }
+.tab-chip.is-hidden { opacity: 0.8; border-style: dashed; }
 .tab-chip .tab-name { overflow: hidden; text-overflow: ellipsis; }
 
 .tab-rename-input {
@@ -1012,7 +1012,7 @@ button:disabled { cursor: default; opacity: 0.42; }
 .child-chip:hover { border-color: #6a5596; }
 .child-chip.active { background: #2d2444; border-color: var(--child); color: #e4dbff; }
 .child-chip.selected { box-shadow: 0 0 0 1.5px var(--child); }
-.child-chip.is-hidden { opacity: 0.45; border-style: dashed; }
+.child-chip.is-hidden { opacity: 0.8; border-style: dashed; }
 .child-chip .tab-index { background: rgba(255, 255, 255, 0.08); color: inherit; }
 .child-chip .child-name { overflow: hidden; text-overflow: ellipsis; }
 

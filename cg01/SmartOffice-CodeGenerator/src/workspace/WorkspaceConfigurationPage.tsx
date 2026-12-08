@@ -8,6 +8,16 @@ import type {
 } from '../models/generation/Workspace';
 import { getApiFailure } from '../util/httpClient';
 
+// The server supplies host-specific roots. The browser never guesses a local drive.
+function suggestLocation(root: string | null | undefined, name: string): string {
+  if (!root || !name.trim()) return '';
+  let leaf = name.trim().replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').replace(/^[. ]+|[. ]+$/g, '').slice(0, 80).replace(/[. ]+$/g, '');
+  if (!leaf) leaf = 'Workspace';
+  if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(leaf)) leaf = '_' + leaf;
+  const separator = root.includes('\\') ? '\\' : '/';
+  return root.replace(/[/\\]+$/, '') + separator + leaf;
+}
+
 export default function WorkspaceConfigurationPage({
   onSelect,
   onCancel,
@@ -22,6 +32,7 @@ export default function WorkspaceConfigurationPage({
     rootPath: '',
     mode: 'Existing',
   });
+  const [useSuggestedPath, setUseSuggestedPath] = useState(true);
   const [status, setStatus] = useState<LocalWorkspaceStatus | null>(null);
   const [validation, setValidation] = useState<WorkspaceValidation | null>(null);
   const [busy, setBusy] = useState(false);
@@ -56,7 +67,11 @@ export default function WorkspaceConfigurationPage({
     setValidation(null);
     setError('');
   };
-  const canTest = !!status && !!request.name.trim() && (request.mode === 'GenerationOnly' && request.outputStorage === 'Managed' || !!request.rootPath.trim()) && !busy;
+  const managed = request.mode === 'GenerationOnly' && request.outputStorage === 'Managed';
+  const suggestion = managed || request.mode === 'Existing' ? '' : suggestLocation(
+    request.mode === 'New' ? status?.defaultProjectRoot : status?.defaultOutputRoot, request.name);
+  const effectiveRequest = { ...request, rootPath: managed ? '' : useSuggestedPath && suggestion ? suggestion : request.rootPath };
+  const canTest = !!status && !!request.name.trim() && (managed || !!effectiveRequest.rootPath.trim()) && !busy;
 
   return (
     <main className="ws-content local-setup">
@@ -79,7 +94,6 @@ export default function WorkspaceConfigurationPage({
                 <strong>{item.name}{item.mode === 'GenerationOnly' ? ' · Generation Only' : ''}</strong><span>{item.rootPath}</span>
               </button>
             ))}
-            {request.mode === 'New' && <p className="local-setup-remember">New Project requires a verified external AR03 bootstrap source. Set Workspaces:BootstrapSourceRoot on the backend host before initialization.</p>}
         </fieldset>
         )}
         <fieldset className="local-setup-fields" disabled={busy || !status}>
@@ -90,23 +104,27 @@ export default function WorkspaceConfigurationPage({
           </label>
           <label className="local-setup-field">
             <span>Project mode</span>
-            <select value={request.mode} onChange={(event) => { const mode = event.target.value as LocalWorkspaceRequest['mode']; update({ mode, outputStorage: mode === 'GenerationOnly' ? 'LocalFolder' : undefined, rootPath: mode === 'GenerationOnly' || request.mode === 'GenerationOnly' ? '' : request.rootPath }); }}>
+            <select value={request.mode} onChange={(event) => { const mode = event.target.value as LocalWorkspaceRequest['mode']; setUseSuggestedPath(true); update({ mode, outputStorage: mode === 'GenerationOnly' ? 'LocalFolder' : undefined, rootPath: '' }); }}>
               <option value="Existing">Existing Project</option>
               <option value="New">New Project</option>
               <option value="GenerationOnly">Generation Only</option>
             </select>
           </label>
           {request.mode === 'GenerationOnly' && <label className="local-setup-field">
-            <span>Output storage</span><select value={request.outputStorage ?? 'LocalFolder'} onChange={event => update({ outputStorage: event.target.value as LocalWorkspaceRequest['outputStorage'], rootPath: '' })}>
+            <span>Output storage</span><select value={request.outputStorage ?? 'LocalFolder'} onChange={event => { setUseSuggestedPath(true); update({ outputStorage: event.target.value as LocalWorkspaceRequest['outputStorage'], rootPath: '' }); }}>
               <option value="LocalFolder">Windows / backend folder</option><option value="Managed">Managed storage</option>
             </select>
           </label>}
           {(request.mode !== 'GenerationOnly' || request.outputStorage !== 'Managed') && <label className="local-setup-field">
             <span>{request.mode === 'GenerationOnly' ? 'Output location' : 'Project location'}</span>
-            <input value={request.rootPath} placeholder={request.mode === 'GenerationOnly' ? 'E:\\GeneratedProjects\\HRMS' : 'D:\\GitRepo\\SmartOffice'} onChange={(event) => update({ rootPath: event.target.value })} />
+            <input value={effectiveRequest.rootPath} placeholder={request.mode === 'GenerationOnly' ? 'E:\\GeneratedProjects\\HRMS' : 'D:\\GitRepo\\SmartOffice'} onChange={(event) => { setUseSuggestedPath(false); update({ rootPath: event.target.value }); }} />
           </label>}
-          {request.mode === 'GenerationOnly' && <p className="local-setup-remember">No BootstrapSource copy. A committed metadata baseline is captured on Save. {request.outputStorage === 'Managed' ? 'The backend allocates an empty folder under configured managed storage.' : 'Choose an empty output directory or a nonexistent child of an existing directory.'}</p>}
-          {request.mode === 'New' && <p className="local-setup-remember">New Project requires a verified external AR03 bootstrap source. Set Workspaces:BootstrapSourceRoot on the backend host before initialization.</p>}
+          {((request.mode === 'New' && status?.defaultProjectRoot === null) ||
+            (request.mode === 'GenerationOnly' && !managed && status?.defaultOutputRoot === null)) &&
+            <p className="local-setup-remember">The configured default location is invalid. Enter an absolute path or correct the backend default location setting.</p>}
+          {!!suggestion && !useSuggestedPath && <button type="button" className="btn" onClick={() => { setUseSuggestedPath(true); update({ rootPath: '' }); }}>Use default location</button>}
+          {request.mode === 'GenerationOnly' && <p className="local-setup-remember">No BootstrapSource copy. A committed metadata baseline is captured on Save. {request.outputStorage === 'Managed' ? 'The backend prepares managed storage and allocates an empty folder on Save.' : 'Use the suggested output path or choose a different empty directory.'}</p>}
+          {request.mode === 'New' && <p className="local-setup-remember">New Project uses the sibling BootstrapSource by default, or the configured override. The source is verified before initialization.</p>}
         </fieldset>
         {error && <p role="alert" className="ws-error">{error}</p>}
         {!status && !error && <p role="status">Loading local configuration…</p>}
@@ -114,13 +132,13 @@ export default function WorkspaceConfigurationPage({
         {validation && <p role="status">{validation.canonicalRoot} · {validation.notice}</p>}
         <div className="local-setup-actions">
           {onCancel && <button className="btn" disabled={busy} onClick={onCancel}>Cancel</button>}
-          <span className="local-setup-remember">Configuration is saved automatically.</span>
+          <span className="local-setup-remember">Storage defaults are resolved by the backend.</span>
           <button className="btn" disabled={!canTest} onClick={() => void run(async () => {
             setValidation(null);
-            setValidation(await workspaceApi.validateLocal(request));
+            setValidation(await workspaceApi.validateLocal(effectiveRequest));
           })}>Test Configuration</button>
           <button className="btn primary" disabled={busy || !validation} onClick={() => void run(async () => {
-            onSelect(await workspaceApi.saveLocal(request));
+            onSelect(await workspaceApi.saveLocal(effectiveRequest));
           })}>Save &amp; Continue</button>
         </div>
       </section>

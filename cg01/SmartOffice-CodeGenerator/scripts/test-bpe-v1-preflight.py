@@ -12,7 +12,7 @@ assert json.loads(read('Server/appsettings.json'))['Workspaces']['BootstrapSourc
 assert 'BaseProjectProvider.SourceRoot' not in '\n'.join(p.read_text() for p in (root/'Server').rglob('*.cs'))
 assert 'Path.GetFullPath(sourceRoot)' in provider and 'BASE_PROJECT_CHANGED' in provider
 assert 'SourceRoot' not in provider.replace('sourceRoot','')
-assert 'BOOTSTRAP_SOURCE_REQUIRED' in paths and 'BOOTSTRAP_SOURCE_MISSING' in paths
+assert 'WorkspacePathResolver.Resolve(configuration, environment, "BootstrapSourceRoot", "../BootstrapSource")' in paths and 'BOOTSTRAP_SOURCE_MISSING' in paths
 candidate=paths.split('internal string CandidateRoot',1)[1].split('private string? ConfiguredBootstrapRoot',1)[0]
 assert 'RequireBootstrapSourceRoot' not in candidate and 'Overlaps(root, source)' in candidate
 assert 'store.List().Any(w => Overlaps(source, w.RootPath))' in paths
@@ -29,4 +29,4 @@ assert not any('BaseProject' in str(x.attrib) for x in project.iter())
 assert any('Templates/' in str(x.attrib) for x in project.iter())
 assert 'if (args.Contains("--bpe-independent"' in read('tests/CodeGenerator.Generation.Tests/Program.cs')
 assert '--fixture-independent' in read('tests/CodeGenerator.Rebuild.Phase01/Program.cs')
-print('PASS independent BPE source wiring: lazy explicit source, protected roots, verified review/recovery, target-only dependency validation, hashes retained, no bundled build content.')
+print('PASS independent BPE source wiring: lazy resolved source, protected roots, verified review/recovery, target-only dependency validation, hashes retained, no bundled build content.')

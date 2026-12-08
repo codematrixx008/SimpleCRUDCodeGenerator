@@ -102,7 +102,7 @@ export function TabChip({
       ) : (
         <span className="tab-name">{tab.name}</span>
       )}
-      <span className={'mini-eye' + (tab.visible ? ' on' : '')}>{tab.visible ? '●' : '○'}</span>
+      <span className={'mini-eye' + (tab.visible ? ' on' : '')} title={tab.visible ? 'Visible in generated application' : 'Hidden in generated application'} aria-label={tab.visible ? 'Visible in application' : 'Hidden in application'}>{tab.visible ? '●' : '○'}</span>
       <LockGlyph node={tab} />
     </button>
   );
@@ -191,6 +191,7 @@ export function ChildChip({ child, active, selected, onSelect, onRename, onConte
       ) : (
         <span className="child-name">{child.name}</span>
       )}
+      {!child.visible && <span className="mini-eye" title="Hidden in generated application" aria-label="Hidden in application">○</span>}
       <LockGlyph node={child} />
     </button>
   );

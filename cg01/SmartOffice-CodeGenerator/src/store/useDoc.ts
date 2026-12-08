@@ -4,6 +4,7 @@ import type { Doc, TableSchema } from '../types/model';
 import { createDoc, restoreDoc } from '../model';
 
 import { legacyDocKey, workspaceStorageKey } from '../model/designerWorkspaceStorage';
+import { sameDocument } from '../model/metadataChanges';
 import { mergeLoadedDesignerDocument } from '../model/mergeLoadedDesignerDocument';
 export const DOC_KEY = legacyDocKey;
 const MAX_HISTORY = 100;
@@ -42,7 +43,7 @@ export function useDoc(autosave: boolean, tables: TableSchema, workspaceId = 'de
   const [doc, setDocState] = useState<Doc>(initial.working);
   const ref = useRef<Doc>(doc);
   const [saved, setSaved] = useState<Doc>(initial.saved);
-  const dirty = JSON.stringify(doc) !== JSON.stringify(saved);
+  const dirty = !sameDocument(doc, saved);
   const undoStack = useRef<Doc[]>([]);
   const redoStack = useRef<Doc[]>([]);
   const last = useRef<{ key: string | null; t: number }>({ key: null, t: 0 });
@@ -161,7 +162,7 @@ export function useDoc(autosave: boolean, tables: TableSchema, workspaceId = 'de
     if(blocked.current)return false;
     try {
       localStorage.setItem(docKey,JSON.stringify(checkpoint));
-      if(JSON.stringify(next)!==JSON.stringify(checkpoint))localStorage.setItem(recoveryKey,JSON.stringify(next));
+      if(!sameDocument(next,checkpoint))localStorage.setItem(recoveryKey,JSON.stringify(next));
       else localStorage.removeItem(recoveryKey);
       return true;
     }catch{return false;}
@@ -172,7 +173,8 @@ export function useDoc(autosave: boolean, tables: TableSchema, workspaceId = 'de
     if(blocked.current)throw new Error('Recovery storage is invalid. Export and repair it before loading another design.');
     if (ref.current !== expected) throw new Error('Working design changed during loading; retry.');
     const next = mergeLoadedDesignerDocument(expected, incoming);
-    const nextSaved = mergeLoadedDesignerDocument(saved, incoming);
+    // A clean working set and its checkpoint must share the same rebase.
+    const nextSaved = sameDocument(expected, saved) ? next : mergeLoadedDesignerDocument(saved, incoming);
     const undo = undoStack.current.map(snapshot => mergeLoadedDesignerDocument(snapshot, incoming));
     const redo = redoStack.current.map(snapshot => mergeLoadedDesignerDocument(snapshot, incoming));
     // Do not publish a partial in-memory rebase. Recovery is written first.

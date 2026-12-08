@@ -26,9 +26,10 @@ public sealed class WorkspaceService(WorkspaceStore store, WorkspacePathValidato
             if (request.OutputStorage == "Managed")
             {
                 if (!string.IsNullOrWhiteSpace(request.RootPath)) throw new WorkspaceException("WORKSPACE_PATH", "Managed output paths are allocated by the server.");
-                return new(paths.ManagedOutputRoot(), request.MetadataScope, "A private empty output folder will be allocated on save. No bootstrap copy.");
+                return new(paths.PrepareManagedOutputRoot(local), request.MetadataScope, "A private empty output folder will be allocated on save. No bootstrap copy.");
             }
             var output = local ? paths.CandidateRoot(request.RootPath) : paths.Root(request.RootPath);
+            if (local) paths.PrepareDefaultParent(output, request.Mode);
             ValidateOutputRoot(output);
             return new(output, request.MetadataScope, "Empty output folder; metadata baseline captured on save. No bootstrap copy.");
         }
@@ -39,6 +40,7 @@ public sealed class WorkspaceService(WorkspaceStore store, WorkspacePathValidato
         if (File.Exists(root)) throw new WorkspaceException("WORKSPACE_PATH", "Destination is a file.");
         if (request.Mode == "New")
         {
+            if (local) paths.PrepareDefaultParent(root, request.Mode);
             if (Directory.Exists(root) && Directory.EnumerateFileSystemEntries(root).Any())
                 throw new WorkspaceException("WORKSPACE_NOT_EMPTY", "New mode requires an empty or nonexistent destination.");
         }

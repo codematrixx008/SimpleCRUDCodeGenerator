@@ -186,6 +186,32 @@ internal static class GenerationOnlyWorkspaceChecks
             restarted.Select(saved.WorkspaceId);
             await GenerationOnlyClosureChecks.RunAsync(root,saved,restartedPaths,snapshots,cache,lifecycle);
             await GenerationOnlyCrashChecks.RunAsync(root,saved,restartedStore,env,restartedPaths);
+            // WDS-V1: actual registration and restoration with no path settings and no bootstrap pack.
+            var portablePackage = Path.Combine(temporary, "portable package");
+            var portableGenerator = Path.Combine(portablePackage, "SmartOffice-CodeGenerator");
+            var portableServer = Path.Combine(portableGenerator, "Server");
+            Directory.CreateDirectory(portableServer);
+            File.WriteAllText(Path.Combine(portableGenerator, "package.json"), "{}");
+            File.WriteAllText(Path.Combine(portableServer, "CodeGenerator.Api.csproj"), "<Project />");
+            var portableEnv = new TestEnvironment(portableServer);
+            var portableConfig = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>
+            {
+                ["Workspaces:EnableFilesystem"] = "true", ["Workspaces:EnableLocalSetup"] = "true",
+                ["Workspaces:RegistrationDirectory"] = "", ["Workspaces:GenerationOnlyManagedRoot"] = ""
+            }).Build();
+            var portableStore = new WorkspaceStore(portableEnv, portableConfig);
+            var portablePaths = new WorkspacePathValidator(portableConfig, portableEnv, portableStore);
+            var portableService = new WorkspaceService(portableStore, portablePaths, new WorkspaceManifestStore(portablePaths));
+            var portableSetup = new LocalWorkspaceSetupService(portableStore, portablePaths, portableService);
+            var portable = await portableService.RegisterOutputAsync(managedRequest,true,_=>Task.FromResult(snapshot),default);
+            portableSetup.Select(portable.WorkspaceId);
+            Require(portable.RootPath == Path.Combine(portablePackage,"Workspaces","Managed",portable.WorkspaceId),"blank configuration creates actual managed workspace");
+            Require(!Directory.EnumerateFileSystemEntries(portable.RootPath).Any(),"default managed output remains empty");
+            Require(portableStore.RegistrationDirectory == Path.Combine(portablePackage,"WorkspaceState"),"private state uses package sibling");
+            var reopenedStore = new WorkspaceStore(portableEnv, portableConfig);
+            var reopenedPaths = new WorkspacePathValidator(portableConfig, portableEnv, reopenedStore);
+            var reopenedService = new WorkspaceService(reopenedStore, reopenedPaths, new WorkspaceManifestStore(reopenedPaths));
+            Require(new LocalWorkspaceSetupService(reopenedStore,reopenedPaths,reopenedService).Status().ActiveWorkspace?.WorkspaceId == portable.WorkspaceId,"default managed workspace restores after reconstruction");
         }
         finally { Directory.Delete(temporary,true); }
     }

@@ -9,7 +9,8 @@ public sealed record LocalWorkspaceRequest(string Name, string RootPath, string 
 
 public sealed record LocalWorkspaceSummary(string WorkspaceId, string Name, string RootPath, string Mode);
 public sealed record LocalWorkspaceStatus(string GeneratorLocation, WorkspaceContext? ActiveWorkspace,
-    IReadOnlyList<LocalWorkspaceSummary> Registered, string? RestoreError);
+    IReadOnlyList<LocalWorkspaceSummary> Registered, string? RestoreError,
+    string? DefaultProjectRoot = null, string? DefaultOutputRoot = null);
 
 /// <summary>Local-only setup. Approval is persisted for the selected exact directory, never its parent.</summary>
 public sealed class LocalWorkspaceSetupService(WorkspaceStore store, WorkspacePathValidator paths, WorkspaceService workspaces)
@@ -33,13 +34,15 @@ public sealed class LocalWorkspaceSetupService(WorkspaceStore store, WorkspacePa
         catch (WorkspaceException ex) { error = ex.Message; }
         catch (IOException) { error = "The saved workspace is unavailable. Choose another project or retry."; }
         catch (UnauthorizedAccessException) { error = "The saved workspace cannot be accessed. Check filesystem permissions."; }
-        return new(paths.GeneratorRoot, active, registrations, error);
+        return new(paths.GeneratorRoot, active, registrations, error, paths.DefaultProjectRoot, paths.DefaultOutputRoot);
     }
 
     public WorkspaceValidation Validate(LocalWorkspaceRequest request)
     {
         EnsureEnabled();
-        return workspaces.ValidateLocal(request.ToRegistration());
+        var validation = workspaces.ValidateLocal(request.ToRegistration());
+        store.EnsureWritable();
+        return validation;
     }
 
     public WorkspaceContext Save(LocalWorkspaceRequest request)

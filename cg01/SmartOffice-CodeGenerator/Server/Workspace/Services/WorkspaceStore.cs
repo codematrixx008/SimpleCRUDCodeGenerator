@@ -6,11 +6,28 @@ namespace CodeGenerator.Api.Projects;
 public sealed class WorkspaceStore(IHostEnvironment environment, IConfiguration configuration)
 {
     private readonly object _gate = new();
-    private readonly string _directory = Path.GetFullPath(configuration["Workspaces:RegistrationDirectory"] ??
-        Path.Combine(environment.ContentRootPath, "App_Data", "workspaces"));
+    private readonly Lazy<string> _resolvedDirectory = new(() => WorkspacePathResolver.Resolve(configuration, environment, "RegistrationDirectory", "../WorkspaceState"));
+    private string _directory => _resolvedDirectory.Value;
     internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
     internal string RegistrationDirectory => _directory;
+
+    internal void EnsureWritable()
+    {
+        // Legacy explicit App_Data paths remain supported; never write registrations into the bootstrap pack or a workspace.
+        var generator = WorkspacePathResolver.GeneratorRoot(environment);
+        var bootstrap = WorkspacePathResolver.TryResolve(configuration, environment, "BootstrapSourceRoot", "../BootstrapSource");
+        var managed = WorkspacePathResolver.TryResolve(configuration, environment, "GenerationOnlyManagedRoot", "../Workspaces/Managed");
+        var siblingBootstrap = WorkspacePathResolver.ResolvePath(environment, "../BootstrapSource", "BootstrapSourceRoot");
+        if (WorkspacePathValidator.IsProtectedStoragePath(_directory) ||
+            WorkspacePathValidator.Overlaps(_directory, siblingBootstrap) ||
+            (bootstrap is not null && WorkspacePathValidator.Overlaps(_directory, bootstrap)) ||
+            (managed is not null && WorkspacePathValidator.Overlaps(_directory, managed)) ||
+            WorkspacePathValidator.Overlaps(_directory, generator) && !WorkspacePathValidator.IsWithin(_directory, Path.Combine(environment.ContentRootPath, "App_Data")) ||
+            List().Any(w => WorkspacePathValidator.Overlaps(_directory, w.RootPath)))
+            throw new WorkspaceException("WORKSPACE_PROTECTED", "Private registration storage overlaps protected source or workspace storage.", 403);
+        WorkspacePathValidator.EnsureWritableDirectory(_directory, "Private registration storage");
+    }
 
     internal string PrivateStateRoot(string id)
     {
@@ -49,8 +66,7 @@ public sealed class WorkspaceStore(IHostEnvironment environment, IConfiguration 
     {
         lock (_gate)
         {
-            WorkspacePathValidator.CheckAncestors(_directory);
-            Directory.CreateDirectory(_directory);
+            EnsureWritable();
             var lockPath = Path.Combine(_directory, "registration.lock");
             WorkspacePathValidator.CheckAncestors(lockPath);
             using var registrationLock = new FileStream(lockPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);

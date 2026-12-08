@@ -1,8 +1,9 @@
 import type { AppColumn } from '../models/AppColumn';
 import type { MetadataChange } from '../models/MetadataChange';
+import { canonicalJson } from './designerCanonicalJson';
 
 export function sameDocument<T>(left: T, right: T): boolean {
-  return JSON.stringify(left) === JSON.stringify(right);
+  return canonicalJson(left) === canonicalJson(right);
 }
 
 /** Only changed rows are sent; the original snapshot is retained for conflict detection. */

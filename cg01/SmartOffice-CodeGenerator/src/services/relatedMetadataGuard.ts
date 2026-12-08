@@ -1,9 +1,10 @@
 import type { DesignerPage } from '../models/designer/DesignerDocument';
 import type { Doc } from '../types/model';
 import { getDraftKey } from './draftService';
-import { sameDocument } from '../model/metadataChanges';
+import { parseRelatedDraft, relatedDraftPending, type RelatedDraft, type RelatedMetadataKind } from '../model/relatedMetadataDraftState';
+export type RelatedMetadataBlocker = {message:string; kind:RelatedMetadataKind; tableId:number; tableName:string; key:string; raw:string; draft?:RelatedDraft} | {message:string; kind:'storage'};
 /** A separate global draft must not be silently ignored by a dependent save or generation. */
-export function pendingRelatedMetadata(doc: Doc, catalog: readonly DesignerPage[] = [], allSelectable = false): string | undefined {
+export function findRelatedMetadataBlocker(doc: Doc, catalog: readonly DesignerPage[] = [], allSelectable = false): RelatedMetadataBlocker | undefined {
   const ids=new Set<number>();
   for(const p of doc.pages){
     if(p.primaryTableId!=null)ids.add(p.primaryTableId);
@@ -35,12 +36,25 @@ export function pendingRelatedMetadata(doc: Doc, catalog: readonly DesignerPage[
     }
   }
   try{
-    for(const id of ids)for(const kind of ['table','columns']){
-      const raw=localStorage.getItem(getDraftKey(`${kind}:${id}`));
-      if(!raw)continue;
-      const snapshot=JSON.parse(raw);
-      if(!snapshot||!('original' in snapshot)||!('value' in snapshot)||!sameDocument(snapshot.original,snapshot.value))
-        return `Resolve pending global ${kind} metadata for ${doc.schemas.tables.tables.find(t=>t.id===id)?.name??id} before continuing.`;
+    for(const id of ids)for(const kind of ['table','columns'] as const){
+      const key=getDraftKey(`${kind}:${id}`);
+      const raw=localStorage.getItem(key);
+      if(raw===null)continue;
+      const tableName=doc.schemas.tables.tables.find(t=>t.id===id)?.name??String(id);
+      const blocker={kind,tableId:id,tableName,key,raw,message:`Resolve pending global ${kind} metadata for ${tableName} before continuing.`};
+      try {
+        const draft=parseRelatedDraft(raw,kind,id);
+        if(relatedDraftPending(draft))return {...blocker,draft};
+      } catch {return {...blocker,message:`Global ${kind} metadata draft for ${tableName} is unreadable or has an invalid identity.`};}
     }
-  }catch{return 'Global metadata draft storage could not be verified. Resolve the storage problem before continuing.';}
+  }catch{return {kind:'storage',message:'Global metadata draft storage could not be verified. Resolve the storage problem before continuing.'};}
 }
+export function pendingRelatedMetadata(doc:Doc,catalog:readonly DesignerPage[]=[],allSelectable=false):string|undefined {
+  return findRelatedMetadataBlocker(doc,catalog,allSelectable)?.message;
+}
+/** A different tab may have changed the draft while SQL readback was in flight. */
+export function removeReviewedRelatedDraft(blocker:Exclude<RelatedMetadataBlocker,{kind:'storage'}>):void {
+  if(localStorage.getItem(blocker.key)!==blocker.raw)throw Error('The global metadata draft changed during review. Cancel and retry.');
+  localStorage.removeItem(blocker.key);
+}
+

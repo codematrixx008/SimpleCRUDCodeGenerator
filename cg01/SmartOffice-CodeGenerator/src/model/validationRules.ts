@@ -81,5 +81,5 @@ export function upgradeColumnDraft(snapshot: { original: AppColumn[]; value: App
     ...row,
     validationSettingsJson: initial.find((item) => item.columnId === row.columnId)?.validationSettingsJson ?? null,
   };
-  return { original: snapshot.original.map(row => hydrateColumnProperties(upgrade(row), initial)), value: snapshot.value.map(row => hydrateColumnProperties(upgrade(row), initial)) };
+  return { original: snapshot.original.map(row => hydrateColumnProperties(upgrade(row), initial)).sort((a,b)=>a.columnId-b.columnId), value: snapshot.value.map(row => hydrateColumnProperties(upgrade(row), initial)).sort((a,b)=>a.columnId-b.columnId) };
 }

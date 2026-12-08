@@ -31,7 +31,10 @@ internal static class ExternalBootstrapChecks
                 WorkspaceTargetContract.BaseProject, "DefaultConnection", new(new(), new()));
             var reader = new WorkspaceSourceReader(paths);
             Require(paths.Root(target) == target, "Existing with no configured bootstrap source");
-            Reject("BOOTSTRAP_SOURCE_REQUIRED", () => paths.RequireBootstrapSourceRoot(target));
+            Reject("BOOTSTRAP_SOURCE_MISSING", () => paths.RequireBootstrapSourceRoot(target));
+            var siblingPack = Path.Combine(temp, "BootstrapSource");
+            Directory.CreateDirectory(siblingPack);
+            Require(paths.RequireBootstrapSourceRoot(target) == siblingPack, "Default sibling bootstrap source resolution");
             config["Workspaces:BootstrapSourceRoot"] = Path.Combine(temp, "missing");
             Require(paths.Root(target) == target, "Existing with unavailable configured bootstrap source");
             Reject("BOOTSTRAP_SOURCE_MISSING", () => paths.RequireBootstrapSourceRoot(target));

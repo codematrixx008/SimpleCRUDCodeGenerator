@@ -28,7 +28,7 @@ const jsx = (type, props) => ({ type, props });
 const calls = [];
 const saved = { workspaceId: 'fresh-test-id', name: 'SmartOffice', rootPath: 'D:\\Repo\\SmartOffice', mode: 'Existing' };
 const workspaceApi = {
-  localStatus: async () => ({ generatorLocation: 'E:\\Generator', activeWorkspace: null, registered: [saved], restoreError: null }),
+  localStatus: async () => ({ generatorLocation: 'E:\\Generator', defaultProjectRoot: 'E:\\Workspaces\\Projects', defaultOutputRoot: 'E:\\Workspaces\\GeneratedOutput', activeWorkspace: null, registered: [saved], restoreError: null }),
   validateLocal: async (request) => { calls.push(['validate', { ...request }]); return { canonicalRoot: request.rootPath, notice: 'Validated' }; },
   saveLocal: async (request) => { calls.push(['save', { ...request }]); return saved; },
   selectLocal: async (id) => { calls.push(['select', id]); return saved; },
@@ -85,5 +85,32 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   const registered = nodes(view).find((node) => node.type === 'button' && node.props.className.includes('local-setup-project'));
   registered.props.onClick(); await flush();
   assert.deepEqual(calls[3], ['select', saved.workspaceId]);
+  // WDS: actual host suggestions are editable, name-aware, and mode-specific.
+  view = render();
+  field(view, 'Project mode').props.onChange({ target: { value: 'New' } }); view = render();
+  assert.equal(field(view, 'Project location').props.value, 'E:\\Workspaces\\Projects\\Renamed');
+  assert.equal(button(view, 'Test Configuration').props.disabled, false);
+  field(view, 'Project name').props.onChange({ target: { value: 'Alpha' } }); view = render();
+  assert.equal(field(view, 'Project location').props.value, 'E:\\Workspaces\\Projects\\Alpha');
+  field(view, 'Project location').props.onChange({ target: { value: 'D:\\Custom' } }); view = render();
+  field(view, 'Project name').props.onChange({ target: { value: 'Beta' } }); view = render();
+  assert.equal(field(view, 'Project location').props.value, 'D:\\Custom');
+  button(view, 'Use default location').props.onClick(); view = render();
+  assert.equal(field(view, 'Project location').props.value, 'E:\\Workspaces\\Projects\\Beta');
+  field(view, 'Project mode').props.onChange({ target: { value: 'GenerationOnly' } }); view = render();
+  assert.equal(field(view, 'Output location').props.value, 'E:\\Workspaces\\GeneratedOutput\\Beta');
+  button(view, 'Test Configuration').props.onClick(); await flush(); view = render();
+  assert.equal(calls.at(-1)[1].rootPath, 'E:\\Workspaces\\GeneratedOutput\\Beta');
+  field(view, 'Output storage').props.onChange({ target: { value: 'Managed' } }); view = render();
+  assert.equal(button(view, 'Save & Continue').props.disabled, true);
+  button(view, 'Test Configuration').props.onClick(); await flush(); view = render();
+  assert.equal(calls.at(-1)[1].rootPath, '');
+  field(view, 'Output storage').props.onChange({ target: { value: 'LocalFolder' } }); view = render();
+  field(view, 'Workspace name').props.onChange({ target: { value: 'CON' } }); view = render();
+  assert.equal(field(view, 'Output location').props.value, 'E:\\Workspaces\\GeneratedOutput\\_CON');
+  field(view, 'Project mode').props.onChange({ target: { value: 'Existing' } }); view = render();
+  assert.equal(field(view, 'Project location').props.value, '');
+  assert.equal(button(view, 'Test Configuration').props.disabled, true);
+  console.log('PASS WDS: default suggestion, manual override, reset, managed empty request and Existing isolation. Mock API.');
   console.log('PASS: fresh setup component behavior — readonly detection, required input, three-field request, validate/save gating, edit invalidation, switch. Mock API; no DOM/browser.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

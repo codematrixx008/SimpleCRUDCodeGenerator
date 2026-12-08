@@ -1,9 +1,10 @@
 import { relatedDesignUsages } from './model/relatedDesignUsage';
-import { pendingRelatedMetadata } from './services/relatedMetadataGuard';
+import { pendingRelatedMetadata, findRelatedMetadataBlocker, removeReviewedRelatedDraft, type RelatedMetadataBlocker } from './services/relatedMetadataGuard';
+import { relatedDraftAlreadyCommitted } from './model/relatedMetadataDraftState';
 import { synchronizeRelatedPlacements } from './model/relatedComponentLink';
 import EmbeddedColumnProperties from './metadata/EmbeddedColumnProperties';
 import EmbeddedTableProperties from './metadata/EmbeddedTableProperties';
-import { getDesignerSchema, type MetadataCatalog } from './services/metadataService';
+import { getDesignerSchema, loadMetadataCatalog, type MetadataCatalog } from './services/metadataService';
 import { createRelatedBundle, type RelatedDraftRequest } from './model/relatedDesignDraft';
 import { canSetupRelated, draftSource } from './model/relatedSectionSetup';
 import { designChoices } from './model/relatedDesignPlan';
@@ -150,7 +151,10 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   const [loadingPage, setLoadingPage] = useState(false);
   const [initialLocation] = useState(() => readPageLocation(workspaceId));
   const [metadataEdit,setMetadataEdit]=useState<{tableId:number;columnId?:number}|null>(null);
-  useGuardDocument({ dirty: store.dirty, busy: persistence.busy || startupPending || loadingPage || !!metadataEdit, saveDraft: store.saveNow, discard: store.discard });
+  const [metadataBlocker,setMetadataBlocker]=useState<RelatedMetadataBlocker|null>(null);
+  const [metadataResolutionBusy,setMetadataResolutionBusy]=useState(false);
+  const [metadataResolutionError,setMetadataResolutionError]=useState('');
+  useGuardDocument({ dirty: store.dirty, busy: persistence.busy || startupPending || loadingPage || !!metadataEdit || !!metadataBlocker, saveDraft: store.saveNow, discard: store.discard });
   const [savedPagesOpen, setSavedPagesOpen] = useState(false);
   const [projectGenerationOpen, setProjectGenerationOpen] = useState(false);
   const [freshArtifact, setFreshArtifact] = useState<string | undefined>();
@@ -199,7 +203,8 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
     }
   }, [inspectorWidth]);
   const [canvasExpanded, setCanvasExpanded] = useState(false);
-  const [showHidden, setShowHidden] = useState(false);
+  // Designer visibility is a view preference, never a SQL IsVisible edit.
+  const [showHidden, setShowHidden] = useState(true);
   const [schemaModal, setSchemaModal] = useState<{ open: boolean; tab: SchemaModalTab }>({
     open: false,
     tab: 'tabs',
@@ -350,6 +355,42 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
       return table&&column?{table,column}:null;
     });
     notify(durable?'Global metadata saved. Designer layout draft retained.':'Global metadata saved, but browser checkpoint could not be updated. Export the current draft.',durable?'ok':'warn');
+  };
+
+  const guardRelatedMetadata=(allSelectable=false):boolean=>{
+    const blocker=findRelatedMetadataBlocker(store.ref.current,catalog.pages,allSelectable);
+    if(!blocker)return false;
+    setMetadataResolutionError('');setMetadataBlocker(blocker);return true;
+  };
+  const closeMetadataResolution=()=>{if(!metadataResolutionBusy){setMetadataBlocker(null);setMetadataResolutionError('');}};
+  const resolveMetadataDraft=async(action:'review'|'discard')=>{
+    const blocker=metadataBlocker;
+    if(!blocker||blocker.kind==='storage'||metadataResolutionBusy)return;
+    if(action==='review'&&!blocker.draft)return;
+    if(action==='discard'&&!window.confirm(`Discard only the local ${blocker.kind} draft for ${blocker.tableName}? The Designer layout and SQL metadata will not be deleted.`))return;
+    setMetadataResolutionBusy(true);setMetadataResolutionError('');
+    try{
+      // An interrupted metadata save may have reached SQL. Always read before removing a draft.
+      const fresh=await loadMetadataCatalog();
+      if(localStorage.getItem(blocker.key)!==blocker.raw)throw Error('The global metadata draft changed during review. Cancel and retry.');
+      const committed=!!blocker.draft&&relatedDraftAlreadyCommitted(blocker.draft,fresh.tables,fresh.columns);
+      if(action==='discard'||committed){
+        if(!store.refreshMetadata(getDesignerSchema(fresh)))throw Error('Could not preserve the Designer recovery checkpoint. The global draft was retained.');
+        removeReviewedRelatedDraft(blocker);
+        onMetadataCatalogChange?.(fresh);
+        setMetadataBlocker(null);
+        notify(committed?'Global metadata already matches SQL. Stale draft cleared. Retry Final Save or Generate.':'Global metadata draft discarded. Designer layout retained. Retry Final Save or Generate.');
+        return;
+      }
+      if(!metadataCatalog||!onMetadataCatalogChange)throw Error('Open Metadata Management to review this draft.');
+      if(!fresh.tables.some(t=>t.tableId===blocker.tableId))throw Error('The table is no longer registered. Export or explicitly discard this draft.');
+      const columnId=blocker.kind==='columns'?fresh.columns.find(c=>c.tableId===blocker.tableId)?.columnId:undefined;
+      if(blocker.kind==='columns'&&columnId==null)throw Error('No registered columns remain. Review in Metadata Management or export this draft.');
+      if(!store.refreshMetadata(getDesignerSchema(fresh)))throw Error('Could not preserve the Designer recovery checkpoint. The global draft was retained.');
+      onMetadataCatalogChange(fresh);
+      setMetadataEdit({tableId:blocker.tableId,columnId});setMetadataBlocker(null);
+    }catch(error){setMetadataResolutionError(getApiFailure(error).message);}
+    finally{setMetadataResolutionBusy(false);}
   };
 
   const toggleAutosave = () => {
@@ -1641,10 +1682,10 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   };
 
   const finalSave = async () => {
-    if (startupPending || loadingPage || persistence.busy || metadataEdit) return;
+    if (startupPending || loadingPage || persistence.busy || metadataEdit || metadataBlocker) return;
     if(store.storageError||tabs.storageError){notify('Repair recovery storage with Save Draft before Final Save.','warn');return;}
     const reconcilePrevious = persistence.hasUncertainSave;
-    if(!reconcilePrevious){const pending=pendingRelatedMetadata(store.ref.current,catalog.pages);if(pending){notify(pending,'warn');return;}}
+    if(!reconcilePrevious&&guardRelatedMetadata())return;
     if (reconcilePrevious && !(await askConfirm(
       'Retry the exact earlier Final Save request? Its committed response will replace the current working design. Export any newer local edits first.',
       'Reconcile Previous Final Save',
@@ -1768,7 +1809,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   };
 
   const generateFromExplorer = (pageId:number) => {
-    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if(guardRelatedMetadata(true))return;
     if (metadataEdit || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(store.ref.current)) { notify('Final Save the current design before generating code.');return; }
     setExplorerGenerationPage(pageId);setFreshArtifact(undefined);setProjectGenerationOpen(true);
   };
@@ -1838,6 +1879,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (metadataEdit) return;
+      if (metadataBlocker) { if(e.key==='Escape')closeMetadataResolution(); return; }
       if (explorerSourcePage) {
         if (e.key === 'Escape') setExplorerSourcePage(null);
         return;
@@ -1981,7 +2023,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
 
   /* ---------------- menus ---------------- */
   function openRelatedGeneration(sectionId: string) {
-    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if(guardRelatedMetadata(true))return;
     const found = locate(doc, sectionId);
     if (metadataEdit || !found?.section?.relatedGrid || !doc.persistence || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
       notify('Final Save the related section and its Add/Edit design before generation.'); return;
@@ -1997,7 +2039,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   }
 
   function openHostRelatedGeneration(sectionId:string) {
-    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if(guardRelatedMetadata(true))return;
     const current=store.ref.current;
     const found=locate(current,sectionId);
     const binding=found?.section?.relatedGrid;
@@ -2009,7 +2051,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   }
 
   function openGridSchema(targetPage: PageNode | null = page, targetChild: ChildNode | null = activeChild) {
-    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if(guardRelatedMetadata(true))return;
     if (metadataEdit || !targetPage || !doc.persistence || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
       notify('Final Save the design before generation.'); return;
     }
@@ -2026,7 +2068,7 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
   }
 
   function openProjectGeneration() {
-    const pending=pendingRelatedMetadata(store.ref.current,catalog.pages,true);if(pending){notify(pending,'warn');return;}
+    if(guardRelatedMetadata(true))return;
     if (metadataEdit || persistence.busy || persistence.hasUncertainSave || hasPendingDesignerChanges(doc)) {
       notify('Final Save All before generating a project.'); return;
     }
@@ -2275,6 +2317,27 @@ export default function App({ tables, workspaceId = 'default', onBackToWorkspace
         onClose={() => closeConfirm(false)}
       />
 
+      {metadataBlocker&&<Modal compact labelId="pending-global-title" onClose={closeMetadataResolution}>
+        <div className="modal-head"><h3 id="pending-global-title">Pending Global Metadata</h3></div>
+        <div className="dialog-body">
+          <p role="status">{metadataBlocker.message}</p>
+          {metadataBlocker.kind!=='storage'&&<>
+            <p><strong>{metadataBlocker.tableName}</strong> · Table ID {metadataBlocker.tableId} · {metadataBlocker.kind==='columns'?'AppColumns':'AppTables'}</p>
+            <p className="small">Your Designer layout is preserved. Review checks the current database before opening the global metadata editor. If the intended values are already committed, the stale draft is cleared instead.</p>
+            {!metadataBlocker.draft&&<p role="alert">This draft cannot be edited safely. Export the original bytes before deciding whether to discard it.</p>}
+          </>}
+          {metadataResolutionError&&<p role="alert" className="ws-error">{metadataResolutionError}</p>}
+          {metadataResolutionBusy&&<p role="status">Checking current database metadata…</p>}
+        </div>
+        <div className="modal-foot" style={{flexWrap:'wrap'}}>
+          <button className="btn" disabled={metadataResolutionBusy} onClick={closeMetadataResolution} data-initial-focus>Cancel</button>
+          {metadataBlocker.kind!=='storage'&&<>
+            <button className="btn" disabled={metadataResolutionBusy} onClick={()=>downloadJson('Global-Metadata-Draft-Recovery.json',{key:metadataBlocker.key,raw:metadataBlocker.raw})}>Export Draft</button>
+            <button className="btn" disabled={metadataResolutionBusy} onClick={()=>void resolveMetadataDraft('discard')}>Discard Draft</button>
+            <button className="btn primary" disabled={metadataResolutionBusy||!metadataBlocker.draft} onClick={()=>void resolveMetadataDraft('review')}>Review Metadata</button>
+          </>}
+        </div>
+      </Modal>}
       {metadataEdit&&metadataCatalog&&(metadataEdit.columnId!=null?
         <EmbeddedColumnProperties key={`${metadataEdit.tableId}:${metadataEdit.columnId}`} catalog={metadataCatalog} tableId={metadataEdit.tableId} columnId={metadataEdit.columnId} onCommit={committedMetadata} onClose={()=>setMetadataEdit(null)}/>:
         <EmbeddedTableProperties key={metadataEdit.tableId} catalog={metadataCatalog} tableId={metadataEdit.tableId} onCommit={committedMetadata} onClose={()=>setMetadataEdit(null)}/>)}

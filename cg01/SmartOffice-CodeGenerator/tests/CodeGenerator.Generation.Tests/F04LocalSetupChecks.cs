@@ -52,7 +52,7 @@ internal static class F04LocalSetupChecks
             Require(setup.Status().ActiveWorkspace?.WorkspaceId == saved.WorkspaceId, "failed save does not replace active selection");
             var fresh = Path.Combine(temporary, "new-target");
             var second = setup.Save(new("Second", fresh, "New"));
-            Require(second.TargetContract == WorkspaceTargetContract.Ac01, "New local registration selects the HRMS copy-only contract");
+            Require(second.TargetContract == WorkspaceTargetContract.BaseProject, "New local registration selects the current AR03 BaseProject contract");
             Require(!Directory.Exists(fresh), "New registration does not create files");
             var (restarted, restartedPaths, _) = Create();
             Require(restarted.Status().ActiveWorkspace?.WorkspaceId == second.WorkspaceId, "active workspace restored after backend reconstruction");

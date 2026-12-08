@@ -169,6 +169,11 @@ if (args.Contains("--related-sections", StringComparer.Ordinal))
     RelatedSectionGenerationChecks.Run(root);
     return;
 }
+if (args.Contains("--wds-default-setup", StringComparer.Ordinal))
+{
+    WorkspaceDefaultSetupChecks.Run();
+    return;
+}
 if (args.Contains("--f04-local-setup", StringComparer.Ordinal))
 {
     F04LocalSetupChecks.Run();

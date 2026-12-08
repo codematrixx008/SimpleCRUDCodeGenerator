@@ -12,7 +12,8 @@ public sealed class WorkspacePathValidator(IConfiguration configuration, IHostEn
     {
         var root = CandidateRoot(path);
         var approved = configuration.GetSection("Workspaces:ApprovedRoots").Get<string[]>() ?? [];
-        var configured = approved.Any(p => Path.IsPathFullyQualified(p) && IsWithin(root, Path.GetFullPath(p)));
+        var configured = approved.Where(p => !string.IsNullOrWhiteSpace(p)).Any(p =>
+            IsWithin(root, WorkspacePathResolver.ResolvePath(environment, p.Trim(), "ApprovedRoots")));
         var local = !configured && LocalSetupEnabled && store is not null && store.List().Any(w =>
             w.LocalApproval && string.Equals(w.RootPath, root, PathComparison));
         var managed = !configured && store is not null && store.List().Any(w => WorkspaceModes.IsOutput(w) &&
@@ -29,16 +30,9 @@ public sealed class WorkspacePathValidator(IConfiguration configuration, IHostEn
         configuration.GetValue<bool>("Workspaces:EnableFilesystem") &&
         configuration.GetValue<bool>("Workspaces:EnableLocalSetup");
 
-    internal string GeneratorRoot
-    {
-        get
-        {
-            var content = Path.GetFullPath(environment.ContentRootPath);
-            var parent = Directory.GetParent(content)?.FullName;
-            return parent is not null && File.Exists(Path.Combine(parent, "package.json")) &&
-                File.Exists(Path.Combine(content, "CodeGenerator.Api.csproj")) ? parent : content;
-        }
-    }
+    internal string GeneratorRoot => WorkspacePathResolver.GeneratorRoot(environment);
+    internal string? DefaultProjectRoot => WorkspacePathResolver.TryResolve(configuration, environment, "DefaultProjectRoot", "../Workspaces/Projects");
+    internal string? DefaultOutputRoot => WorkspacePathResolver.TryResolve(configuration, environment, "DefaultOutputRoot", "../Workspaces/GeneratedOutput");
 
     // Only Local Development Setup may validate an unregistered root. This never grants write access.
     internal string CandidateRoot(string path)
@@ -53,21 +47,66 @@ public sealed class WorkspacePathValidator(IConfiguration configuration, IHostEn
             root.Split(Path.DirectorySeparatorChar).Any(s => ProtectedSegments.Contains(s, StringComparer.OrdinalIgnoreCase)))
             throw new WorkspaceException("WORKSPACE_PROTECTED", "This destination overlaps a protected location.", 403);
         var source = ConfiguredBootstrapRoot();
-        if (source is not null && Overlaps(root, source))
+        if ((source is not null && Overlaps(root, source)) || Overlaps(root, WorkspacePathResolver.ResolvePath(environment, "../BootstrapSource", "BootstrapSourceRoot")))
             throw new WorkspaceException("WORKSPACE_PROTECTED", "The destination overlaps the external bootstrap source.", 403);
+        ProtectOutputState(root);
         CheckAncestors(root);
         return root;
     }
 
-    internal string ManagedOutputRoot()
+    internal string ManagedOutputRoot() => CandidateRoot(WorkspacePathResolver.Resolve(configuration, environment,
+        "GenerationOnlyManagedRoot", "../Workspaces/Managed"));
+
+    // Only explicit local setup may create the configured storage root. Status/read paths remain read-only.
+    internal string PrepareManagedOutputRoot(bool local)
     {
-        var configured = configuration["Workspaces:GenerationOnlyManagedRoot"];
-        if (string.IsNullOrWhiteSpace(configured))
-            throw new WorkspaceException("OUTPUT_STORAGE_REQUIRED", "Configure Workspaces:GenerationOnlyManagedRoot on the backend host.", 409);
-        var root = CandidateRoot(configured);
-        ProtectOutputState(root);
-        if (!Directory.Exists(root)) throw new WorkspaceException("OUTPUT_STORAGE_REQUIRED", "Create the configured managed storage directory first.", 409);
+        var root = ManagedOutputRoot();
+        if (local)
+        {
+            if (!LocalSetupEnabled) throw new WorkspaceException("LOCAL_SETUP_DISABLED", "Local development setup is disabled.", 403);
+            if (store is not null && store.List().Any(w => Overlaps(root, w.RootPath) &&
+                !(WorkspaceModes.IsOutput(w) && w.OutputStorage == "Managed" && IsWithin(w.RootPath, root))))
+                throw new WorkspaceException("WORKSPACE_PROTECTED", "Managed storage overlaps a registered workspace.", 403);
+            EnsureWritableDirectory(root, "Managed output storage");
+        }
+        else if (!Directory.Exists(root))
+            throw new WorkspaceException("OUTPUT_STORAGE_REQUIRED", "Managed storage is unavailable. Use Local Development Setup or configure an existing directory.", 409);
         return root;
+    }
+
+    // Prepare only the known default parent, not arbitrary paths typed into the UI.
+    internal void PrepareDefaultParent(string root, string mode)
+    {
+        var parent = mode == "New"
+            ? WorkspacePathResolver.TryResolve(configuration, environment, "DefaultProjectRoot", "../Workspaces/Projects")
+            : WorkspacePathResolver.TryResolve(configuration, environment, "DefaultOutputRoot", "../Workspaces/GeneratedOutput");
+        if (parent is null || !string.Equals(Path.GetDirectoryName(root), parent, PathComparison)) return;
+        CandidateRoot(parent);
+        if (store is not null && store.List().Any(w => Overlaps(parent, w.RootPath) && !IsWithin(w.RootPath, parent)))
+            throw new WorkspaceException("WORKSPACE_PROTECTED", "Default storage overlaps a registered workspace.", 403);
+        EnsureWritableDirectory(parent, "Default workspace parent");
+    }
+
+    internal static void EnsureWritableDirectory(string root, string purpose)
+    {
+        CheckAncestors(root);
+        try
+        {
+            Directory.CreateDirectory(root);
+            CheckAncestors(root);
+            var probe = Path.Combine(root, ".cg-write-probe-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                // Exercise the same durable atomic create/replace used by registration.
+                WorkspaceStore.AtomicBytes(probe, [1]);
+                WorkspaceStore.AtomicBytes(probe, [2]);
+            }
+            finally { if (File.Exists(probe)) File.Delete(probe); }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new WorkspaceException("WORKSPACE_STORAGE", $"{purpose} is not writable: {root}. {ex.Message}", 409);
+        }
     }
 
     internal bool IsManagedOutput(string root) => string.Equals(Path.GetDirectoryName(root), ManagedOutputRoot(), PathComparison) &&
@@ -85,13 +124,12 @@ public sealed class WorkspacePathValidator(IConfiguration configuration, IHostEn
     // Only a syntactically valid configured path participates in overlap protection.
     private string? ConfiguredBootstrapRoot()
     {
-        var value = configuration["Workspaces:BootstrapSourceRoot"];
-        if (string.IsNullOrWhiteSpace(value) || !Path.IsPathFullyQualified(value) || IsDevicePath(value) ||
-            value.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Contains("..")) return null;
-        try { return Path.TrimEndingDirectorySeparator(Path.GetFullPath(value)); }
-        catch (ArgumentException) { return null; }
-        catch (NotSupportedException) { return null; }
+        return WorkspacePathResolver.TryResolve(configuration, environment, "BootstrapSourceRoot", "../BootstrapSource");
     }
+
+    internal static bool IsProtectedStoragePath(string path) =>
+        string.Equals(path, Path.TrimEndingDirectorySeparator(Path.GetPathRoot(path)!), PathComparison) ||
+        path.Split(Path.DirectorySeparatorChar).Any(s => ProtectedSegments.Contains(s, StringComparer.OrdinalIgnoreCase));
 
     internal static bool Overlaps(string first, string second) =>
         string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(first)), Path.TrimEndingDirectorySeparator(Path.GetFullPath(second)), PathComparison) ||
@@ -99,10 +137,9 @@ public sealed class WorkspacePathValidator(IConfiguration configuration, IHostEn
 
     internal string RequireBootstrapSourceRoot(string? targetRoot = null)
     {
-        var source = ConfiguredBootstrapRoot() ?? throw new WorkspaceException("BOOTSTRAP_SOURCE_REQUIRED",
-            "Configure Workspaces:BootstrapSourceRoot on the backend host with the absolute external AR03 pack location, then refresh the plan. Existing Project does not require it.", 409);
+        var source = WorkspacePathResolver.Resolve(configuration, environment, "BootstrapSourceRoot", "../BootstrapSource");
         if (string.Equals(source, Path.TrimEndingDirectorySeparator(Path.GetPathRoot(source)!), PathComparison) ||
-            Overlaps(source, GeneratorRoot) || (targetRoot is not null && Overlaps(source, targetRoot)) ||
+            Overlaps(source, GeneratorRoot) || (store is not null && Overlaps(source, store.RegistrationDirectory)) || (targetRoot is not null && Overlaps(source, targetRoot)) ||
             source.Split(Path.DirectorySeparatorChar).Any(s => ProtectedSegments.Contains(s, StringComparer.OrdinalIgnoreCase)))
             throw new WorkspaceException("BOOTSTRAP_SOURCE_PROTECTED", "Bootstrap source overlaps a protected location or the destination.", 403);
         if (store is not null && store.List().Any(w => Overlaps(source, w.RootPath)))

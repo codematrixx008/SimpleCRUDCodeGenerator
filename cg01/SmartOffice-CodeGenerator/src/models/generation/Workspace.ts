@@ -12,6 +12,8 @@ export interface LocalWorkspaceStatus {
   activeWorkspace: WorkspaceContext | null;
   registered: Pick<WorkspaceContext, 'workspaceId' | 'name' | 'rootPath' | 'mode'>[];
   restoreError: string | null;
+  defaultProjectRoot?: string | null;
+  defaultOutputRoot?: string | null;
 }
 
 export interface WorkspaceRegistration {
