@@ -1,0 +1,46 @@
+[
+  {
+    "tableId": 8400,
+    "pageId": 1700,
+    "listTabId": 1701,
+    "detailTabId": 1702,
+    "gridId": 1013,
+    "rowIdColumnId": 84001,
+    "moduleName": "Country",
+    "moduleKey": "countries",
+    "gridKey": "countryList",
+    "idsExport": "COUNTRY_IDS",
+    "detailKey": "countryDetail",
+    "title": "Countries",
+    "relativePath": "client/src/modules/countries/pages/CountryList.tsx",
+    "serverModuleNamespace": "Countries",
+    "navigationIcon": "Globe2",
+    "templateStyle": {
+      "searchColumnId": 84002,
+      "compactIds": true,
+      "exportOptionsLoader": true
+    }
+  },
+  {
+    "tableId": 8380,
+    "pageId": 1100,
+    "listTabId": 1101,
+    "detailTabId": 1102,
+    "gridId": 1011,
+    "rowIdColumnId": 83801,
+    "moduleName": "Department",
+    "moduleKey": "departments",
+    "gridKey": "departmentList",
+    "idsExport": "DEPARTMENT_IDS",
+    "detailKey": "departmentDetail",
+    "title": "Departments",
+    "relativePath": "client/src/modules/departments/pages/DepartmentList.tsx",
+    "serverModuleNamespace": "Departments",
+    "navigationIcon": "Building2",
+    "templateStyle": {
+      "searchColumnId": 83802,
+      "expandedFormatting": true,
+      "detailedContractDocs": true
+    }
+  }
+]

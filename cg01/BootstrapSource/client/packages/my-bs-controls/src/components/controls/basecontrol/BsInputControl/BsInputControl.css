@@ -1,0 +1,422 @@
+/* =========================================================
+   BsInputControl.css
+   - Compatible with BsFieldChrome/BsFieldWrapper layout
+   - Keeps bs-input-* namespace
+   - Subtle error: left border only (no heavy invalid theme)
+   ========================================================= */
+
+/* ---------- Shared field wrapper behavior ---------- */
+
+.bs-field,
+.bs-field-wrapper {
+  display: block;
+}
+
+/* Horizontal: label and control on same line */
+.bs-field-wrapper .row {
+  align-items: center;
+}
+
+/* Label tuning (Bootstrap-friendly) */
+.bs-field-wrapper .form-label,
+.bs-field-wrapper .col-form-label {
+  margin-bottom: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Control column / control area */
+.bs-field-control {
+  width: 100%;
+  min-width: 0;
+}
+
+.bs-field-wrapper .small {
+  line-height: 1.2;
+}
+
+/* On very small screens allow label to wrap (avoid too much truncation) */
+@media (max-width: 575.98px) {
+  .bs-field-wrapper .form-label,
+  .bs-field-wrapper .col-form-label {
+    white-space: normal;
+  }
+}
+
+/* ---------- BsInput control namespace ---------- */
+
+/* Put these classes either on BsFieldChrome wrapper OR on .bs-input div:
+   - bs-input-container (optional)
+   - bs-input-sm / bs-input-md / bs-input-lg
+   - bs-input-outline / bs-input-filled / bs-input-underlined
+*/
+
+.bs-input,
+.bs-input-container {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+/* Base field look: keep Bootstrap form-control but add our polish */
+.bs-input-field.form-control {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--bs-control-border, #d6d6d6);
+  background-color: var(--bs-control-bg, #fff);
+
+  /* Your design direction: subtle, modern */
+  border-radius: 0.25rem; /* rounded-xl feel */
+  transition: border-color 120ms ease, box-shadow 120ms ease,
+    background-color 120ms ease;
+  color: var(--bs-field-label-color);
+}
+
+/* ---------- Sizes ---------- */
+/* If you add bs-input-sm/md/lg on wrapper (.bs-input or .bs-input-container),
+   these adjust height/padding/font. */
+.bs-input-sm .bs-input-field.form-control,
+.bs-input-container.bs-input-sm .bs-input-field.form-control {
+  min-height: var(--bs-form-control-height, 32px);
+  padding-block: 0.25rem;
+  --bs-affix-padding-inline: 0.65rem;
+  font-size: 0.875rem;
+}
+
+.bs-input-md .bs-input-field.form-control,
+.bs-input-container.bs-input-md .bs-input-field.form-control {
+  min-height: var(--bs-form-control-height, 25px);
+  padding-block: 0.1rem;
+  --bs-affix-padding-inline: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.bs-input-lg .bs-input-field.form-control,
+.bs-input-container.bs-input-lg .bs-input-field.form-control {
+  min-height: var(--bs-form-control-height, 40px);
+  padding-block: 0.45rem;
+  --bs-affix-padding-inline: 0.85rem;
+  font-size: 0.95rem;
+
+  /* min-height: var(--bs-form-control-height, 48px);
+  padding: 0.6rem 0.95rem;
+  font-size: 1rem; */
+}
+
+/* ---------- Variants ---------- */
+.bs-input-outline .bs-input-field.form-control,
+.bs-input-container.bs-input-outline .bs-input-field.form-control {
+  background: #fff;
+}
+
+.bs-input-filled .bs-input-field.form-control,
+.bs-input-container.bs-input-filled .bs-input-field.form-control {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.bs-input-underlined .bs-input-field.form-control,
+.bs-input-container.bs-input-underlined .bs-input-field.form-control {
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0; /* underline look */
+  --bs-affix-padding-inline: 0px;
+  background: transparent;
+}
+
+/* ---------- Focus ---------- */
+.bs-input-field.form-control:focus {
+  /* Keep it subtle and consistent with Bootstrap */
+  border-color: rgba(13, 110, 253, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+/* Underlined focus */
+.bs-input-underlined .bs-input-field.form-control:focus,
+.bs-input-container.bs-input-underlined .bs-input-field.form-control:focus {
+  border-bottom-color: rgba(13, 110, 253, 0.7);
+  box-shadow: none;
+}
+
+/* ---------- Disabled / Readonly ---------- */
+.bs-input-disabled .bs-input-field.form-control,
+.bs-input-container.bs-input-disabled .bs-input-field.form-control,
+.bs-input-readonly .bs-input-field.form-control,
+.bs-input-container.bs-input-readonly .bs-input-field.form-control {
+  opacity: 0.75;
+  background: rgba(0, 0, 0, 0.03);
+  cursor: not-allowed;
+}
+
+/* ---------- Rounded toggle (if you use it) ---------- */
+.bs-input-rounded .bs-input-field.form-control,
+.bs-input-container.bs-input-rounded .bs-input-field.form-control {
+  border-radius: 1.25rem;
+}
+
+/* ---------- Error state: LEFT BORDER INDICATOR ONLY ---------- */
+/* Triggered when:
+   - Bootstrap puts .is-invalid on input, OR
+   - aria-invalid="true"
+*/
+.bs-input-field.form-control.is-invalid,
+.bs-input-field.form-control[aria-invalid="true"] {
+  border-color: rgba(0, 0, 0, 0.15) !important; /* keep neutral border */
+  box-shadow: none !important;
+
+  /* left border indicator */
+  /* border-left: 4px solid #dc3545 !important; bootstrap danger */
+  /* padding-left: calc(0.85rem - 1px); compensate for left border width */
+}
+
+/* Underlined error: use underline + left indicator feels odd, so keep underline red */
+.bs-input-underlined .bs-input-field.form-control.is-invalid,
+.bs-input-underlined .bs-input-field.form-control[aria-invalid="true"],
+.bs-input-container.bs-input-underlined .bs-input-field.form-control.is-invalid,
+.bs-input-container.bs-input-underlined
+  .bs-input-field.form-control[aria-invalid="true"] {
+  border-left: none !important;
+  padding-left: 0 !important;
+  border-bottom: 2px solid #dc3545 !important;
+}
+
+/* Error/help message spacing + style */
+.bs-field-wrapper [id$="-desc"] {
+  display: block;
+}
+
+/* Keep error text clean (no extra theme changes) */
+.bs-field-wrapper [id$="-desc"] .text-danger {
+  font-weight: 400;
+}
+
+/* ---------- Floating label support (if your BsFieldChrome uses .form-floating) ---------- */
+.bs-field-wrapper .form-floating > .bs-input-field.form-control {
+  padding-top: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.bs-field-wrapper .form-floating > label {
+  padding-top: 0.6rem;
+  padding-bottom: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Affix (prefix/suffix/clear) layout ---------- */
+
+.bs-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bs-input-editor {
+  flex: 1;
+}
+
+.bs-input-prefix,
+.bs-input-suffix {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bs-input-count {
+  position: absolute;
+  right: 0.55rem;
+  bottom: -1.25rem;
+}
+
+/* ---------- Addons (prefix/suffix nodes) ---------- */
+
+.bs-input-addon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.03);
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.bs-input-addon-prefix {
+  border-right: none;
+  border-top-left-radius: 0.375rem;
+  border-bottom-left-radius: 0.375rem;
+}
+
+.bs-input-addon-suffix {
+  border-left: none;
+  border-top-right-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
+}
+
+/* When an addon exists, remove input border radius on that side */
+.bs-input-has-prefix .bs-input-field.form-control {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+/* .bs-input-has-suffix .bs-input-field.form-control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+} */
+
+/* Underline variant: addons become transparent (still clickable/readable) */
+.bs-input-underlined .bs-input-addon {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0;
+}
+
+/* Remove number arrows only for BsInputControl */
+.bs-input-field[type="number"]::-webkit-inner-spin-button,
+.bs-input-field[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.bs-input-field[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+/* ---------- Tone focus styling ---------- */
+/* Keep your neutral theme; only the focus ring tint changes per tone. */
+
+.bs-input-tone-primary:focus-within .bs-input-field.form-control {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+.bs-input-tone-success:focus-within .bs-input-field.form-control {
+  border-color: #198754;
+}
+.bs-input-tone-warning:focus-within .bs-input-field.form-control {
+  border-color: #fd7e14;
+}
+.bs-input-tone-error:focus-within .bs-input-field.form-control {
+  border-color: #dc3545;
+}
+
+/* Success state: subtle left indicator (optional) */
+.bs-input-success .bs-input-field.form-control {
+  border-left: 4px solid #198754 !important;
+  padding-left: calc(0.85rem - 3px);
+}
+
+.bs-input-xs .bs-input-field.form-control,
+.bs-input-container.bs-input-xs .bs-input-field.form-control {
+  min-height: var(--bs-form-control-height, 25px);
+  padding-block: 0.1rem;
+  --bs-affix-padding-inline: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.bs-select-xs .form-select,
+.bs-input-container.bs-select-xs .form-select {
+  min-height: var(--bs-form-control-height, 25px);
+  padding: 0.1rem 1.75rem 0.1rem 0.25rem;
+  font-size: 0.875rem;
+}
+
+.bs-textarea-xs textarea.form-control {
+  padding: 0.25rem 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.bs-input-xs input[type="date"],
+.bs-input-xs input[type="time"],
+.bs-input-xs input[type="datetime-local"] {
+  min-height: 25px;
+  padding: 0.1rem 0.25rem;
+  font-size: 0.875rem;
+}
+
+.bs-check-xs .form-check-input {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.15rem;
+}
+
+.bs-check-xs .form-check-label {
+  font-size: 0.875rem;
+  line-height: 1.1;
+}
+
+.bs-input-xs .bs-input-clear {
+  width: 1.2rem;
+  height: 1.2rem;
+  font-size: 0.95rem;
+}
+
+.bs-input-xs .bs-input-prefix,
+.bs-input-xs .bs-input-suffix {
+  font-size: 0.85rem;
+}
+
+.bs-input-xs .form-floating > .form-control {
+  padding-top: 0.9rem;
+  padding-bottom: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.bs-input-xs .form-floating > label {
+  font-size: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.bs-field-wrapper.bs-xs [id$="-desc"] {
+  font-size: 0.75rem;
+  line-height: 1.1;
+}
+
+/* ---------------------------------------------
+   Error state: NO layout shift (use inset shadow)
+   --------------------------------------------- */
+
+/* Base: keep normal border widths; do NOT alter padding */
+.bs-input-field.form-control.is-invalid,
+.bs-input-field.form-control[aria-invalid="true"] {
+  border-color: rgba(0, 0, 0, 0.15) !important; /* keep neutral border */
+  box-shadow: inset 4px 0 0 #dc3545 !important; /* left border indicator */
+}
+
+/* Optional: keep focus ring subtle even in invalid */
+.bs-input-field.form-control.is-invalid:focus,
+.bs-input-field.form-control[aria-invalid="true"]:focus {
+  box-shadow: inset 4px 0 0 #dc3545;
+}
+
+/* ---------------------------------------------
+   Underline variant: no left bar; bottom indicator
+   --------------------------------------------- */
+
+.bs-input-underlined .bs-input-field.form-control.is-invalid,
+.bs-input-underlined .bs-input-field.form-control[aria-invalid="true"],
+.bs-input-container.bs-input-underlined .bs-input-field.form-control.is-invalid,
+.bs-input-container.bs-input-underlined
+  .bs-input-field.form-control[aria-invalid="true"] {
+  border-left: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2) !important; /* keep base thickness */
+  box-shadow: inset 0 -2px 0 #dc3545 !important; /* bottom indicator */
+}
+
+/* Underline focus + invalid */
+.bs-input-underlined .bs-input-field.form-control.is-invalid:focus,
+.bs-input-underlined .bs-input-field.form-control[aria-invalid="true"]:focus {
+  box-shadow: inset 0 -2px 0 #dc3545 !important; /* no outer glow for underline */
+}
+
+.bs-input-field.form-control::placeholder {
+  color: var(--bs-field-label-color);
+}
+
+.bs-input-field.form-control {
+  color: var(--bs-field-label-color);
+}
+
+/* Token-based accessible clear button: theme controls without wrapping the input. */

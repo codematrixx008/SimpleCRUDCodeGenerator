@@ -1,0 +1,130 @@
+# AR-03 actual file changes
+
+All paths relative to archive root; SHA-256 of each replacement is in the deletion-aware patch manifest.
+
+## Removed (3)
+
+- `BTS_Office_Employee/client/src/app/metadata/applicationMetadata.json`
+- `BTS_Office_Employee/client/src/app/metadata/applicationMetadata.ts`
+- `BTS_Office_Employee/client/src/app/styles/employee-personal-layout.css`
+
+## Modified
+
+- `BTS_Office_Employee/AGENTS.md`
+- `BTS_Office_Employee/APPLICATION_FORM_SECTION_RULES.md`
+- `BTS_Office_Employee/APPLICATION_NAVIGATION_RULES.md`
+- `BTS_Office_Employee/HANDOFF/DEVELOPMENT_CONTINUATION.md`
+- `BTS_Office_Employee/HANDOFF/GENERATOR_REQUIREMENTS.md`
+- `BTS_Office_Employee/HANDOFF/NEW_CHAT_PROMPT.md`
+- `BTS_Office_Employee/README.md`
+- `BTS_Office_Employee/START_HERE.md`
+- `BTS_Office_Employee/client/packages/my-bs-controls/BS_CONTROL_RULES.md`
+- `BTS_Office_Employee/client/packages/my-bs-controls/src/components/controls/customcomponent/BsSections/BsSectionShell.tsx`
+- `BTS_Office_Employee/client/packages/my-bs-controls/src/page-framework/container/BsPageContainer.tsx`
+- `BTS_Office_Employee/client/packages/my-bs-controls/src/page-framework/container/BsPageShell.tsx`
+- `BTS_Office_Employee/client/packages/my-bs-controls/src/page-framework/container/BsPageTabs.tsx`
+- `BTS_Office_Employee/client/packages/my-bs-controls/src/page-framework/layout/BsPageColumns.css`
+- `BTS_Office_Employee/client/packages/my-bs-controls/src/page-framework/layout/BsPageColumns.tsx`
+- `BTS_Office_Employee/client/src/app/layout/workspace/AppWorkspace.tsx`
+- `BTS_Office_Employee/client/src/app/styles/app-form.css`
+- `BTS_Office_Employee/client/src/framework/gridById/UnavailableOwnerSectionGrid.tsx`
+- `BTS_Office_Employee/client/src/framework/sections/OwnedSectionGrid.tsx`
+- `BTS_Office_Employee/client/src/framework/sections/ownedSection.types.ts`
+- `BTS_Office_Employee/client/src/main.tsx`
+- `BTS_Office_Employee/client/src/modules/addresses/form/AddressDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/addresses/sections/PostalAddressesSection.tsx`
+- `BTS_Office_Employee/client/src/modules/appChoices/form/AppChoiceDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/appChoicesGroups/form/AppChoiceGroupDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/appChoicesGroups/sections/AppChoiceGroupChoicesSection.tsx`
+- `BTS_Office_Employee/client/src/modules/applicationLogs/sections/LogExceptionSection.tsx`
+- `BTS_Office_Employee/client/src/modules/applicationLogs/sections/LogInformationSection.tsx`
+- `BTS_Office_Employee/client/src/modules/applicationLogs/sections/LogRequestTimelineSection.tsx`
+- `BTS_Office_Employee/client/src/modules/applicationLogs/sections/RelatedApiRequestSection.tsx`
+- `BTS_Office_Employee/client/src/modules/cities/form/CityDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/countries/form/CountryDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/departments/form/DepartmentDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/documents/sections/AttachmentLifecycleGrid.tsx`
+- `BTS_Office_Employee/client/src/modules/documents/sections/DeletedDocumentsSection.tsx`
+- `BTS_Office_Employee/client/src/modules/documents/sections/DocumentLifecycleSection.tsx`
+- `BTS_Office_Employee/client/src/modules/employee/form/EmployeeDetailForm.css`
+- `BTS_Office_Employee/client/src/modules/employee/form/EmployeeDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/employee/pages/EmployeeDocumentsPage.tsx`
+- `BTS_Office_Employee/client/src/modules/employee/pages/EmployeeNotesPage.tsx`
+- `BTS_Office_Employee/client/src/modules/employee/sections/EmployeeFileVersionsSection.tsx`
+- `BTS_Office_Employee/client/src/modules/employee/sections/EmployeeFilesSection.tsx`
+- `BTS_Office_Employee/client/src/modules/myNotifications/form/MyNotificationDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/myNotifications/pages/MyNotificationComposePage.tsx`
+- `BTS_Office_Employee/client/src/modules/myNotifications/pages/MySentNotificationDetail.tsx`
+- `BTS_Office_Employee/client/src/modules/myNotifications/pages/NotificationPreferencesPage.tsx`
+- `BTS_Office_Employee/client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/notificationManagement/pages/NotificationActivityPage.tsx`
+- `BTS_Office_Employee/client/src/modules/notificationManagement/pages/NotificationComposePage.tsx`
+- `BTS_Office_Employee/client/src/modules/notificationManagement/pages/NotificationPoliciesPage.tsx`
+- `BTS_Office_Employee/client/src/modules/notificationManagement/pages/NotificationRecipientsPage.tsx`
+- `BTS_Office_Employee/client/src/modules/notificationManagement/sections/NotificationDraftsSection.tsx`
+- `BTS_Office_Employee/client/src/modules/phoneNumbers/form/PhoneDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/phoneNumbers/sections/PhoneNumbersSection.tsx`
+- `BTS_Office_Employee/client/src/modules/roles/form/RoleDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/roles/sections/RoleUsersSection.tsx`
+- `BTS_Office_Employee/client/src/modules/skills/form/SkillDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/states/form/StateDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/users/form/UserCreateForm.tsx`
+- `BTS_Office_Employee/client/src/modules/users/form/UserDetailForm.tsx`
+- `BTS_Office_Employee/client/src/modules/users/form/UserSecurityForm.tsx`
+- `BTS_Office_Employee/client/src/modules/users/sections/UserActivitySection.tsx`
+- `BTS_Office_Employee/client/src/modules/users/sections/UserRolesSection.tsx`
+- `BTS_Office_Employee/client/src/modules/users/sections/UserSessionsSection.tsx`
+- `BTS_Office_Employee/client/tests/acceptance-continuation.smoke.cjs`
+- `BTS_Office_Employee/client/tests/application-metadata.smoke.cjs`
+- `BTS_Office_Employee/client/tests/module-session-wiring.test.cjs`
+- `BTS_Office_Employee/client/tests/notification-phase2.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/notification-phase3.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/notification-phase5.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/notification-workspace.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/ui14-employee-layout.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/ui18-full-width-label.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/ui20-visual-layout.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/ui21-create-edit.contract.test.cjs`
+- `BTS_Office_Employee/docs/architecture/Reusable_Module_Generator_Integration.md`
+- `BTS_Office_Employee/docs/verification/Master_Runtime_Verification_Register.md`
+
+## Added
+
+- `BTS_Office_Employee/client/tests/ar03-layout.browser.py`
+- `BTS_Office_Employee/client/tests/ar03-resource-identities.contract.test.cjs`
+- `BTS_Office_Employee/client/tests/fixtures/sql-resource-identities.cjs`
+- `BTS_Office_Employee/docs/architecture/AR03_Developer_Guide.md`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_Acceptance_Gates.csv`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_Activity_Register.csv`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_Detailed_Sequential_Implementation_Plan_20261204.md`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_Development_Continuation.md`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_File_Change_Register.md`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_File_Impact_Register.csv`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_Implementation_Report.md`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/AR03_Section_Identity_Migration_Register.csv`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/SmartOffice_Master_Verification_Checklist_AR03_20261204.xlsx`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/application-tests.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/browser-layout.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/bs-tests.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/build.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/compare-field-bindings.cjs`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/control-audit.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/field-binding-comparison.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/grouped-layout-fixture.png`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/identity-audit.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/layout-measurements.json`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/library-build.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/module-audit.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/npm-ci-offline.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/npm-registry.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/parent-application-tests.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/protected-hashes.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/sql-audit.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/typecheck.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/ui22r-legacy.log`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/ui22r-legacy/computed-styles.json`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/ui22r-legacy/corrected-css-fixture.png`
+- `BTS_Office_Employee/docs/verification/ar03-20261204/evidence/ui22r-legacy/parent-css-fixture.png`
+- `BTS_Office_Employee/scripts/check-ar03-resource-identities.mjs`
+
+598 server/database files and existing package/config files unchanged. Original plan file register is historical; this is the actual final diff.

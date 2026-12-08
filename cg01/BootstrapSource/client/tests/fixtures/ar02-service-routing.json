@@ -1,0 +1,484 @@
+[
+  {
+    "controller": "Modules/Addresses/Controllers/AddressesController.cs",
+    "partial": [],
+    "service": "Modules/Addresses/Services/AddressService.cs",
+    "interface": "Modules/Addresses/Services/IAddressService.cs",
+    "repository": "Modules/Addresses/Data/IAddressRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<AddressDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      },
+      {
+        "signature": "Task<object> ListAsync(RelatedListQuery query, CancellationToken ct)",
+        "name": "ListAsync",
+        "arguments": "query, ct"
+      },
+      {
+        "signature": "Task<object> DistinctAsync(RelatedListQuery query, string columnId, CancellationToken ct)",
+        "name": "DistinctAsync",
+        "arguments": "query, columnId, ct"
+      },
+      {
+        "signature": "Task<object> ExportAsync(RelatedExportRequest query, CancellationToken ct)",
+        "name": "ExportAsync",
+        "arguments": "query, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IAddressRepository",
+    "serviceType": "IAddressService",
+    "parentControllerHashes": {
+      "Modules/Addresses/Controllers/AddressesController.cs": "4598b2bf2aa0c8edbae5d50366a7a9f78212706d660cc66deb3f07b25e6d306e"
+    }
+  },
+  {
+    "controller": "Modules/AppChoices/Controllers/AppChoicesController.cs",
+    "partial": [],
+    "service": "Modules/AppChoices/Services/AppChoiceService.cs",
+    "interface": "Modules/AppChoices/Services/IAppChoiceService.cs",
+    "repository": "Modules/AppChoices/Data/IAppChoiceRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<AppChoiceDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      },
+      {
+        "signature": "Task<object> ListAsync(int? groupId, string? search, int page, int pageSize, CancellationToken ct)",
+        "name": "ListAsync",
+        "arguments": "groupId, search, page, pageSize, ct"
+      },
+      {
+        "signature": "Task<AppChoiceOptionsResult> OptionsAsync(AppChoiceOptionsRequest request, CancellationToken ct)",
+        "name": "OptionsAsync",
+        "arguments": "request, ct"
+      },
+      {
+        "signature": "Task<object> UsageAsync(int? groupId, string? name, CancellationToken ct)",
+        "name": "UsageAsync",
+        "arguments": "groupId, name, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IAppChoiceRepository",
+    "serviceType": "IAppChoiceService",
+    "parentControllerHashes": {
+      "Modules/AppChoices/Controllers/AppChoicesController.cs": "a7be4b69b8497489506171fb3cf06547c2093cb294f6ef151651c74ccf2567ff"
+    }
+  },
+  {
+    "controller": "Modules/AppChoicesGroups/Controllers/AppChoiceGroupsController.cs",
+    "partial": [],
+    "service": "Modules/AppChoicesGroups/Services/AppChoiceGroupService.cs",
+    "interface": "Modules/AppChoicesGroups/Services/IAppChoiceGroupService.cs",
+    "repository": "Modules/AppChoicesGroups/Data/IAppChoiceGroupRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<AppChoiceGroupDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      },
+      {
+        "signature": "Task<object> ListAsync(string? search, int page, int pageSize, CancellationToken ct)",
+        "name": "ListAsync",
+        "arguments": "search, page, pageSize, ct"
+      },
+      {
+        "signature": "Task<IReadOnlyList<AppChoiceGroupDto>> AllAsync(CancellationToken ct)",
+        "name": "AllAsync",
+        "arguments": "ct"
+      },
+      {
+        "signature": "Task<AppChoiceGroupDto?> ByKeyAsync(string key, CancellationToken ct)",
+        "name": "ByKeyAsync",
+        "arguments": "key, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IAppChoiceGroupRepository",
+    "serviceType": "IAppChoiceGroupService",
+    "parentControllerHashes": {
+      "Modules/AppChoicesGroups/Controllers/AppChoiceGroupsController.cs": "b5c9ed2053ee3edea54b6cc510942b76a49cbfc25a8b8b54b020488e88527002"
+    }
+  },
+  {
+    "controller": "Modules/ApplicationLogs/Controllers/ApplicationLogsController.cs",
+    "partial": [],
+    "service": "Modules/ApplicationLogs/Services/ApplicationLogService.cs",
+    "interface": "Modules/ApplicationLogs/Services/IApplicationLogService.cs",
+    "repository": "Modules/ApplicationLogs/Data/IApplicationLogRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<long> HighWatermark(string application, CancellationToken ct)",
+        "name": "HighWatermark",
+        "arguments": "application, ct"
+      },
+      {
+        "signature": "Task<object> Summary(ApplicationLogScope scope, CancellationToken ct)",
+        "name": "Summary",
+        "arguments": "scope, ct"
+      },
+      {
+        "signature": "Task<string> Reference(long id, string application, CancellationToken ct)",
+        "name": "Reference",
+        "arguments": "id, application, ct"
+      },
+      {
+        "signature": "Task<ApplicationLogDetailRow> Detail(long id, string application, CancellationToken ct)",
+        "name": "Detail",
+        "arguments": "id, application, ct"
+      },
+      {
+        "signature": "Task<(ApplicationLogDetailRow? Row, int Count)> Related(ApplicationLogDetailRow selected, CancellationToken ct)",
+        "name": "Related",
+        "arguments": "selected, ct"
+      }
+    ],
+    "dependency": "repository",
+    "serviceVar": "service",
+    "oldVar": "repository",
+    "repoType": "IApplicationLogRepository",
+    "serviceType": "IApplicationLogService",
+    "parentControllerHashes": {
+      "Modules/ApplicationLogs/Controllers/ApplicationLogsController.cs": "63405aedcc5d1086dd26f45b923ef8b2e590a3604b7000d9025416d4026f6c3b"
+    }
+  },
+  {
+    "controller": "Modules/Cities/Controllers/CitiesController.cs",
+    "partial": [],
+    "service": "Modules/Cities/Services/CityService.cs",
+    "interface": "Modules/Cities/Services/ICityService.cs",
+    "repository": "Modules/Cities/Data/ICityRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<CityDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "ICityRepository",
+    "serviceType": "ICityService",
+    "parentControllerHashes": {
+      "Modules/Cities/Controllers/CitiesController.cs": "6f88da3950f7ab89df91bd70990feeb55e5d5ef5fe996f6d28d3f2e692152cce"
+    }
+  },
+  {
+    "controller": "Modules/Countries/Controllers/CountriesController.cs",
+    "partial": [],
+    "service": "Modules/Countries/Services/CountryService.cs",
+    "interface": "Modules/Countries/Services/ICountryService.cs",
+    "repository": "Modules/Countries/Data/ICountryRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<CountryDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "ICountryRepository",
+    "serviceType": "ICountryService",
+    "parentControllerHashes": {
+      "Modules/Countries/Controllers/CountriesController.cs": "7cf4b206603376bab1f678d05835766a1bbc364d10cb6c9e269ac1d6809d647e"
+    }
+  },
+  {
+    "controller": "Modules/Documents/Controllers/DocumentsController.cs",
+    "partial": [
+      "Modules/Documents/Controllers/DocumentLifecycleController.cs"
+    ],
+    "service": "Modules/Documents/Services/DocumentService.cs",
+    "interface": "Modules/Documents/Services/IDocumentService.cs",
+    "repository": "Modules/Documents/Data/IDocumentRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<DocumentRecord> GetAsync(int id, EntityOwner owner, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, owner, ct"
+      },
+      {
+        "signature": "Task<DocumentContent> ContentAsync(int id, EntityOwner owner, CancellationToken ct)",
+        "name": "ContentAsync",
+        "arguments": "id, owner, ct"
+      },
+      {
+        "signature": "Task<DocumentContent> VersionContentAsync(int versionId, EntityOwner owner, CancellationToken ct)",
+        "name": "VersionContentAsync",
+        "arguments": "versionId, owner, ct"
+      },
+      {
+        "signature": "Task<DocumentLifecycle> LifecycleAsync(int id, EntityOwner owner, CancellationToken ct)",
+        "name": "LifecycleAsync",
+        "arguments": "id, owner, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "documents",
+    "oldVar": "queries",
+    "repoType": "IDocumentRepository",
+    "serviceType": "IDocumentService",
+    "parentControllerHashes": {
+      "Modules/Documents/Controllers/DocumentsController.cs": "a84815573321851526ea9781d505ea7fd36c9356cff75d22b89c1355a829cfb7",
+      "Modules/Documents/Controllers/DocumentLifecycleController.cs": "2cf017868661a7e308c944645e6a41fa0ca73640a337f72dc3e623e1c2223532"
+    }
+  },
+  {
+    "controller": "Modules/Employees/Controllers/EmployeesController.cs",
+    "partial": [],
+    "service": "Modules/Employees/Services/EmployeeService.cs",
+    "interface": "Modules/Employees/Services/IEmployeeService.cs",
+    "repository": "Modules/Employees/Data/IEmployeeRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<EmployeePreviewRow?> GetPreviewAsync(int employeeId, CancellationToken ct)",
+        "name": "GetPreviewAsync",
+        "arguments": "employeeId, ct"
+      },
+      {
+        "signature": "Task<EmployeeDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IEmployeeRepository",
+    "serviceType": "IEmployeeService",
+    "parentControllerHashes": {
+      "Modules/Employees/Controllers/EmployeesController.cs": "242ba77a67ffa76bf7296e9844b6023317dcc5682457b146d578292b01108112"
+    }
+  },
+  {
+    "controller": "Modules/EntityTypes/Controllers/EntityTypesController.cs",
+    "partial": [],
+    "service": "Modules/EntityTypes/Services/EntityTypeService.cs",
+    "interface": "Modules/EntityTypes/Services/IEntityTypeService.cs",
+    "repository": "Modules/EntityTypes/Data/IEntityTypeRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<EntityTypeDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      },
+      {
+        "signature": "Task<IReadOnlyList<EntityTypeDto>> ListAsync(bool activeOnly, CancellationToken ct)",
+        "name": "ListAsync",
+        "arguments": "activeOnly, ct"
+      }
+    ],
+    "dependency": "repository",
+    "serviceVar": "service",
+    "oldVar": "repository",
+    "repoType": "IEntityTypeRepository",
+    "serviceType": "IEntityTypeService",
+    "parentControllerHashes": {
+      "Modules/EntityTypes/Controllers/EntityTypesController.cs": "0a665548f5263883e4841eebc1e9f4f24d84b98c12de0eb5cbcca98af9052878"
+    }
+  },
+  {
+    "controller": "Modules/Notes/Controllers/NotesController.cs",
+    "partial": [],
+    "service": "Modules/Notes/Services/NoteService.cs",
+    "interface": "Modules/Notes/Services/INoteService.cs",
+    "repository": "Modules/Notes/Data/INoteRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<NoteRecord> GetAsync(int id, EntityOwner owner, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, owner, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "notes",
+    "oldVar": "queries",
+    "repoType": "INoteRepository",
+    "serviceType": "INoteService",
+    "parentControllerHashes": {
+      "Modules/Notes/Controllers/NotesController.cs": "a5f5d37a61663cc9bdc8cc3042e74f818b007d7f577645b321c4ebabcb583fc6"
+    }
+  },
+  {
+    "controller": "Modules/PhoneNumbers/Controllers/PhoneNumbersController.cs",
+    "partial": [],
+    "service": "Modules/PhoneNumbers/Services/PhoneService.cs",
+    "interface": "Modules/PhoneNumbers/Services/IPhoneService.cs",
+    "repository": "Modules/PhoneNumbers/Data/IPhoneRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<PhoneDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      },
+      {
+        "signature": "Task<object> ListAsync(RelatedListQuery query, CancellationToken ct)",
+        "name": "ListAsync",
+        "arguments": "query, ct"
+      },
+      {
+        "signature": "Task<object> DistinctAsync(RelatedListQuery query, string columnId, CancellationToken ct)",
+        "name": "DistinctAsync",
+        "arguments": "query, columnId, ct"
+      },
+      {
+        "signature": "Task<object> ExportAsync(RelatedExportRequest query, CancellationToken ct)",
+        "name": "ExportAsync",
+        "arguments": "query, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IPhoneRepository",
+    "serviceType": "IPhoneService",
+    "parentControllerHashes": {
+      "Modules/PhoneNumbers/Controllers/PhoneNumbersController.cs": "59d2cecc3e3fa92ced46b73dc814e161c1f64ce99c3ecb8eb171d269a2b834da"
+    }
+  },
+  {
+    "controller": "Modules/Roles/Controllers/RolesController.cs",
+    "partial": [],
+    "service": "Modules/Roles/Services/RoleService.cs",
+    "interface": "Modules/Roles/Services/IRoleService.cs",
+    "repository": "Modules/Roles/Data/IRoleRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<RoleDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IRoleRepository",
+    "serviceType": "IRoleService",
+    "parentControllerHashes": {
+      "Modules/Roles/Controllers/RolesController.cs": "68e5d2e7ba85806ee35a2f971be5d7a0b864cb7cdfa4595ae183ff264c2778aa"
+    }
+  },
+  {
+    "controller": "Modules/Skills/Controllers/SkillsController.cs",
+    "partial": [],
+    "service": "Modules/Skills/Services/SkillService.cs",
+    "interface": "Modules/Skills/Services/ISkillService.cs",
+    "repository": "Modules/Skills/Data/ISkillRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<SkillDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "ISkillRepository",
+    "serviceType": "ISkillService",
+    "parentControllerHashes": {
+      "Modules/Skills/Controllers/SkillsController.cs": "576709ca6799e76fc712d4fe5a16d1421575aa0c49f6b53b4bc17523547c7028"
+    }
+  },
+  {
+    "controller": "Modules/States/Controllers/StatesController.cs",
+    "partial": [],
+    "service": "Modules/States/Services/StateService.cs",
+    "interface": "Modules/States/Services/IStateService.cs",
+    "repository": "Modules/States/Data/IStateRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<StateDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IStateRepository",
+    "serviceType": "IStateService",
+    "parentControllerHashes": {
+      "Modules/States/Controllers/StatesController.cs": "7f6525f28de033d6fc32a53a05ef39fd90d8b9acb4774bd4b1aa4960ae1dad7b"
+    }
+  },
+  {
+    "controller": "Modules/Toolbar/Controllers/ToolbarController.cs",
+    "partial": [],
+    "service": "Modules/Toolbar/Services/ToolbarService.cs",
+    "interface": "Modules/Toolbar/Services/IToolbarService.cs",
+    "repository": "Modules/Toolbar/Data/IToolbarRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<ToolbarOverrideRow[]> ReadAsync(int childTabId, string sectionId, CancellationToken ct)",
+        "name": "ReadAsync",
+        "arguments": "childTabId, sectionId, ct"
+      }
+    ],
+    "dependency": "repository",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IToolbarRepository",
+    "serviceType": "IToolbarService",
+    "parentControllerHashes": {
+      "Modules/Toolbar/Controllers/ToolbarController.cs": "570fa323d048a01bff30021851c36e510f25160100171f5c0e012a8d264c3589"
+    }
+  },
+  {
+    "controller": "Modules/Users/Controllers/UserSecurityController.cs",
+    "partial": [],
+    "service": "Modules/Users/Services/UserSecurityService.cs",
+    "interface": "Modules/Users/Services/IUserSecurityService.cs",
+    "repository": "Modules/Users/Data/IUserSecurityRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<UserSecurityDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "security",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IUserSecurityRepository",
+    "serviceType": "IUserSecurityService",
+    "parentControllerHashes": {
+      "Modules/Users/Controllers/UserSecurityController.cs": "c614ec8c102863d80206af1f415b6b851374b46e9d76c42b23ca630a96033133"
+    }
+  },
+  {
+    "controller": "Modules/Users/Controllers/UsersController.cs",
+    "partial": [],
+    "service": "Modules/Users/Services/UserService.cs",
+    "interface": null,
+    "repository": "Modules/Users/Data/IUserRepository.cs",
+    "methods": [
+      {
+        "signature": "Task<UserDto?> GetAsync(int id, CancellationToken ct)",
+        "name": "GetAsync",
+        "arguments": "id, ct"
+      }
+    ],
+    "dependency": "writes",
+    "serviceVar": "service",
+    "oldVar": "queries",
+    "repoType": "IUserRepository",
+    "serviceType": "UserService",
+    "parentControllerHashes": {
+      "Modules/Users/Controllers/UsersController.cs": "3fda9e7a54d3ea4515bb981f699cb0df1b03963ac16dd188d507371428ad992e"
+    }
+  }
+]

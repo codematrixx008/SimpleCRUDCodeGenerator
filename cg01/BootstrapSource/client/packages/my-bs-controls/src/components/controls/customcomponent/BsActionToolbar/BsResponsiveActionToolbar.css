@@ -1,0 +1,49 @@
+/* Shared SectionForm / SectionList action presentation. Existing chrome and tokens remain the owners. */
+.bs-responsive-actions {
+  display: flex; align-items: center; min-width: 29px; max-width: 100%;
+  width: var(--bs-section-actions-desired-width); flex: 0 1 var(--bs-section-actions-desired-width);
+  gap: 3px; white-space: nowrap; position: relative;
+}
+.bs-responsive-actions-quick { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1 1 auto; overflow: hidden; flex-wrap: nowrap; }
+.bs-responsive-action { position: relative; display: inline-flex; justify-content: center; align-items: center; flex: 0 0 28px; width: 28px; height: 27px; border: 1px solid transparent; border-radius: 20px; background: transparent; color: var(--bs-page-toolbar-icon-color,#404145); padding: 0; cursor: pointer; }
+.bs-responsive-action:disabled { opacity: .35; cursor: default; }
+.bs-responsive-action:not(:disabled):hover { background: var(--bs-page-toolbar-button-hover-bg,#edf5fc); border-color: var(--bs-page-toolbar-button-hover-border,#abd3ec); }
+.bs-responsive-action-label { font-size: 10px; overflow: hidden; }
+.bs-responsive-actions-menu { margin-left: auto; position: relative; flex: 0 0 28px; width: 28px; }
+.bs-responsive-all-trigger.section-menu-button { opacity: 1; visibility: visible; display: inline-flex; align-items: center; justify-content: center; width: 28px; min-width: 28px; height: 27px; color: var(--bs-section-action-color,#23658a); background: var(--bs-section-action-bg,#eef7fc); border: 1px solid var(--bs-section-action-border,#b6d1e2); border-radius: 4px; cursor: pointer; padding: 0; }
+.bs-responsive-all-trigger:hover, .bs-responsive-all-trigger[aria-expanded="true"] { background: #e2eff8; }
+.bs-responsive-actions :is(button):focus-visible { outline: 2px solid #167bc5; outline-offset: 2px; }
+.bs-responsive-all-popup.dropdown-menu-panel { position: absolute; top: calc(100% + 4px); right: 0; left: auto; display: flex; flex-direction: column; min-width: 205px; max-width: min(320px,90vw); max-height: min(70vh,420px); overflow-y: auto; z-index: 165; }
+.bs-responsive-all-popup.dropdown-menu-panel button { display: block; width: 100%; text-align: left; white-space: normal; }
+.bs-responsive-danger:not(:disabled):hover { color: var(--bs-page-grid-delete-hover-color,#df7773); }
+/* SectionForm controls no longer have an invisible menu; legacy section wrapper remains identical. */
+
+.bs-section .bs-section__title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bs-section > .bs-section__header .bs-responsive-actions { flex: 0 1 var(--bs-section-actions-desired-width); max-width: 60%; }
+/* BsSectionGrid adapter: title remains visible, and quick actions yield space before the menu. */
+.section-grid-toolbar .grid-actions { min-width: 29px; max-width: 72%; flex: 0 1 auto; }
+.section-grid-toolbar .grid-actions .bs-responsive-actions { max-width: 100%; }
+/* Section Grid keeps All Menu adjacent to the last quick action.
+   Retain the shared responsive width measurement and overflow behavior. */
+.section-grid-toolbar .grid-actions .bs-responsive-actions-quick { flex: 0 1 auto; }
+.section-grid-toolbar .grid-actions .bs-responsive-actions-menu { margin-left: 0; }
+.section-grid-toolbar .grid-actions .bs-responsive-action { opacity: 1; }
+.section-grid-toolbar .grid-actions .bs-responsive-action:not(:disabled):hover { background: #e2eff8; border-color: #bad7e8; }
+.section-grid-toolbar .grid-actions .bs-responsive-action.grid-icon-add:not(:disabled):hover { color: #328db8; }
+.section-grid-toolbar .grid-actions .bs-responsive-action.grid-icon-edit:not(:disabled):hover { color: #8286b9; }
+.section-grid-toolbar .grid-actions .bs-responsive-action.grid-icon-delete:not(:disabled):hover { color: #c47776; }
+.section-grid-toolbar .grid-actions .bs-responsive-action.grid-icon-filter:not(:disabled):hover { color: #518ca9; }
+.section-grid-toolbar .grid-actions .bs-responsive-action.grid-icon-sort:not(:disabled):hover { color: #5d7caa; }
+/* Keep Add/Menu accessible on embedded grids in every module. */
+.bs-embedded-grid .section-grid-toolbar .grid-actions .bs-responsive-action.grid-icon-add { color: var(--bs-section-action-color,#23658a); background: var(--bs-section-action-bg,#eef7fc); border-color: var(--bs-section-action-border,#b6d1e2); border-radius:4px; }
+.bs-embedded-grid .section-grid-toolbar:has(.bs-responsive-all-popup) { z-index: 150; }
+
+/* SectionForm icon palette: neutral at rest, color-coded only on hover. */
+.bs-responsive-action.bs-action-save:not(:disabled):hover { color: var(--bs-section-save-hover-color,#338bc7); }
+.bs-responsive-action.bs-action-export:not(:disabled):hover { color: var(--bs-section-export-hover-color,#8b83c9); }
+.bs-responsive-action.bs-action-add:not(:disabled):hover { color: var(--bs-section-add-hover-color,#62b979); }
+/* Generic shell wraps title and actions in separate, accessible slots. */
+.bs-section > .bs-section__header .bs-section__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bs-section > .bs-section__header .bs-section__actions .bs-responsive-actions { flex: 0 1 var(--bs-section-actions-desired-width); max-width: 100%; }
+
+.bs-responsive-all-trigger:disabled { opacity: .35; cursor: not-allowed; }

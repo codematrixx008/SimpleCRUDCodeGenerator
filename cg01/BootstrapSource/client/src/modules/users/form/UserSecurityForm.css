@@ -1,0 +1,9 @@
+/* Section actions use the standard BS buttons without relying on Bootstrap utilities. */
+.user-security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}

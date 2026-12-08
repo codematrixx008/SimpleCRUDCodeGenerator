@@ -1,0 +1,4 @@
+import { {{ model.module_name }}ApiProvider } from '{{ model.imports.i0 }}';
+import type { {{ model.module_name }}DataProvider } from '{{ model.imports.i1 }}';
+
+export const {{ model.module_name }}Service: {{ model.module_name }}DataProvider = {{ model.module_name }}ApiProvider;

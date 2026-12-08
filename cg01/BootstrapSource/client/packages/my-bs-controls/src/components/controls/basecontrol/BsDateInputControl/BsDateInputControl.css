@@ -1,0 +1,185 @@
+@import "../BsCommon/BsVariables.css";
+
+/* =========================================================
+   BsDateInputControl.css
+   - Styled like finalized BsInputControl (same philosophy)
+   - No layout shift on invalid (inset shadow)
+   ========================================================= */
+
+.bs-date {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bs-date-field.form-control {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.25rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease,
+    background-color 120ms ease;
+  color: var(--bs-field-label-color);
+}
+
+/* ---------- Sizes ---------- */
+.bs-date-xs .bs-date-field.form-control {
+  min-height: var(--bs-form-control-height, 25px);
+  padding-block: 0.1rem;
+  --bs-affix-padding-inline: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.bs-date-sm .bs-date-field.form-control {
+  min-height: var(--bs-form-control-height, 32px);
+  padding-block: 0.25rem;
+  --bs-affix-padding-inline: 0.65rem;
+  font-size: 0.875rem;
+}
+
+.bs-date-md .bs-date-field.form-control {
+  min-height: var(--bs-form-control-height, 25px);
+  padding-block: 0.1rem;
+  --bs-affix-padding-inline: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.bs-date-lg .bs-date-field.form-control {
+  min-height: var(--bs-form-control-height, 48px);
+  padding-block: 0.6rem;
+  --bs-affix-padding-inline: 0.95rem;
+  font-size: 1rem;
+}
+
+/* ---------- Variants ---------- */
+.bs-date-outline .bs-date-field.form-control {
+  background: #fff;
+}
+
+.bs-date-filled .bs-date-field.form-control {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.bs-date-underlined .bs-date-field.form-control {
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0;
+  --bs-affix-padding-inline: 0px;
+  background: transparent;
+}
+
+/* ---------- Focus (normal state) ---------- */
+.bs-date-field.form-control:focus {
+  border-color: rgba(13, 110, 253, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.bs-date-underlined .bs-date-field.form-control:focus {
+  border-bottom-color: rgba(13, 110, 253, 0.7);
+  box-shadow: none;
+}
+
+/* ---------- Disabled / Readonly ---------- */
+.bs-date-disabled .bs-date-field.form-control,
+.bs-date-readonly .bs-date-field.form-control {
+  opacity: 0.75;
+  background: rgba(0, 0, 0, 0.03);
+  cursor: not-allowed;
+}
+
+/* ---------- Rounded ---------- */
+.bs-date-rounded .bs-date-field.form-control {
+  border-radius: 1.25rem;
+}
+
+/* ---------- Prefix / suffix / clear ---------- */
+.bs-date-prefix,
+.bs-date-suffix {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- Error state: LEFT border indicator (inset shadow) ---------- */
+.bs-date-field.form-control.is-invalid,
+.bs-date-field.form-control[aria-invalid="true"],
+.was-validated .bs-date-field.form-control:invalid {
+  border-color: rgba(0, 0, 0, 0.15);
+  background-image: none; /* remove Bootstrap's invalid icon */
+  box-shadow: inset 4px 0 0 #dc3545; /* left border indicator */
+}
+
+/* Focus while invalid: combine left indicator + focus ring */
+.bs-date-field.form-control.is-invalid:focus,
+.bs-date-field.form-control[aria-invalid="true"]:focus,
+.was-validated .bs-date-field.form-control:invalid:focus {
+  border-color: rgba(13, 110, 253, 0.55);
+  box-shadow: inset 4px 0 0 #dc3545, 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+/* Underlined invalid: bottom indicator */
+.bs-date-underlined .bs-date-field.form-control.is-invalid,
+.bs-date-underlined .bs-date-field.form-control[aria-invalid="true"],
+.bs-date-underlined .was-validated .bs-date-field.form-control:invalid {
+  background-image: none;
+  border-left: none;
+  border-bottom: 2px solid #dc3545;
+  box-shadow: none;
+}
+
+/* Underlined invalid + focus */
+.bs-date-underlined .bs-date-field.form-control.is-invalid:focus,
+.bs-date-underlined .bs-date-field.form-control[aria-invalid="true"]:focus {
+  border-bottom-color: #dc3545;
+  box-shadow: none;
+}
+
+/* ---------- Success state (optional) ---------- */
+.bs-date-success .bs-date-field.form-control {
+  box-shadow: inset 4px 0 0 var(--bs-success);
+}
+
+/* ---------- Tone focus tint ---------- */
+.bs-date-tone-primary:focus-within .bs-date-field.form-control {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);;
+}
+
+.bs-date-tone-success:focus-within .bs-date-field.form-control {
+  border-color: var(--bs-success);
+}
+
+.bs-date-tone-warning:focus-within .bs-date-field.form-control {
+  border-color: var(--bs-warning);
+}
+
+.bs-date-tone-error:focus-within .bs-date-field.form-control {
+  border-color: var(--bs-danger);
+}
+
+/* ---------- Range hint ---------- */
+.bs-date-range {
+  position: absolute;
+  right: 2.15rem;
+  bottom: -1.25rem;
+  white-space: nowrap;
+}
+
+/* ---------- Error state: LEFT border indicator (inset shadow) ---------- */
+.bs-date .bs-date-field.form-control.is-invalid,
+.bs-date .bs-date-field.form-control[aria-invalid="true"],
+.was-validated .bs-date .bs-date-field.form-control:invalid {
+  border-color: rgba(0, 0, 0, 0.15);
+  background-image: none;
+  box-shadow: inset 4px 0 0 #dc3545;
+}
+
+/* Focus while invalid: combine left indicator + focus ring */
+.bs-date .bs-date-field.form-control.is-invalid:focus,
+.bs-date .bs-date-field.form-control[aria-invalid="true"]:focus,
+.was-validated .bs-date .bs-date-field.form-control:invalid:focus {
+  border-color: rgba(13, 110, 253, 0.55);
+  box-shadow: inset 4px 0 0 #dc3545, 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+  outline: none;
+}

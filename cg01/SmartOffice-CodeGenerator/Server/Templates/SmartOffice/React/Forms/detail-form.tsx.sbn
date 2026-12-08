@@ -1,0 +1,25 @@
+{{ model.imports }}
+
+export function {{ model.component_name }}({{ model.component_parameters }}) {
+  const t = useBsMessages();
+  return (
+    <BsFieldScope
+      schema={{ model.schema_binding }}
+      controls={{ model.scope_controls }}
+    >
+      {{ model.styles }}{{ model.layout_open }}
+{{ for section in model.sections ~}}
+        {{ section.wrapper_open }}
+          <BsSectionForm
+              {{ section.section_props }}
+          >
+{{ for control in section.controls ~}}
+            {{ control }}
+{{ end ~}}
+          </BsSectionForm>
+        {{ section.wrapper_close }}
+{{ end ~}}
+      {{ model.layout_close }}
+    </BsFieldScope>
+  );
+}

@@ -1,0 +1,12 @@
+import type { SidebarMenuItem } from '../config/sidebarMenu';
+import type { Popup } from '../../framework/dropdowns/actions/OptionActionHost';
+import type { OptionActionRegistry } from '../../framework/dropdowns/actions/OptionActionSession';
+{{ model.imports }}
+
+export const generatedSidebarItems: readonly SidebarMenuItem[] = [
+{{ model.statements }}
+];
+
+export function registerGeneratedOptionActions(_registry: OptionActionRegistry<Popup>): void {
+{{ model.actions }}
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "tableId": 8400,
+    "moduleId": "countries",
+    "tableName": "Country",
+    "gridId": 1013,
+    "rowIdColumnId": 84001,
+    "tableFileName": "009_Country.sql",
+    "definitions": [
+      "Id INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Country PRIMARY KEY",
+      "IsoCode CHAR(2) NOT NULL CONSTRAINT UQ_Country_IsoCode UNIQUE",
+      "Name NVARCHAR(150) NOT NULL",
+      "IsActive BIT NOT NULL CONSTRAINT DF_Country_IsActive DEFAULT 1"
+    ],
+    "gridProcedure": "usp_LiveApplicationGrid_Execute",
+    "optionProcedure": "SP_AppOptions_Get",
+    "optionSource": "Country"
+  },
+  {
+    "tableId": 8380,
+    "moduleId": "departments",
+    "tableName": "Department",
+    "gridId": 1011,
+    "rowIdColumnId": 83801,
+    "tableFileName": "011_Department.sql",
+    "definitions": [
+      "Id INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Department PRIMARY KEY",
+      "Code NVARCHAR(30) NOT NULL CONSTRAINT UQ_Department_Code UNIQUE",
+      "Name NVARCHAR(150) NOT NULL",
+      "CityName NVARCHAR(150) NULL",
+      "IsActive BIT NOT NULL CONSTRAINT DF_Department_IsActive DEFAULT 1",
+      "CreatedUtc DATETIME2(3) NOT NULL CONSTRAINT DF_Department_CreatedUtc DEFAULT SYSUTCDATETIME()",
+      "RowVersion ROWVERSION NOT NULL",
+      "Category NVARCHAR(30) NULL",
+      "CONSTRAINT CK_Department_Category CHECK(Category IS NULL OR Category IN(N'operations',N'support',N'management'))"
+    ],
+    "gridProcedure": "usp_LiveApplicationGrid_Execute",
+    "optionProcedure": "SP_AppOptions_Get",
+    "optionSource": "Department"
+  }
+]

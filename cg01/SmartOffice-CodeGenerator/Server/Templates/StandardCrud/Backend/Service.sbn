@@ -1,0 +1,57 @@
+using ptsOffice.Api.Shared.Application;
+
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+/// <summary>AR02 transactional application boundary. No SQL or HTTP parsing.</summary>
+public sealed class {{ entity_name }}Service(IWriteExecutor executor, I{{ entity_name }}Repository repository, IUtilLog? appLog = null) : I{{ entity_name }}Service
+{
+    public async Task<{{ entity_name }}Dto?> GetAsync(int id, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Service), nameof(GetAsync));
+        try { return MethodLogScope.Result<{{ entity_name }}Dto?>(scope, await repository.GetAsync(id, ct)); }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<{{ entity_name }}Dto> CreateAsync(Create{{ entity_name }}Command command, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Service), nameof(CreateAsync));
+        try
+        {
+            ArgumentNullException.ThrowIfNull(command);
+            return MethodLogScope.Result<{{ entity_name }}Dto>(scope, await executor.ExecuteMasterDataAsync<{{ entity_name }}Dto>(async token =>
+            {
+                var values = {{ entity_name }}WriteRules.Create(command);
+{{ service_create_policy }}
+                return await repository.CreateAsync(values, token);
+            }, ct));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<{{ entity_name }}Dto?> PatchAsync(int id, Patch{{ entity_name }}Command command, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Service), nameof(PatchAsync));
+        try
+        {
+            ArgumentNullException.ThrowIfNull(command);
+            return MethodLogScope.Result<{{ entity_name }}Dto?>(scope, await executor.ExecuteMasterDataAsync<{{ entity_name }}Dto?>(async token =>
+            {
+                var current = await repository.GetForUpdateAsync(id, token);
+                if (current is null) return null;
+                if (!command.IsObject) throw new InvalidOperationException("The requested operation requires an object JSON value.");
+{{ service_concurrency_check }}
+                var values = {{ entity_name }}WriteRules.Patch(current, command);
+{{ service_patch_policy }}
+                return await repository.PatchAsync(id, values, token);
+            }, ct));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Service), nameof(DeleteAsync));
+        try { return MethodLogScope.Result<bool>(scope, await repository.DeleteAsync(id, ct)); }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+}

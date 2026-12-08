@@ -1,0 +1,25 @@
+using System.Text.Json;
+using {{ model.namespace }}.Infrastructure.Http.Validation;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public static class {{ model.module_name }}HttpRequestReader
+{
+    public static Create{{ model.module_name }}Command Create(JsonElement input)
+    {
+        var read = new MasterDataJsonReader(input, "{{ model.module_lower }}", {{ model.allowed_fields }});
+{{ model.reader_fields }}
+        return new(new Create{{ model.module_name }}Request
+        {
+{{ model.create_properties }}
+        }, read.State);
+    }
+
+    public static Patch{{ model.module_name }}Command Patch(JsonElement input)
+    {
+        var read = new MasterDataJsonReader(input, "{{ model.module_lower }}", {{ model.allowed_fields }}, "rowVersion");
+{{ model.reader_fields }}
+        return new(read.State, read.RowVersion(), {{ model.patch_values }});
+    }
+}

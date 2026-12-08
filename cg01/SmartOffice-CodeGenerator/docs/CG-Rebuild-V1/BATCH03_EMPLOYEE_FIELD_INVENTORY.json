@@ -1,0 +1,260 @@
+{
+  "status": "reference inventory only; not a committed metadata snapshot",
+  "sourceHashes": {
+    "client/src/modules/employee/config/employee.schema.ts": "3949b1db6c4245a3c7cb7940e6838cca763dc77648918e90514f81642349efad",
+    "client/src/modules/employee/form/EmployeeDetailForm.tsx": "e816ab0d0c44eca86e1f15f921f526c3132f8ca2240813909661333af6c593f2",
+    "client/src/modules/employee/model/EmployeeModel.ts": "51505e530b5afc127968e7a6977ebace6ff2114b78e29af7aec879621fcce51f",
+    "database/SeedData/009_ApplicationHierarchy.sql": "9c35b9925c0caf84ca894fd81fffc38a44dc2f94df13dcc2214457c741c52c35",
+    "database/SeedData/027_AppColumnMetadata.sql": "8f7683976345bba418c48304f2eae731a3f280828127018a450202ef71ee8ae9",
+    "database/Tables/051_Employee.sql": "07cfb2796159c979f8af08b2249e1eabc8633494eba3787ba3c37f6c0c556cf4",
+    "server/ptsOffice.Api/Modules/Employees/Services/EmployeeWriteParser.cs": "845ab489101a26cfa0b0827fc34554b4c71bcc8007e9f01e1607bd7187012550",
+    "server/ptsOffice.Api/Modules/Employees/Services/EmployeeService.cs": "afa9bdf7eaf160ad526f4950e62110f9c8f8877fb4a01729689cea36791fc590"
+  },
+  "fields": [
+    {
+      "field": "remoteWorkAllowed",
+      "tableId": 8370,
+      "columnId": 83750,
+      "physicalColumn": "RemoteWorkAllowed",
+      "logicalType": "boolean"
+    },
+    {
+      "field": "preferredContactMethods",
+      "tableId": 8370,
+      "columnId": 83751,
+      "physicalColumn": "PreferredContactMethodsJson",
+      "logicalType": "string[]"
+    },
+    {
+      "field": "employeeCode",
+      "tableId": 8370,
+      "columnId": 83703,
+      "physicalColumn": "EmployeeCode",
+      "logicalType": "string"
+    },
+    {
+      "field": "fullName",
+      "tableId": 8370,
+      "columnId": 83702,
+      "physicalColumn": "FullName",
+      "logicalType": "string"
+    },
+    {
+      "field": "description",
+      "tableId": 8370,
+      "columnId": 83704,
+      "physicalColumn": "Description",
+      "logicalType": "string"
+    },
+    {
+      "field": "notesHtml",
+      "tableId": 8370,
+      "columnId": 83735,
+      "physicalColumn": "NotesHtml",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "email",
+      "tableId": 8370,
+      "columnId": 83705,
+      "physicalColumn": "Email",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "phone",
+      "tableId": 8370,
+      "columnId": 83706,
+      "physicalColumn": "Phone",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "website",
+      "tableId": 8370,
+      "columnId": 83707,
+      "physicalColumn": "Website",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "isActive",
+      "tableId": 8370,
+      "columnId": 83708,
+      "physicalColumn": "IsActive",
+      "logicalType": "boolean"
+    },
+    {
+      "field": "consentStatus",
+      "tableId": 8370,
+      "columnId": 83709,
+      "physicalColumn": "ConsentStatus",
+      "logicalType": "boolean | null"
+    },
+    {
+      "field": "age",
+      "tableId": 8370,
+      "columnId": 83710,
+      "physicalColumn": "Age",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "largeReferenceNo",
+      "tableId": 8370,
+      "columnId": 83711,
+      "physicalColumn": "LargeReferenceNo",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "quantity",
+      "tableId": 8370,
+      "columnId": 83712,
+      "physicalColumn": "Quantity",
+      "logicalType": "string"
+    },
+    {
+      "field": "salaryAmount",
+      "tableId": 8370,
+      "columnId": 83713,
+      "physicalColumn": "SalaryAmount",
+      "logicalType": "string"
+    },
+    {
+      "field": "salaryCurrencyId",
+      "tableId": 8370,
+      "columnId": 83714,
+      "physicalColumn": "SalaryCurrencyId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "growthPercent",
+      "tableId": 8370,
+      "columnId": 83715,
+      "physicalColumn": "GrowthPercent",
+      "logicalType": "string"
+    },
+    {
+      "field": "approximateMeasurement",
+      "tableId": 8370,
+      "columnId": 83716,
+      "physicalColumn": "ApproximateMeasurement",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "birthDate",
+      "tableId": 8370,
+      "columnId": 83717,
+      "physicalColumn": "BirthDate",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "workStartTime",
+      "tableId": 8370,
+      "columnId": 83718,
+      "physicalColumn": "WorkStartTime",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "meetingLocalAt",
+      "tableId": 8370,
+      "columnId": 83719,
+      "physicalColumn": "MeetingLocalAt",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "meetingTimeZoneId",
+      "tableId": 8370,
+      "columnId": 83720,
+      "physicalColumn": "MeetingTimeZoneId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "extraDataJson",
+      "tableId": 8370,
+      "columnId": 83736,
+      "physicalColumn": "ExtraDataJson",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "genderChoiceId",
+      "tableId": 8370,
+      "columnId": 83730,
+      "physicalColumn": "GenderChoiceId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "statusChoiceId",
+      "tableId": 8370,
+      "columnId": 83731,
+      "physicalColumn": "StatusChoiceId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "employmentTypeChoiceId",
+      "tableId": 8370,
+      "columnId": 83732,
+      "physicalColumn": "EmploymentTypeChoiceId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "sourceChoiceId",
+      "tableId": 8370,
+      "columnId": 83733,
+      "physicalColumn": "SourceChoiceId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "customLabel",
+      "tableId": 8370,
+      "columnId": 83724,
+      "physicalColumn": "CustomLabel",
+      "logicalType": "string | null"
+    },
+    {
+      "field": "departmentId",
+      "tableId": 8370,
+      "columnId": 83725,
+      "physicalColumn": "DepartmentId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "managerEmployeeId",
+      "tableId": 8370,
+      "columnId": 83726,
+      "physicalColumn": "ManagerEmployeeId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "countryId",
+      "tableId": 8370,
+      "columnId": 83727,
+      "physicalColumn": "CountryId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "stateId",
+      "tableId": 8370,
+      "columnId": 83728,
+      "physicalColumn": "StateId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "cityId",
+      "tableId": 8370,
+      "columnId": 83729,
+      "physicalColumn": "CityId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "photoFileId",
+      "tableId": 8370,
+      "columnId": 83737,
+      "physicalColumn": "PhotoFileId",
+      "logicalType": "number | null"
+    },
+    {
+      "field": "resumeFileId",
+      "tableId": 8370,
+      "columnId": 83738,
+      "physicalColumn": "ResumeFileId",
+      "logicalType": "number | null"
+    }
+  ]
+}

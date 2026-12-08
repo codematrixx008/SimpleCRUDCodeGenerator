@@ -1,0 +1,50 @@
+/* One responsive surface for API, session and required-notification status. */
+.app-system-warning-stack {
+  position: fixed;
+  inset-inline-end: 12px;
+  inset-block-end: 12px;
+  z-index: 85;
+  width: min(420px, calc(100vw - 24px));
+  max-height: min(68dvh, 560px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+/* BS dialogs render an overlay here and must receive their own pointer input. */
+.app-system-warning-stack > .Bs-overlay {
+  pointer-events: auto;
+}
+.app-system-warning-stack
+  > :is(.app-api-connectivity-warning, .app-session-warning, .app-notification-gate-notice) {
+  position: static;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0;
+  pointer-events: auto;
+  overflow-y: auto;
+  min-height: 0;
+}
+.app-api-connectivity-warning {
+  padding: 10px;
+  border: 1px solid var(--bs-border-color, var(--app-color-border));
+  border-inline-start: 4px solid var(--app-palette-b65d17);
+  border-radius: 6px;
+  background: var(--bs-body-bg, var(--app-color-surface));
+  color: var(--bs-body-color, var(--app-palette-172b3a));
+  box-shadow: 0 2px 8px var(--app-palette-0002);
+}
+.app-api-connectivity-warning p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 430px) {
+  .app-system-warning-stack {
+    inset-inline: 8px;
+    inset-block-end: 8px;
+    width: auto;
+    max-height: 58dvh;
+  }
+}

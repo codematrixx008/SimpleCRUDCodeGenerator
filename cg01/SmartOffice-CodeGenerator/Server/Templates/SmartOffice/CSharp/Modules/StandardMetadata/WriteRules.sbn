@@ -1,0 +1,30 @@
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+internal static class {{ model.module_name }}WriteRules
+{
+    private static readonly string[] Fields = [{{ model.backend_allowed_fields }}];
+
+    internal static {{ model.module_name }}Write Create(Create{{ model.module_name }}Command command)
+    {
+        command.Input.ThrowIfInvalid(Fields);
+        return Validate(command.Changes, creating: true, current: null);
+    }
+
+    internal static {{ model.module_name }}Write Patch({{ model.module_name }}Dto current, Patch{{ model.module_name }}Command command)
+    {
+        command.Input.ThrowIfInvalid(Fields);
+        return Validate(command.Changes, creating: false, current: current);
+    }
+
+    private static {{ model.module_name }}Write Validate({{ model.module_name }}Write changes, bool creating, {{ model.module_name }}Dto? current)
+    {
+        var request = new Create{{ model.module_name }}Request
+        {
+{{ model.backend_rule_request }}
+        };
+{{ model.backend_validation }}
+        return changes;
+    }
+}

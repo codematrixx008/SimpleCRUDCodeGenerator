@@ -1,0 +1,11 @@
+import { GridLookupPopup } from '{{ model.imports.i0 }}';
+import type { OptionPopupProps } from '{{ model.imports.i1 }}';
+import { APPLICATION_GRID_IDS } from '{{ model.imports.i2 }}';
+
+export function {{ model.module_name }}SearchPopup(props: OptionPopupProps) {
+  return <GridLookupPopup {...props} gridId={APPLICATION_GRID_IDS.{{ model.grid_key }}} toItem={row => {
+    const id = Number(row['{{ model.row_id_column_id }}']);
+    return Number.isInteger(id) && id > 0 && typeof row['{{ model.search_column_id }}'] === 'string'
+      ? { id, value: id, displayText: String(row['{{ model.search_column_id }}']) } : null;
+  }}/>;
+}

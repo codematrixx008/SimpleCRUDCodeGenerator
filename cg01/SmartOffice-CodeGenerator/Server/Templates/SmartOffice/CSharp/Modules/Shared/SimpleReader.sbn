@@ -1,0 +1,42 @@
+using System.Text.Json;
+using {{ model.namespace }}.Infrastructure.Http.Validation;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public static class {{ model.module_name }}HttpRequestReader
+{
+    public static Create{{ model.module_name }}Command Create(JsonElement input)
+    {
+        var read = new MasterDataJsonReader(input, "{{ model.module_lower }}", {{ model.allowed_fields }});
+        var errors = new Dictionary<string, string>(StringComparer.Ordinal);
+{{ model.reader_fields }}
+        return new(new Create{{ model.module_name }}Request
+        {
+{{ model.create_properties }}
+        }, Merge(read.State, errors));
+    }
+
+    public static Patch{{ model.module_name }}Command Patch(JsonElement input)
+    {
+        var read = new MasterDataJsonReader(input, "{{ model.module_lower }}", {{ model.allowed_fields }});
+        var errors = new Dictionary<string, string>(StringComparer.Ordinal);
+{{ model.reader_fields }}
+        return new(Merge(read.State, errors), {{ model.patch_values }});
+    }
+
+    private static FieldChange<int?> ReadNullableId(JsonElement input, string field, Dictionary<string, string> errors)
+    {
+        if (input.ValueKind != JsonValueKind.Object || !input.TryGetProperty(field, out var value)) return default;
+        if (value.ValueKind == JsonValueKind.Null) return FieldChange<int?>.Set(null);
+        if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var id) && id > 0) return FieldChange<int?>.Set(id);
+        errors[field] = "Choose a valid parent.";
+        return FieldChange<int?>.Set(null);
+    }
+
+    private static MasterDataInputState Merge(MasterDataInputState state, Dictionary<string, string> errors)
+    {
+        foreach (var entry in state.TokenErrors) errors.Add(entry.Key, entry.Value);
+        return state with { TokenErrors = errors };
+    }
+}

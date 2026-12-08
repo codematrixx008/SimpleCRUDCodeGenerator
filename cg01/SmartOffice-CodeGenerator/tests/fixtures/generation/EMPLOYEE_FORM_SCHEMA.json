@@ -1,0 +1,1287 @@
+{
+  "Document": {
+    "SchemaVersion": 3,
+    "Revisions": {
+      "1": "fixture-revision"
+    },
+    "AppPages": [
+      {
+        "PageID": 1,
+        "PageName": "employee",
+        "PageTitle": "employee",
+        "PageKey": "employee",
+        "PrimaryTableID": 8370,
+        "ShowInMenu": true,
+        "SortOrder": 0,
+        "IsActive": true
+      }
+    ],
+    "AppTabs": {
+      "Tabs": [
+        {
+          "TabID": 2,
+          "TabName": "Parent",
+          "TabTitle": "Parent",
+          "TabType": "Parent",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ],
+      "ChildTabs": [
+        {
+          "TabID": 3,
+          "TabName": "Detail",
+          "TabTitle": "Detail",
+          "TabType": "Detail",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ]
+    },
+    "AppSections": [
+      {
+        "SectionID": 4,
+        "SectionName": "Details",
+        "SectionTitle": "Details",
+        "SectionType": "Form",
+        "FormID": null,
+        "GridID": null,
+        "SortOrder": 0,
+        "IsCollapsible": false,
+        "DefaultExpanded": true,
+        "IsVisible": true
+      }
+    ],
+    "AppColumns": {
+      "DbColumns": [
+        {
+          "ColumnID": 83701,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83702,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83703,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83704,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83705,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83706,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83707,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83708,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83709,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83710,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83711,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83712,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83713,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83714,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83715,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83716,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83717,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83718,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83719,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83720,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83721,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83722,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83723,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83724,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83725,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83726,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83727,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83728,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83729,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83730,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83731,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83732,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83733,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83734,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83735,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83736,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83737,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83738,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83750,
+          "TableID": 8370
+        },
+        {
+          "ColumnID": 83751,
+          "TableID": 8370
+        }
+      ]
+    },
+    "AppLayoutMappings": [
+      {
+        "LayoutID": 1,
+        "LayoutType": "Page",
+        "ParentLayoutID": null,
+        "PageID": 1,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-1"
+      },
+      {
+        "LayoutID": 2,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 1,
+        "PageID": null,
+        "TabID": 2,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-2"
+      },
+      {
+        "LayoutID": 3,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 2,
+        "PageID": null,
+        "TabID": 3,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-3"
+      },
+      {
+        "LayoutID": 4,
+        "LayoutType": "Section",
+        "ParentLayoutID": 3,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": 4,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-4"
+      },
+      {
+        "LayoutID": 5,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83750,
+        "PositionIndex": 0,
+        "RowNo": 0,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-5"
+      },
+      {
+        "LayoutID": 6,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83751,
+        "PositionIndex": 1,
+        "RowNo": 1,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-6"
+      },
+      {
+        "LayoutID": 7,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83703,
+        "PositionIndex": 2,
+        "RowNo": 2,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-7"
+      },
+      {
+        "LayoutID": 8,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83702,
+        "PositionIndex": 3,
+        "RowNo": 3,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-8"
+      },
+      {
+        "LayoutID": 9,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83704,
+        "PositionIndex": 4,
+        "RowNo": 4,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-9"
+      },
+      {
+        "LayoutID": 10,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83735,
+        "PositionIndex": 5,
+        "RowNo": 5,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-10"
+      },
+      {
+        "LayoutID": 11,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83705,
+        "PositionIndex": 6,
+        "RowNo": 6,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-11"
+      },
+      {
+        "LayoutID": 12,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83706,
+        "PositionIndex": 7,
+        "RowNo": 7,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-12"
+      },
+      {
+        "LayoutID": 13,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83707,
+        "PositionIndex": 8,
+        "RowNo": 8,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-13"
+      },
+      {
+        "LayoutID": 14,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83708,
+        "PositionIndex": 9,
+        "RowNo": 9,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-14"
+      },
+      {
+        "LayoutID": 15,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83709,
+        "PositionIndex": 10,
+        "RowNo": 10,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-15"
+      },
+      {
+        "LayoutID": 16,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83710,
+        "PositionIndex": 11,
+        "RowNo": 11,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-16"
+      },
+      {
+        "LayoutID": 17,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83711,
+        "PositionIndex": 12,
+        "RowNo": 12,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-17"
+      },
+      {
+        "LayoutID": 18,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83712,
+        "PositionIndex": 13,
+        "RowNo": 13,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-18"
+      },
+      {
+        "LayoutID": 19,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83713,
+        "PositionIndex": 14,
+        "RowNo": 14,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-19"
+      },
+      {
+        "LayoutID": 20,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83714,
+        "PositionIndex": 15,
+        "RowNo": 15,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-20"
+      },
+      {
+        "LayoutID": 21,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83715,
+        "PositionIndex": 16,
+        "RowNo": 16,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-21"
+      },
+      {
+        "LayoutID": 22,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83716,
+        "PositionIndex": 17,
+        "RowNo": 17,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-22"
+      },
+      {
+        "LayoutID": 23,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83717,
+        "PositionIndex": 18,
+        "RowNo": 18,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-23"
+      },
+      {
+        "LayoutID": 24,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83718,
+        "PositionIndex": 19,
+        "RowNo": 19,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-24"
+      },
+      {
+        "LayoutID": 25,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83719,
+        "PositionIndex": 20,
+        "RowNo": 20,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-25"
+      },
+      {
+        "LayoutID": 26,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83720,
+        "PositionIndex": 21,
+        "RowNo": 21,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-26"
+      },
+      {
+        "LayoutID": 27,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83736,
+        "PositionIndex": 22,
+        "RowNo": 22,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-27"
+      },
+      {
+        "LayoutID": 28,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83730,
+        "PositionIndex": 23,
+        "RowNo": 23,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-28"
+      },
+      {
+        "LayoutID": 29,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83731,
+        "PositionIndex": 24,
+        "RowNo": 24,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-29"
+      },
+      {
+        "LayoutID": 30,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83732,
+        "PositionIndex": 25,
+        "RowNo": 25,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-30"
+      },
+      {
+        "LayoutID": 31,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83733,
+        "PositionIndex": 26,
+        "RowNo": 26,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-31"
+      },
+      {
+        "LayoutID": 32,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83724,
+        "PositionIndex": 27,
+        "RowNo": 27,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-32"
+      },
+      {
+        "LayoutID": 33,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83725,
+        "PositionIndex": 28,
+        "RowNo": 28,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-33"
+      },
+      {
+        "LayoutID": 34,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83726,
+        "PositionIndex": 29,
+        "RowNo": 29,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-34"
+      },
+      {
+        "LayoutID": 35,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83727,
+        "PositionIndex": 30,
+        "RowNo": 30,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-35"
+      },
+      {
+        "LayoutID": 36,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83728,
+        "PositionIndex": 31,
+        "RowNo": 31,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-36"
+      },
+      {
+        "LayoutID": 37,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83729,
+        "PositionIndex": 32,
+        "RowNo": 32,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-37"
+      },
+      {
+        "LayoutID": 38,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83737,
+        "PositionIndex": 33,
+        "RowNo": 33,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-38"
+      },
+      {
+        "LayoutID": 39,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83738,
+        "PositionIndex": 34,
+        "RowNo": 34,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-39"
+      }
+    ],
+    "AppLayoutProperties": [],
+    "AppGrids": [],
+    "AppGridColumns": [],
+    "AppGridSources": [],
+    "ToolbarActions": []
+  },
+  "Columns": [
+    {
+      "TableId": 8370,
+      "ColumnId": 83701,
+      "ColumnName": "EmployeeId",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83702,
+      "ColumnName": "FullName",
+      "FieldName": "fullName",
+      "DataType": "text",
+      "ColumnHeader": "Employee Name",
+      "LabelKey": "EmployeeName",
+      "ControlType": "TXT",
+      "IsRequired": true,
+      "Length": 150
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83703,
+      "ColumnName": "EmployeeCode",
+      "FieldName": "employeeCode",
+      "DataType": "text",
+      "ColumnHeader": "Employee Code",
+      "LabelKey": "EmployeeCode",
+      "ControlType": "TXT",
+      "IsRequired": true,
+      "Length": 30
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83704,
+      "ColumnName": "Description",
+      "FieldName": "description",
+      "DataType": "text",
+      "ColumnHeader": "Description",
+      "LabelKey": "Description",
+      "ControlType": "TXA"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83705,
+      "ColumnName": "Email",
+      "FieldName": "email",
+      "DataType": "text",
+      "ColumnHeader": "Email",
+      "LabelKey": "Email",
+      "ControlType": "EML",
+      "IsRequired": true,
+      "Length": 254
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83706,
+      "ColumnName": "Phone",
+      "FieldName": "phone",
+      "DataType": "text",
+      "ColumnHeader": "Phone",
+      "LabelKey": "Phone",
+      "ControlType": "TEL",
+      "ValueKind": "phone",
+      "Length": 30,
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83707,
+      "ColumnName": "Website",
+      "FieldName": "website",
+      "DataType": "text",
+      "ColumnHeader": "Website",
+      "LabelKey": "Website",
+      "ControlType": "URL",
+      "Length": 500
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83708,
+      "ColumnName": "IsActive",
+      "FieldName": "isActive",
+      "DataType": "boolean",
+      "ColumnHeader": "Active",
+      "LabelKey": "Active",
+      "ControlType": "CHK"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83709,
+      "ColumnName": "ConsentStatus",
+      "FieldName": "consentStatus",
+      "DataType": "boolean",
+      "ColumnHeader": "Consent Status",
+      "LabelKey": "ConsentStatus",
+      "ControlType": "RAD"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83710,
+      "ColumnName": "Age",
+      "FieldName": "age",
+      "DataType": "integer",
+      "ColumnHeader": "Age",
+      "LabelKey": "Age",
+      "ControlType": "SPN",
+      "ValueKind": "integer",
+      "Precision": 0,
+      "Min": "0"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83711,
+      "ColumnName": "LargeReferenceNo",
+      "FieldName": "largeReferenceNo",
+      "DataType": "text",
+      "ColumnHeader": "Large Reference No",
+      "LabelKey": "LargeReferenceNo",
+      "ControlType": "NUM",
+      "ValidationSettingsJson": "{\"EmptyValue\":null,\"ExactNumber\":{\"kind\":\"bigint\"}}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83712,
+      "ColumnName": "Quantity",
+      "FieldName": "quantity",
+      "DataType": "decimal",
+      "ColumnHeader": "Quantity",
+      "LabelKey": "Quantity",
+      "ControlType": "DEC",
+      "IsRequired": true,
+      "ValidationSettingsJson": "{\"ExactNumber\":{\"kind\":\"decimal\",\"scale\":3}}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83713,
+      "ColumnName": "SalaryAmount",
+      "FieldName": "salaryAmount",
+      "DataType": "decimal",
+      "ColumnHeader": "Salary Amount",
+      "LabelKey": "SalaryAmount",
+      "ControlType": "CUR",
+      "IsRequired": true,
+      "ValidationSettingsJson": "{\"ExactNumber\":{\"kind\":\"decimal\",\"scale\":4}}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83714,
+      "ColumnName": "SalaryCurrencyId",
+      "FieldName": "salaryCurrencyId",
+      "DataType": "integer",
+      "ColumnHeader": "Salary Currency",
+      "LabelKey": "SalaryCurrency",
+      "ControlType": "CMB",
+      "IsRequired": true,
+      "SourceKey": "Currency",
+      "ValueAdapterKey": "NullableNumericOption",
+      "OptionLoadingMode": "eager",
+      "OptionSearchMode": "local"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83715,
+      "ColumnName": "GrowthPercent",
+      "FieldName": "growthPercent",
+      "DataType": "decimal",
+      "ColumnHeader": "Growth Percent",
+      "LabelKey": "GrowthPercent",
+      "ControlType": "PCT",
+      "IsRequired": true,
+      "ValidationSettingsJson": "{\"ExactNumber\":{\"kind\":\"decimal\",\"scale\":4,\"percent\":true}}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83716,
+      "ColumnName": "ApproximateMeasurement",
+      "FieldName": "approximateMeasurement",
+      "DataType": "float",
+      "ColumnHeader": "Approximate Measurement",
+      "LabelKey": "ApproximateMeasurement",
+      "ControlType": "NUM",
+      "ValueKind": "float"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83717,
+      "ColumnName": "BirthDate",
+      "FieldName": "birthDate",
+      "DataType": "date",
+      "ColumnHeader": "Birth Date",
+      "LabelKey": "BirthDate",
+      "ControlType": "DAT",
+      "ValueKind": "date",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83718,
+      "ColumnName": "WorkStartTime",
+      "FieldName": "workStartTime",
+      "DataType": "text",
+      "ColumnHeader": "Work Start Time",
+      "LabelKey": "WorkStartTime",
+      "ControlType": "TIM",
+      "ValueKind": "time",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83719,
+      "ColumnName": "MeetingLocalAt",
+      "FieldName": "meetingLocalAt",
+      "DataType": "text",
+      "ColumnHeader": "Meeting Local At",
+      "LabelKey": "MeetingLocalAt",
+      "ControlType": "DTM",
+      "ValueKind": "localDateTime",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83720,
+      "ColumnName": "MeetingTimeZoneId",
+      "FieldName": "meetingTimeZoneId",
+      "DataType": "integer",
+      "ColumnHeader": "Meeting Timezone",
+      "LabelKey": "MeetingTimezone",
+      "ControlType": "CMB",
+      "SourceKey": "TimeZone",
+      "ValueAdapterKey": "NullableNumericOption",
+      "OptionLoadingMode": "eager",
+      "OptionSearchMode": "local",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83721,
+      "ColumnName": "CreatedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83722,
+      "ColumnName": "RecordedAt",
+      "DataType": "text",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83723,
+      "ColumnName": "ExternalGuid",
+      "DataType": "text",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83724,
+      "ColumnName": "CustomLabel",
+      "FieldName": "customLabel",
+      "DataType": "text",
+      "ColumnHeader": "Custom Label",
+      "LabelKey": "CustomLabel",
+      "ControlType": "CMB",
+      "Length": 100,
+      "Creatable": true,
+      "ControlSettingsJson": "{\"RetainCurrentOption\":true}",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83725,
+      "ColumnName": "DepartmentId",
+      "FieldName": "departmentId",
+      "DataType": "integer",
+      "ColumnHeader": "Department",
+      "LabelKey": "Department",
+      "ControlType": "LKP",
+      "SourceKey": "Department",
+      "ActionKey": "lookup.department",
+      "ValueAdapterKey": "NullableNumericOption",
+      "OptionColumnsJson": "[{\"key\":\"code\",\"header\":\"Code\"},{\"key\":\"label\",\"header\":\"Name\"},{\"key\":\"cityName\",\"header\":\"CityName\"}]"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83726,
+      "ColumnName": "ManagerEmployeeId",
+      "FieldName": "managerEmployeeId",
+      "DataType": "integer",
+      "ColumnHeader": "Manager",
+      "LabelKey": "Manager",
+      "ControlType": "LKP",
+      "SourceKey": "EmployeeManager",
+      "ActionKey": "lookup.manager",
+      "ValueAdapterKey": "NullableNumericOption"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83727,
+      "ColumnName": "CountryId",
+      "FieldName": "countryId",
+      "DataType": "integer",
+      "ColumnHeader": "Country",
+      "LabelKey": "Country",
+      "ControlType": "LKP",
+      "SourceKey": "Country",
+      "ActionKey": "lookup.country",
+      "ValueAdapterKey": "NullableNumericOption"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83728,
+      "ColumnName": "StateId",
+      "FieldName": "stateId",
+      "DataType": "integer",
+      "ColumnHeader": "State",
+      "LabelKey": "State",
+      "ControlType": "LKP",
+      "SourceKey": "StateByCountry",
+      "ActionKey": "lookup.state",
+      "ValueAdapterKey": "NullableNumericOption",
+      "OptionDependsOnJson": "{\"countryId\":\"countryId\"}",
+      "ControlSettingsJson": "{\"ResetOnFilterChange\":false}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83729,
+      "ColumnName": "CityId",
+      "FieldName": "cityId",
+      "DataType": "integer",
+      "ColumnHeader": "City",
+      "LabelKey": "City",
+      "ControlType": "LKP",
+      "SourceKey": "CityByState",
+      "ActionKey": "lookup.city",
+      "ValueAdapterKey": "NullableNumericOption",
+      "OptionDependsOnJson": "{\"stateId\":\"stateId\"}",
+      "ControlSettingsJson": "{\"ResetOnFilterChange\":false}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83730,
+      "ColumnName": "GenderChoiceId",
+      "FieldName": "genderChoiceId",
+      "DataType": "integer",
+      "ColumnHeader": "Gender",
+      "LabelKey": "Gender",
+      "ControlType": "CMB",
+      "ChoiceGroup": "employee-gender",
+      "ChoiceValueMode": "id",
+      "ActionKey": "manage.appChoices",
+      "ValueAdapterKey": "NullableNumericOption"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83731,
+      "ColumnName": "StatusChoiceId",
+      "FieldName": "statusChoiceId",
+      "DataType": "integer",
+      "ColumnHeader": "Employment Status",
+      "LabelKey": "EmploymentStatus",
+      "ControlType": "CMB",
+      "IsRequired": true,
+      "ChoiceGroup": "employee-status",
+      "ChoiceValueMode": "id",
+      "ActionKey": "manage.appChoices",
+      "ValueAdapterKey": "NullableNumericOption"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83732,
+      "ColumnName": "EmploymentTypeChoiceId",
+      "FieldName": "employmentTypeChoiceId",
+      "DataType": "integer",
+      "ColumnHeader": "Employment Type",
+      "LabelKey": "EmploymentType",
+      "ControlType": "CMB",
+      "ChoiceGroup": "employee-employment-type",
+      "ChoiceValueMode": "id",
+      "ActionKey": "manage.appChoices",
+      "ValueAdapterKey": "NullableNumericOption"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83733,
+      "ColumnName": "SourceChoiceId",
+      "FieldName": "sourceChoiceId",
+      "DataType": "integer",
+      "ColumnHeader": "Source",
+      "LabelKey": "Source",
+      "ControlType": "CMB",
+      "ChoiceGroup": "employee-source",
+      "ChoiceValueMode": "id",
+      "ActionKey": "manage.appChoices",
+      "ValueAdapterKey": "NullableNumericOption",
+      "OptionColumnsJson": "[{\"key\":\"code\",\"header\":\"Code\",\"searchable\":true},{\"key\":\"label\",\"header\":\"Name\"}]"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83734,
+      "ColumnName": "ModifiedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83735,
+      "ColumnName": "NotesHtml",
+      "FieldName": "notesHtml",
+      "DataType": "text",
+      "ColumnHeader": "Employee Notes",
+      "LabelKey": "EmployeeNotes",
+      "ControlType": "RTE"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83736,
+      "ColumnName": "ExtraDataJson",
+      "FieldName": "extraDataJson",
+      "DataType": "text",
+      "ColumnHeader": "Extra Data JSON",
+      "LabelKey": "ExtraDataJson",
+      "ControlType": "JSE",
+      "ValidationSettingsJson": "{\"EmptyValue\":null}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83737,
+      "ColumnName": "PhotoFileId",
+      "FieldName": "photoFileId",
+      "DataType": "integer",
+      "ColumnHeader": "Photo",
+      "LabelKey": "Photo",
+      "ControlSettingsJson": "{\"ComponentType\":\"Textbox\"}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83738,
+      "ColumnName": "ResumeFileId",
+      "FieldName": "resumeFileId",
+      "DataType": "integer",
+      "ColumnHeader": "Résumé",
+      "LabelKey": "Resume",
+      "ControlSettingsJson": "{\"ComponentType\":\"Textbox\"}"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83750,
+      "ColumnName": "RemoteWorkAllowed",
+      "FieldName": "remoteWorkAllowed",
+      "DataType": "boolean",
+      "ColumnHeader": "Remote Work Allowed",
+      "LabelKey": "RemoteWorkAllowed",
+      "ControlType": "SWT"
+    },
+    {
+      "TableId": 8370,
+      "ColumnId": 83751,
+      "ColumnName": "PreferredContactMethodsJson",
+      "FieldName": "preferredContactMethods",
+      "DataType": "text",
+      "ColumnHeader": "Preferred Contact Methods",
+      "LabelKey": "PreferredContactMethods",
+      "ControlType": "MCB",
+      "Searchable": false,
+      "OptionsJson": "[{\"Value\":\"email\",\"LabelKey\":\"Email\",\"Label\":\"Email\"},{\"Value\":\"phone\",\"LabelKey\":\"Phone\",\"Label\":\"Phone\"},{\"Value\":\"sms\",\"LabelKey\":\"Sms\",\"Label\":\"SMS\"}]"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+.bs-local-paged-grid-scroll {
+  height: 100%;
+  overflow: auto;
+}
+
+.bs-local-paged-grid-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.bs-local-paged-grid-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+
+/* .bs-local-paged-grid-table thead tr {
+  background-color: var(--bs-grid-header-bg, #ffffff);
+} */
+
+.bs-local-paged-grid-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: inherit;
+}
+
+/* Scrollbar stye */
+
+/* .bs-local-paged-grid-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.bs-local-paged-grid-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.bs-local-paged-grid-scroll::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.bs-local-paged-grid-scroll::-webkit-scrollbar-thumb:hover {
+    background: #999;
+} */

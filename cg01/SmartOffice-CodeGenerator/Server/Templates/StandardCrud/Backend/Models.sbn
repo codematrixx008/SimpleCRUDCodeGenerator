@@ -1,0 +1,12 @@
+// Phase 02 app-metadata-only preview; SQL/write contracts require review before apply.
+using System.Text.Json.Serialization;
+using ptsOffice.Api.Shared.Application;
+
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+public sealed record {{ entity_name }}Dto
+{
+{{ dto_properties }}
+}
+
+public sealed record {{ entity_name }}Write({{ write_parameters }});

@@ -1,0 +1,120 @@
+{
+  "status": "Expected from catalog; not generated",
+  "templates": [
+    {
+      "templateId": "B02",
+      "template": "Backend/Models.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Models/DesignationModels.cs"
+    },
+    {
+      "templateId": "R03",
+      "template": "React/Model.sbn",
+      "path": "client/src/modules/designations/model/DesignationModel.ts"
+    },
+    {
+      "templateId": "R01",
+      "template": "React/Ids.sbn",
+      "path": "client/src/modules/designations/ids.ts"
+    },
+    {
+      "templateId": "R04",
+      "template": "React/FormSchema.sbn",
+      "path": "client/src/modules/designations/config/designation.schema.ts"
+    },
+    {
+      "templateId": "R10",
+      "template": "React/Api.sbn",
+      "path": "client/src/modules/designations/data/designation.api.ts"
+    },
+    {
+      "templateId": "R11",
+      "template": "React/Provider.sbn",
+      "path": "client/src/modules/designations/data/designation.provider.ts"
+    },
+    {
+      "templateId": "R13",
+      "template": "React/Route.sbn",
+      "path": "client/src/modules/designations/data/designation.route.ts"
+    },
+    {
+      "templateId": "R14",
+      "template": "React/Service.sbn",
+      "path": "client/src/modules/designations/data/designation.service.ts"
+    },
+    {
+      "templateId": "B03",
+      "template": "Backend/Requests.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Models/Requests/DesignationRequests.cs"
+    },
+    {
+      "templateId": "B04",
+      "template": "Backend/RepositoryInterface.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Data/IDesignationRepository.cs"
+    },
+    {
+      "templateId": "B06",
+      "template": "Backend/ServiceInterface.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Services/IDesignationService.cs"
+    },
+    {
+      "templateId": "R02",
+      "template": "React/Module.sbn",
+      "path": "client/src/modules/designations/module.ts"
+    },
+    {
+      "templateId": "R06",
+      "template": "React/ListPage.sbn",
+      "path": "client/src/modules/designations/pages/DesignationList.tsx"
+    },
+    {
+      "templateId": "R07",
+      "template": "React/DetailPage.sbn",
+      "path": "client/src/modules/designations/pages/DesignationDetail.tsx"
+    },
+    {
+      "templateId": "R08",
+      "template": "React/ListHook.sbn",
+      "path": "client/src/modules/designations/hooks/useDesignationListPage.ts"
+    },
+    {
+      "templateId": "R12",
+      "template": "React/Queries.sbn",
+      "path": "client/src/modules/designations/data/designation.queries.ts"
+    },
+    {
+      "templateId": "B01",
+      "template": "Backend/Controller.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Controllers/DesignationsController.cs"
+    },
+    {
+      "templateId": "R05",
+      "template": "React/DetailForm.sbn",
+      "path": "client/src/modules/designations/form/DesignationDetailForm.tsx"
+    },
+    {
+      "templateId": "R09",
+      "template": "React/DetailHook.sbn",
+      "path": "client/src/modules/designations/hooks/useDesignationDetailPage.ts"
+    },
+    {
+      "templateId": "B08",
+      "template": "Backend/WriteRules.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Services/DesignationWriteRules.cs"
+    },
+    {
+      "templateId": "B09",
+      "template": "Backend/RequestReader.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Infrastructure/DesignationHttpRequestReader.cs"
+    },
+    {
+      "templateId": "B05",
+      "template": "Backend/Repository.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Data/DesignationRepository.cs"
+    },
+    {
+      "templateId": "B07",
+      "template": "Backend/Service.sbn",
+      "path": "server/ptsOffice.Api/Modules/Designations/Services/DesignationService.cs"
+    }
+  ]
+}

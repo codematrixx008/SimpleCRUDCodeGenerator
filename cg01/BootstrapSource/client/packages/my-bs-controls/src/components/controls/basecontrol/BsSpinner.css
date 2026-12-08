@@ -1,0 +1,10 @@
+/* CSS animation replaces SVG SMIL so reduced-motion preferences can be honored. */
+.bs-spinner__indicator {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: bs-spinner-rotate 0.8s linear infinite;
+}
+@keyframes bs-spinner-rotate { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bs-spinner__indicator { animation: none; }
+}

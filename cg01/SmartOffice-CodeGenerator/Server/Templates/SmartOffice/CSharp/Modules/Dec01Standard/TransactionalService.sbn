@@ -1,0 +1,55 @@
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+/// <summary>Typed application write orchestration. The original lock and
+/// current-record/error order are preserved; repository owns SQL.</summary>
+public sealed class {{ model.module_name }}Service(IWriteExecutor executor, I{{ model.module_name }}WriteRepository writes,
+    IUtilLog? appLog = null) : I{{ model.module_name }}Service
+{
+    public async Task<{{ model.module_name }}Dto> CreateAsync(Create{{ model.module_name }}Command command, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ model.module_name }}Service), nameof(CreateAsync));
+        try
+        {
+            ArgumentNullException.ThrowIfNull(command);
+            return MethodLogScope.Result<{{ model.module_name }}Dto>(scope, await executor.ExecuteAsync<{{ model.module_name }}Dto>(async (session, token) =>
+            {
+                await writes.LockAsync(session, token);
+                var values = {{ model.module_name }}WriteRules.Create(command);
+                return await writes.CreateAsync(values, session, token);
+            }, ct));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<{{ model.module_name }}Dto?> PatchAsync(int id, Patch{{ model.module_name }}Command command, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ model.module_name }}Service), nameof(PatchAsync));
+        try
+        {
+            ArgumentNullException.ThrowIfNull(command);
+            return MethodLogScope.Result<{{ model.module_name }}Dto?>(scope, await executor.ExecuteAsync<{{ model.module_name }}Dto?>(async (session, token) =>
+            {
+                await writes.LockAsync(session, token);
+                var current = await writes.GetForUpdateAsync(id, session, token);
+                if (current is null) return null;
+                if (!command.Input.IsObject)
+                    command.Input.ThrowIfInvalid();
+                if (command.ExpectedRowVersion != Convert.ToBase64String(current.RowVersion))
+                    throw new ApplicationFailure(ApplicationFailureKind.Conflict,
+                        "The record changed. Reload it before saving.", code: "ROW_VERSION_CONFLICT");
+                var values = {{ model.module_name }}WriteRules.Patch(current, command);
+                return await writes.PatchAsync(id, values, session, token);
+            }, ct));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ model.module_name }}Service), nameof(DeleteAsync));
+        try { return MethodLogScope.Result<bool>(scope, await writes.DeleteAsync(id, ct)); }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+}

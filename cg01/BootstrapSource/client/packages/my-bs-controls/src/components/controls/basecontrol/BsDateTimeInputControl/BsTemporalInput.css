@@ -1,0 +1,26 @@
+.bs-temporal-input { display: inline-block; width: 100%; min-width: 0; }
+.bs-temporal-frame { display: block; width:100%; min-width:0; }
+.bs-temporal-frame > input.bs-affix-field { display:block; box-sizing:border-box; width:100%; min-width:0; max-width:100%; }
+.bs-temporal-picker-button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  padding: .25rem;
+  cursor: pointer;
+}
+.bs-temporal-picker-button:focus-visible { outline: 2px solid currentColor; }
+.bs-temporal-input .bs-temporal-picker-native {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.bs-temporal-issue { color: var(--bs-form-invalid-color, #b02a37); }

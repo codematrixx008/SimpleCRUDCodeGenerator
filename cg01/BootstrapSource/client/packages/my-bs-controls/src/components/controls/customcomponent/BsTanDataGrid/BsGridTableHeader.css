@@ -1,0 +1,67 @@
+/* @import "../../../controls/css/BaseComponents.css"; */
+
+.container table {
+  border-collapse: collapse;
+  width: 100%;
+  border: none;
+}
+th,
+td {
+  padding: 2px;
+  border-bottom: 1px solid #eee;
+}
+thead tr {
+  background: #f7f7f7;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.select-none {
+  user-select: none;
+}
+tr.selected-row {
+  background-color: #e6f2ff;
+}
+/* sticky pinning works better with separate border model */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+/* Column resize handle */
+.resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.resizer.isResizing {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Optional: make header cells relative if needed */
+th {
+  position: relative;
+}
+
+/* Optional: make the resize handle more visible on hover */
+th:hover .resizer {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+
+.bs-grid-table-header{
+    padding: 2px;
+}
+
+.bs-filter-button{
+    padding: 2px 4px;
+}
+
+.bs-filter-button .bs-filter-icon{
+    padding: 7px;
+}

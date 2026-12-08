@@ -1,0 +1,1955 @@
+{
+  "SchemaVersion": 3,
+  "Revisions": {},
+  "DeletedPageIDs": [],
+  "AppPages": [
+    {
+      "PageID": 1000,
+      "PageName": "Employee",
+      "PageTitle": "Employees",
+      "PageKey": "employees",
+      "PrimaryTableID": 8370,
+      "ShowInMenu": true,
+      "SortOrder": 1,
+      "IsActive": true
+    }
+  ],
+  "AppTabs": {
+    "Tabs": [
+      {
+        "TabID": -2,
+        "TabName": "Employee",
+        "TabTitle": "Employee",
+        "TabType": "Tab",
+        "SortOrder": 0,
+        "FormID": null,
+        "GridID": null,
+        "IsVisible": false,
+        "IsActive": true
+      }
+    ],
+    "ChildTabs": [
+      {
+        "TabID": 1001,
+        "TabName": "list",
+        "TabTitle": "List",
+        "TabType": "List",
+        "SortOrder": 1,
+        "FormID": null,
+        "GridID": 1010,
+        "IsVisible": true,
+        "IsActive": true
+      },
+      {
+        "TabID": 1002,
+        "TabName": "detail",
+        "TabTitle": "Detail",
+        "TabType": "Detail",
+        "SortOrder": 2,
+        "FormID": null,
+        "GridID": null,
+        "IsVisible": true,
+        "IsActive": true
+      }
+    ]
+  },
+  "AppSections": [
+    {
+      "SectionID": 100201,
+      "SectionName": "employee-details",
+      "SectionTitle": "Employee Details",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 1,
+      "IsCollapsible": true,
+      "DefaultExpanded": true,
+      "IsVisible": true
+    },
+    {
+      "SectionID": 100202,
+      "SectionName": "employee-employment",
+      "SectionTitle": "Employment",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 2,
+      "IsCollapsible": true,
+      "DefaultExpanded": true,
+      "IsVisible": true
+    },
+    {
+      "SectionID": 100203,
+      "SectionName": "employee-geography",
+      "SectionTitle": "Geography",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 3,
+      "IsCollapsible": true,
+      "DefaultExpanded": true,
+      "IsVisible": true
+    },
+    {
+      "SectionID": 100206,
+      "SectionName": "employee-numerics",
+      "SectionTitle": "Numeric Values",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 6,
+      "IsCollapsible": true,
+      "DefaultExpanded": true,
+      "IsVisible": true
+    },
+    {
+      "SectionID": 100208,
+      "SectionName": "employee-notes",
+      "SectionTitle": "Employee Notes",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 8,
+      "IsCollapsible": true,
+      "DefaultExpanded": false,
+      "IsVisible": true
+    },
+    {
+      "SectionID": 100209,
+      "SectionName": "employee-audit",
+      "SectionTitle": "Audit and Extra Data",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 9,
+      "IsCollapsible": true,
+      "DefaultExpanded": false,
+      "IsVisible": true
+    }
+  ],
+  "AppColumns": {
+    "DbColumns": [
+      {
+        "ColumnID": 83701,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83702,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83703,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83704,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83705,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83706,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83707,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83708,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83709,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83710,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83711,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83712,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83713,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83714,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83715,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83716,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83717,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83718,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83719,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83720,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83721,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83722,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83723,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83724,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83725,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83726,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83727,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83728,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83729,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83730,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83731,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83732,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83733,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83734,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83735,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83736,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83750,
+        "TableID": 8370
+      },
+      {
+        "ColumnID": 83751,
+        "TableID": 8370
+      }
+    ]
+  },
+  "AppLayoutMappings": [
+    {
+      "LayoutID": 900001,
+      "LayoutType": "Page",
+      "ParentLayoutID": null,
+      "PageID": 1000,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "employee-layout-900001"
+    },
+    {
+      "LayoutID": -1,
+      "LayoutType": "Tab",
+      "ParentLayoutID": 900001,
+      "PageID": null,
+      "TabID": -2,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "employee-proposed-parent"
+    },
+    {
+      "LayoutID": 910001,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -1,
+      "PageID": null,
+      "TabID": 1001,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "employee-layout-910001"
+    },
+    {
+      "LayoutID": 910002,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -1,
+      "PageID": null,
+      "TabID": 1002,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 1,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "employee-layout-910002"
+    },
+    {
+      "LayoutID": 930001,
+      "LayoutType": "Section",
+      "ParentLayoutID": 910002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": 100201,
+      "ColumnID": null,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-layout-930001"
+    },
+    {
+      "LayoutID": -100,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83703,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83703"
+    },
+    {
+      "LayoutID": -101,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83702,
+      "PositionIndex": 1,
+      "RowNo": 2,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83702"
+    },
+    {
+      "LayoutID": -102,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83705,
+      "PositionIndex": 2,
+      "RowNo": 3,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83705"
+    },
+    {
+      "LayoutID": -103,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83706,
+      "PositionIndex": 3,
+      "RowNo": 4,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83706"
+    },
+    {
+      "LayoutID": -104,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83707,
+      "PositionIndex": 4,
+      "RowNo": 5,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83707"
+    },
+    {
+      "LayoutID": -105,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83708,
+      "PositionIndex": 5,
+      "RowNo": 6,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83708"
+    },
+    {
+      "LayoutID": -106,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83704,
+      "PositionIndex": 6,
+      "RowNo": 7,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83704"
+    },
+    {
+      "LayoutID": -107,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83717,
+      "PositionIndex": 7,
+      "RowNo": 8,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83717"
+    },
+    {
+      "LayoutID": -108,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83710,
+      "PositionIndex": 8,
+      "RowNo": 9,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83710"
+    },
+    {
+      "LayoutID": -109,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83709,
+      "PositionIndex": 9,
+      "RowNo": 10,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83709"
+    },
+    {
+      "LayoutID": -110,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83718,
+      "PositionIndex": 10,
+      "RowNo": 11,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83718"
+    },
+    {
+      "LayoutID": -111,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83719,
+      "PositionIndex": 11,
+      "RowNo": 12,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83719"
+    },
+    {
+      "LayoutID": -112,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930001,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83720,
+      "PositionIndex": 12,
+      "RowNo": 13,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83720"
+    },
+    {
+      "LayoutID": 930002,
+      "LayoutType": "Section",
+      "ParentLayoutID": 910002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": 100202,
+      "ColumnID": null,
+      "PositionIndex": 1,
+      "RowNo": 2,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-layout-930002"
+    },
+    {
+      "LayoutID": -113,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83731,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83731"
+    },
+    {
+      "LayoutID": -114,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83750,
+      "PositionIndex": 1,
+      "RowNo": 2,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83750"
+    },
+    {
+      "LayoutID": -115,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83732,
+      "PositionIndex": 2,
+      "RowNo": 3,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83732"
+    },
+    {
+      "LayoutID": -116,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83733,
+      "PositionIndex": 3,
+      "RowNo": 4,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83733"
+    },
+    {
+      "LayoutID": -117,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83725,
+      "PositionIndex": 4,
+      "RowNo": 5,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83725"
+    },
+    {
+      "LayoutID": -118,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83726,
+      "PositionIndex": 5,
+      "RowNo": 6,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83726"
+    },
+    {
+      "LayoutID": -119,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83730,
+      "PositionIndex": 6,
+      "RowNo": 7,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83730"
+    },
+    {
+      "LayoutID": -120,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83724,
+      "PositionIndex": 7,
+      "RowNo": 8,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83724"
+    },
+    {
+      "LayoutID": -121,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83751,
+      "PositionIndex": 8,
+      "RowNo": 9,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83751"
+    },
+    {
+      "LayoutID": 930003,
+      "LayoutType": "Section",
+      "ParentLayoutID": 910002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": 100203,
+      "ColumnID": null,
+      "PositionIndex": 2,
+      "RowNo": 1,
+      "ColumnNo": 7,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-layout-930003"
+    },
+    {
+      "LayoutID": -122,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930003,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83727,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83727"
+    },
+    {
+      "LayoutID": -123,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930003,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83728,
+      "PositionIndex": 1,
+      "RowNo": 2,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83728"
+    },
+    {
+      "LayoutID": -124,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930003,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83729,
+      "PositionIndex": 2,
+      "RowNo": 3,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83729"
+    },
+    {
+      "LayoutID": 930006,
+      "LayoutType": "Section",
+      "ParentLayoutID": 910002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": 100206,
+      "ColumnID": null,
+      "PositionIndex": 3,
+      "RowNo": 4,
+      "ColumnNo": 7,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-layout-930006"
+    },
+    {
+      "LayoutID": -125,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930006,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83711,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83711"
+    },
+    {
+      "LayoutID": -126,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930006,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83716,
+      "PositionIndex": 1,
+      "RowNo": 2,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83716"
+    },
+    {
+      "LayoutID": -127,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930006,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83713,
+      "PositionIndex": 2,
+      "RowNo": 3,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83713"
+    },
+    {
+      "LayoutID": -128,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930006,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83714,
+      "PositionIndex": 3,
+      "RowNo": 4,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83714"
+    },
+    {
+      "LayoutID": -129,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930006,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83712,
+      "PositionIndex": 4,
+      "RowNo": 5,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83712"
+    },
+    {
+      "LayoutID": -130,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930006,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83715,
+      "PositionIndex": 5,
+      "RowNo": 6,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83715"
+    },
+    {
+      "LayoutID": 930008,
+      "LayoutType": "Section",
+      "ParentLayoutID": 910002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": 100208,
+      "ColumnID": null,
+      "PositionIndex": 4,
+      "RowNo": 6,
+      "ColumnNo": 7,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-layout-930008"
+    },
+    {
+      "LayoutID": -131,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930008,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83735,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83735"
+    },
+    {
+      "LayoutID": 930009,
+      "LayoutType": "Section",
+      "ParentLayoutID": 910002,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": 100209,
+      "ColumnID": null,
+      "PositionIndex": 5,
+      "RowNo": 7,
+      "ColumnNo": 7,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-layout-930009"
+    },
+    {
+      "LayoutID": -132,
+      "LayoutType": "Control",
+      "ParentLayoutID": 930009,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 83736,
+      "PositionIndex": 0,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "employee-field-83736"
+    }
+  ],
+  "AppLayoutProperties": [
+    {
+      "LayoutID": 900001,
+      "Settings": {
+        "LayoutUnits": 12,
+        "TabControl": true,
+        "DesignPurpose": "Main"
+      }
+    },
+    {
+      "LayoutID": -1,
+      "Settings": {
+        "TableID": 8370
+      }
+    },
+    {
+      "LayoutID": 910001,
+      "Settings": {
+        "ChildTabType": "List"
+      }
+    },
+    {
+      "LayoutID": 910002,
+      "Settings": {
+        "ChildTabType": "Detail"
+      }
+    },
+    {
+      "LayoutID": 930001,
+      "Settings": {
+        "SectionColumns": 6,
+        "AutoHeight": true
+      }
+    },
+    {
+      "LayoutID": -100,
+      "Settings": {
+        "Label": "Employee Code"
+      }
+    },
+    {
+      "LayoutID": -101,
+      "Settings": {
+        "Label": "Employee Name"
+      }
+    },
+    {
+      "LayoutID": -102,
+      "Settings": {
+        "Label": "Email"
+      }
+    },
+    {
+      "LayoutID": -103,
+      "Settings": {
+        "Label": "Phone"
+      }
+    },
+    {
+      "LayoutID": -104,
+      "Settings": {
+        "Label": "Website"
+      }
+    },
+    {
+      "LayoutID": -105,
+      "Settings": {
+        "Label": "Active"
+      }
+    },
+    {
+      "LayoutID": -106,
+      "Settings": {
+        "Label": "Description"
+      }
+    },
+    {
+      "LayoutID": -107,
+      "Settings": {
+        "Label": "Birth Date"
+      }
+    },
+    {
+      "LayoutID": -108,
+      "Settings": {
+        "Label": "Age"
+      }
+    },
+    {
+      "LayoutID": -109,
+      "Settings": {
+        "Label": "Consent Status"
+      }
+    },
+    {
+      "LayoutID": -110,
+      "Settings": {
+        "Label": "Work Start Time"
+      }
+    },
+    {
+      "LayoutID": -111,
+      "Settings": {
+        "Label": "Meeting Local At"
+      }
+    },
+    {
+      "LayoutID": -112,
+      "Settings": {
+        "Label": "Meeting Timezone"
+      }
+    },
+    {
+      "LayoutID": 930002,
+      "Settings": {
+        "SectionColumns": 6,
+        "AutoHeight": true
+      }
+    },
+    {
+      "LayoutID": -113,
+      "Settings": {
+        "Label": "Employment Status"
+      }
+    },
+    {
+      "LayoutID": -114,
+      "Settings": {
+        "Label": "Remote Work Allowed"
+      }
+    },
+    {
+      "LayoutID": -115,
+      "Settings": {
+        "Label": "Employment Type"
+      }
+    },
+    {
+      "LayoutID": -116,
+      "Settings": {
+        "Label": "Source"
+      }
+    },
+    {
+      "LayoutID": -117,
+      "Settings": {
+        "Label": "Department"
+      }
+    },
+    {
+      "LayoutID": -118,
+      "Settings": {
+        "Label": "Manager"
+      }
+    },
+    {
+      "LayoutID": -119,
+      "Settings": {
+        "Label": "Gender"
+      }
+    },
+    {
+      "LayoutID": -120,
+      "Settings": {
+        "Label": "Custom Label"
+      }
+    },
+    {
+      "LayoutID": -121,
+      "Settings": {
+        "Label": "Preferred Contact Methods"
+      }
+    },
+    {
+      "LayoutID": 930003,
+      "Settings": {
+        "SectionColumns": 6,
+        "AutoHeight": true
+      }
+    },
+    {
+      "LayoutID": -122,
+      "Settings": {
+        "Label": "Country"
+      }
+    },
+    {
+      "LayoutID": -123,
+      "Settings": {
+        "Label": "State"
+      }
+    },
+    {
+      "LayoutID": -124,
+      "Settings": {
+        "Label": "City"
+      }
+    },
+    {
+      "LayoutID": 930006,
+      "Settings": {
+        "SectionColumns": 6,
+        "AutoHeight": true
+      }
+    },
+    {
+      "LayoutID": -125,
+      "Settings": {
+        "Label": "Large Reference No"
+      }
+    },
+    {
+      "LayoutID": -126,
+      "Settings": {
+        "Label": "Approximate Measurement"
+      }
+    },
+    {
+      "LayoutID": -127,
+      "Settings": {
+        "Label": "Salary Amount"
+      }
+    },
+    {
+      "LayoutID": -128,
+      "Settings": {
+        "Label": "Salary Currency"
+      }
+    },
+    {
+      "LayoutID": -129,
+      "Settings": {
+        "Label": "Quantity"
+      }
+    },
+    {
+      "LayoutID": -130,
+      "Settings": {
+        "Label": "Growth Percent"
+      }
+    },
+    {
+      "LayoutID": 930008,
+      "Settings": {
+        "SectionColumns": 6,
+        "AutoHeight": true
+      }
+    },
+    {
+      "LayoutID": -131,
+      "Settings": {
+        "Label": "Employee Notes"
+      }
+    },
+    {
+      "LayoutID": 930009,
+      "Settings": {
+        "SectionColumns": 6,
+        "AutoHeight": true
+      }
+    },
+    {
+      "LayoutID": -132,
+      "Settings": {
+        "Label": "Extra Data JSON"
+      }
+    }
+  ],
+  "AppGrids": [
+    {
+      "GridID": 1010,
+      "TableID": 8370,
+      "RowIdColumnId": 83701,
+      "OpenTabId": 1002,
+      "SchemaVersion": 1,
+      "ExecutionMode": "Standard",
+      "ExecutionRouteKey": null
+    }
+  ],
+  "AppGridColumns": [
+    {
+      "GridID": 1010,
+      "ColumnID": 83701,
+      "ColumnHeader": "Employee ID",
+      "ColumnOrder": 0,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83702,
+      "ColumnHeader": "Employee Name",
+      "ColumnOrder": 1,
+      "IsHidden": false,
+      "IsLink": true,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83703,
+      "ColumnHeader": "Employee Code",
+      "ColumnOrder": 2,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83704,
+      "ColumnHeader": "Description",
+      "ColumnOrder": 3,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83705,
+      "ColumnHeader": "Email",
+      "ColumnOrder": 4,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83706,
+      "ColumnHeader": "Phone",
+      "ColumnOrder": 5,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83707,
+      "ColumnHeader": "Website",
+      "ColumnOrder": 6,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83708,
+      "ColumnHeader": "Active",
+      "ColumnOrder": 7,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "boolean",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83709,
+      "ColumnHeader": "Consent Status",
+      "ColumnOrder": 8,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "boolean",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83710,
+      "ColumnHeader": "Age",
+      "ColumnOrder": 9,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83711,
+      "ColumnHeader": "Large Reference No",
+      "ColumnOrder": 10,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83712,
+      "ColumnHeader": "Quantity",
+      "ColumnOrder": 11,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "number",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83713,
+      "ColumnHeader": "Salary Amount",
+      "ColumnOrder": 12,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "number",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83714,
+      "ColumnHeader": "Salary Currency ID",
+      "ColumnOrder": 13,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83715,
+      "ColumnHeader": "Growth Percent",
+      "ColumnOrder": 14,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "number",
+      "Searchable": false,
+      "ValueKind": "percent",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83716,
+      "ColumnHeader": "Approximate Measurement",
+      "ColumnOrder": 15,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "number",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83717,
+      "ColumnHeader": "Birth Date",
+      "ColumnOrder": 16,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "date",
+      "Searchable": false,
+      "ValueKind": "day",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83718,
+      "ColumnHeader": "Work Start Time",
+      "ColumnOrder": 17,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83719,
+      "ColumnHeader": "Meeting Local At",
+      "ColumnOrder": 18,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83720,
+      "ColumnHeader": "Meeting Time Zone ID",
+      "ColumnOrder": 19,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83721,
+      "ColumnHeader": "Created Utc",
+      "ColumnOrder": 20,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "datetime",
+      "Searchable": false,
+      "ValueKind": "instant",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83722,
+      "ColumnHeader": "Recorded At",
+      "ColumnOrder": 21,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83723,
+      "ColumnHeader": "External Guid",
+      "ColumnOrder": 22,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83724,
+      "ColumnHeader": "Custom Label",
+      "ColumnOrder": 23,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83725,
+      "ColumnHeader": "Department ID",
+      "ColumnOrder": 24,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83726,
+      "ColumnHeader": "Manager Employee ID",
+      "ColumnOrder": 25,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83727,
+      "ColumnHeader": "Country ID",
+      "ColumnOrder": 26,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83728,
+      "ColumnHeader": "State ID",
+      "ColumnOrder": 27,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83729,
+      "ColumnHeader": "City ID",
+      "ColumnOrder": 28,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83730,
+      "ColumnHeader": "Gender Choice ID",
+      "ColumnOrder": 29,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83731,
+      "ColumnHeader": "Status Choice ID",
+      "ColumnOrder": 30,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83732,
+      "ColumnHeader": "Employment Type Choice ID",
+      "ColumnOrder": 31,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83733,
+      "ColumnHeader": "Source Choice ID",
+      "ColumnOrder": 32,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": 1010,
+      "ColumnID": 83734,
+      "ColumnHeader": "Modified Utc",
+      "ColumnOrder": 33,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "datetime",
+      "Searchable": false,
+      "ValueKind": "instant",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    }
+  ],
+  "AppGridSources": [
+    {
+      "SourceID": 1010,
+      "GridID": 1010,
+      "TableID": 8370,
+      "ParentSourceId": null,
+      "RelationId": null
+    }
+  ],
+  "ToolbarActions": [
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 1,
+      "ActionOrder": 0,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 2,
+      "ActionOrder": 1,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 3,
+      "ActionOrder": 2,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 14,
+      "ActionOrder": 3,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 15,
+      "ActionOrder": 4,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 101,
+      "ActionOrder": 5,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 102,
+      "ActionOrder": 6,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 16,
+      "ActionOrder": 7,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 103,
+      "ActionOrder": 8,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1001,
+      "SectionId": "",
+      "ActionId": 104,
+      "ActionOrder": 9,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1002,
+      "SectionId": "",
+      "ActionId": 9,
+      "ActionOrder": 0,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": 1002,
+      "SectionId": "",
+      "ActionId": 105,
+      "ActionOrder": 1,
+      "IsVisible": true
+    }
+  ]
+}

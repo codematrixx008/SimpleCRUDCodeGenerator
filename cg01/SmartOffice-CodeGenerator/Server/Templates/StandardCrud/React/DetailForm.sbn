@@ -1,0 +1,16 @@
+{{ detail_form_imports }}
+import { {{ entity_constant }}_FORM_SCHEMA } from '../config/{{ entity_key }}.schema';
+
+export function {{ entity_name }}DetailForm({ disabled = false{{ detail_parent_parameter }}{{ detail_related_parameter }} }: { disabled?: boolean; lockParent?: boolean{{ detail_related_type }} } = {}) {
+  const t = useBsMessages();
+  return (
+    <BsFieldScope schema={ {{ entity_constant }}_FORM_SCHEMA } controls={ { fieldChrome: 'profile', reserveMessageSpace: false } }>
+      {{ detail_form_styles }}
+      {{ detail_form_wrapper_open }}
+        <BsPageColumns layout="grid">
+{{ detail_form_sections }}
+        </BsPageColumns>
+      {{ detail_form_wrapper_close }}
+    </BsFieldScope>
+  );
+}

@@ -1,0 +1,14 @@
+import { createCrudApi } from '../../../framework/data/api/crudApi';
+import type {
+  {{ entity_name }}Entity,
+  {{ entity_name }}CreateRequest,
+  {{ entity_name }}PatchRequest,
+} from '../model/{{ entity_name }}Model';
+import type { {{ entity_name }}DataProvider } from './{{ entity_key }}.provider';
+
+export const {{ entity_name }}ApiProvider: {{ entity_name }}DataProvider = createCrudApi<
+  {{ entity_name }}Entity,
+  number,
+  {{ entity_name }}CreateRequest,
+  {{ entity_name }}PatchRequest
+>('/{{ module_key }}');

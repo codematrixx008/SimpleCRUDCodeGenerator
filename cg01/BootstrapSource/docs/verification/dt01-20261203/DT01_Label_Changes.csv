@@ -1,0 +1,115 @@
+﻿Language,Catalog,Key,Before,After
+en,common,CreatedUtc,Created Utc,Created At
+en,common,ModifiedUtc,Modified Utc,Modified At
+en,common,ActivatedUtc,Activated,Activated At
+en,common,PasswordChangedUtc,Password changed on,Password Changed At
+en,common,LockedUntilUtc,Locked until,Locked Until
+en,common,LogTime,Time,Created At
+en,common,NotificationWorkspaceReceived,Received,Received At
+en,common,NotificationWorkspaceReadOn,Read on,Read At
+en,common,NotificationWorkspaceStartsOn,Starts on,Starts At
+en,common,NotificationWorkspaceExpiresOn,Expires on,Expires At
+en,common,NotificationWorkspacePostponedUntil,Postponed until,Postponed Until
+en,common,NotificationDraftUpdated,Last updated,Updated At
+hi,common,ActivatedUtc,सक्रिय किया गया,सक्रिय करने का समय
+hi,common,LogTime,समय,बनाने का समय
+hi,common,NotificationWorkspaceReceived,प्राप्त,प्राप्ति का समय
+hi,common,NotificationDraftUpdated,अंतिम अपडेट,अपडेट का समय
+en,grid,1010.83721,Created Utc,Created At
+en,grid,1011.83806,Created Utc,Created At
+en,grid,1019.84304,Created,Created At
+en,grid,1020.84403,Created,Created At
+en,grid,1021.84502,Time,Created At
+en,grid,1022.84502,Time,Created At
+en,grid,1024.84707,Created,Created At
+en,grid,1025.84806,Created,Created At
+en,grid,1026.84903,Created,Created At
+en,grid,1031.84304,Created,Created At
+en,grid,1037.86307,Created,Created At
+en,grid,1038.86307,Created,Created At
+en,grid,1010.83734,Modified Utc,Modified At
+en,grid,1019.84305,Modified,Modified At
+en,grid,1020.84404,Modified,Modified At
+en,grid,1031.84305,Modified,Modified At
+en,grid,1024.84706,Activated,Activated At
+en,grid,1026.84904,Expires,Expires At
+en,grid,1037.86309,Expires,Expires At
+en,grid,1038.86309,Expires,Expires At
+en,grid,1033.86210,Expires on,Expires At
+en,grid,1034.86210,Expires on,Expires At
+en,grid,1035.86210,Expires on,Expires At
+en,grid,1036.86210,Expires on,Expires At
+en,grid,1026.84905,Maximum expiry,Maximum Expiry
+en,grid,1026.84907,Revoked,Revoked At
+en,grid,1026.84910,Last activity,Last Activity At
+en,grid,1027.85006,When,Occurred At
+en,grid,1040.86506,Occurred,Occurred At
+en,grid,1028.85110,Assigned on,Assigned At
+en,grid,1029.85110,Assigned on,Assigned At
+en,grid,1031.84307,Deleted,Deleted At
+en,grid,1031.84308,Restore until,Restore Until
+en,grid,1030.85509,Version date,Version Created At
+en,grid,1032.85810,Version date,Version Created At
+en,grid,1033.86205,Received,Received At
+en,grid,1034.86205,Received,Received At
+en,grid,1035.86205,Received,Received At
+en,grid,1036.86205,Received,Received At
+en,grid,1033.86207,Read on,Read At
+en,grid,1034.86207,Read on,Read At
+en,grid,1035.86207,Read on,Read At
+en,grid,1036.86207,Read on,Read At
+en,grid,1039.86406,Read,Read At
+en,grid,1041.86406,Read,Read At
+en,grid,1033.86208,Postponed until,Postponed Until
+en,grid,1034.86208,Postponed until,Postponed Until
+en,grid,1035.86208,Postponed until,Postponed Until
+en,grid,1036.86208,Postponed until,Postponed Until
+en,grid,1039.86409,Postponed until,Postponed Until
+en,grid,1041.86409,Postponed until,Postponed Until
+en,grid,1033.86209,Starts on,Starts At
+en,grid,1034.86209,Starts on,Starts At
+en,grid,1035.86209,Starts on,Starts At
+en,grid,1036.86209,Starts on,Starts At
+en,grid,1037.86308,Starts,Starts At
+en,grid,1038.86308,Starts,Starts At
+en,grid,1039.86407,Acknowledged,Acknowledged At
+en,grid,1041.86407,Acknowledged,Acknowledged At
+en,grid,1039.86408,Closed,Closed At
+en,grid,1041.86408,Closed,Closed At
+hi,grid,1019.84304,बनाया गया,बनाने का समय
+hi,grid,1020.84403,बनाया गया,बनाने का समय
+hi,grid,1021.84502,समय,बनाने का समय
+hi,grid,1022.84502,समय,बनाने का समय
+hi,grid,1024.84707,बनाया गया,बनाने का समय
+hi,grid,1025.84806,बनाया गया,बनाने का समय
+hi,grid,1031.84304,बनाया गया,बनाने का समय
+hi,grid,1037.86307,बनाया गया,बनाने का समय
+hi,grid,1038.86307,बनाया गया,बनाने का समय
+hi,grid,1019.84305,बदला गया,संशोधन का समय
+hi,grid,1020.84404,बदला गया,संशोधन का समय
+hi,grid,1031.84305,बदला गया,संशोधन का समय
+hi,grid,1024.84706,सक्रिय किया गया,सक्रिय करने का समय
+hi,grid,1026.84904,समाप्ति,समाप्ति समय
+hi,grid,1037.86309,समाप्ति,समाप्ति समय
+hi,grid,1038.86309,समाप्ति,समाप्ति समय
+hi,grid,1026.84910,अंतिम गतिविधि,अंतिम गतिविधि का समय
+hi,grid,1027.85006,समय,घटना का समय
+hi,grid,1040.86506,समय,घटना का समय
+hi,grid,1028.85110,दिए जाने का समय,असाइन करने का समय
+hi,grid,1029.85110,दिए जाने का समय,असाइन करने का समय
+hi,grid,1031.84307,हटाया गया,हटाने का समय
+hi,grid,1031.84308,बहाली की अंतिम तारीख,बहाल करने की समय सीमा
+hi,grid,1030.85509,संस्करण तारीख,संस्करण बनाने का समय
+hi,grid,1032.85810,संस्करण तारीख,संस्करण बनाने का समय
+hi,grid,1033.86205,प्राप्त,प्राप्ति का समय
+hi,grid,1034.86205,प्राप्त,प्राप्ति का समय
+hi,grid,1035.86205,प्राप्त,प्राप्ति का समय
+hi,grid,1036.86205,प्राप्त,प्राप्ति का समय
+hi,grid,1039.86406,पढ़ा गया,पढ़ने का समय
+hi,grid,1041.86406,पढ़ा गया,पढ़ने का समय
+hi,grid,1037.86308,आरंभ,आरंभ समय
+hi,grid,1038.86308,आरंभ,आरंभ समय
+hi,grid,1039.86407,स्वीकृत,स्वीकृति का समय
+hi,grid,1041.86407,स्वीकृत,स्वीकृति का समय
+hi,grid,1039.86408,बंद,बंद करने का समय
+hi,grid,1041.86408,बंद,बंद करने का समय

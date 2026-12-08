@@ -1,0 +1,398 @@
+{
+  "Document": {
+    "SchemaVersion": 3,
+    "Revisions": {
+      "1": "fixture-revision"
+    },
+    "AppPages": [
+      {
+        "PageID": 1,
+        "PageName": "users",
+        "PageTitle": "users",
+        "PageKey": "users",
+        "PrimaryTableID": 8470,
+        "ShowInMenu": true,
+        "SortOrder": 0,
+        "IsActive": true
+      }
+    ],
+    "AppTabs": {
+      "Tabs": [
+        {
+          "TabID": 2,
+          "TabName": "Parent",
+          "TabTitle": "Parent",
+          "TabType": "Parent",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ],
+      "ChildTabs": [
+        {
+          "TabID": 3,
+          "TabName": "Detail",
+          "TabTitle": "Detail",
+          "TabType": "Detail",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ]
+    },
+    "AppSections": [
+      {
+        "SectionID": 4,
+        "SectionName": "Details",
+        "SectionTitle": "Details",
+        "SectionType": "Form",
+        "FormID": null,
+        "GridID": null,
+        "SortOrder": 0,
+        "IsCollapsible": false,
+        "DefaultExpanded": true,
+        "IsVisible": true
+      }
+    ],
+    "AppColumns": {
+      "DbColumns": [
+        {
+          "ColumnID": 84701,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84702,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84703,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84704,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84705,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84706,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84707,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84708,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84709,
+          "TableID": 8470
+        },
+        {
+          "ColumnID": 84710,
+          "TableID": 8470
+        }
+      ]
+    },
+    "AppLayoutMappings": [
+      {
+        "LayoutID": 1,
+        "LayoutType": "Page",
+        "ParentLayoutID": null,
+        "PageID": 1,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-1"
+      },
+      {
+        "LayoutID": 2,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 1,
+        "PageID": null,
+        "TabID": 2,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-2"
+      },
+      {
+        "LayoutID": 3,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 2,
+        "PageID": null,
+        "TabID": 3,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-3"
+      },
+      {
+        "LayoutID": 4,
+        "LayoutType": "Section",
+        "ParentLayoutID": 3,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": 4,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-4"
+      },
+      {
+        "LayoutID": 5,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84701,
+        "PositionIndex": 0,
+        "RowNo": 0,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-5"
+      },
+      {
+        "LayoutID": 6,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84702,
+        "PositionIndex": 1,
+        "RowNo": 1,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-6"
+      },
+      {
+        "LayoutID": 7,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84703,
+        "PositionIndex": 2,
+        "RowNo": 2,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-7"
+      },
+      {
+        "LayoutID": 8,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84704,
+        "PositionIndex": 3,
+        "RowNo": 3,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-8"
+      },
+      {
+        "LayoutID": 9,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84705,
+        "PositionIndex": 4,
+        "RowNo": 4,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-9"
+      },
+      {
+        "LayoutID": 10,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84706,
+        "PositionIndex": 5,
+        "RowNo": 5,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-10"
+      },
+      {
+        "LayoutID": 11,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84707,
+        "PositionIndex": 6,
+        "RowNo": 6,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-11"
+      }
+    ],
+    "AppLayoutProperties": [],
+    "AppGrids": [],
+    "AppGridColumns": [],
+    "AppGridSources": [],
+    "ToolbarActions": []
+  },
+  "Columns": [
+    {
+      "TableId": 8470,
+      "ColumnId": 84701,
+      "ColumnName": "UserId",
+      "FieldName": "id",
+      "DataType": "integer",
+      "ColumnHeader": "User ID",
+      "LabelKey": "UserId",
+      "ControlType": "NUM",
+      "Precision": 0,
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84702,
+      "ColumnName": "UserCode",
+      "FieldName": "userCode",
+      "DataType": "text",
+      "ColumnHeader": "Login ID",
+      "LabelKey": "LoginId",
+      "ControlType": "TXT",
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84703,
+      "ColumnName": "DisplayName",
+      "FieldName": "displayName",
+      "DataType": "text",
+      "ColumnHeader": "Display name",
+      "LabelKey": "DisplayName",
+      "ControlType": "TXT",
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84704,
+      "ColumnName": "EmployeeId",
+      "FieldName": "employeeId",
+      "DataType": "integer",
+      "ColumnHeader": "Employee ID",
+      "LabelKey": "EmployeeId",
+      "ControlType": "NUM",
+      "Precision": 0,
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84705,
+      "ColumnName": "IsActive",
+      "FieldName": "isActive",
+      "DataType": "boolean",
+      "ColumnHeader": "Active",
+      "LabelKey": "Active",
+      "ControlType": "CHK",
+      "IsReadOnly": true,
+      "IsDisabled": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84706,
+      "ColumnName": "ActivatedUtc",
+      "FieldName": "activatedUtc",
+      "DataType": "datetime",
+      "ColumnHeader": "Activated",
+      "LabelKey": "ActivatedUtc",
+      "ControlType": "DTM",
+      "ValueKind": "instant",
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84707,
+      "ColumnName": "CreatedUtc",
+      "FieldName": "createdUtc",
+      "DataType": "datetime",
+      "ColumnHeader": "Created",
+      "LabelKey": "CreatedUtc",
+      "ControlType": "DTM",
+      "ValueKind": "instant",
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84708,
+      "ColumnName": "FailedLoginCount",
+      "FieldName": "failedLoginCount",
+      "DataType": "integer",
+      "ColumnHeader": "Failed login attempts",
+      "LabelKey": "FailedLoginAttempts",
+      "ControlType": "NUM",
+      "Precision": 0,
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84709,
+      "ColumnName": "LockedUntilUtc",
+      "FieldName": "lockedUntilUtc",
+      "DataType": "datetime",
+      "ColumnHeader": "Locked until",
+      "LabelKey": "LockedUntilUtc",
+      "ControlType": "DTM",
+      "ValueKind": "instant",
+      "IsReadOnly": true
+    },
+    {
+      "TableId": 8470,
+      "ColumnId": 84710,
+      "ColumnName": "PasswordChangedUtc",
+      "FieldName": "passwordChangedUtc",
+      "DataType": "datetime",
+      "ColumnHeader": "Password changed on",
+      "LabelKey": "PasswordChangedUtc",
+      "ControlType": "DTM",
+      "ValueKind": "instant",
+      "IsReadOnly": true
+    }
+  ]
+}

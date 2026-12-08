@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "1.26",
+  "validators": [
+    {
+      "validationId": "required",
+      "label": "Required",
+      "category": "Common",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "both",
+      "messageKey": "validation.required",
+      "parameters": [],
+      "description": "Value must be present.",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "notNull",
+      "label": "Not Null",
+      "category": "Common",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "both",
+      "messageKey": "validation.notNull",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "notEmpty",
+      "label": "Not Empty",
+      "category": "Common",
+      "valueTypes": [
+        "string",
+        "collection"
+      ],
+      "execution": "both",
+      "messageKey": "validation.notEmpty",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "minLength",
+      "label": "Minimum Length",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.minLength",
+      "parameters": [
+        {
+          "name": "min",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "maxLength",
+      "label": "Maximum Length",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.maxLength",
+      "parameters": [
+        {
+          "name": "max",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "exactLength",
+      "label": "Exact Length",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.exactLength",
+      "parameters": [
+        {
+          "name": "length",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "startsWith",
+      "label": "Starts With",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.startsWith",
+      "parameters": [
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "endsWith",
+      "label": "Ends With",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.endsWith",
+      "parameters": [
+        {
+          "name": "suffix",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "contains",
+      "label": "Contains",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.contains",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "notContains",
+      "label": "Does Not Contain",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.notContains",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "pattern",
+      "label": "Pattern",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.pattern",
+      "parameters": [
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "alphaOnly",
+      "label": "Letters Only",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.alphaOnly",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "alphaNumeric",
+      "label": "Letters and Numbers",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.alphaNumeric",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "numericString",
+      "label": "Digits Only",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.numericString",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "noLeadingTrailingSpaces",
+      "label": "No Leading/Trailing Spaces",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.noLeadingTrailingSpaces",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "noMultipleSpaces",
+      "label": "No Multiple Spaces",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.noMultipleSpaces",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "uppercase",
+      "label": "Uppercase",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.uppercase",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "lowercase",
+      "label": "Lowercase",
+      "category": "String",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.lowercase",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "numeric",
+      "label": "Numeric",
+      "category": "Number",
+      "valueTypes": [
+        "number",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.numeric",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "min",
+      "label": "Minimum",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.min",
+      "parameters": [
+        {
+          "name": "min",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "max",
+      "label": "Maximum",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.max",
+      "parameters": [
+        {
+          "name": "max",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "range",
+      "label": "Range",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.range",
+      "parameters": [
+        {
+          "name": "min",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "positive",
+      "label": "Positive",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.positive",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "nonNegative",
+      "label": "Non Negative",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.nonNegative",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "integer",
+      "label": "Integer",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.integer",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "decimalPlaces",
+      "label": "Decimal Places",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.decimalPlaces",
+      "parameters": [
+        {
+          "name": "places",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "multipleOf",
+      "label": "Multiple Of",
+      "category": "Number",
+      "valueTypes": [
+        "number"
+      ],
+      "execution": "both",
+      "messageKey": "validation.multipleOf",
+      "parameters": [
+        {
+          "name": "multiple",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "email",
+      "label": "Email",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.email",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "url",
+      "label": "URL",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.url",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "guid",
+      "label": "GUID / UUID",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.guid",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "phone",
+      "label": "Phone",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.phone",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "postalCode",
+      "label": "Postal Code",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.postalCode",
+      "parameters": [
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "ipAddress",
+      "label": "IP Address",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.ipAddress",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "json",
+      "label": "JSON",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.json",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "identifier",
+      "label": "Identifier",
+      "category": "Format",
+      "valueTypes": [
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.identifier",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "validDate",
+      "label": "Valid Date",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.validDate",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "dateNotFuture",
+      "label": "Date Not In Future",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.dateNotFuture",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "dateNotPast",
+      "label": "Date Not In Past",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.dateNotPast",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "dateBefore",
+      "label": "Date Before",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.dateBefore",
+      "parameters": [
+        {
+          "name": "date",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "dateAfter",
+      "label": "Date After",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.dateAfter",
+      "parameters": [
+        {
+          "name": "date",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "dateRange",
+      "label": "Date Range",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.dateRange",
+      "parameters": [
+        {
+          "name": "minDate",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "maxDate",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "minAge",
+      "label": "Minimum Age",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.minAge",
+      "parameters": [
+        {
+          "name": "minAge",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "maxAge",
+      "label": "Maximum Age",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.maxAge",
+      "parameters": [
+        {
+          "name": "maxAge",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "ageRange",
+      "label": "Age Range",
+      "category": "Date",
+      "valueTypes": [
+        "date",
+        "string"
+      ],
+      "execution": "both",
+      "messageKey": "validation.ageRange",
+      "parameters": [
+        {
+          "name": "minAge",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "maxAge",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "equalToField",
+      "label": "Equal To Field",
+      "category": "Comparison",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "both",
+      "messageKey": "validation.equalToField",
+      "parameters": [
+        {
+          "name": "otherColumnId",
+          "type": "columnId",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "notEqualToField",
+      "label": "Not Equal To Field",
+      "category": "Comparison",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "both",
+      "messageKey": "validation.notEqualToField",
+      "parameters": [
+        {
+          "name": "otherColumnId",
+          "type": "columnId",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "greaterThanField",
+      "label": "Greater Than Field",
+      "category": "Comparison",
+      "valueTypes": [
+        "number",
+        "date"
+      ],
+      "execution": "both",
+      "messageKey": "validation.greaterThanField",
+      "parameters": [
+        {
+          "name": "otherColumnId",
+          "type": "columnId",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "greaterOrEqualField",
+      "label": "Greater Or Equal To Field",
+      "category": "Comparison",
+      "valueTypes": [
+        "number",
+        "date"
+      ],
+      "execution": "both",
+      "messageKey": "validation.greaterOrEqualField",
+      "parameters": [
+        {
+          "name": "otherColumnId",
+          "type": "columnId",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "lessThanField",
+      "label": "Less Than Field",
+      "category": "Comparison",
+      "valueTypes": [
+        "number",
+        "date"
+      ],
+      "execution": "both",
+      "messageKey": "validation.lessThanField",
+      "parameters": [
+        {
+          "name": "otherColumnId",
+          "type": "columnId",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "lessOrEqualField",
+      "label": "Less Or Equal To Field",
+      "category": "Comparison",
+      "valueTypes": [
+        "number",
+        "date"
+      ],
+      "execution": "both",
+      "messageKey": "validation.lessOrEqualField",
+      "parameters": [
+        {
+          "name": "otherColumnId",
+          "type": "columnId",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "minItems",
+      "label": "Minimum Items",
+      "category": "Collection",
+      "valueTypes": [
+        "collection"
+      ],
+      "execution": "both",
+      "messageKey": "validation.minItems",
+      "parameters": [
+        {
+          "name": "min",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "maxItems",
+      "label": "Maximum Items",
+      "category": "Collection",
+      "valueTypes": [
+        "collection"
+      ],
+      "execution": "both",
+      "messageKey": "validation.maxItems",
+      "parameters": [
+        {
+          "name": "max",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "uniqueItems",
+      "label": "Unique Items",
+      "category": "Collection",
+      "valueTypes": [
+        "collection"
+      ],
+      "execution": "both",
+      "messageKey": "validation.uniqueItems",
+      "parameters": [],
+      "description": "",
+      "requiresDataContext": false
+    },
+    {
+      "validationId": "unique",
+      "label": "Unique Value",
+      "category": "Data",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "server",
+      "messageKey": "validation.unique",
+      "parameters": [],
+      "description": "Requires repository/database integration.",
+      "requiresDataContext": true
+    },
+    {
+      "validationId": "exists",
+      "label": "Record Exists",
+      "category": "Data",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "server",
+      "messageKey": "validation.exists",
+      "parameters": [
+        {
+          "name": "targetTableId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "targetColumnId",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "description": "Requires repository/database integration.",
+      "requiresDataContext": true
+    },
+    {
+      "validationId": "notExists",
+      "label": "Record Does Not Exist",
+      "category": "Data",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "server",
+      "messageKey": "validation.notExists",
+      "parameters": [
+        {
+          "name": "targetTableId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "targetColumnId",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "description": "Requires repository/database integration.",
+      "requiresDataContext": true
+    },
+    {
+      "validationId": "foreignKeyExists",
+      "label": "Foreign Key Exists",
+      "category": "Data",
+      "valueTypes": [
+        "any"
+      ],
+      "execution": "server",
+      "messageKey": "validation.foreignKeyExists",
+      "parameters": [
+        {
+          "name": "targetTableId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "targetColumnId",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "description": "Requires repository/database integration.",
+      "requiresDataContext": true
+    }
+  ]
+}

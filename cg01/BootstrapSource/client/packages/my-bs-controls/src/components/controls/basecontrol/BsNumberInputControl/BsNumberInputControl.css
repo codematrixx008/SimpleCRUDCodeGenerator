@@ -1,0 +1,387 @@
+/* BsNumberInputControl.css */
+
+/* Container Styles */
+.bs-number-input-container {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-align: left;
+}
+
+.bs-number-input-full-width {
+  width: 100%;
+}
+
+/* Label Styles */
+.bs-number-input-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.bs-number-input-label-required::after {
+  content: " *";
+  color: #dc2626;
+}
+
+.bs-number-input-disabled .bs-number-input-label {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Input Wrapper */
+.bs-number-input-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.bs-number-input-wrapper:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Variants */
+.bs-number-input-outline .bs-number-input-wrapper {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+.bs-number-input-filled .bs-number-input-wrapper {
+  background: #f9fafb;
+  border: 1px solid transparent;
+}
+
+.bs-number-input-filled .bs-number-input-wrapper:hover:not(.bs-number-input-disabled) {
+  background: #f3f4f6;
+}
+
+.bs-number-input-filled .bs-number-input-wrapper:focus-within {
+  background: #ffffff;
+  border-color: #3b82f6;
+}
+
+.bs-number-input-underlined .bs-number-input-wrapper {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #d1d5db;
+  border-radius: 0;
+}
+
+.bs-number-input-underlined .bs-number-input-wrapper:focus-within {
+  border-bottom-color: #3b82f6;
+  box-shadow: 0 1px 0 0 #3b82f6;
+}
+
+/* Sizes */
+.bs-number-input-sm .bs-number-input-wrapper {
+  min-height: 32px;
+  font-size: 0.875rem;
+}
+
+.bs-number-input-md .bs-number-input-wrapper {
+  min-height: 40px;
+  font-size: 1rem;
+}
+
+.bs-number-input-lg .bs-number-input-wrapper {
+  min-height: 48px;
+  font-size: 1.125rem;
+}
+
+/* Input Field */
+.bs-number-input-field {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #111827;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.5;
+  -moz-appearance: textfield;
+}
+
+.bs-number-input-field::-webkit-outer-spin-button,
+.bs-number-input-field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.bs-number-input-field::placeholder {
+  color: var(--bs-field-label-color);
+}
+
+.bs-number-input-field:read-only {
+  cursor: default;
+}
+
+.bs-number-input-field:disabled {
+  cursor: not-allowed;
+  color: #9ca3af;
+}
+
+/* Rounded Style */
+.bs-number-input-rounded .bs-number-input-wrapper {
+  border-radius: 24px;
+}
+
+/* Icons */
+.bs-number-input-prefix-icon,
+.bs-number-input-suffix-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.bs-number-input-prefix-icon {
+  padding-left: 12px;
+  padding-right: 8px;
+}
+
+.bs-number-input-suffix-icon {
+  padding-left: 8px;
+  padding-right: 12px;
+}
+
+.bs-number-input-has-prefix .bs-number-input-field {
+  padding-left: 0;
+}
+
+.bs-number-input-has-suffix .bs-number-input-field {
+  padding-right: 0;
+}
+
+/* Control Buttons */
+.bs-number-input-controls {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.bs-number-input-controls-left {
+  border-left: none;
+  border-right: 1px solid #e5e7eb;
+}
+
+.bs-number-input-control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 2px 8px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  min-height: 20px;
+}
+
+.bs-number-input-control-btn:hover:not(.bs-number-input-control-btn-disabled) {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.bs-number-input-control-btn:active:not(.bs-number-input-control-btn-disabled) {
+  background: #e5e7eb;
+}
+
+.bs-number-input-control-btn-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bs-number-input-increment-btn {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bs-number-input-controls-left .bs-number-input-increment-btn {
+  border-bottom: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Bottom Section */
+.bs-number-input-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 4px;
+  min-height: 20px;
+}
+
+/* Messages */
+.bs-number-input-messages {
+  flex: 1;
+}
+
+.bs-number-input-help-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.bs-number-input-error-text {
+  font-size: 0.75rem;
+  color: #dc2626;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.bs-number-input-success-text {
+  font-size: 0.75rem;
+  color: #059669;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* Range Display */
+.bs-number-input-range {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-left: 8px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+/* States */
+.bs-number-input-disabled .bs-number-input-wrapper {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+}
+
+.bs-number-input-disabled .bs-number-input-field {
+  background: transparent;
+}
+
+.bs-number-input-readonly .bs-number-input-wrapper {
+  background: #f9fafb;
+}
+
+/* Error State */
+.bs-number-input-error .bs-number-input-wrapper,
+.bs-number-input-validation-error .bs-number-input-wrapper {
+  border-color: #dc2626;
+}
+
+.bs-number-input-error .bs-number-input-wrapper:focus-within,
+.bs-number-input-validation-error .bs-number-input-wrapper:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.bs-number-input-error.bs-number-input-underlined .bs-number-input-wrapper:focus-within,
+.bs-number-input-validation-error.bs-number-input-underlined .bs-number-input-wrapper:focus-within {
+  border-bottom-color: #dc2626;
+  box-shadow: 0 1px 0 0 #dc2626;
+}
+
+/* Success State */
+.bs-number-input-success .bs-number-input-wrapper {
+  border-color: #059669;
+}
+
+.bs-number-input-success .bs-number-input-wrapper:focus-within {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.bs-number-input-success.bs-number-input-underlined .bs-number-input-wrapper:focus-within {
+  border-bottom-color: #059669;
+  box-shadow: 0 1px 0 0 #059669;
+}
+
+/* Tone Colors */
+.bs-number-input-tone-primary .bs-number-input-wrapper:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.bs-number-input-tone-success .bs-number-input-wrapper:focus-within {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.bs-number-input-tone-warning .bs-number-input-wrapper:focus-within {
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+}
+
+.bs-number-input-tone-error .bs-number-input-wrapper:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* Focus State */
+.bs-number-input-focused .bs-number-input-wrapper {
+  border-color: #3b82f6;
+}
+
+/* Control Button Sizes */
+.bs-number-input-sm .bs-number-input-control-btn {
+  padding: 1px 6px;
+  min-height: 16px;
+}
+
+.bs-number-input-lg .bs-number-input-control-btn {
+  padding: 4px 10px;
+  min-height: 24px;
+}
+
+/* Hide controls when disabled */
+.bs-number-input-disabled .bs-number-input-control-btn {
+  display: none;
+}
+
+/* Animation */
+@keyframes bs-number-input-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.bs-number-input-error .bs-number-input-wrapper,
+.bs-number-input-validation-error .bs-number-input-wrapper {
+  animation: bs-number-input-shake 0.3s ease;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .bs-number-input-wrapper,
+  .bs-number-input-control-btn {
+    transition: none;
+  }
+  
+  .bs-number-input-error .bs-number-input-wrapper,
+  .bs-number-input-validation-error .bs-number-input-wrapper {
+    animation: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .bs-number-input-wrapper {
+    border: 1px solid #000 !important;
+    background: #fff !important;
+  }
+  
+  .bs-number-input-controls {
+    display: none;
+  }
+}

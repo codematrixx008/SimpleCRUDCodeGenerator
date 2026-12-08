@@ -1,0 +1,73 @@
+/* ===============================
+   BASE
+   =============================== */
+
+/* ===============================
+   LAST COLUMN (Active)
+   =============================== */
+
+/* Stretch only last column */
+.bs-infinite-grid-container table th:last-child,
+.bs-infinite-grid-container table td:last-child {
+  width: 100% !important;
+}
+
+/* Header outer wrapper */
+.bs-infinite-grid-container table th:last-child > div {
+  position: relative;
+  height: 100%;
+}
+
+/* Header content wrapper */
+.bs-infinite-grid-container table th:last-child > div > div {
+  position: relative;
+  height: 100%;
+}
+
+/* -------------------------------
+   CENTERED TITLE (STABLE)
+   ------------------------------- */
+.bs-infinite-grid-container table th:last-child .cursor-pointer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* -------------------------------
+   FILTER ICON (RIGHT, STABLE)
+   ------------------------------- */
+.bs-infinite-grid-container table th:last-child button {
+  position: absolute;
+  right: 10px;              /* 🔑 safe distance from edge */
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+/* Show icon on hover */
+.bs-infinite-grid-container table th:last-child:hover button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* -------------------------------
+   BODY CELL ALIGNMENT
+   ------------------------------- */
+.bs-infinite-grid-container table td:last-child {
+  text-align: center;
+}
+
+.bs-infinite-grid-container table td:last-child input[type="checkbox"] {
+  display: block;
+  margin: 0 auto;
+}
+
+.bs-infinite-data-grid-td {
+  /* keep td flexible as you are using tr display:flex */
+  align-items: center; /* optional; remove if it affects multi-line cells */
+}

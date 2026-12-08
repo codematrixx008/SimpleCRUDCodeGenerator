@@ -1,0 +1,25 @@
+.bs-embedded-grid{min-width:0;}.bs-embedded-grid .edg-toolbar{padding:4px 7px}.bs-embedded-grid .edg-toolbar strong{font-size:13px}.bs-embedded-grid .edg-search{max-width:165px;min-width:100px}.bs-embedded-grid .edg-toolbar button{padding:4px}.bs-embedded-grid .edg-table-wrap{max-height:270px}.bs-embedded-grid .edg-footer{font-size:11px}
+.bs-embedded-grid .edg-cell-display a{color:#287ac5;text-decoration:none}.bs-embedded-grid .edg-cell-display a:hover{text-decoration:underline}
+
+/* Embedded section grids: actions remain reachable at every width. */
+.bs-embedded-grid .section-grid-toolbar .grid-section-title { display:flex; align-items:center; min-width:0; }
+.bs-embedded-grid .section-grid-toolbar .grid-section-title > strong { min-width:0; flex:1 1 auto; }
+.bs-embedded-grid .section-grid-toolbar .grid-actions { display:flex; flex:0 0 auto; align-items:center; gap:3px; min-width:0; }
+.bs-embedded-grid .section-grid-toolbar .grid-actions > .grid-icon-add,
+.bs-embedded-grid .section-grid-toolbar .grid-actions .section-menu-button {
+  opacity:1; visibility:visible; display:inline-flex; align-items:center; justify-content:center;
+  min-width:28px; min-height:28px; width:28px; height:28px;
+  color:var(--bs-section-action-color,#23658a);
+  background:var(--bs-section-action-bg,#eef7fc);
+  border:1px solid var(--bs-section-action-border,#b6d1e2);
+  border-radius:4px;
+}
+.bs-embedded-grid .section-grid-toolbar .grid-actions > .grid-icon-add svg,
+.bs-embedded-grid .section-grid-toolbar .grid-actions .section-menu-button svg { width:18px; height:18px; stroke-width:2.3; }
+.bs-embedded-grid .section-grid-toolbar .grid-actions > .action-menu { order:100; margin-left:auto; flex:0 0 auto; }
+.bs-embedded-grid .section-grid-toolbar:has(.dropdown-menu-panel) { z-index:150; }
+.bs-embedded-grid .section-grid-toolbar .dropdown-menu-panel { right:0; left:auto; max-height:min(70vh,420px); overflow-y:auto; }
+@container (max-width:490px) {
+  .bs-embedded-grid .section-grid-toolbar .grid-actions > .grid-icon-add,
+  .bs-embedded-grid .section-grid-toolbar .grid-actions > .action-menu { display:flex; }
+}

@@ -1,0 +1,65 @@
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.Departments;
+
+/// <summary>
+/// Owns the transactional Department Create/PATCH workflow. The existing
+/// MasterDataWrite lock and rowVersion precedence are retained: lock -> load
+/// -> compare version -> parse/validate changes -> parameterized SQL -> commit.
+/// </summary>
+public sealed class DepartmentService(
+    IWriteExecutor executor,
+    IDepartmentWriteRepository writes,
+    IUtilLog? appLog = null) : IDepartmentService
+{
+    public async Task<DepartmentDto> CreateAsync(CreateDepartmentCommand command, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof(DepartmentService), nameof(CreateAsync));
+        try
+        {
+            ArgumentNullException.ThrowIfNull(command);
+            return MethodLogScope.Result<DepartmentDto>(scope, await executor.ExecuteAsync<DepartmentDto>(async (session, token) =>
+            {
+                await writes.LockAsync(session, token);
+                var values = DepartmentWriteRules.Create(command);
+                return await writes.CreateAsync(values, session, token);
+            }, ct));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<DepartmentDto?> PatchAsync(int id, PatchDepartmentCommand command, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof(DepartmentService), nameof(PatchAsync));
+        try
+        {
+            ArgumentNullException.ThrowIfNull(command);
+            return MethodLogScope.Result<DepartmentDto?>(scope, await executor.ExecuteAsync<DepartmentDto?>(async (session, token) =>
+            {
+                await writes.LockAsync(session, token);
+                var current = await writes.GetForUpdateAsync(id, session, token);
+                if (current is null) return null;
+
+                // The old JsonElement.TryGetProperty throws on a non-object PATCH
+                // after the record is loaded. Keep that ordering until HTTP fixtures
+                // justify an explicit API contract improvement.
+                if (!command.IsObject)
+                    throw new InvalidOperationException("The requested operation requires an object JSON value.");
+                if (command.ExpectedRowVersion != Convert.ToBase64String(current.RowVersion))
+                    throw new ApplicationFailure(ApplicationFailureKind.Conflict,
+                        "The department changed. Reload it before saving.", code: "ROW_VERSION_CONFLICT");
+
+                var values = DepartmentWriteRules.Patch(current, command);
+                return await writes.PatchAsync(id, values, session, token);
+            }, ct));
+        }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    {
+        await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof(DepartmentService), nameof(DeleteAsync));
+        try { return MethodLogScope.Result<bool>(scope, await writes.DeleteAsync(id, ct)); }
+        catch (Exception error) { scope?.Failed(error); throw; }
+    }
+}

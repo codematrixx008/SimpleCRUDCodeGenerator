@@ -1,0 +1,5 @@
+[
+{{ for field in model.fields ~}}
+{{ field }}
+{{ end ~}}
+]

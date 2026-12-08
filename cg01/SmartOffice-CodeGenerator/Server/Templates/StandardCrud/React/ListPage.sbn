@@ -1,0 +1,30 @@
+import { APPLICATION_GRID_IDS } from '../../../../packages/grid-query-core/src/application-grid-ids.mjs';
+import { BsDataGrid } from 'my-bs-controls/enterprise-grid';
+import { useListSearchBridge } from '../../../framework/search/topNav';
+import { {{ entity_constant }}_IDS } from '../ids';
+import { use{{ entity_name }}ListPage } from '../hooks/use{{ entity_name }}ListPage';
+
+export default function {{ entity_name }}List() {
+  const page = use{{ entity_name }}ListPage();
+  const search = useListSearchBridge((id) => page.open(id));
+  return (
+    <BsDataGrid
+      mode="gridId"
+      gridId={ APPLICATION_GRID_IDS.{{ grid_key }} }
+      gridRef={page.gridRef}
+      gridState={page.gridState}
+      onStateChange={page.onGridStateChange}
+      onColumnsReady={page.setColumns}
+      appliedGridSearch={search.appliedGridSearch}
+      onClearAppliedFilters={search.onClearAppliedFilters}
+      mapRemoteQuery={search.mapRemoteQuery}
+      onPageAccepted={search.onPageAccepted}
+      onPageError={search.onPageError}
+      onSchemaFailure={search.onSchemaFailure}
+      config={ { mode: 'server-pagination', title: {{ page_title_json }}, pageSize: 25, showToolbar: false } }
+      onAdd={page.startAdd}
+      onDelete={(ids) => page.deleteRows(ids, true)}
+      onOpenRecord={(id, tab) => page.open(id, Number(tab ?? {{ entity_constant }}_IDS.{{ entity_key }}Detail))}
+    />
+  );
+}

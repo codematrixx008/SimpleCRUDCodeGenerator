@@ -1,0 +1,243 @@
+{
+  "baselineHash": "f4774e559e5e8acca5a670754e8b3d5e3d7b7bda8fb30fdcba3ee14261721ee3",
+  "impact": [
+    {
+      "path": "client/src/modules/countries/config/country.schema.ts",
+      "consumers": [
+        "client/src/modules/countries/form/CountryDetailForm.tsx",
+        "client/src/modules/countries/hooks/useCountryDetailPage.ts"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/countries/form/CountryDetailForm.tsx",
+          "originalSpecifier": "../config/country.schema",
+          "kind": "import",
+          "sourceHash": "0db5c7f419b7090445dfcccadba7f047ae9254b25bdfbb2336bc49d39df14b24"
+        },
+        {
+          "consumerPath": "client/src/modules/countries/hooks/useCountryDetailPage.ts",
+          "originalSpecifier": "../config/country.schema",
+          "kind": "import",
+          "sourceHash": "e587c93750ccdf6fe3957f872213bec4c5f9f8ac21968b0a902f2b34baee6ef5"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/countries/form/CountryDetailForm.tsx",
+      "consumers": [
+        "client/src/modules/countries/pages/CountryDetail.tsx"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/countries/pages/CountryDetail.tsx",
+          "originalSpecifier": "../form/CountryDetailForm",
+          "kind": "import",
+          "sourceHash": "f50c6b0ed27756341e22aa2386258ae26a074a529e8f77a8feaed30b03ffffc5"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/countries/model/CountryModel.ts",
+      "consumers": [
+        "client/src/modules/countries/config/country.schema.ts",
+        "client/src/modules/countries/data/country.api.ts",
+        "client/src/modules/countries/data/country.provider.ts",
+        "client/src/modules/countries/data/country.queries.ts",
+        "client/src/modules/countries/hooks/useCountryDetailPage.ts",
+        "client/src/modules/countries/pages/CountryDetail.tsx"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/countries/config/country.schema.ts",
+          "originalSpecifier": "../model/CountryModel",
+          "kind": "type",
+          "sourceHash": "83e78e39a319e1144c9bc0f6abe32a482f057c80d86fe0f97f9cc9ff043d1eb8"
+        },
+        {
+          "consumerPath": "client/src/modules/countries/data/country.api.ts",
+          "originalSpecifier": "../model/CountryModel",
+          "kind": "type",
+          "sourceHash": "9354f7d6b6618c08f6ee8ec5c78aeecc84838b7a7952fea6962de53812f3691f"
+        },
+        {
+          "consumerPath": "client/src/modules/countries/data/country.provider.ts",
+          "originalSpecifier": "../model/CountryModel",
+          "kind": "type",
+          "sourceHash": "4a68b6b4da2feca84904add0374f5eb854c6eeed29e6d54ef839242fc100d333"
+        },
+        {
+          "consumerPath": "client/src/modules/countries/data/country.queries.ts",
+          "originalSpecifier": "../model/CountryModel",
+          "kind": "type",
+          "sourceHash": "0db9a24e177e17ab2a5e548d9664f94a1fdb76b5d2aea3debf16fecf7edd7930"
+        },
+        {
+          "consumerPath": "client/src/modules/countries/hooks/useCountryDetailPage.ts",
+          "originalSpecifier": "../model/CountryModel",
+          "kind": "import",
+          "sourceHash": "e587c93750ccdf6fe3957f872213bec4c5f9f8ac21968b0a902f2b34baee6ef5"
+        },
+        {
+          "consumerPath": "client/src/modules/countries/pages/CountryDetail.tsx",
+          "originalSpecifier": "../model/CountryModel",
+          "kind": "type",
+          "sourceHash": "f50c6b0ed27756341e22aa2386258ae26a074a529e8f77a8feaed30b03ffffc5"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/countries/pages/CountryDetail.tsx",
+      "consumers": [
+        "client/src/modules/countries/module.ts"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/countries/module.ts",
+          "originalSpecifier": "./pages/CountryDetail",
+          "kind": "dynamic",
+          "sourceHash": "4d4af27b331bb6e6a3ec79788dc44a56c98674dc3ed4bae86823a4ed3f008c2a"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/countries/pages/CountryList.tsx",
+      "consumers": [
+        "client/src/modules/countries/module.ts"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/countries/module.ts",
+          "originalSpecifier": "./pages/CountryList",
+          "kind": "dynamic",
+          "sourceHash": "4d4af27b331bb6e6a3ec79788dc44a56c98674dc3ed4bae86823a4ed3f008c2a"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/departments/config/department.schema.ts",
+      "consumers": [
+        "client/src/modules/departments/form/DepartmentDetailForm.tsx",
+        "client/src/modules/departments/hooks/useDepartmentDetailPage.ts"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/departments/form/DepartmentDetailForm.tsx",
+          "originalSpecifier": "../config/department.schema",
+          "kind": "import",
+          "sourceHash": "8f2c351f6b78beb5b29cd61e2ecd1be30ef09c9425effce61b5372ca66aa69a3"
+        },
+        {
+          "consumerPath": "client/src/modules/departments/hooks/useDepartmentDetailPage.ts",
+          "originalSpecifier": "../config/department.schema",
+          "kind": "import",
+          "sourceHash": "1432496c9310314df1b40b1ce763fd31aa71334c8683ba43a26a156b131d460f"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/departments/form/DepartmentDetailForm.tsx",
+      "consumers": [
+        "client/src/modules/departments/pages/DepartmentDetail.tsx"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/departments/pages/DepartmentDetail.tsx",
+          "originalSpecifier": "../form/DepartmentDetailForm",
+          "kind": "import",
+          "sourceHash": "2c93fd9557228498019b4cf11f7baa5a4f4d633553746afc1c867ecb3df51c4f"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/departments/form/DepartmentOptionPilot.tsx",
+      "consumers": [
+        "client/src/modules/employee/form/EmployeeDetailForm.tsx"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/employee/form/EmployeeDetailForm.tsx",
+          "originalSpecifier": "../../departments/form/DepartmentOptionPilot",
+          "kind": "import",
+          "sourceHash": "5bb0c3b0efa3e1ad7f5f80b3008f3fee32e5c5401261474999d77098fe8aeefc"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/departments/model/DepartmentModel.ts",
+      "consumers": [
+        "client/src/modules/departments/config/department.schema.ts",
+        "client/src/modules/departments/data/department.api.ts",
+        "client/src/modules/departments/data/department.provider.ts",
+        "client/src/modules/departments/data/department.queries.ts",
+        "client/src/modules/departments/hooks/useDepartmentDetailPage.ts",
+        "client/src/modules/departments/pages/DepartmentDetail.tsx"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/departments/config/department.schema.ts",
+          "originalSpecifier": "../model/DepartmentModel",
+          "kind": "type",
+          "sourceHash": "2a80238337a07f6b55e1b0f3b29bad175941785d25957795e005567f86ffc984"
+        },
+        {
+          "consumerPath": "client/src/modules/departments/data/department.api.ts",
+          "originalSpecifier": "../model/DepartmentModel",
+          "kind": "type",
+          "sourceHash": "9f0cd8c0331cc37364f0f469edd4f04fba523a963a2e3da69608973f20879b8e"
+        },
+        {
+          "consumerPath": "client/src/modules/departments/data/department.provider.ts",
+          "originalSpecifier": "../model/DepartmentModel",
+          "kind": "type",
+          "sourceHash": "82707d67f40bf6d6889a5d6e2e4572ccce0ed2cbea599b94aeda723f98dafb8b"
+        },
+        {
+          "consumerPath": "client/src/modules/departments/data/department.queries.ts",
+          "originalSpecifier": "../model/DepartmentModel",
+          "kind": "type",
+          "sourceHash": "bef0576e866432bee66c9b202a94bdbf02fc904ebe65eeb733c4bbfe59f76201"
+        },
+        {
+          "consumerPath": "client/src/modules/departments/hooks/useDepartmentDetailPage.ts",
+          "originalSpecifier": "../model/DepartmentModel",
+          "kind": "import",
+          "sourceHash": "1432496c9310314df1b40b1ce763fd31aa71334c8683ba43a26a156b131d460f"
+        },
+        {
+          "consumerPath": "client/src/modules/departments/pages/DepartmentDetail.tsx",
+          "originalSpecifier": "../model/DepartmentModel",
+          "kind": "type",
+          "sourceHash": "2c93fd9557228498019b4cf11f7baa5a4f4d633553746afc1c867ecb3df51c4f"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/departments/pages/DepartmentDetail.tsx",
+      "consumers": [
+        "client/src/modules/departments/module.ts"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/departments/module.ts",
+          "originalSpecifier": "./pages/DepartmentDetail",
+          "kind": "dynamic",
+          "sourceHash": "31c2be934b2534794054949741e26a5bfed34205eb1e8ae91bc9e804c8b8da9e"
+        }
+      ]
+    },
+    {
+      "path": "client/src/modules/departments/pages/DepartmentList.tsx",
+      "consumers": [
+        "client/src/modules/departments/module.ts"
+      ],
+      "references": [
+        {
+          "consumerPath": "client/src/modules/departments/module.ts",
+          "originalSpecifier": "./pages/DepartmentList",
+          "kind": "dynamic",
+          "sourceHash": "31c2be934b2534794054949741e26a5bfed34205eb1e8ae91bc9e804c8b8da9e"
+        }
+      ]
+    }
+  ]
+}

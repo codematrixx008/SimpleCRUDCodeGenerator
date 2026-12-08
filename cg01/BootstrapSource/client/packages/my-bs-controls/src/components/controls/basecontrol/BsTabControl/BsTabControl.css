@@ -1,0 +1,50 @@
+/* Dedicated, scoped tokens: consumers can override on .bs-tab-control or ancestors. */
+/* Consumer --bs-tab-* tokens inherit from a wrapper or may be set on this control.
+   Only internal defaults are declared locally, so wrapper overrides are effective. */
+.bs-tab-control {
+  --bs-tab-default-height: 34px;
+  --bs-tab-default-radius: 5px;
+  min-width: 0;
+}
+.bs-tab-control > .so-tab-overflow--secondary {
+  height: auto;
+  min-height: var(--bs-tab-height, var(--bs-tab-default-height));
+  background: var(--bs-tab-surface, #fff);
+  border-bottom: 1px solid var(--bs-tab-border, #c4ced8);
+}
+.bs-tab-control > .so-tab-overflow > .secondary-tabs > .bs-tab-control__tab {
+  min-height: var(--bs-tab-height, var(--bs-tab-default-height));
+  padding: 5px var(--bs-tab-spacing, 12px);
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--bs-tab-radius, var(--bs-tab-default-radius)) var(--bs-tab-radius, var(--bs-tab-default-radius)) 0 0;
+  font: var(--bs-tab-font, inherit);
+  font-size: var(--bs-tab-font-size, .875rem);
+  color: var(--bs-tab-color, inherit);
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bs-tab-control > .so-tab-overflow > .secondary-tabs > .bs-tab-control__tab:hover:not(:disabled) { background: var(--bs-tab-hover, #edf4fc); }
+.bs-tab-control > .so-tab-overflow > .secondary-tabs > .bs-tab-control__tab[aria-selected="true"] {
+  border-bottom-color: var(--bs-tab-accent, var(--bs-primary, #2563eb));
+  color: var(--bs-tab-accent, var(--bs-primary, #2563eb));
+  font-weight: 600;
+}
+.bs-tab-control > .so-tab-overflow > .secondary-tabs > .bs-tab-control__tab:focus-visible { outline: 2px solid var(--bs-tab-accent, var(--bs-primary, #2563eb)); outline-offset: -2px; }
+.bs-tab-control > .so-tab-overflow > .secondary-tabs > .bs-tab-control__tab:disabled { opacity: var(--bs-tab-disabled-opacity, .48); cursor: not-allowed; }
+.bs-tab-control > .bs-tab-control__panels > .bs-tab-control__panel { padding: var(--bs-tab-panel-padding, 10px 0); }
+.bs-tab-control > .bs-tab-control__panels > .bs-tab-control__panel[hidden] { display: none !important; }
+.bs-tab-control--winforms { --bs-tab-default-radius: 0px; --bs-tab-default-height: 30px; }
+.bs-tab-control--winforms > .so-tab-overflow > .secondary-tabs > .bs-tab-control__tab[aria-selected="true"] {
+  border-color: var(--bs-tab-border, #c4ced8);
+  border-bottom-color: var(--bs-tab-surface, #fff);
+  background: var(--bs-tab-surface, #fff);
+}
+.bs-tab-control--office { --bs-tab-default-height: 32px; --bs-tab-default-radius: 4px; }
+.bs-tab-control--office > .so-tab-overflow > .secondary-tabs > .bs-tab-control__tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--bs-tab-accent, var(--bs-primary, #2563eb)) 9%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-tab-control > .so-tab-overflow > .secondary-tabs { scroll-behavior: auto; }
+}

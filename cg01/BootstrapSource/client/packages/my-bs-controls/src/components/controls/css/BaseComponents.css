@@ -1,0 +1,1803 @@
+@import "./BsAccessibility.css";
+
+/* ==============================
+    THEME SYSTEM — SUPREME COLOR CONTROL
+================================= */
+
+:root {
+  /* ===================================================
+    SUPREME THEME CONFIGURATION (for readability and centralized theme control)
+  =================================================== */
+  --supreme-theme: pink;
+
+  /* ===============================
+      ROSE / PINK THEME
+  =============================== */
+  --main-theme-pink: #d81b60;
+  /* Elegant Ruby Pink */
+  --main-theme-pink-emboss: #880e4f;
+  /* Deep Berry */
+  --main-theme-pink-light: #f48fb1;
+  /* Rosy Glow */
+  --main-theme-pink-toolight: #fde4ec;
+  /* Silk Rose */
+
+  /* ===============================
+      EMERALD GREEN THEME
+  =============================== */
+  --main-theme-green: #00674f;
+  /* Premium Emerald */
+  --main-theme-green-emboss: #004c3b;
+  /* Forest Green */
+  --main-theme-green-light: #33a481;
+  /* Fresh Mint */
+  --main-theme-green-toolight: #e0f4ee;
+  /* Feather Green */
+
+  /* ===============================
+      MAROON THEME
+  =============================== */
+  --main-theme-maroon: #9b111e;
+  /* Royal Maroon */
+  --main-theme-maroon-emboss: #6e0c15;
+  /* Deep Wine */
+  --main-theme-maroon-light: #c94a58;
+  /* Soft Rose */
+  --main-theme-maroon-toolight: #f8e6e8;
+  /* Blush Pink */
+
+  /* ===============================
+      SUNSET ORANGE THEME
+  =============================== */
+  --main-theme-orange: #ff8a3d;
+  /* Smooth Sunset Orange */
+  --main-theme-orange-emboss: #c45f00;
+  /* Amber Burnt */
+  --main-theme-orange-light: #ffbb8b;
+  /* Soft Mango */
+  --main-theme-orange-toolight: #fff1e4;
+  /* Cream Peach */
+
+  /* ===============================
+      OCEAN BLUE THEME
+  =============================== */
+  --main-theme-blue: #1f6feb;
+  /* Ocean Royal Blue */
+  --main-theme-blue-emboss: #153e75;
+  /* Deep Nautical */
+  --main-theme-blue-light: #75a8ff;
+  /* Breeze Blue */
+  --main-theme-blue-toolight: #e6efff;
+  /* Arctic Ice */
+
+  /* ===============================
+      ROYAL PURPLE THEME
+  =============================== */
+  --main-theme-purple: #8b5cf6;
+  /* Royal Electric Purple */
+  --main-theme-purple-emboss: #4c1d95;
+  /* Imperial Plum */
+  --main-theme-purple-light: #c4b5fd;
+  /* Mystic Lavender */
+  --main-theme-purple-toolight: #f4ebff;
+  /* Soft Amethyst */
+
+  /* ===============================
+      COFFEE BROWN THEME
+  =============================== */
+  --main-theme-brown: #a86a43;
+  /* Premium Leather */
+  --main-theme-brown-emboss: #5a3118;
+  /* Espresso */
+  --main-theme-brown-light: #d6ac8f;
+  /* Toffee Cream */
+  --main-theme-brown-toolight: #fbede3;
+  /* Warm Ivory */
+
+  /* ===============================
+        DARK MODE (MODERN)
+  =============================== */
+  --main-theme-dark: #181825;
+  /* Midnight Graphite */
+  --main-theme-dark-emboss: #0b0b12;
+  /* Deep Void */
+  --main-theme-dark-light: #2f3142;
+  /* Matte Slate */
+  --main-theme-dark-toolight: #e5e7eb;
+  /* Cool Mist Gray */
+
+  /* ===============================
+        YELLOW THEME (MODERN)
+=============================== */
+  --main-theme-yellow: #be0671;
+  /* Deep Amber Brown – base background */
+
+  --main-theme-yellow-emboss: #828808;
+  /* Rich Espresso – shadow/emboss depth */
+
+  --main-theme-yellow-light: #ac8d14;
+  /* Bright Sun Yellow – highlight and accent */
+
+  --main-theme-yellow-toolight: #f6f1e9;
+  /* Soft Butter Cream – light text or hover bg */
+}
+
+/* ==============================
+    Theme Auto-Mapping Using Supreme Selector
+================================= */
+
+/* Default (Pink Theme) */
+:root [data-supreme="pink"] {
+  /* :root { */
+  --main-theme: var(--main-theme-pink);
+  --main-theme-emboss: var(--main-theme-pink-emboss);
+  --main-theme-light: var(--main-theme-pink-light);
+  --main-theme-toolight: var(--main-theme-pink-toolight);
+}
+
+/* Green Theme */
+:root [data-supreme="green"] {
+  transition: background-color 0.5s ease, color 0.5s ease, all 0.5s ease;
+  --main-theme: var(--main-theme-green);
+  --main-theme-emboss: var(--main-theme-green-emboss);
+  --main-theme-light: var(--main-theme-green-light);
+  --main-theme-toolight: var(--main-theme-green-toolight);
+}
+
+/* Maroon Theme */
+:root[data-supreme="maroon"] {
+  transition: background-color 0.5s ease, color 0.5s ease, all 0.5s ease;
+  --main-theme: var(--main-theme-maroon);
+  --main-theme-emboss: var(--main-theme-maroon-emboss);
+  --main-theme-light: var(--main-theme-maroon-light);
+  --main-theme-toolight: var(--main-theme-maroon-toolight);
+}
+
+/* Orange Theme */
+:root[data-supreme="orange"] {
+  transition: background-color 0.5s ease, color 0.5s ease, all 0.5s ease;
+  --main-theme: var(--main-theme-orange);
+  --main-theme-emboss: var(--main-theme-orange-emboss);
+  --main-theme-light: var(--main-theme-orange-light);
+  --main-theme-toolight: var(--main-theme-orange-toolight);
+}
+
+/* Blue Theme */
+:root[data-supreme="blue"] {
+  --main-theme: var(--main-theme-blue);
+  --main-theme-emboss: var(--main-theme-blue-emboss);
+  --main-theme-light: var(--main-theme-blue-light);
+  --main-theme-toolight: var(--main-theme-blue-toolight);
+}
+
+/* Purple Theme */
+:root {
+  --main-theme: var(--main-theme-purple);
+  --main-theme-emboss: var(--main-theme-purple-emboss);
+  --main-theme-light: var(--main-theme-purple-light);
+  --main-theme-toolight: var(--main-theme-purple-toolight);
+}
+
+/* Brown Theme */
+:root[data-supreme="Brown"] {
+  --main-theme: var(--main-theme-brown);
+  --main-theme-emboss: var(--main-theme-brown-emboss);
+  --main-theme-light: var(--main-theme-brown-light);
+  --main-theme-toolight: var(--main-theme-brown-toolight);
+}
+
+/* Dark Theme */
+:root[data-supreme="dark"] {
+  --main-theme: var(--main-theme-dark);
+  --main-theme-emboss: var(--main-theme-dark-emboss);
+  --main-theme-light: var(--main-theme-dark-light);
+  --main-theme-toolight: var(--main-theme-dark-toolight);
+}
+
+/* Yellow Theme */
+:root[data-supreme="yellow"] {
+  --main-theme: var(--main-theme-yellow);
+  --main-theme-emboss: var(--main-theme-yellow-emboss);
+  --main-theme-light: var(--main-theme-yellow-light);
+  --main-theme-toolight: var(--main-theme-yellow-toolight);
+}
+
+/* ==============================
+   CONTROL SYSTEM VARIABLES
+================================= */
+:root {
+  /* ---- Base Palette ---- */
+  --ctl-bg: #f9fafb;
+  --ctl-surface: #ffffff;
+  --ctl-elev: #f3f4f6;
+  --ctl-border: #d1d5db;
+  --ctl-muted: #6b7280;
+  --ctl-label: #111827;
+
+  /* ---- Accent Colors ---- */
+  --ctl-primary: var(--main-theme);
+  --ctl-primary-emboss: var(--main-theme-emboss);
+  --ctl-primary-weak: #e8f0ff;
+
+  --ctl-success: #16a34a;
+  --ctl-danger: #dc2626;
+  --ctl-warning: #f59e0b;
+
+  /* ---- Focus & Radius ---- */
+  --ctl-focus: var(--main-theme-emboss);
+  --ctl-ring-offset: #ffffff;
+
+  --ctl-radius: 3px;
+  --ctl-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --ctl-shadow-md: 0 4px 10px rgba(16, 24, 40, 0.1);
+  --ctl-shadow-focus: 0 0 0 3px var(--ctl-focus);
+  --ctl-transition: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  accent-color: var(--ctl-primary);
+}
+
+/* ==============================
+    CX SYSTEM VARIABLES
+================================= */
+:root {
+  /* ---- Base Palette ---- */
+  --cx-bg: #f9fafb;
+  --cx-surface: #ffffff;
+  --cx-panel: #ffffff;
+  --cx-elev: #f3f4f6;
+  --cx-border: #d1d5db;
+  --cx-muted: #6b7280;
+  --cx-text: #1f2937;
+  --cx-heading: #111827;
+
+  /* ---- Accent Colors ---- */
+  --cx-primary: var(--main-theme);
+  --cx-primary-light: var(--main-theme-light);
+  --cx-success: #16a34a;
+  --cx-warning: #eab308;
+  --cx-danger: #dc2626;
+
+  /* ---- Shadows & Radius ---- */
+  --cx-radius: 12px;
+  --cx-shadow: 0 10px 25px #0000001a;
+  --cx-shadow-soft: 0 2px 8px #0000000f;
+  --cx-focus: 0 0 0 3px var(--main-theme-emboss);
+
+  /* ---- Transitions ---- */
+  --cx-transition: all 0.2s ease;
+}
+
+/* ==============================
+    ES SYSTEM VARIABLES
+================================= */
+:root {
+  --es-bg: #ffffff;
+  --es-text: #0f172a;
+  --es-muted: #6b7280;
+  --es-border: #d1d5db;
+  --es-primary: var(--main-theme);
+  --es-danger: #dc2626;
+  --es-surface: #f8fafc;
+  --es-radius: 12px;
+  --es-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  --es-focus: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
+
+/* ==============================
+    UTILITY COLORS
+================================= */
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --gray: #6b7280;
+  --red: #dc2626;
+  --green: #16a34a;
+  --yellow: #f59e0b;
+  --blue: #3b82f6;
+  --purple: #a855f7;
+  --pink: #ec4899;
+}
+
+/* ==============================
+    GLOBAL STYLES & RESET
+================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--cx-bg);
+  color: var(--cx-text);
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--cx-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* ==============================
+    UI CONTROL SYSTEM COMPONENTS
+================================= */
+
+/* ---------- Buttons ---------- */
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--ctl-radius);
+  box-shadow: var(--ctl-shadow-sm);
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--ctl-transition), box-shadow var(--ctl-transition),
+    background-color var(--ctl-transition), border-color var(--ctl-transition),
+    color var(--ctl-transition);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* .ui-button:hover {
+  box-shadow: var(--ctl-shadow-md);
+  transform: translateY(-1px);
+} */
+
+.ui-button:active {
+  transform: translateY(0);
+}
+
+.ui-button:focus-visible {
+  outline: 2px solid var(--ctl-focus);
+  outline-offset: 2px;
+}
+
+/* Contained Variants */
+.ui-button--contained-default {
+  background: linear-gradient(
+    180deg,
+    var(--ctl-primary),
+    var(--ctl-primary-emboss)
+  );
+  color: #fff;
+  border: none;
+}
+
+.ui-button--contained-success {
+  background: linear-gradient(180deg, var(--ctl-success), #0e7c3a);
+  color: #fff;
+  border: none;
+}
+
+.ui-button--contained-danger {
+  background: linear-gradient(180deg, var(--ctl-danger), #991b1b);
+  color: #fff;
+  border: none;
+}
+
+/* Outlined / Text Variants */
+.ui-button--outlined {
+  background: transparent;
+  border: 1px solid var(--ctl-border);
+  color: var(--ctl-label);
+}
+
+.ui-button--outlined:hover {
+  background: var(--ctl-elev);
+}
+
+.ui-button--text {
+  background: transparent;
+  color: var(--ctl-primary);
+  border: none;
+  box-shadow: none;
+}
+
+.ui-button--text:hover {
+  background: var(--ctl-primary-weak);
+  box-shadow: none;
+}
+
+/* Disabled State */
+.ui-button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.ui-button[disabled]:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Inputs ---------- */
+.ui-control {
+  width: 100%;
+  border-radius: var(--ctl-radius);
+  border: 1px solid var(--ctl-border);
+  background: var(--ctl-surface);
+  color: var(--ctl-label);
+  padding: 0.2rem 0.2rem;
+  font-size: 0.8rem;
+  font-family: inherit;
+  box-shadow: var(--ctl-shadow-sm) inset;
+  transition: border-color var(--ctl-transition),
+    box-shadow var(--ctl-transition), background-color var(--ctl-transition);
+
+  -webkit-border-radius: var(--ctl-radius);
+  -moz-border-radius: var(--ctl-radius);
+  -ms-border-radius: var(--ctl-radius);
+  -o-border-radius: var(--ctl-radius);
+}
+
+.ui-control::placeholder {
+  color: var(--ctl-muted);
+  opacity: 1;
+}
+
+.ui-control:focus-visible {
+  outline: none;
+  /* border-color: var(--ctl-primary); */
+  /* box-shadow: var(--ctl-shadow-focus), 0 0 0 1px var(--ctl-primary) inset; */
+}
+
+/* Invalid State */
+.ui-control[aria-invalid="true"] {
+  border-color: var(--ctl-danger);
+  box-shadow: 0 0 0 1px var(--ctl-danger) inset;
+}
+
+/* Disabled State */
+.ui-control:disabled {
+  background: var(--ctl-elev);
+  color: var(--ctl-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Select Dropdown */
+.ui-select {
+  background-image: linear-gradient(
+      45deg,
+      transparent 50%,
+      var(--ctl-muted) 50%
+    ),
+    linear-gradient(135deg, var(--ctl-muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem !important;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Textarea */
+textarea.ui-control {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+/* ---------- Checkbox / Radio ---------- */
+.ui-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ctl-label);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ui-checkbox,
+.ui-radio {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ctl-primary);
+  cursor: pointer;
+}
+
+.ui-checkbox:disabled,
+.ui-radio:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Switch ---------- */
+.ui-switch {
+  height: 28px;
+  width: 52px;
+  border-radius: 999px;
+  background: var(--ctl-border);
+  position: relative;
+  transition: background-color var(--ctl-transition);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.ui-switch[aria-checked="true"] {
+  background: var(--ctl-primary);
+}
+
+.ui-switch__thumb {
+  height: 22px;
+  width: 22px;
+  background: #fff;
+  border-radius: 999px;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  box-shadow: var(--ctl-shadow-sm);
+  transform: translateX(0);
+  transition: transform var(--ctl-transition);
+}
+
+.ui-switch[aria-checked="true"] .ui-switch__thumb {
+  transform: translateX(24px);
+}
+
+/* Disabled Switch */
+.ui-switch:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Typography ---------- */
+.ui-label {
+  font-weight: 500;
+  color: var(--ctl-label);
+  font-size: 0.3rem;
+}
+
+.ui-label .text-xs {
+  color: var(--ctl-muted);
+  font-size: 0.8rem;
+}
+
+.ui-label .text-\[var\(--ctl-danger\)\] {
+  color: var(--ctl-danger) !important;
+}
+
+.ui-label .text-\[var\(--ctl-label\)\] {
+  color: var(--ctl-label) !important;
+}
+
+/*********** New css *************/
+
+.bs-label {
+  font-size: 12px;
+}
+
+.text-xs {
+  font-size: 10px;
+}
+
+.text-danger {
+  color: var(--ctl-danger);
+}
+
+/***************** New  css *******************/
+
+/* ==============================
+   🪶 CX SYSTEM COMPONENTS
+================================= */
+
+/* ---- Panels ---- */
+.cx-panel {
+  background: var(--cx-panel);
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius);
+  box-shadow: var(--cx-shadow-soft);
+  transition: var(--cx-transition);
+  padding: 1.5rem;
+}
+
+/* ---- Elevated Containers ---- */
+.cx-elev {
+  background: var(--cx-elev);
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius);
+  box-shadow: var(--cx-shadow-soft);
+  padding: 1rem;
+}
+
+/* ---- Buttons ---- */
+.cx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--cx-border);
+  background: var(--cx-surface);
+  color: var(--cx-text);
+  cursor: pointer;
+  transition: var(--cx-transition);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.cx-btn:hover {
+  background: #f3f4f6;
+  transform: translateY(-1px);
+  box-shadow: var(--cx-shadow-soft);
+}
+
+.cx-btn:active {
+  transform: translateY(0);
+}
+
+.cx-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--cx-focus);
+}
+
+/* Button Variants */
+.cx-btn--primary {
+  background: linear-gradient(
+    180deg,
+    var(--cx-primary-light),
+    var(--cx-primary)
+  );
+  border-color: var(--main-theme-emboss);
+  color: #fff;
+}
+
+.cx-btn--primary:hover {
+  background: linear-gradient(
+    180deg,
+    var(--cx-primary),
+    var(--main-theme-emboss)
+  );
+}
+
+.cx-btn--danger {
+  background: linear-gradient(180deg, #f87171, var(--cx-danger));
+  border-color: var(--cx-danger);
+  color: #fff;
+}
+
+.cx-btn--danger:hover {
+  background: linear-gradient(180deg, var(--cx-danger), #b91c1c);
+}
+
+.cx-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--cx-text);
+}
+
+.cx-btn--ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.cx-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cx-btn:disabled:hover {
+  transform: none;
+}
+
+/* ---- Inputs ---- */
+.cx-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--cx-border);
+  background: #ffffff;
+  color: var(--cx-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: var(--cx-transition);
+}
+
+.cx-input::placeholder {
+  color: var(--cx-muted);
+}
+
+.cx-input:focus {
+  outline: none;
+  border-color: var(--cx-primary);
+  box-shadow: var(--cx-focus);
+  background: #f9fafb;
+}
+
+.cx-input:disabled {
+  background: var(--cx-elev);
+  color: var(--cx-muted);
+  cursor: not-allowed;
+}
+
+/* ---- Badges ---- */
+.cx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--cx-border);
+  background: #f3f4f6;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--main-theme);
+}
+
+.cx-badge--success {
+  border-color: #bbf7d0;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cx-badge--danger {
+  border-color: #fecaca;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cx-badge--warning {
+  border-color: #fde68a;
+  background: #fef9c3;
+  color: #78350f;
+}
+
+.cx-badge--primary {
+  border-color: var(--cx-primary-light);
+  background: var(--cx-primary);
+  color: #fff;
+}
+
+/* ---- Table ---- */
+.cx-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  background: var(--cx-surface);
+  border-radius: var(--cx-radius);
+  overflow: hidden;
+}
+
+.cx-table th,
+.cx-table td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+}
+
+.cx-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f3f4f6;
+  border-bottom: 1px solid var(--cx-border);
+  color: var(--cx-muted);
+  font-weight: 500;
+}
+
+.cx-row {
+  border-bottom: 1px solid var(--cx-border);
+  transition: var(--cx-transition);
+}
+
+.cx-row:hover {
+  background: #f9fafb;
+}
+
+.cx-row:last-child {
+  border-bottom: none;
+}
+
+.cx-sort {
+  opacity: 0.85;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity var(--cx-transition);
+}
+
+.cx-sort:hover {
+  opacity: 1;
+}
+
+/* ---- Overlay ---- */
+.cx-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* ---- Floating Elements (Tooltip, Toast) ---- */
+.cx-floating {
+  position: fixed;
+  background: #ffffff;
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  box-shadow: var(--cx-shadow);
+  z-index: 9999;
+  color: var(--cx-text);
+  font-size: 0.9rem;
+  max-width: 300px;
+}
+
+/* ---- Separator ---- */
+.cx-sep {
+  height: 1px;
+  background: var(--cx-border);
+  border: 0;
+  margin: 0.75rem 0;
+}
+
+/* ==============================
+   🌐 ES SYSTEM COMPONENTS
+================================= */
+
+body {
+  background: var(--es-bg);
+  color: var(--es-text);
+  font-family: "Inter", system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ==============================
+   Form Fields
+================================= */
+.es-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.es-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--es-text);
+}
+
+.es-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.es-select,
+.es-input {
+  height: 38px;
+  width: 100%;
+  padding: 0 0.65rem;
+  border: 1px solid var(--es-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--es-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.es-select::placeholder,
+.es-input::placeholder {
+  color: var(--es-muted);
+}
+
+.es-select:focus,
+.es-input:focus {
+  outline: none;
+  border-color: var(--es-primary);
+  box-shadow: var(--es-focus);
+}
+
+.es-select:disabled,
+.es-input:disabled {
+  background: var(--es-surface);
+  color: var(--es-muted);
+  cursor: not-allowed;
+}
+
+/* ==============================
+   Icon Button
+================================= */
+.es-iconbtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--es-border);
+  background: var(--es-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+  color: var(--es-text);
+}
+
+.es-iconbtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--es-shadow);
+  background: #fff;
+}
+
+.es-iconbtn:active {
+  transform: translateY(0);
+}
+
+.es-iconbtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.es-iconbtn:focus-visible {
+  outline: 2px solid var(--es-primary);
+  outline-offset: 2px;
+}
+
+/* ==============================
+   Modal
+================================= */
+.es-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+.es-modal {
+  width: min(800px, 95vw);
+  max-height: 90vh;
+  background: var(--es-bg);
+  border-radius: var(--es-radius);
+  box-shadow: var(--es-shadow);
+  border: 1px solid var(--es-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn 0.25s ease;
+}
+
+.es-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: var(--es-surface);
+  border-bottom: 1px solid var(--es-border);
+  flex-shrink: 0;
+}
+
+.es-head .es-row {
+  gap: 0.5rem;
+}
+
+.es-body {
+  padding: 1rem;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--es-bg);
+}
+
+.es-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  background: var(--es-surface);
+  border-top: 1px solid var(--es-border);
+  flex-shrink: 0;
+}
+
+/* ==============================
+   Buttons
+================================= */
+.es-btn {
+  height: 38px;
+  padding: 0 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--es-border);
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: transform 0.12s ease, box-shadow 0.15s ease,
+    background-color 0.2s ease;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.es-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--es-shadow);
+}
+
+.es-btn:active {
+  transform: translateY(0);
+}
+
+.es-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.es-btn:focus-visible {
+  outline: 2px solid var(--es-primary);
+  outline-offset: 2px;
+}
+
+.es-btn--primary {
+  background: linear-gradient(
+    180deg,
+    var(--es-primary),
+    var(--main-theme-emboss)
+  );
+  color: #fff;
+  border-color: var(--main-theme-emboss);
+}
+
+.es-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    var(--main-theme-emboss),
+    var(--main-theme-emboss)
+  );
+}
+
+.es-btn--danger {
+  background: linear-gradient(180deg, #ef4444, #b91c1c);
+  color: #fff;
+  border-color: #b91c1c;
+}
+
+.es-btn--danger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #b91c1c, #991b1b);
+}
+
+.es-btn--ghost {
+  background: transparent;
+  color: var(--es-text);
+  border-color: transparent;
+}
+
+.es-btn--ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* ==============================
+   TopButtonList
+================================= */
+
+.bsButton-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  /* margin-bottom: 8px; */
+}
+
+/* Common button style */
+.bsButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  color: var(--main-theme-emboss);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.bsButton:hover:not(:disabled) {
+  background: #f3f3f3;
+}
+
+.bsButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Burger menu wrapper */
+.bsButton-menu-container {
+  position: relative;
+}
+
+/* Dropdown styles */
+.bsButton-dropdown {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  min-width: 140px;
+  padding: 5px 0;
+}
+
+.bsButton-dropdown .bs-btn-wrapper .bs-btn {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+/* Dropdown item buttons */
+.bsButton-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--main-theme-emboss);
+  transition: background 0.2s;
+}
+
+.bsButton-dropdown-item .bs-menu-button-label {
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+.bsButton-dropdown-item:hover {
+  background: var(--main-theme-toolight);
+}
+
+/* Disabled state for dropdown items */
+.bsButton-dropdown-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bsButton-dropdown-item:disabled:hover {
+  background: transparent;
+}
+
+/* ==============================
+   Table
+================================= */
+.es-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: var(--es-surface);
+  border-radius: var(--es-radius);
+  overflow: hidden;
+}
+
+.es-table th,
+.es-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--es-border);
+  vertical-align: middle;
+}
+
+.es-table th {
+  background: var(--es-surface);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--es-text);
+}
+
+.es-table tr:last-child td {
+  border-bottom: none;
+}
+
+.es-table tr:hover {
+  background: #f8fafc;
+}
+
+/* Small enhancement for search + buttons in header */
+.es-head input.es-input {
+  width: 200px;
+}
+
+/* ==============================
+   Badge
+================================= */
+.es-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--es-border);
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.es-badge--primary {
+  background: var(--es-primary);
+  color: #fff;
+  border-color: var(--es-primary);
+}
+
+.es-badge--success {
+  background: #16a34a;
+  color: #fff;
+  border-color: #16a34a;
+}
+
+.es-badge--danger {
+  background: var(--es-danger);
+  color: #fff;
+  border-color: var(--es-danger);
+}
+
+/* Nested Tabs */
+/* ================================
+   Classic Two-Level Tab UI
+   ================================ */
+
+.ntabs-container {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  /* border: 1px solid var(--main-theme-light); */
+  border-top: none;
+  width: 100%;
+  overflow: visible;
+}
+
+/* ---- MAIN TABS ---- */
+.ntabs-main {
+  display: flex;
+  background: #fff;
+  border-bottom: 1px solid var(--main-theme-light);
+}
+
+.ntab-btn {
+  background: #fff;
+  border: 1px solid var(--main-theme-toolight);
+  border-bottom: none;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  padding: 6px 14px;
+  margin-right: 2px;
+  cursor: pointer;
+  color: #333;
+  font-weight: 500;
+}
+
+.ntab-btn:hover {
+  background: #f5f8ff;
+}
+
+.ntab-btn.active {
+  background: var(--main-theme-light);
+  border-color: var(--main-theme-light);
+  font-weight: 600;
+  color: var(--white);
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+
+/* ---- SUB TABS ---- */
+.ntabs-sub {
+  display: flex;
+  align-items: center;
+  background: var(--main-theme-toolight);
+  padding: 4px 8px;
+  border-left: 1px solid var(--main-theme-light);
+  /* border-top: 1px solid var(--main-theme-light);
+  border-bottom: 1px solid var(--main-theme-light); */
+}
+
+.nsub-btn {
+  background: transparent;
+  /* border: none; */
+  color: var(--main-theme);
+  font-weight: 500;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.nsub-btn.active {
+  color: var(--main-theme);
+  font-weight: 600;
+  text-shadow: 0px 0px 0px rgba(0, 0, 0, 0.49);
+}
+
+/* ---- CONTENT ---- */
+.ntabs-content {
+  background: #fff;
+  padding: 10px;
+  border-top: none;
+}
+
+/* .ui-choice.inline-flex.items-center.gap-2 {
+  margin-top: 32px;
+} */
+
+/* Success icon color */
+.Toastify__toast-icon svg {
+  fill: var(--main-theme) !important;
+  /* change to any color */
+}
+
+/* Optional: different color per toast type */
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: var(--main-theme) !important;
+}
+
+.Toastify__toast--error .Toastify__toast-icon svg {
+  fill: var(--main-theme) !important;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon svg {
+  fill: var(--main-theme) !important;
+}
+
+.Toastify__toast--info .Toastify__toast-icon svg {
+  fill: var(--main-theme) !important;
+}
+
+.Toastify__toast-theme--dark {
+  background: linear-gradient(to bottom, var(--main-theme-toolight), #ffffff);
+  color: var(--main-theme-emboss) !important;
+}
+
+.Toastify__progress-bar {
+  background: var(--main-theme);
+}
+
+.Toastify__close-button {
+  color: var(--main-theme);
+  cursor: pointer;
+}
+
+.bs-grid-table thead th {
+  /* background: linear-gradient(var(--main-theme-toolight),
+      #fff) !important; */
+  color: var(--main-theme-emboss);
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ==============================
+   Animations
+================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   UTILITY CLASSES
+================================= */
+
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+/*************** Input controls styling  ********************/
+
+/* Base input (small height + remove bootstrap style) */
+/* 
+/********** Date input control ********/
+
+/*  date input  */
+.bs-date-input-control .form-control {
+  height: 22px;
+  padding: 2px 6px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: none;
+  background-color: #fff;
+  outline: none;
+
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+}
+
+/* Remove focus border + shadow */
+.bs-date-input-control .form-control:focus {
+  border-color: #ccc;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Error state — only left red border */
+.bs-date-input-control .form-control.is-invalid,
+.bs-date-input-control .was-validated .form-control:invalid {
+  border: 1px solid #ccc;
+  border-left: 3px solid #e63946;
+  /* 3px red only on left */
+  box-shadow: none;
+  background-image: none;
+  padding-right: 8px;
+}
+
+/* Remove red focus border when invalid */
+.bs-date-input-control .form-control.is-invalid:focus,
+.bs-date-input-control .was-validated .form-control:invalid:focus {
+  border: 1px solid #ccc;
+  border-left: 3px solid #e63946;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Remove green valid state */
+.bs-date-input-control .form-control.is-valid,
+.bs-date-input-control .was-validated .form-control:valid {
+  border-color: #ccc;
+  background-image: none;
+  box-shadow: none;
+}
+
+/*************** Select controls styling  ********************/
+
+/* Base select */
+.bs-select-control .form-select {
+  height: 22px;
+  padding: 0px 26px 0px 6px;
+  /* fix top spacing + make arrow fit */
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: none;
+  background-color: #fff;
+  outline: none;
+
+  line-height: 22px;
+  /* center text vertically */
+
+  background-size: 12px;
+  /* make arrow smaller */
+  background-position: right 6px center;
+  /* center arrow vertically */
+
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+}
+
+/* Focus */
+.bs-select-control .form-select:focus {
+  border-color: #ccc;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Error state — only left red border */
+.bs-select-control .form-select.is-invalid,
+.bs-select-control .was-validated .form-select:invalid {
+  border: 1px solid #ccc;
+  border-left: 3px solid #e63946;
+  box-shadow: none;
+  background-position: right 6px center;
+  /* keep arrow centered */
+  background-size: 12px;
+}
+
+/* Invalid focus */
+.bs-select-control .form-select.is-invalid:focus,
+.bs-select-control .was-validated .form-select:invalid:focus {
+  border: 1px solid #ccc;
+  border-left: 3px solid #e63946;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Valid state */
+.bs-select-control .form-select.is-valid,
+.bs-select-control .was-validated .form-select:valid {
+  border-color: #ccc;
+  background-image: none;
+  box-shadow: none;
+}
+
+/************** checkbox styling  *******************/
+/* Wrapper for checkbox */
+.bs-checkbox-control .form-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Base checkbox (remove bootstrap style) */
+.bs-checkbox-control .form-check-input {
+  width: 14px;
+  height: 14px;
+  margin-top: 0;
+  cursor: pointer;
+
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  box-shadow: none;
+  outline: none;
+
+  /* remove bootstrap default blue box shadow */
+  background-color: #fff;
+}
+
+/* Checkbox checked style */
+/* .bs-checkbox-control .form-check-input:checked {
+  background-color: #333;     
+  border-color: #333;
+} */
+
+/* Remove focus ring */
+.bs-checkbox-control .form-check-input:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/************** Validation message styling  *******************/
+
+.bs-validation-message {
+  font-size: 12px;
+}
+
+/***************  controls styling  ********************/
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+@media (max-width: 768px) {
+  .es-modal {
+    width: 95vw;
+    margin: 1rem;
+  }
+
+  .es-head .es-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .es-head input.es-input {
+    width: 100%;
+  }
+
+  .cx-table,
+  .es-table {
+    font-size: 0.9rem;
+  }
+
+  .cx-table th,
+  .cx-table td,
+  .es-table th,
+  .es-table td {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cx-btn,
+  .es-btn,
+  .ui-button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .cx-panel {
+    padding: 1rem;
+  }
+
+  .es-body {
+    padding: 0.75rem;
+  }
+}
+
+/* ==============================
+   Custom Modal Buttons
+   ==============================*/
+
+.modal-custom-btndark {
+  background: #f1f5f9;
+  color: #0f172a;
+  width: auto;
+  padding: 2px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+}
+
+.modal-custom-btndark:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.modal-custom-btndark:disabled {
+  background: var(--main-theme-toolight);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  cursor: not-allowed;
+}
+
+.modal-custom-btn {
+  background: var(--main-theme);
+  color: #fff;
+  border: 1px solid #cbd5e1;
+  width: auto;
+  padding: 2px 10px;
+  border-radius: 3px;
+}
+
+/* .modal-custom-btn:hover {
+  background: var(--main-theme-emboss);
+  color: var(--main-theme-toolight);
+} */
+
+.modal-custom-btn:disabled {
+  background: var(--main-theme-light);
+  color: #fff;
+  /* border: none;
+  border-style: none; */
+  border: 1px solid transparent;
+  cursor: not-allowed;
+}
+
+.export-actions .bs-btn-wrapper .bs-btn {
+  font-size: var(--bs-field-label-font-md);
+  padding: 2px 6px;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+}
+
+.modal-custom-btn-export {
+  min-width: 80px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.mini-modal-close-btn {
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-style: none;
+  line-height: 1;
+}
+
+.mini-modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+  padding: 6px 8px;
+  line-height: 1;
+  border-radius: 999px;
+}
+
+.mini-modal-close-btn:hover {
+  color: #000;
+  background-color: #e2e8f0;
+}
+
+/* Cell inner alignment */
+.bs-align-left {
+  text-align: left;
+}
+
+.bs-align-right {
+  text-align: right;
+}
+
+.bs-align-center {
+  text-align: center;
+}
+
+/* Optional: numeric spacing improvement */
+.bs-align-right {
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-paged-grid-root .bs-align-right {
+  padding-right: 10px;
+}

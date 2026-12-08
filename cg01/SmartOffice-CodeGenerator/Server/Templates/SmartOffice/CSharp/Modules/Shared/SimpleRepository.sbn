@@ -1,0 +1,54 @@
+using {{ model.namespace }}.Infrastructure.Database;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public sealed class {{ model.module_name }}Repository(SqlConnectionFactory connections)
+    : I{{ model.module_name }}Queries, I{{ model.module_name }}WriteRepository
+{
+    private const string Projection = "{{ model.projection }}";
+    private const string Table = "dbo.[{{ model.table_name }}]";
+
+    public async Task<{{ model.module_name }}Dto?> GetAsync(int id, CancellationToken ct)
+    {
+        await using var db = connections.Create();
+        return await DbExecutor.Borrow(db, null, ct).SingleOrDefaultAsync<{{ model.module_name }}Dto>($"SELECT {Projection} FROM {Table} WHERE Id=@Id", new { Id = id });
+    }
+
+    public async Task<{{ model.module_name }}OptionsResult> OptionsAsync({{ model.module_name }}OptionsRequest request, CancellationToken ct)
+    {
+        await using var db = connections.Create();
+        return new(await DbExecutor.Borrow(db, null, ct).QueryAsync<{{ model.module_name }}Dto>($"SELECT {Projection} FROM {Table} ORDER BY Name, Id"));
+    }
+
+    public Task LockAsync(IWriteSession session, CancellationToken ct)
+    {
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        return MasterDataWrite.Lock(db, transaction, ct);
+    }
+
+    public async Task<{{ model.module_name }}Dto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)
+    {
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        return await DbExecutor.Borrow(db, transaction, ct).SingleOrDefaultAsync<{{ model.module_name }}Dto>($"SELECT {Projection} FROM {Table} WITH (UPDLOCK) WHERE Id=@Id", new { Id = id });
+    }
+
+    public Task<{{ model.module_name }}Dto> CreateAsync({{ model.module_name }}Write values, IWriteSession session, CancellationToken ct) => Save(null, values, session, ct);
+    public Task<{{ model.module_name }}Dto> PatchAsync(int id, {{ model.module_name }}Write values, IWriteSession session, CancellationToken ct) => Save(id, values, session, ct);
+
+    private async Task<{{ model.module_name }}Dto> Save(int? id, {{ model.module_name }}Write values, IWriteSession session, CancellationToken ct)
+    {
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        const string output = "{{ model.output_projection }}";
+        var sql = id.HasValue
+            ? $"UPDATE {Table} SET {{ model.update_assignments }} OUTPUT {output} WHERE Id=@Id"
+            : $"INSERT {Table}({{ model.write_columns }}) OUTPUT {output} VALUES({{ model.write_parameters }})";
+        return await DbExecutor.Borrow(db, transaction, ct).SingleAsync<{{ model.module_name }}Dto>(sql, new { Id = id, {{ model.write_arguments }} });
+    }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    {
+        await using var db = connections.Create();
+        return await DbExecutor.Borrow(db, null, ct).ExecuteAsync($"DELETE {Table} WHERE Id=@Id", new { Id = id }) != 0;
+    }
+}

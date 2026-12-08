@@ -1,0 +1,9 @@
+/* A scoped popover: no global form/grid restyle. */
+@media (max-width:760px) {
+  .topbar .bs-form-settings-parent .bs-form-settings-popover {
+    position: fixed;
+    top: var(--app-header-height, 54px);
+    right: 7px;
+    width: min(275px, calc(100vw - 14px));
+  }
+}

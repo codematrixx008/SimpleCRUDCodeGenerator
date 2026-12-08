@@ -1,0 +1,1778 @@
+{
+  "version": 1,
+  "compatibilityLevel": 150,
+  "objects": [
+    {
+      "file": "Functions/001_fn_IsSingleJsonValue.sql",
+      "scope": "Base",
+      "module": "fn_IsSingleJsonValue",
+      "generatorAction": "Reuse",
+      "sha256": "c3fe4bf385d6b87814bba24ed51e3a19061e3d3dab5907215275c44b95b02c25",
+      "directReferences": [
+        "fn_IsSingleJsonValue"
+      ]
+    },
+    {
+      "file": "Functions/002_fn_GridSqlType.sql",
+      "scope": "Base",
+      "module": "fn_GridSqlType",
+      "generatorAction": "Reuse",
+      "sha256": "a53d6704e5862139652ffa3f85d96d8be2b3c0b1be51f1e816146908ef481db4",
+      "directReferences": [
+        "fn_GridSqlType"
+      ]
+    },
+    {
+      "file": "Functions/003_fn_GridRuleConditionSql.sql",
+      "scope": "Base",
+      "module": "fn_GridRuleConditionSql",
+      "generatorAction": "Reuse",
+      "sha256": "aea1eefef2b6785a40a9c834c75c707769ee6dc96205f9a91777ddf76c145038",
+      "directReferences": [
+        "fn_GridRuleConditionSql",
+        "fn_GridSqlType"
+      ]
+    },
+    {
+      "file": "Functions/fn_GridCsvCellSql.sql",
+      "scope": "Base",
+      "module": "fn_GridCsvCellSql",
+      "generatorAction": "Reuse",
+      "sha256": "4e1d4e5e9e1cf50e89b0ce21741e7952e88d13bb9394cc542b44b752986cf6a7",
+      "directReferences": [
+        "fn_GridCsvCellSql"
+      ]
+    },
+    {
+      "file": "SeedData/001_SystemRoles.sql",
+      "scope": "Base",
+      "module": "SystemRoles",
+      "generatorAction": "Reuse",
+      "sha256": "20243660fe012981ea419abfa00010d6934edb128106421e931fd308c029d879",
+      "directReferences": [
+        "Roles"
+      ]
+    },
+    {
+      "file": "SeedData/002_AppChoices.sql",
+      "scope": "Integration",
+      "module": "AppChoices",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppChoices",
+        "AppChoicesGroups"
+      ]
+    },
+    {
+      "file": "SeedData/003_EntityTypes.sql",
+      "scope": "Integration",
+      "module": "EntityTypes",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "EntityTypes"
+      ]
+    },
+    {
+      "file": "SeedData/004_ReferenceMasters.sql",
+      "scope": "Base",
+      "module": "ReferenceMasters",
+      "generatorAction": "Reuse",
+      "sha256": "f5cb1d249c802c43a29e1fb10d066a974f3ece42cf43142ba65782100e4596e2",
+      "directReferences": [
+        "Currency",
+        "TimeZoneCatalog"
+      ]
+    },
+    {
+      "file": "SeedData/005_GridMetadata.sql",
+      "scope": "Integration",
+      "module": "GridMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources"
+      ]
+    },
+    {
+      "file": "SeedData/006_DocumentsNotesMetadata.sql",
+      "scope": "Integration",
+      "module": "DocumentsNotesMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppChoices",
+        "AppChoicesGroups",
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppTables"
+      ]
+    },
+    {
+      "file": "SeedData/007_ToolbarActions.sql",
+      "scope": "Integration",
+      "module": "ToolbarActions",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "ToolbarActions"
+      ]
+    },
+    {
+      "file": "SeedData/008_AppChoiceTranslations.sql",
+      "scope": "Integration",
+      "module": "AppChoiceTranslations",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppChoices",
+        "AppChoiceTranslations"
+      ]
+    },
+    {
+      "file": "SeedData/009_ApplicationHierarchy.sql",
+      "scope": "Integration",
+      "module": "ApplicationHierarchy",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "SeedData/010_InitialHierarchyVerification.sql",
+      "scope": "Integration",
+      "module": "InitialHierarchyVerification",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppGrids",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTables",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "SeedData/012_AppSettings.sql",
+      "scope": "Base",
+      "module": "AppSettings",
+      "generatorAction": "Reuse",
+      "sha256": "6515048391fd7aaa7232f8c30bbff553e795dd95fa78487ad189afa285f022eb",
+      "directReferences": [
+        "AppSettings",
+        "AppUserPreferences",
+        "UserLanguagePreferences"
+      ]
+    },
+    {
+      "file": "SeedData/013_OwnerGridPresentation.sql",
+      "scope": "Integration",
+      "module": "OwnerGridPresentation",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppGridColumns"
+      ]
+    },
+    {
+      "file": "SeedData/014_NumericAlignment.sql",
+      "scope": "Integration",
+      "module": "NumericAlignment",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppSettings"
+      ]
+    },
+    {
+      "file": "SeedData/015_NotificationSettings.sql",
+      "scope": "Base",
+      "module": "NotificationSettings",
+      "generatorAction": "Reuse",
+      "sha256": "3a46049f15dc7cd036980f897f967dff090f0fdf9b0772d2bf47d64efb7f1ee7",
+      "directReferences": [
+        "AppPreferenceDefaultSignal",
+        "AppSettings"
+      ]
+    },
+    {
+      "file": "SeedData/016_ApplicationLogMetadata.sql",
+      "scope": "Base",
+      "module": "ApplicationLogMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "b3460ac19746ba875f0cc11e963b05fc27bdf30fa96cbcf4f45531e38e19d156",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTables",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "SeedData/018_ApplicationLogNavigation.sql",
+      "scope": "Base",
+      "module": "ApplicationLogNavigation",
+      "generatorAction": "Reuse",
+      "sha256": "e1a4d881864088f0f03c60c087f689b7c03864f90215b2b4bbf74bca2f1f929c",
+      "directReferences": [
+        "AppTabs",
+        "ToolbarActions"
+      ]
+    },
+    {
+      "file": "SeedData/019_UsersRolesMetadata.sql",
+      "scope": "Base",
+      "module": "UsersRolesMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "2e763dc727c5c95ad333ce387a74ab5f9f253d240f57a4e61d9f007249559184",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTables",
+        "AppTabs",
+        "Users"
+      ]
+    },
+    {
+      "file": "SeedData/020_UserSecurityMetadata.sql",
+      "scope": "Base",
+      "module": "UserSecurityMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "8b4cd086d009a3ca8af7a6f2092b3c7b0866055d3e88f63a9d7e64f03eb688ca",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTables",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "SeedData/021_UserRoleLinkMetadata.sql",
+      "scope": "Base",
+      "module": "UserRoleLinkMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "44a5facdbb4a5959c8a4b32dd57a026b0c47188cddb8ff0e1f4d325772647cca",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTables",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "SeedData/022_DistributedControlsMetadata.sql",
+      "scope": "Integration",
+      "module": "DistributedControlsMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppColumns"
+      ]
+    },
+    {
+      "file": "SeedData/023_AuthenticationMetadata.sql",
+      "scope": "Base",
+      "module": "AuthenticationMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "dc4581d9a17f6b840f4f8a482777869fe8f3170eab140423129d2acacd414ca0",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppTables"
+      ]
+    },
+    {
+      "file": "SeedData/024_AttachmentMetadata.sql",
+      "scope": "Integration",
+      "module": "AttachmentMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppSections",
+        "AppTables"
+      ]
+    },
+    {
+      "file": "SeedData/025_FileAssetMetadata.sql",
+      "scope": "Base",
+      "module": "FileAssetMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "72790170b9a6179c4b01bdd98a43f0af4ccf97aa3196bd3dce55cbd449032edc",
+      "directReferences": [
+        "AppColumns",
+        "AppTables"
+      ]
+    },
+    {
+      "file": "SeedData/026_FormSchemaMetadata.sql",
+      "scope": "Integration",
+      "module": "FormSchemaMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppChoiceTranslations",
+        "AppColumns",
+        "AppTables"
+      ]
+    },
+    {
+      "file": "SeedData/027_AppColumnMetadata.sql",
+      "scope": "Integration",
+      "module": "AppColumnMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppChoicesGroups",
+        "AppColumnProperties",
+        "AppColumns"
+      ]
+    },
+    {
+      "file": "SeedData/028_ModuleStructureMetadata.sql",
+      "scope": "Integration",
+      "module": "ModuleStructureMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppTabs",
+        "ToolbarActions"
+      ]
+    },
+    {
+      "file": "SeedData/029_PersonalNotificationMetadata.sql",
+      "scope": "Base",
+      "module": "PersonalNotificationMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "87ed857a433ba77c9a3c860427f86a8220e82cd6d2273c37c0a7aefc3f68206d",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTables",
+        "AppTabs",
+        "ToolbarActions"
+      ]
+    },
+    {
+      "file": "SeedData/030_NotificationManagementMetadata.sql",
+      "scope": "Base",
+      "module": "NotificationManagementMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "d933e04491c7ea81c807a1f8688d9ebd3b36912cf031f8bf5f681d58755f6a3b",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTables",
+        "AppTabs",
+        "ToolbarActions"
+      ]
+    },
+    {
+      "file": "SeedData/031_NotificationAdminGrids.sql",
+      "scope": "Base",
+      "module": "NotificationAdminGrids",
+      "generatorAction": "Reuse",
+      "sha256": "b3ed4f8fc24395b8f118b6b2cf7a8dec4688ce1a8ee70d55ae6834d505d2c662",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppLayoutMappings",
+        "AppSections",
+        "AppTables",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "SeedData/032_NotificationWorkspacePolicies.sql",
+      "scope": "Base",
+      "module": "NotificationWorkspacePolicies",
+      "generatorAction": "Reuse",
+      "sha256": "371fb8452d4466bdebdf7327bc9cd280cc09af78b73f9a9cdd8f13f8d7b2171e",
+      "directReferences": [
+        "AppNotificationWorkspacePolicies"
+      ]
+    },
+    {
+      "file": "SeedData/033_NotificationWorkspaceTabs.sql",
+      "scope": "Base",
+      "module": "NotificationWorkspaceTabs",
+      "generatorAction": "Reuse",
+      "sha256": "aa992a8427ca39faa5b75574de3461c96885e81b949ec707f79a0f82972f7968",
+      "directReferences": [
+        "AppLayoutMappings",
+        "AppSections",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "SeedData/034_SentRecipientGrid.sql",
+      "scope": "Base",
+      "module": "SentRecipientGrid",
+      "generatorAction": "Reuse",
+      "sha256": "ae86dfbccbc63576dce7922b5f8f317ff79c7cb27b1726f44f65186e1ad6fb28",
+      "directReferences": [
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppSections"
+      ]
+    },
+    {
+      "file": "SeedData/035_NotificationDraftSection.sql",
+      "scope": "Base",
+      "module": "NotificationDraftSection",
+      "generatorAction": "Reuse",
+      "sha256": "d2bf84d1239b3618616aa1b016452adbb4c4d1d8cccb9940a7e1cf03f7b41324",
+      "directReferences": [
+        "AppLayoutMappings",
+        "AppSections"
+      ]
+    },
+    {
+      "file": "Sequences/AddressIdSequence.sql",
+      "scope": "Base",
+      "module": "AddressIdSequence",
+      "generatorAction": "Reuse",
+      "sha256": "8f6d06e10510707f724ad7170ac255357d5085688a5fc77e00cf8c5a3addb53a",
+      "directReferences": [
+        "AddressIdSequence"
+      ]
+    },
+    {
+      "file": "Sequences/PhoneIdSequence.sql",
+      "scope": "Project",
+      "module": "PhoneIdSequence",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "PhoneIdSequence"
+      ]
+    },
+    {
+      "file": "StoredProcedures/001_USP_Grid_ExecuteCore.sql",
+      "scope": "Integration",
+      "module": "USP_Grid_ExecuteCore",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "Addresses",
+        "AppChoices",
+        "AppChoicesGroups",
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppGridUserPreferences",
+        "ApplicationLogs",
+        "AppNotifications",
+        "AppTables",
+        "City",
+        "Documents",
+        "DocumentVersionRecords",
+        "Employee",
+        "fn_ApplicationLogViewerRows",
+        "fn_GridCsvCellSql",
+        "fn_GridRuleConditionSql",
+        "Notes",
+        "NotificationAdminActivityRows",
+        "NotificationAdminRecipientRows",
+        "NotificationPublishedGridRows",
+        "NotificationUserState",
+        "Phones",
+        "ProfileVersionRecords",
+        "RelatedEntityOwners",
+        "Roles",
+        "State",
+        "UserAccountActivity",
+        "UserRoleAssignments",
+        "UserRoles",
+        "Users",
+        "UserSessionRecords",
+        "USP_Grid_ExecuteCore"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_AppChoiceGroupGrid_Execute.sql",
+      "scope": "Base",
+      "module": "USP_AppChoiceGroupGrid_Execute",
+      "generatorAction": "Reuse",
+      "sha256": "867b9dfcee1baa0c5ff59d581904b7205d40e8bb7a2f1d5a236e7031efe88185",
+      "directReferences": [
+        "USP_AppChoiceGroupGrid_Execute",
+        "USP_Grid_ExecuteCore"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_AppChoice_IsUsed.sql",
+      "scope": "Integration",
+      "module": "USP_AppChoice_IsUsed",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppChoices",
+        "AppChoicesGroups",
+        "Documents",
+        "Employee",
+        "USP_AppChoice_IsUsed"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_AppColumnMetadata_Get.sql",
+      "scope": "Base",
+      "module": "USP_AppColumnMetadata_Get",
+      "generatorAction": "Reuse",
+      "sha256": "b23e82695b47197e82981fe57cf99609453139a06c2bd55bfc360a78e1af120c",
+      "directReferences": [
+        "AppTables",
+        "USP_AppColumnMetadata_Get",
+        "vw_AppColumnMetadata"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_AppDropdownOptions_Get.sql",
+      "scope": "Integration",
+      "module": "USP_AppDropdownOptions_Get",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "City",
+        "Country",
+        "Currency",
+        "Department",
+        "Employee",
+        "Roles",
+        "Skill",
+        "State",
+        "TimeZoneCatalog",
+        "USP_AppDropdownOptions_Get"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_ApplicationLogsGrid_Execute.sql",
+      "scope": "Base",
+      "module": "USP_ApplicationLogsGrid_Execute",
+      "generatorAction": "Reuse",
+      "sha256": "bf5079845addf7238b69691561db81789bef908f921a16fb8908a13453fd0cd3",
+      "directReferences": [
+        "USP_ApplicationLogsGrid_Execute",
+        "USP_Grid_ExecuteCore"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_ApplicationLogs_Purge.sql",
+      "scope": "Base",
+      "module": "USP_ApplicationLogs_Purge",
+      "generatorAction": "Reuse",
+      "sha256": "e5b3c57b0c8b10eef243d4296e1dd6c133fa2a10f4137201d08457a8cd66fd83",
+      "directReferences": [
+        "ApplicationLogs",
+        "USP_ApplicationLogs_Purge"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_AttachmentGrid_Execute.sql",
+      "scope": "Integration",
+      "module": "USP_AttachmentGrid_Execute",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "USP_AttachmentGrid_Execute",
+        "USP_Grid_ExecuteCore"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_EmployeePhonesGrid_Execute.sql",
+      "scope": "Project",
+      "module": "USP_EmployeePhonesGrid_Execute",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "USP_EmployeePhonesGrid_Execute",
+        "USP_Grid_ExecuteCore"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_Grid_Execute.sql",
+      "scope": "Integration",
+      "module": "USP_Grid_Execute",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppGrids",
+        "USP_AppChoiceGroupGrid_Execute",
+        "USP_ApplicationLogsGrid_Execute",
+        "USP_AttachmentGrid_Execute",
+        "USP_EmployeePhonesGrid_Execute",
+        "USP_Grid_Execute",
+        "USP_Grid_ExecuteCore",
+        "USP_LiveApplicationGrid_Execute",
+        "USP_NotificationGrid_Execute",
+        "USP_OwnerAddressesGrid_Execute",
+        "USP_OwnerDocumentsGrid_Execute",
+        "USP_OwnerNotesGrid_Execute"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_LiveApplicationGrid_Execute.sql",
+      "scope": "Integration",
+      "module": "USP_LiveApplicationGrid_Execute",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppGrids",
+        "USP_Grid_ExecuteCore",
+        "USP_LiveApplicationGrid_Execute"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_NotificationGrid_Execute.sql",
+      "scope": "Base",
+      "module": "USP_NotificationGrid_Execute",
+      "generatorAction": "Reuse",
+      "sha256": "ab08f31249d4cdae6e2fa42f573f8d7e59ef50e6b765ed6323741f6e760c60d3",
+      "directReferences": [
+        "USP_Grid_ExecuteCore",
+        "USP_NotificationGrid_Execute"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_OwnerAddressesGrid_Execute.sql",
+      "scope": "Base",
+      "module": "USP_OwnerAddressesGrid_Execute",
+      "generatorAction": "Reuse",
+      "sha256": "733c450a128467728a582075a97d42358558bb0d3441ee7d0f006b2f3cda9d90",
+      "directReferences": [
+        "USP_Grid_ExecuteCore",
+        "USP_OwnerAddressesGrid_Execute"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_OwnerDocumentsGrid_Execute.sql",
+      "scope": "Base",
+      "module": "USP_OwnerDocumentsGrid_Execute",
+      "generatorAction": "Reuse",
+      "sha256": "50b1b1b819266393d49f0ee0b4889f4b78cce4680ae73ecc72cf22338c8e2700",
+      "directReferences": [
+        "USP_Grid_ExecuteCore",
+        "USP_OwnerDocumentsGrid_Execute"
+      ]
+    },
+    {
+      "file": "StoredProcedures/USP_OwnerNotesGrid_Execute.sql",
+      "scope": "Base",
+      "module": "USP_OwnerNotesGrid_Execute",
+      "generatorAction": "Reuse",
+      "sha256": "c3af51c35a1086962bc165391b46e281eba146fc98893e71f01f9f318dfdf638",
+      "directReferences": [
+        "USP_Grid_ExecuteCore",
+        "USP_OwnerNotesGrid_Execute"
+      ]
+    },
+    {
+      "file": "TableFunctions/001_fn_ApplicationLogViewerRows.sql",
+      "scope": "Base",
+      "module": "fn_ApplicationLogViewerRows",
+      "generatorAction": "Reuse",
+      "sha256": "94bac6f3ac679c89bbcf9f8383dd7d5d1bca6584cdad579a184cb950fedb0ab3",
+      "directReferences": [
+        "ApplicationLogs",
+        "fn_ApplicationLogViewerRows"
+      ]
+    },
+    {
+      "file": "TableFunctions/NotificationPushCandidates.sql",
+      "scope": "Base",
+      "module": "NotificationPushCandidates",
+      "generatorAction": "Reuse",
+      "sha256": "6dbc944d058f3bfe66fa573619ca802984958cb0222fc2ca22f8928fd3da014a",
+      "directReferences": [
+        "AppNotificationPushSubscriptions",
+        "NotificationPushCandidates",
+        "Users",
+        "UserSessions"
+      ]
+    },
+    {
+      "file": "TableFunctions/NotificationUserState.sql",
+      "scope": "Base",
+      "module": "NotificationUserState",
+      "generatorAction": "Reuse",
+      "sha256": "a6553670506727714b2c9db57f5df8e070a2c4c1bd948679c21f177970a63612",
+      "directReferences": [
+        "AppNotificationRecipients",
+        "AppNotifications",
+        "NotificationUserState"
+      ]
+    },
+    {
+      "file": "Tables/001_AppChoicesGroups.sql",
+      "scope": "Base",
+      "module": "AppChoicesGroups",
+      "generatorAction": "Reuse",
+      "sha256": "e8eb4bbaa1b7a21bb58dffbb182d276b0696ca49ed0cc59d8868cdb1ec8eae95",
+      "directReferences": [
+        "AppChoicesGroups"
+      ]
+    },
+    {
+      "file": "Tables/004_AppNotifications.sql",
+      "scope": "Integration",
+      "module": "AppNotifications",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppNotifications"
+      ]
+    },
+    {
+      "file": "Tables/006_AppSettings.sql",
+      "scope": "Base",
+      "module": "AppSettings",
+      "generatorAction": "Reuse",
+      "sha256": "de4851dfc2373fe5ad265de8a0162d44c333c0de9f044f63c839e0e088f20951",
+      "directReferences": [
+        "AppSettings",
+        "fn_IsSingleJsonValue"
+      ]
+    },
+    {
+      "file": "Tables/007_AppTables.sql",
+      "scope": "Base",
+      "module": "AppTables",
+      "generatorAction": "Reuse",
+      "sha256": "ba94ad2c7ffe7b9a1ca3c4fc937188b8273c4a124410299b0d8226156a0393af",
+      "directReferences": [
+        "AppTables"
+      ]
+    },
+    {
+      "file": "Tables/009_Country.sql",
+      "scope": "Base",
+      "module": "Country",
+      "generatorAction": "Reuse",
+      "sha256": "a2da45ff90e466c6fa5d2194326b5e54750d68c0908e64d87e2cf50ef77906e5",
+      "directReferences": [
+        "Country"
+      ]
+    },
+    {
+      "file": "Tables/010_Currency.sql",
+      "scope": "Base",
+      "module": "Currency",
+      "generatorAction": "Reuse",
+      "sha256": "e8a0d9f88dfb103b0c437fe06ef2b70d9d54cc6aa94a8918cd662dad2526a681",
+      "directReferences": [
+        "Currency"
+      ]
+    },
+    {
+      "file": "Tables/011_Department.sql",
+      "scope": "Project",
+      "module": "Department",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Department"
+      ]
+    },
+    {
+      "file": "Tables/012_EntityTypes.sql",
+      "scope": "Base",
+      "module": "EntityTypes",
+      "generatorAction": "Reuse",
+      "sha256": "762801212aaee18538bff00171868055a817d4dad78d3978f58d6b5c1f9631c4",
+      "directReferences": [
+        "EntityTypes"
+      ]
+    },
+    {
+      "file": "Tables/013_Roles.sql",
+      "scope": "Base",
+      "module": "Roles",
+      "generatorAction": "Reuse",
+      "sha256": "6da773765dcad7bc923be35b9bed4f00d1eb167af79cfbc95355bf99c8e51779",
+      "directReferences": [
+        "Roles"
+      ]
+    },
+    {
+      "file": "Tables/015_TimeZoneCatalog.sql",
+      "scope": "Base",
+      "module": "TimeZoneCatalog",
+      "generatorAction": "Reuse",
+      "sha256": "e770d4b3c2b99f2a8706f695466fd84cf632b9a76dbb6bad9cff9c0c2e52c272",
+      "directReferences": [
+        "TimeZoneCatalog"
+      ]
+    },
+    {
+      "file": "Tables/017_Users.sql",
+      "scope": "Base",
+      "module": "Users",
+      "generatorAction": "Reuse",
+      "sha256": "81cbca4645bdc6adf1dd9ce4d8abda2e68c3e9b38ee84bd6ca8cd4af51fc2c43",
+      "directReferences": [
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/019_AppChoices.sql",
+      "scope": "Base",
+      "module": "AppChoices",
+      "generatorAction": "Reuse",
+      "sha256": "5748eb34b8c968cda903a37a3c03cdfed51625af9c5ddf23e4f0556817c83886",
+      "directReferences": [
+        "AppChoices",
+        "AppChoicesGroups"
+      ]
+    },
+    {
+      "file": "Tables/020_AppColumns.sql",
+      "scope": "Base",
+      "module": "AppColumns",
+      "generatorAction": "Reuse",
+      "sha256": "ca824b4a1b6948744bed8f32d053a96fa0106b62303a462142b27d88efce8f68",
+      "directReferences": [
+        "AppChoicesGroups",
+        "AppColumns"
+      ]
+    },
+    {
+      "file": "Tables/021_AppGrids.sql",
+      "scope": "Base",
+      "module": "AppGrids",
+      "generatorAction": "Reuse",
+      "sha256": "9078952b792e8880c1dcdc3adbb363f7aab812c5a315bc3a163332ad4aed9261",
+      "directReferences": [
+        "AppGrids"
+      ]
+    },
+    {
+      "file": "Tables/022_AppNotificationPushSubscriptions.sql",
+      "scope": "Base",
+      "module": "AppNotificationPushSubscriptions",
+      "generatorAction": "Reuse",
+      "sha256": "9014bbca345d12119c63eee002edaa9c81270a4c7cbc61534631721f6b1dd868",
+      "directReferences": [
+        "AppNotificationPushSubscriptions",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/023_AppNotificationRecipients.sql",
+      "scope": "Base",
+      "module": "AppNotificationRecipients",
+      "generatorAction": "Reuse",
+      "sha256": "0280b8f8a7dbaab9314954b7fa7e787adb455bfafe18d10fcf4d24807ef197a8",
+      "directReferences": [
+        "AppNotificationRecipients",
+        "AppNotifications",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/025_AppPages.sql",
+      "scope": "Base",
+      "module": "AppPages",
+      "generatorAction": "Reuse",
+      "sha256": "36d31684239c8e24f1064656b3a8f8cb2f4dcc8a90a4b9ecc089f438fcf96198",
+      "directReferences": [
+        "AppPages",
+        "AppTables"
+      ]
+    },
+    {
+      "file": "Tables/027_FileAsset.sql",
+      "scope": "Base",
+      "module": "FileAsset",
+      "generatorAction": "Reuse",
+      "sha256": "2ad904a45d690514c95ee49e211b235a57267add154a2e8f9d31d01a7ea44173",
+      "directReferences": [
+        "FileAsset",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/029_State.sql",
+      "scope": "Base",
+      "module": "State",
+      "generatorAction": "Reuse",
+      "sha256": "0d1e146f981ef13d752eea488c3ff7d216f568d1ed5180466517b86cb41d3bd6",
+      "directReferences": [
+        "Country",
+        "State"
+      ]
+    },
+    {
+      "file": "Tables/045_AppSections.sql",
+      "scope": "Base",
+      "module": "AppSections",
+      "generatorAction": "Reuse",
+      "sha256": "4e02b92cfef6522c0e71f8b6c823b5fb5311083f5bd1704d4e7a6d8ff42183cd",
+      "directReferences": [
+        "AppGrids",
+        "AppSections"
+      ]
+    },
+    {
+      "file": "Tables/046_AppTabs.sql",
+      "scope": "Base",
+      "module": "AppTabs",
+      "generatorAction": "Reuse",
+      "sha256": "b259c252500f7da1f3bb95e35db5b9bb4fb52ecc3cd690daa8d9cadac8d999e2",
+      "directReferences": [
+        "AppGrids",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "Tables/047_City.sql",
+      "scope": "Base",
+      "module": "City",
+      "generatorAction": "Reuse",
+      "sha256": "a36d5a49a0ef607c2f966af1f769f442a89dd314f0ce865296fca2ce1ae48e24",
+      "directReferences": [
+        "City",
+        "State"
+      ]
+    },
+    {
+      "file": "Tables/048_Documents.sql",
+      "scope": "Base",
+      "module": "Documents",
+      "generatorAction": "Reuse",
+      "sha256": "4a4f832f16ba26e8349974988a3ddaa732d84c74df1f49b31ab9de0f665a9d71",
+      "directReferences": [
+        "AppChoices",
+        "Documents",
+        "EntityTypes",
+        "FileAsset",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/050_DocumentFileVersions.sql",
+      "scope": "Base",
+      "module": "DocumentFileVersions",
+      "generatorAction": "Reuse",
+      "sha256": "bb03aaa2bc31901a3dad98dacd2cd38911885a5010aa36baea080c1b7a2e4f21",
+      "directReferences": [
+        "DocumentFileVersions",
+        "Documents",
+        "FileAsset",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/051_Employee.sql",
+      "scope": "Project",
+      "module": "Employee",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "AppChoices",
+        "City",
+        "Country",
+        "Currency",
+        "Department",
+        "Employee",
+        "FileAsset",
+        "State",
+        "TimeZoneCatalog",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/Addresses.sql",
+      "scope": "Base",
+      "module": "Addresses",
+      "generatorAction": "Reuse",
+      "sha256": "929899018b5c968967c13bbe07be8a2636db983ef190288cac846cd64c3222b0",
+      "directReferences": [
+        "Addresses",
+        "AddressIdSequence",
+        "EntityTypes"
+      ]
+    },
+    {
+      "file": "Tables/AppChoiceTranslations.sql",
+      "scope": "Base",
+      "module": "AppChoiceTranslations",
+      "generatorAction": "Reuse",
+      "sha256": "5a1a1dffeb3d215eb8b966a09b06e8b2f58226aefc38857bab657c5e81f325f3",
+      "directReferences": [
+        "AppChoices",
+        "AppChoiceTranslations"
+      ]
+    },
+    {
+      "file": "Tables/AppColumnProperties.sql",
+      "scope": "Base",
+      "module": "AppColumnProperties",
+      "generatorAction": "Reuse",
+      "sha256": "a694847997c75db0603d1b00739be20713e13f676474ad8c9f0eebb15756e3ca",
+      "directReferences": [
+        "AppColumnProperties",
+        "AppColumns"
+      ]
+    },
+    {
+      "file": "Tables/AppGridColumns.sql",
+      "scope": "Base",
+      "module": "AppGridColumns",
+      "generatorAction": "Reuse",
+      "sha256": "d296ec21bd4b68bad9c5b65ad0182a5cbb96826eea344cd35b319b820e3a6713",
+      "directReferences": [
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids"
+      ]
+    },
+    {
+      "file": "Tables/AppGridSources.sql",
+      "scope": "Base",
+      "module": "AppGridSources",
+      "generatorAction": "Reuse",
+      "sha256": "0d6a3c4e55e703cd780921641505332ebe1070a138ff8b8b12d3cc5a854984d6",
+      "directReferences": [
+        "AppGrids",
+        "AppGridSources"
+      ]
+    },
+    {
+      "file": "Tables/AppGridUserPreferences.sql",
+      "scope": "Base",
+      "module": "AppGridUserPreferences",
+      "generatorAction": "Reuse",
+      "sha256": "285804a7e110a8a848cc3a88dd3c9b70be67fb9a04a2fb3fee74dbc3b272ee6b",
+      "directReferences": [
+        "AppGrids",
+        "AppGridUserPreferences",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/AppLayoutMappings.sql",
+      "scope": "Base",
+      "module": "AppLayoutMappings",
+      "generatorAction": "Reuse",
+      "sha256": "db9e0b0919bea68a8a77ad7d357fbfe09f2d3e709a33491369c6185fa1d702cb",
+      "directReferences": [
+        "AppColumns",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "Tables/AppNotificationDrafts.sql",
+      "scope": "Base",
+      "module": "AppNotificationDrafts",
+      "generatorAction": "Reuse",
+      "sha256": "419c9a7953ef5b0b06b21cd94a21e8b79318d5353b29b406380be28da1e51360",
+      "directReferences": [
+        "AppNotificationDrafts",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/AppNotificationHistory.sql",
+      "scope": "Base",
+      "module": "AppNotificationHistory",
+      "generatorAction": "Reuse",
+      "sha256": "79978176bf1842a753f6aadb3c30c58343a550e43a2c024ec6a67d3f8df81fce",
+      "directReferences": [
+        "AppNotificationHistory",
+        "AppNotificationRecipients"
+      ]
+    },
+    {
+      "file": "Tables/AppNotificationOperations.sql",
+      "scope": "Base",
+      "module": "AppNotificationOperations",
+      "generatorAction": "Reuse",
+      "sha256": "97cbe569a7a2701ab5a65037a497cb1ff4b80b3f365265ed6f19a4b2696952b2",
+      "directReferences": [
+        "AppNotificationOperations"
+      ]
+    },
+    {
+      "file": "Tables/AppNotificationOutbox.sql",
+      "scope": "Base",
+      "module": "AppNotificationOutbox",
+      "generatorAction": "Reuse",
+      "sha256": "d5bf1b8e518d1478fe418455dd9d6512e937db068c1806b88bfd2189cbc3bd68",
+      "directReferences": [
+        "AppNotificationOutbox",
+        "AppNotificationPushSubscriptions",
+        "AppNotificationRecipients",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/AppNotificationPolicyVersions.sql",
+      "scope": "Base",
+      "module": "AppNotificationPolicyVersions",
+      "generatorAction": "Reuse",
+      "sha256": "acb0a111e28eededcfbc869bed9f912e63801772ce992f5bd11e43f8adc46365",
+      "directReferences": [
+        "AppNotificationPolicyVersions"
+      ]
+    },
+    {
+      "file": "Tables/AppNotificationSignals.sql",
+      "scope": "Base",
+      "module": "AppNotificationSignals",
+      "generatorAction": "Reuse",
+      "sha256": "b59feb219a92a2211926650e0c0f6493c15728fe40bd185c04c9e67df7a2b544",
+      "directReferences": [
+        "AppNotificationSignals",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/AppNotificationWorkspacePolicies.sql",
+      "scope": "Base",
+      "module": "AppNotificationWorkspacePolicies",
+      "generatorAction": "Reuse",
+      "sha256": "2966e4d1bb9c93d53fb2ce2d2f0a798c2400dca5168877e11fd7777283e75b96",
+      "directReferences": [
+        "AppNotificationWorkspacePolicies"
+      ]
+    },
+    {
+      "file": "Tables/AppPreferenceDefaultSignal.sql",
+      "scope": "Base",
+      "module": "AppPreferenceDefaultSignal",
+      "generatorAction": "Reuse",
+      "sha256": "4a0f4d9f52b8edfd591e34041af0749f08d4faac78b602325794b3f6786b0fea",
+      "directReferences": [
+        "AppPreferenceDefaultSignal"
+      ]
+    },
+    {
+      "file": "Tables/AppUserPreferences.sql",
+      "scope": "Base",
+      "module": "AppUserPreferences",
+      "generatorAction": "Reuse",
+      "sha256": "431f37c2bed30764946814551b7a7a93d6bf7fc8f69d01d09428456adfd617ab",
+      "directReferences": [
+        "AppSettings",
+        "AppUserPreferences",
+        "fn_IsSingleJsonValue",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/ApplicationLogs.sql",
+      "scope": "Base",
+      "module": "ApplicationLogs",
+      "generatorAction": "Reuse",
+      "sha256": "57f60e2d79015101b24e163cd637f913255ce459974cc487c72687d9ad93dc9c",
+      "directReferences": [
+        "ApplicationLogs"
+      ]
+    },
+    {
+      "file": "Tables/DocumentOperations.sql",
+      "scope": "Base",
+      "module": "DocumentOperations",
+      "generatorAction": "Reuse",
+      "sha256": "ee77aad2e22be2b7a04ed3e1e9415d509ca25b0749b04ced1506c52982fdd0d2",
+      "directReferences": [
+        "DocumentFileVersions",
+        "DocumentOperations",
+        "Documents",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/Notes.sql",
+      "scope": "Base",
+      "module": "Notes",
+      "generatorAction": "Reuse",
+      "sha256": "07cfc80530647c05562b8b4c5340a5e33a1c523e4e3ac7c7f6e3f710dd853d4c",
+      "directReferences": [
+        "EntityTypes",
+        "Notes",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/Phones.sql",
+      "scope": "Project",
+      "module": "Phones",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Employee",
+        "PhoneIdSequence",
+        "Phones"
+      ]
+    },
+    {
+      "file": "Tables/ProfileFileVersions.sql",
+      "scope": "Project",
+      "module": "ProfileFileVersions",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Employee",
+        "FileAsset",
+        "ProfileFileVersions",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/Skill.sql",
+      "scope": "Project",
+      "module": "Skill",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Skill"
+      ]
+    },
+    {
+      "file": "Tables/ToolbarActions.sql",
+      "scope": "Base",
+      "module": "ToolbarActions",
+      "generatorAction": "Reuse",
+      "sha256": "c7e97395d095f6939495308c04a31c47b5212349d6a9812927ecb918988a4872",
+      "directReferences": [
+        "ToolbarActions"
+      ]
+    },
+    {
+      "file": "Tables/UserAccountActivations.sql",
+      "scope": "Base",
+      "module": "UserAccountActivations",
+      "generatorAction": "Reuse",
+      "sha256": "11ed3851e72d6ecbb40bee3f2261d3a7d9ac77795370a3dbd3cbbdd15c4a4aeb",
+      "directReferences": [
+        "UserAccountActivations",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/UserAccountActivity.sql",
+      "scope": "Base",
+      "module": "UserAccountActivity",
+      "generatorAction": "Reuse",
+      "sha256": "3a91c6eab58e96d6f723e4b5a642f3812d23fab5b047bdfeb8ff6767c09d496b",
+      "directReferences": [
+        "UserAccountActivity",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/UserLanguagePreferences.sql",
+      "scope": "Base",
+      "module": "UserLanguagePreferences",
+      "generatorAction": "Reuse",
+      "sha256": "89c081c5f072a3740d93e8ded4023954553bc38335fd312ee51290a60f298a81",
+      "directReferences": [
+        "UserLanguagePreferences",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/UserPasswordResets.sql",
+      "scope": "Base",
+      "module": "UserPasswordResets",
+      "generatorAction": "Reuse",
+      "sha256": "c81f3b4574a54a5325f1913acab51201528c045d2a62efa03747c8fe7a37b3fd",
+      "directReferences": [
+        "UserPasswordResets",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/UserRecoveryRequests.sql",
+      "scope": "Base",
+      "module": "UserRecoveryRequests",
+      "generatorAction": "Reuse",
+      "sha256": "5432fe9592c6b962fd8cc85cf7d1fdcb0a938e6242262e00be8e44749676005f",
+      "directReferences": [
+        "UserRecoveryRequests",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/UserRoles.sql",
+      "scope": "Base",
+      "module": "UserRoles",
+      "generatorAction": "Reuse",
+      "sha256": "1423ea3b5d291bc9c82dc1681e0476bb834afb435ee8dead66b45c32fcb8fca4",
+      "directReferences": [
+        "Roles",
+        "UserRoles",
+        "Users"
+      ]
+    },
+    {
+      "file": "Tables/UserSessions.sql",
+      "scope": "Base",
+      "module": "UserSessions",
+      "generatorAction": "Reuse",
+      "sha256": "2138af33564febf19571eb41d9b69b16a8c90c995fd4bcbe0728e6c16f48ab4d",
+      "directReferences": [
+        "Users",
+        "UserSessions"
+      ]
+    },
+    {
+      "file": "Tables/UserSignInEvents.sql",
+      "scope": "Base",
+      "module": "UserSignInEvents",
+      "generatorAction": "Reuse",
+      "sha256": "172bd6467a199a6f7cf2ab531214747a074d272e144378164d0b79fb8a0409a8",
+      "directReferences": [
+        "Users",
+        "UserSignInEvents"
+      ]
+    },
+    {
+      "file": "Triggers/TR_AppSettings_PreferenceDefaultSignal.sql",
+      "scope": "Base",
+      "module": "TR_AppSettings_PreferenceDefaultSignal",
+      "generatorAction": "Reuse",
+      "sha256": "71ac756ff3192179e18694bed4924a2f622dab9cde83703e74df8741f441ba0d",
+      "directReferences": [
+        "AppPreferenceDefaultSignal",
+        "AppSettings",
+        "TR_AppSettings_PreferenceDefaultSignal"
+      ]
+    },
+    {
+      "file": "Triggers/TR_DocumentOperation_Immutable.sql",
+      "scope": "Base",
+      "module": "TR_DocumentOperation_Immutable",
+      "generatorAction": "Reuse",
+      "sha256": "c2379298174b2e42c185ca38bf334e9de4df99bfff5399010cebffb8577f0cfb",
+      "directReferences": [
+        "DocumentOperations",
+        "TR_DocumentOperation_Immutable"
+      ]
+    },
+    {
+      "file": "Triggers/TR_DocumentVersion_Immutable.sql",
+      "scope": "Base",
+      "module": "TR_DocumentVersion_Immutable",
+      "generatorAction": "Reuse",
+      "sha256": "381a35b6d3c414d03c6a824aaf9dfa60716a77a2bde62895af3d3b9a0bcb72d9",
+      "directReferences": [
+        "DocumentFileVersions",
+        "TR_DocumentVersion_Immutable"
+      ]
+    },
+    {
+      "file": "Triggers/TR_Document_FileVersion.sql",
+      "scope": "Base",
+      "module": "TR_Document_FileVersion",
+      "generatorAction": "Reuse",
+      "sha256": "dfb4881b37b81881af9c7e0c6529d937093be6dde21eec5585e534d777d7bf6d",
+      "directReferences": [
+        "DocumentFileVersions",
+        "Documents",
+        "TR_Document_FileVersion"
+      ]
+    },
+    {
+      "file": "Triggers/TR_Employee_ProfileFileVersion.sql",
+      "scope": "Project",
+      "module": "TR_Employee_ProfileFileVersion",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Employee",
+        "ProfileFileVersions",
+        "TR_Employee_ProfileFileVersion"
+      ]
+    },
+    {
+      "file": "Triggers/TR_ProfileVersion_Immutable.sql",
+      "scope": "Project",
+      "module": "TR_ProfileVersion_Immutable",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "ProfileFileVersions",
+        "TR_ProfileVersion_Immutable"
+      ]
+    },
+    {
+      "file": "Utilities/BuildSupport/Preflight.sql",
+      "scope": "Base",
+      "module": "Preflight",
+      "generatorAction": "Reuse",
+      "sha256": "9c231ed7ca792409f610d8b7682d7e0df730a6f299b6410c004541d514e9ec2f",
+      "directReferences": []
+    },
+    {
+      "file": "Utilities/Initialize_Administrator.sql",
+      "scope": "Integration",
+      "module": "Initialize_Administrator",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "Roles",
+        "UserAccountActivity",
+        "UserRoles",
+        "Users"
+      ]
+    },
+    {
+      "file": "Utilities/OptionalDemo/01_Install_Optional_Demo_Data.sql",
+      "scope": "Project",
+      "module": "Install_Optional_Demo_Data",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Addresses",
+        "AppChoices",
+        "AppChoicesGroups",
+        "City",
+        "Country",
+        "Currency",
+        "Department",
+        "Employee",
+        "Phones",
+        "Roles",
+        "Skill",
+        "State",
+        "TimeZoneCatalog",
+        "UserRoles",
+        "Users"
+      ]
+    },
+    {
+      "file": "Utilities/OptionalDemo/02_Activate_Demo_Users.sql",
+      "scope": "Project",
+      "module": "Activate_Demo_Users",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Employee",
+        "Users"
+      ]
+    },
+    {
+      "file": "Utilities/Verify_Fresh_Administrator.sql",
+      "scope": "Integration",
+      "module": "Verify_Fresh_Administrator",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "Roles",
+        "UserRoles",
+        "Users"
+      ]
+    },
+    {
+      "file": "Verification/AppColumnMetadata.sql",
+      "scope": "Integration",
+      "module": "AppColumnMetadata",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppChoicesGroups",
+        "AppColumnProperties",
+        "AppColumns",
+        "USP_AppColumnMetadata_Get",
+        "vw_AppColumnMetadata"
+      ]
+    },
+    {
+      "file": "Verification/FinalInventory.sql",
+      "scope": "Integration",
+      "module": "FinalInventory",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "Addresses",
+        "AddressIdSequence",
+        "AppChoices",
+        "AppChoicesGroups",
+        "AppChoiceTranslations",
+        "AppColumnProperties",
+        "AppColumns",
+        "AppGridColumns",
+        "AppGrids",
+        "AppGridSources",
+        "AppGridUserPreferences",
+        "AppLayoutMappings",
+        "ApplicationLogs",
+        "AppNotificationDrafts",
+        "AppNotificationHistory",
+        "AppNotificationOperations",
+        "AppNotificationOutbox",
+        "AppNotificationPolicyVersions",
+        "AppNotificationPushSubscriptions",
+        "AppNotificationRecipients",
+        "AppNotifications",
+        "AppNotificationSignals",
+        "AppNotificationWorkspacePolicies",
+        "AppPages",
+        "AppPreferenceDefaultSignal",
+        "AppSections",
+        "AppSettings",
+        "AppTables",
+        "AppTabs",
+        "AppUserPreferences",
+        "City",
+        "Country",
+        "Currency",
+        "Department",
+        "DocumentFileVersions",
+        "DocumentOperations",
+        "Documents",
+        "DocumentVersionRecords",
+        "Employee",
+        "EntityTypes",
+        "FileAsset",
+        "fn_ApplicationLogViewerRows",
+        "fn_GridCsvCellSql",
+        "fn_GridRuleConditionSql",
+        "fn_GridSqlType",
+        "fn_IsSingleJsonValue",
+        "Notes",
+        "NotificationAdminActivityRows",
+        "NotificationAdminRecipientRows",
+        "NotificationPushCandidates",
+        "NotificationUserState",
+        "PhoneIdSequence",
+        "Phones",
+        "ProfileFileVersions",
+        "ProfileVersionRecords",
+        "RelatedEntityOwners",
+        "Roles",
+        "Skill",
+        "State",
+        "TimeZoneCatalog",
+        "ToolbarActions",
+        "TR_AppSettings_PreferenceDefaultSignal",
+        "TR_Document_FileVersion",
+        "TR_DocumentOperation_Immutable",
+        "TR_DocumentVersion_Immutable",
+        "TR_Employee_ProfileFileVersion",
+        "TR_ProfileVersion_Immutable",
+        "UserAccountActivations",
+        "UserAccountActivity",
+        "UserLanguagePreferences",
+        "UserPasswordResets",
+        "UserRecoveryRequests",
+        "UserRoleAssignments",
+        "UserRoles",
+        "Users",
+        "UserSessionRecords",
+        "UserSessions",
+        "UserSignInEvents",
+        "USP_AppChoice_IsUsed",
+        "USP_AppChoiceGroupGrid_Execute",
+        "USP_AppColumnMetadata_Get",
+        "USP_AppDropdownOptions_Get",
+        "USP_ApplicationLogs_Purge",
+        "USP_ApplicationLogsGrid_Execute",
+        "USP_AttachmentGrid_Execute",
+        "USP_EmployeePhonesGrid_Execute",
+        "USP_Grid_ExecuteCore",
+        "USP_LiveApplicationGrid_Execute",
+        "USP_OwnerAddressesGrid_Execute",
+        "USP_OwnerDocumentsGrid_Execute",
+        "USP_OwnerNotesGrid_Execute",
+        "vw_AppColumnMetadata"
+      ]
+    },
+    {
+      "file": "Verification/GridRegistration.sql",
+      "scope": "Integration",
+      "module": "GridRegistration",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppGrids",
+        "AppTables",
+        "USP_Grid_Execute"
+      ]
+    },
+    {
+      "file": "Verification/JsonValues.sql",
+      "scope": "Integration",
+      "module": "JsonValues",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "fn_IsSingleJsonValue"
+      ]
+    },
+    {
+      "file": "Verification/NavigationManifest.sql",
+      "scope": "Integration",
+      "module": "NavigationManifest",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "AppGrids",
+        "AppLayoutMappings",
+        "AppPages",
+        "AppSections",
+        "AppTabs"
+      ]
+    },
+    {
+      "file": "Verification/RelatedOwnerFreshSetup.sql",
+      "scope": "Integration",
+      "module": "RelatedOwnerFreshSetup",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "Employee",
+        "Phones",
+        "RelatedEntityOwners"
+      ]
+    },
+    {
+      "file": "Verification/RoleFoundationFreshSetup.sql",
+      "scope": "Integration",
+      "module": "RoleFoundationFreshSetup",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "Employee",
+        "Roles",
+        "Users"
+      ]
+    },
+    {
+      "file": "Views/DocumentVersionRecords.sql",
+      "scope": "Base",
+      "module": "DocumentVersionRecords",
+      "generatorAction": "Reuse",
+      "sha256": "4d9ffa12593a8200eb4fb1a633cde3926fda5c88c1023f4a6d14e925c7e93e58",
+      "directReferences": [
+        "DocumentFileVersions",
+        "Documents",
+        "DocumentVersionRecords",
+        "FileAsset"
+      ]
+    },
+    {
+      "file": "Views/NotificationAdminActivityRows.sql",
+      "scope": "Base",
+      "module": "NotificationAdminActivityRows",
+      "generatorAction": "Reuse",
+      "sha256": "349ae2f9b6e9e94007a64233a72d414922623bc518d0afd1c2ab133c5bd79b39",
+      "directReferences": [
+        "AppNotificationHistory",
+        "NotificationAdminActivityRows",
+        "Users"
+      ]
+    },
+    {
+      "file": "Views/NotificationAdminRecipientRows.sql",
+      "scope": "Base",
+      "module": "NotificationAdminRecipientRows",
+      "generatorAction": "Reuse",
+      "sha256": "c8e7ec99afdf66d32a0cf75f4876d31645415737e32a40b85898c530d71565da",
+      "directReferences": [
+        "AppNotificationRecipients",
+        "NotificationAdminRecipientRows",
+        "NotificationUserState",
+        "Users"
+      ]
+    },
+    {
+      "file": "Views/NotificationPublishedGridRows.sql",
+      "scope": "Base",
+      "module": "NotificationPublishedGridRows",
+      "generatorAction": "Reuse",
+      "sha256": "d6c1047834f76c1a5d0da72726a9c1aa1de0f94e4d7daf04ad8acda7bd6e5a61",
+      "directReferences": [
+        "AppNotificationRecipients",
+        "AppNotifications",
+        "NotificationPublishedGridRows"
+      ]
+    },
+    {
+      "file": "Views/NotificationRecipientGridRows.sql",
+      "scope": "Base",
+      "module": "NotificationRecipientGridRows",
+      "generatorAction": "Reuse",
+      "sha256": "eeb8d04f57ac11e0b0b2cbbcf778ecb2b5aace58abe1dcd5cb9914e8fce3f1da",
+      "directReferences": [
+        "NotificationRecipientGridRows",
+        "NotificationUserState",
+        "Users"
+      ]
+    },
+    {
+      "file": "Views/ProfileVersionRecords.sql",
+      "scope": "Project",
+      "module": "ProfileVersionRecords",
+      "generatorAction": "Generate",
+      "directReferences": [
+        "Employee",
+        "EntityTypes",
+        "FileAsset",
+        "ProfileFileVersions",
+        "ProfileVersionRecords"
+      ]
+    },
+    {
+      "file": "Views/RelatedEntityOwners.sql",
+      "scope": "Integration",
+      "module": "RelatedEntityOwners",
+      "generatorAction": "Extend",
+      "directReferences": [
+        "Employee",
+        "EntityTypes",
+        "RelatedEntityOwners"
+      ]
+    },
+    {
+      "file": "Views/UserRoleAssignments.sql",
+      "scope": "Base",
+      "module": "UserRoleAssignments",
+      "generatorAction": "Reuse",
+      "sha256": "6a9e4942c5ea493164124f45266dbb81aeecb111125c7abb72e1cc466bceab95",
+      "directReferences": [
+        "Roles",
+        "UserRoleAssignments",
+        "UserRoles",
+        "Users"
+      ]
+    },
+    {
+      "file": "Views/UserSessionRecords.sql",
+      "scope": "Base",
+      "module": "UserSessionRecords",
+      "generatorAction": "Reuse",
+      "sha256": "61a68486f6a80970bbe1a0b6130b16a39b3ce42bf2550af948f2241fedfabe4c",
+      "directReferences": [
+        "UserSessionRecords",
+        "UserSessions"
+      ]
+    },
+    {
+      "file": "Views/vw_AppColumnMetadata.sql",
+      "scope": "Base",
+      "module": "vw_AppColumnMetadata",
+      "generatorAction": "Reuse",
+      "sha256": "16495598a0008cdf999fa08b355a8081f982160a1118b149315343d79eed1329",
+      "directReferences": [
+        "AppColumnProperties",
+        "AppColumns",
+        "AppTables",
+        "vw_AppColumnMetadata"
+      ]
+    }
+  ]
+}

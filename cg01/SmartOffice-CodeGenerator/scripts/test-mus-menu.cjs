@@ -1,0 +1,26 @@
+// Test production menu projection and integration boundaries; no target writes.
+const assert = require('node:assert/strict'), fs = require('node:fs'), ts = require('typescript');
+const read = p => fs.readFileSync(p, 'utf8');
+const source=read('src/model/designerFileMenu.ts');
+const moduleBox={exports:{}};
+new Function('module','exports',ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(moduleBox,moduleBox.exports);
+const {designerFileMenu}=moduleBox.exports;
+const actions=['newDesign','openSaved','saveDraft','finalSave','generateProject','previewMetadata','openDraft','importSchemas','previewGrid','resetDocument'];
+const calls=[];const entries=designerFileMenu(Object.fromEntries(actions.map(a=>[a,()=>calls.push(a)]))).filter(e=>e!=='-');
+assert.deepEqual(entries.map(e=>e.label),['New Design','Open Saved Design…','Save Draft','Final Save','Generate Project…','Advanced']);
+assert.deepEqual(entries.filter(e=>e.shortcut).map(e=>e.shortcut),['Ctrl+Shift+N','Ctrl+S','Ctrl+Enter']);
+const advanced=entries.at(-1).submenu.filter(e=>e!=='-');assert.equal(advanced.length,5);assert(advanced.at(-1).danger);
+for(const e of [...entries.slice(0,-1),...advanced])e.onClick();assert.deepEqual(calls,actions);
+const app=read('src/App.tsx');const menus=app.slice(app.indexOf('const fileMenu = designerFileMenu'),app.indexOf('  return (\n    <div className={\'app\''));
+assert.equal((menus.match(/label: 'Show hidden tabs'/g)||[]).length,1);assert(!menus.includes('toggleAutosave'));
+assert(app.includes('onToggleAutosave={toggleAutosave}'));assert(app.includes("askConfirm('Reset the whole document? You can undo this.')"));
+const grid=app.slice(app.indexOf('  function openGridSchema('),app.indexOf('  function openProjectGeneration('));
+assert(grid.includes('hasPendingDesignerChanges(doc)')&&grid.includes('persistence.hasUncertainSave')&&grid.includes('committed.Revisions')&&grid.includes("artifact:'GridSchema'"));
+assert(app.includes('openGridSchema(found.page, found.child ?? null)'));
+const related=app.slice(app.indexOf('  function openRelatedGeneration('),app.indexOf('  function openGridSchema('));
+assert(related.includes('ComponentDesignPageID')&&related.includes('supportsGeneration(component)')&&related.includes('setExplorerGenerationPage(component.PageID)')&&related.includes("setFreshArtifact('SG01')"));
+const generate=app.slice(app.indexOf('  function openProjectGeneration('),app.indexOf('  const fileMenu ='));
+assert(generate.includes('hasPendingDesignerChanges(doc)')&&generate.includes('persistence.hasUncertainSave')&&generate.includes('setFreshArtifact(undefined)'));
+assert(app.includes('onGenerate: generateFromExplorer'));
+const dialog=read('src/components/generation/FreshModelPreviewDialog.tsx');assert(dialog.includes('initialTemplateId')&&dialog.includes('selectionReady'));
+console.log('PASS six primary entries, five Advanced actions, callback identity, existing shortcuts/save/reset, explicit grid and component identity, generation guard and existing preview integration.');

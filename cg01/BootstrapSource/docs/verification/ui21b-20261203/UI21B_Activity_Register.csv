@@ -1,0 +1,96 @@
+Activity ID,Phase,Activity,Status,Evidence / closure
+UI21B-B01,P01 Baseline,Baseline verification,Completed (source),"CRC, SHA and 3584 entries matched."
+UI21B-B02,P01 Baseline,Permanent rules,Completed (source),"Read START_HERE, AGENTS, README, Forms, App Choices, UI-21/BS rules; retain 12 CV rules."
+UI21B-B03,P01 Baseline,Affected-file inventory,Completed (source),Six target module areas traced; file change register.
+UI21B-B04,P01 Baseline,Protected hashes,Completed (source),598 server/database and existing BS/Employee/shared source unchanged.
+UI21B-B05,P01 Baseline,Shared component review,Completed (source),Use UnavailableOwnerSectionGrid and existing BS controls.
+UI21B-B06,P01 Baseline,Tracker,Completed (source),95 distinct planned activities enumerated.
+UI21B-B07,P02 Phone / Address,Phone ID,Completed (source),Presentation ROV field with blank value on Add.
+UI21B-B08,P02 Phone / Address,Address ID,Completed (source),Presentation ROV field with blank value on Add.
+UI21B-B09,P02 Phone / Address,Owner header,Completed (source),Address header remains in same location; no invented owner.
+UI21B-B10,P02 Phone / Address,Display-only controls,Completed (source),"No schema, write model or API changes."
+UI21B-B11,P02 Phone / Address,Field alignment,Completed (source),Existing fields and scope kept; read-only ID first.
+UI21B-B12,P02 Phone / Address,Editor guards,Completed (source),Existing loading/error/Save/Cancel handlers unchanged.
+UI21B-B13,P02 Phone / Address,Payload preservation,Completed (source),Existing phone and address hook/schema/service hashes unchanged.
+UI21B-B14,P03 Users,User ID,Completed (source),Blank presentation numeric field.
+UI21B-B15,P03 Users,System timestamps,Completed (source),Blank presentation temporal controls.
+UI21B-B16,P03 Users,Field order,Completed (source),New test compares exact order.
+UI21B-B17,P03 Users,Section geometry,Completed (source),Same shared section layout/collapsible; actual visual check remains.
+UI21B-B18,P03 Users,Create schema,Completed (source),Unchanged; no writable system fields.
+UI21B-B19,P03 Users,Read-only Detail,Completed (source),Unchanged source.
+UI21B-B20,P03 Users,Security workflows,Completed (source),"Activation, roles, passwords and sessions unchanged."
+UI21B-B21,P03 Users,Validation,Completed (source),Existing Create schema/contract; presentation fields unregistered.
+UI21B-B22,P04 Choice groups,Choices column,Completed (source),Always render right page column in loaded form.
+UI21B-B23,P04 Choice groups,Unavailable grid,Completed (source),Reuse UI-21 shell.
+UI21B-B24,P04 Choice groups,Metadata,Completed (source),GridId 1007 and group-choices registration.
+UI21B-B25,P04 Choice groups,Disabled actions,Completed (source),Shared disabled toolbar and inert empty grid.
+UI21B-B26,P04 Choice groups,Request guards,Completed (source),Normal grid mounts only for matching loaded owner.
+UI21B-B27,P04 Choice groups,Save transition,Completed (source),Retain success navigation; successful subsequent GET enables; runtime open.
+UI21B-B28,P04 Choice groups,Group Key,Completed (source),Existing immutable Edit rule unchanged.
+UI21B-B29,P04 Choice groups,Choice ownership,Completed (source),Saved group component and APIs unchanged.
+UI21B-B30,P05 Translations,Localization gate,Completed (source),Original feature flag unchanged.
+UI21B-B31,P05 Translations,Translation region,Completed (source),Visible when feature enabled.
+UI21B-B32,P05 Translations,Disabled controls,Completed (source),All four controls/actions guard availability.
+UI21B-B33,P05 Translations,Request guards,Completed (source),Write returns if unavailable; no dummy ID.
+UI21B-B34,P05 Translations,Draft handling,Completed (source),Guard field change; key editor by nullable saved ID.
+UI21B-B35,P05 Translations,Save transition,Completed (source),Matching successful GET enables.
+UI21B-B36,P05 Translations,Translation contracts,Completed (source),Existing service PUT/DELETE and refresh unchanged.
+UI21B-B37,P05 Translations,Feature-off regression,Completed (source),Source assertion; actual runtime toggle open.
+UI21B-B38,P06 Documents,Metadata region,Completed (source),Original field order and readonly logic retained.
+UI21B-B39,P06 Documents,Current file region,Completed (source),Always render loaded region; no saved-file notice if absent.
+UI21B-B40,P06 Documents,Upload region,Completed (source),"Existing bound upload in allowed modes, unbound presentation otherwise."
+UI21B-B41,P06 Documents,Preview,Completed (source),Existing actual preview only for saved record.
+UI21B-B42,P06 Documents,Download,Completed (source),Existing URL and authorization unchanged.
+UI21B-B43,P06 Documents,Replacement,Completed (source),Original request and rowVersion unchanged.
+UI21B-B44,P06 Documents,Cancel replacement,Completed (source),Existing reset and validation change retained.
+UI21B-B45,P06 Documents,Read-only access,Completed (source),No bound upload or submit actions for read-only owner.
+UI21B-B46,P06 Documents,File validation,Completed (source),Existing schema and 10 MiB constraints unchanged.
+UI21B-B47,P06 Documents,Concurrency,Completed (source),Existing rowVersion mutation unchanged.
+UI21B-B48,P07 Shared UI,Shared styles,Completed (source),No CSS duplication or library change.
+UI21B-B49,P07 Shared UI,UI-20 spacing,Completed (source),Shared CSS and tokens unchanged.
+UI21B-B50,P07 Shared UI,BS Controls,Completed (source),"576 consumers, zero audit violations."
+UI21B-B51,P07 Shared UI,Responsive layout,Blocked,Actual mounted viewport testing unavailable.
+UI21B-B52,P07 Shared UI,Account preferences,Partial,Existing scope/preferences source unchanged; actual variants open.
+UI21B-B53,P07 Shared UI,Keyboard behavior,Partial,Existing shared disabled logic retained; actual focus/keyboard open.
+UI21B-B54,P07 Shared UI,Accessibility,Partial,"Existing labels, readonly and disabled controls, role=status; actual browser AT/focus open."
+UI21B-B55,P07 Shared UI,Scrollbar audit,Partial,Shared layout/scroll source unchanged; actual viewport check open.
+UI21B-B56,P08 Combined verification,T01 — Add Phone ID,Blocked,Blank readonly field — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B57,P08 Combined verification,T02 — Edit Phone ID,Blocked,Correct ID readonly — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B58,P08 Combined verification,T03 — Phone owner context,Blocked,Existing Employee association — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B59,P08 Combined verification,T04 — Phone Save/Update,Blocked,Existing behavior — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B60,P08 Combined verification,T05 — Add Address ID,Blocked,Blank readonly field — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B61,P08 Combined verification,T06 — Edit Address ID,Blocked,Correct ID readonly — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B62,P08 Combined verification,T07 — Address owner context,Blocked,Correct generic owner — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B63,P08 Combined verification,T08 — Address Save/Update,Blocked,Existing behavior — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B64,P08 Combined verification,T09 — New User ID and timestamps,Blocked,Blank readonly — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B65,P08 Combined verification,T10 — User Detail fields,Blocked,Remain readonly — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B66,P08 Combined verification,T11 — Create User payload,Blocked,Contract unchanged — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B67,P08 Combined verification,T12 — Activation and security workflows,Blocked,Unchanged — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B68,P08 Combined verification,T13 — New App Choice Group,Blocked,Choices visible/disabled — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B69,P08 Combined verification,T14 — Unsaved Group network requests,Blocked,No owner-dependent query — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B70,P08 Combined verification,T15 — Disabled Choices actions,Blocked,No navigation or mutation — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B71,P08 Combined verification,T16 — Successful Group Save,Blocked,Choices grid available — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B72,P08 Combined verification,T17 — Failed Group Save,Blocked,Grid remains disabled — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B73,P08 Combined verification,T18 — Localization OFF,Blocked,Translations hidden — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B74,P08 Combined verification,T19 — Localization ON unsaved Choice,Blocked,Visible/disabled — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B75,P08 Combined verification,T20 — Unsaved Choice requests,Blocked,No translation requests — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B76,P08 Combined verification,T21 — Saved Choice translations,Blocked,Existing CRUD — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B77,P08 Combined verification,T22 — Create Document,Blocked,Existing required upload — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B78,P08 Combined verification,T23 — Edit Document,Blocked,Metadata update — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B79,P08 Combined verification,T24 — Replace Document,Blocked,Replacement — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B80,P08 Combined verification,T25 — Cancel replacement,Blocked,Existing file retained — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B81,P08 Combined verification,T26 — Read-only Document,Blocked,No write operations — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B82,P08 Combined verification,T27 — Document preview/download,Blocked,Authorization — actual runtime unexecuted; source evidence is not acceptance.
+UI21B-B83,P08 Combined verification,T28 — UI-20/UI-21/DN-01 regressions,Partial,"455 source/helper successes; eight esbuild suite starts blocked, identical parent failure"
+UI21B-B84,P08 Combined verification,"T29 — TypeScript, build and browser",Blocked,Missing locked dependencies and connected browser
+UI21B-B85,P08 Combined verification,T30 — Server/database source consistency,Completed (source),598 files byte-identical
+UI21B-B86,P09 Delivery,Approved decisions and report,Completed (source),A01–A06 and source comparison recorded.
+UI21B-B87,P09 Delivery,Permanent guidelines,Completed (source),Developer guide and FS/BS rules updated.
+UI21B-B88,P09 Delivery,Verification checklists,Completed (source),95 activities and 360 master cases; statuses conservative.
+UI21B-B89,P09 Delivery,Execution evidence,Completed (source),"Actual logs, environment, hashes and exact commands."
+UI21B-B90,P09 Delivery,Cumulative ZIP,Prepared,Package and verify before delivery.
+UI21B-B91,P09 Delivery,Clean source ZIP,Prepared,Verify exact cumulative subset.
+UI21B-B92,P09 Delivery,Patch ZIP,Prepared,Verify overlay against exact parent.
+UI21B-B93,P09 Delivery,Integrity,Prepared,CRC and SHA; no deletions.
+UI21B-B94,P09 Delivery,Library delivery,Prepared,Upload and confirm success.
+UI21B-B95,P09 Delivery,Continuation handoff,Completed (source),New checkpoint and exact closure steps.

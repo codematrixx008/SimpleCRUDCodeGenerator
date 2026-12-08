@@ -1,0 +1,144 @@
+[
+  {
+    "moduleId": "countries",
+    "tableId": 8400,
+    "operations": {
+      "list": {
+        "enabled": true,
+        "executionMode": "GridId"
+      },
+      "get": {
+        "enabled": true,
+        "responseModel": "countries.Entity"
+      },
+      "create": {
+        "enabled": true,
+        "requestModel": "countries.CreateRequest",
+        "responseModel": "countries.Entity"
+      },
+      "patch": {
+        "enabled": true,
+        "requestModel": "countries.PatchRequest",
+        "responseModel": "countries.Entity"
+      },
+      "delete": {
+        "enabled": true
+      },
+      "lookup": {
+        "enabled": true,
+        "executionMode": "GridId"
+      },
+      "options": {
+        "enabled": true
+      }
+    },
+    "formEnabled": true,
+    "models": [
+      {
+        "modelId": "countries.FormValues",
+        "role": "FormValues"
+      },
+      {
+        "modelId": "countries.Entity",
+        "role": "Entity"
+      },
+      {
+        "modelId": "countries.CreateRequest",
+        "role": "CreateRequest"
+      },
+      {
+        "modelId": "countries.PatchRequest",
+        "role": "PatchRequest"
+      }
+    ],
+    "lookup": {
+      "lookupId": "countries.Lookup",
+      "sourceKey": "employeeCountry",
+      "symbolId": "countries.Lookup"
+    },
+    "repositoryOperations": {
+      "queries": [
+        "Get",
+        "Options"
+      ],
+      "writes": [
+        "Lock",
+        "GetForUpdate",
+        "Create",
+        "Patch",
+        "Delete"
+      ]
+    }
+  },
+  {
+    "moduleId": "departments",
+    "tableId": 8380,
+    "operations": {
+      "list": {
+        "enabled": true,
+        "executionMode": "GridId"
+      },
+      "get": {
+        "enabled": true,
+        "responseModel": "departments.Entity"
+      },
+      "create": {
+        "enabled": true,
+        "requestModel": "departments.CreateRequest",
+        "responseModel": "departments.Entity"
+      },
+      "patch": {
+        "enabled": true,
+        "requestModel": "departments.PatchRequest",
+        "responseModel": "departments.Entity"
+      },
+      "delete": {
+        "enabled": true
+      },
+      "lookup": {
+        "enabled": true,
+        "executionMode": "GridId"
+      },
+      "options": {
+        "enabled": true
+      }
+    },
+    "formEnabled": true,
+    "models": [
+      {
+        "modelId": "departments.FormValues",
+        "role": "FormValues"
+      },
+      {
+        "modelId": "departments.Entity",
+        "role": "Entity"
+      },
+      {
+        "modelId": "departments.CreateRequest",
+        "role": "CreateRequest"
+      },
+      {
+        "modelId": "departments.PatchRequest",
+        "role": "PatchRequest"
+      }
+    ],
+    "lookup": {
+      "lookupId": "departments.Lookup",
+      "sourceKey": "employeeDepartment",
+      "symbolId": "departments.Lookup"
+    },
+    "repositoryOperations": {
+      "queries": [
+        "Get",
+        "Options"
+      ],
+      "writes": [
+        "Lock",
+        "GetForUpdate",
+        "Create",
+        "Patch",
+        "Delete"
+      ]
+    }
+  }
+]

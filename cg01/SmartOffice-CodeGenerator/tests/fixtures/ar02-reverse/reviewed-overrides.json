@@ -1,0 +1,83 @@
+{
+  "purpose": "Offline candidate decisions; not a production import payload",
+  "decisions": [
+    {
+      "TableId": 8380,
+      "ColumnId": 83802,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Normalize\":\"trim\"}}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8380,
+      "ColumnId": 83803,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Normalize\":\"trim\"}}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8380,
+      "ColumnId": 83804,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Normalize\":\"trim\"},\"EmptyValue\":null}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8380,
+      "ColumnId": 83807,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Normalize\":\"trim\"},\"EmptyValue\":null}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8400,
+      "ColumnId": 84003,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Normalize\":\"upperInvariant\",\"Pattern\":\"^[A-Za-z]{2}$\"}}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8410,
+      "ColumnId": 84104,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Parent\":{\"TableId\":8400,\"KeyColumnId\":84001,\"ActiveColumnId\":84004,\"AllowCurrentInactive\":true}}}",
+        "ControlSettingsJson": "{\"ManageActionKey\":\"manage.country\"}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8410,
+      "ColumnId": 84103,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"UniqueScopeColumnIds\":[84104]}}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8420,
+      "ColumnId": 84204,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Parent\":{\"TableId\":8410,\"KeyColumnId\":84101,\"ActiveColumnId\":84105,\"AllowCurrentInactive\":true}}}",
+        "ControlSettingsJson": "{\"ManageActionKey\":\"manage.state\"}",
+        "OptionLoadingMode": "lazy",
+        "OptionSearchMode": "server"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    },
+    {
+      "TableId": 8420,
+      "ColumnId": 84203,
+      "settings": {
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"UniqueScopeColumnIds\":[84204]}}"
+      },
+      "authority": "Owner-approved exact AR02 policy from this conversation, 2026-12-03"
+    }
+  ],
+  "deferred": [],
+  "pilotRegistrationNote": "Department RowVersion represented in current offline fixture only (83808); actual live registration requires verified unused or existing ColumnId."
+}

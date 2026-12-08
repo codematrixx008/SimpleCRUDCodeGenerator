@@ -1,0 +1,13 @@
+ID,Activity,Status,Evidence / next action
+DT01-01,User timestamps,Source implemented,Create/Detail/Security caption contracts pass; mounted check open
+DT01-02,Simple labels,Source implemented,EN/HI changes and explicit raw UTC exception
+DT01-03,User Security,Source implemented,Boolean status and instant semantics retained
+DT01-04,Forms audit,Source audited,Raw notification values require approval
+DT01-05,Grid audit,Source implemented,61 EN GridId captions; raw metadata unchanged; 1010 text temporal finding
+DT01-06,Formatter tests,Passed (helper scope),Actual temporalDisplay tests in UTC/Kolkata/New_York
+DT01-07,Source protection,Passed (hash scope),Server/database 598 files unchanged; BS formatter implementation unchanged
+DT01-08,Permanent rules,Completed,DT-R01–R10 guide
+DT01-V03,Full build and eight suites,Blocked,Restore locked dependencies
+DT01-V04,Mounted visual comparison,Not run,"Actual browser login, EN/HI preferences"
+DT01-V05,Localized/raw export headings,Not run,Rebuild API catalogs and execute exports
+DT01-V06,New findings,Approval required,DT-A01–A04; no database or conversion changes

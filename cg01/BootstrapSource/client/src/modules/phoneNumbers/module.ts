@@ -1,0 +1,56 @@
+import { crudListToolbarActions, crudDetailToolbarActions } from '../../framework/pageFramework/toolbar/toolbarDefaults';
+import { APPLICATION_GRID_IDS } from '../../../packages/grid-query-core/src/application-grid-ids.mjs';
+import type { AppModuleDefinition } from '../../framework/registry/moduleTypes';
+import { PHONE_IDS as ID } from './ids';
+export const phoneModule: AppModuleDefinition = {
+  key: 'phoneNumbers',
+  capability: 'crud',
+  id: ID.phone,
+  routeKey: 'phone-numbers',
+  label: 'Phone Numbers',
+  labelKey: 'PhoneNumbers',
+  dataKey: 'Phone',
+  contextKey: 'phone',
+  recordLabel: 'Phone',
+  defaultChildId: ID.phoneList,
+  listScope: 'collection',
+  useGlobalActions: false,
+  listSearchEnabled: false,
+  toolbar: { gridTitle: 'Phone Numbers', gridVerticalAlign: 'middle' },
+  presentation: { nestedTabs: true },
+  loadRecords: () => import('./data/phone.route').then((x) => x.phoneRecords),
+  children: [
+    {
+      id: ID.phoneList,
+      routeKey: 'list',
+      label: 'List',
+      labelKey: 'List',
+      kind: 'list',
+      toolbarActionIds: crudListToolbarActions,
+      componentId: 'phone.list',
+      topSearch: {
+        kind: 'gridId',
+        gridId: APPLICATION_GRID_IDS.phoneList,
+        searchFields: [83204, 83206],
+      },
+      requiresRecord: false,
+      styleKey: 'List',
+      panelClassName: 'subsection-body',
+      load: () => import('./pages/PhoneList'),
+    },
+    {
+      id: ID.phoneDetail,
+      routeKey: 'detail',
+      label: 'Detail',
+      labelKey: 'Detail',
+      kind: 'details',
+      toolbarActionIds: crudDetailToolbarActions,
+      componentId: 'phone.detail',
+      requiresRecord: false,
+      allowsCreate: true,
+      useSingleListSelection: true,
+      panelClassName: 'bs-page-panel--flush',
+      load: () => import('./pages/PhoneDetail'),
+    },
+  ],
+};

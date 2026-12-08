@@ -1,0 +1,83 @@
+.edg-root{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--edg-panel);border:1px solid var(--edg-border);position:relative}
+.edg-root[data-density=compact]{--edg-row-height:21px;--edg-font-size:11px}.edg-root[data-density=comfortable]{--edg-row-height:44px;--edg-font-size:13px}
+.edg-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 9px;border-bottom:1px solid var(--edg-border);background:var(--edg-subtle)}.edg-toolbar strong{font-size:14px;white-space:nowrap;margin-right:9px}.edg-toolbar .edg-grow{flex:1}.edg-toolbar button,.edg-toolbar label.edg-tool-button{display:inline-flex;align-items:center;gap:5px;justify-content:center;border:1px solid var(--edg-border);background:var(--edg-panel);border-radius:3px;padding:5px 8px;cursor:pointer;color:var(--edg-text);white-space:nowrap}.edg-toolbar button:hover{background:var(--edg-hover)}.edg-toolbar button.edg-primary{background:var(--edg-primary);border-color:var(--edg-primary);color:white}.edg-search{padding:5px 8px;border:1px solid var(--edg-border);min-width:130px;width:min(230px,100%);color:var(--edg-text);background:var(--edg-panel)}.edg-tool-anchor{position:relative}
+.edg-table-wrap{overflow:auto;flex:1;min-height:90px;position:relative}.edg-table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;color:var(--edg-text);font-size:inherit}.edg-table tbody td{height:var(--edg-row-height);max-height:var(--edg-row-height);border-right:1px solid var(--edg-border);border-bottom:1px solid var(--edg-border);padding:4px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:inherit}.edg-table tbody tr:nth-child(even){background:var(--edg-subtle)}.edg-table tbody tr:hover{background:var(--edg-hover)}.edg-table td.edg-pin,.edg-table th.edg-pin{position:sticky;z-index:3;box-shadow:1px 0 0 var(--edg-border);background:var(--edg-panel)}.edg-table th.edg-pin{z-index:6;background:var(--edg-header)}.edg-table tr:nth-child(even) td.edg-pin{background:var(--edg-subtle)}.edg-table tr:hover td.edg-pin{background:var(--edg-hover)}.edg-table .edg-select-col{text-align:center;padding:0 4px;box-sizing:border-box;width:36px;min-width:36px;max-width:36px}.edg-cell-display{min-height:20px;display:block;overflow:hidden;text-overflow:ellipsis}.edg-table .edg-empty{text-align:center;color:var(--edg-muted);padding:24px}.edg-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--edg-subtle);border-top:1px solid var(--edg-border);padding:0px 9px;color:var(--edg-muted);font-size:11px}.edg-note{color:var(--edg-muted)}.edg-footer button{background:transparent;border:0;color:var(--edg-primary);cursor:pointer}.edg-empty-button{border:0;background:transparent;color:var(--edg-primary);cursor:pointer}.edg-tooltip{max-width:100%;overflow:hidden;text-overflow:ellipsis}.edg-import-input{display:none}.edg-tool-anchor .edg-column-chooser{font-size:12px}
+@media(max-width:760px){.edg-toolbar{gap:5px}.edg-toolbar strong{width:100%}.edg-footer{align-items:flex-start}.edg-pagination{justify-content:flex-start}}
+
+.edg-spacer-row,.edg-spacer-row td{background:var(--edg-panel)!important;border:0!important;}
+@media print{.edg-root .edg-toolbar,.edg-root .edg-footer{display:none!important}.edg-root,.edg-root .edg-table-wrap{height:auto!important;max-height:none!important;overflow:visible!important}.edg-root .edg-table{width:100%!important;table-layout:auto}.edg-table th,.edg-table td{position:static!important}}
+
+/* Grid appearance is page-configurable and is scoped strictly to this grid instance. */
+/* Wrapping controls text flow, not cell alignment. The alignment setting must remain effective in wrapped cells. */
+.edg-root[data-cell-wrap="true"] .edg-table tbody td { height:auto;max-height:none;white-space:normal;overflow-wrap:anywhere; }
+.edg-root[data-cell-wrap="true"] .edg-cell-display { white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere; }
+.edg-root[data-horizontal-lines="false"] .edg-table tbody td { border-bottom-color:transparent; }
+.edg-root[data-vertical-lines="false"] .edg-table tbody td,
+.edg-root[data-vertical-lines="false"] .edg-table thead th { border-right-color:transparent; }
+
+/* Compact density: zero vertical padding on DATA cells only.
+   Header cells and their 27px height are intentionally unaffected. */
+.edg-root[data-density="compact"] .edg-table tbody tr:not(.edg-spacer-row) td:not(.edg-empty) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Legacy .edg-cell-display min-height:20px consumed almost the entire 21px
+   compact row, so selecting Top/Middle/Bottom looked identical even when the
+   <td> alignment changed. Let content use its natural line box; row height and
+   virtual-scroll stride stay 21px and compact cell vertical padding stays 0. */
+.edg-root[data-density="compact"] .edg-table tbody tr:not(.edg-spacer-row) td:not(.edg-empty) > .edg-cell-display {
+  min-height: 0;
+  line-height: 16px;
+}
+
+/* Vertical alignment is a per-grid appearance setting; DATA rows only.
+   Explicit selector also overrides the legacy cell-wrap top-alignment rule.
+   Header cells, spacer rows and empty-state rows are intentionally excluded. */
+.edg-root[data-cell-vertical-align="top"] .edg-table tbody tr:not(.edg-spacer-row) td:not(.edg-empty) { vertical-align: top; }
+.edg-root[data-cell-vertical-align="middle"] .edg-table tbody tr:not(.edg-spacer-row) td:not(.edg-empty) { vertical-align: middle; }
+.edg-root[data-cell-vertical-align="bottom"] .edg-table tbody tr:not(.edg-spacer-row) td:not(.edg-empty) { vertical-align: bottom; }
+
+/* SmartOffice schema link: only applies when explicitly configured. */
+.edg-schema-link { background:none; border:0; padding:0; font:inherit; color:var(--bs-primary,#2563eb); text-decoration:underline; cursor:pointer; text-align:inherit; }
+.edg-schema-link:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.edg-schema-popover { position:absolute; z-index:60; right:8px; top:48px; padding:12px; max-width:340px; background:var(--bs-body-bg,#fff); border:1px solid var(--bs-border-color,#ddd); border-radius:6px; box-shadow:0 6px 25px #0002; }
+
+/* Flexible last-column modes set exact pixel widths on col/th/td. Body cells have
+   horizontal padding, so content-box sizing would silently add 14px per
+   column and create overflow even when all calculated widths fit. */
+.edg-root[data-column-width-mode="stretch-last"] .edg-table tbody td,
+.edg-root[data-column-width-mode="fit-last"] .edg-table tbody td { box-sizing: border-box; }
+
+/* Independent opt-in preview action; does not participate in saved column widths. */
+.edg-preview-button{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-start:.3rem;flex:0 0 20px;width:20px;height:18px;padding:1px;border:1px solid transparent;border-radius:.25rem;background:transparent;color:var(--bs-secondary-color,var(--edg-muted));cursor:pointer}
+.edg-preview-button:hover{background:var(--bs-tertiary-bg,var(--edg-subtle));color:var(--bs-body-color,var(--edg-text))}
+.edg-preview-button:focus-visible{outline:2px solid var(--bs-primary,var(--edg-primary));outline-offset:1px}
+
+.edg-preview-cell{display:inline-flex;align-items:center;max-width:100%;vertical-align:middle}
+.edg-preview-cell>.edg-schema-link,.edg-preview-cell>.edg-cell-display{flex:1 1 auto;min-width:0;min-height:0;overflow:hidden;text-overflow:ellipsis}
+
+/* Stage B: retain the real table/header/footer while remote rows load.
+   The overlay starts below the compact sticky header, preserving header controls. */
+.edg-grid-body { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; min-height: 90px; min-width: 0; }
+.edg-grid-body > .edg-table-wrap { flex: 1 1 auto; min-height: 0; }
+.edg-grid-overlay {
+  position: absolute;
+  inset: var(--edg-header-height, 27px) 0 0;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--edg-panel, #fff) 84%, transparent);
+  pointer-events: auto;
+}
+.edg-grid-overlay .bs-page-status { width: 100%; }
+@media print { .edg-grid-overlay { display: none; } }
+
+/* Flexible columns use measured border-box widths, including the selection column. */
+.edg-root[data-column-width-mode="stretch-last"] .edg-table,
+.edg-root[data-column-width-mode="fit-last"] .edg-table { box-sizing:border-box; }
+@media screen {
+  .bs-page[data-page-layout="list"] .edg-grid-body,
+  .bs-page[data-page-layout="list"] .edg-table-wrap { min-height:0; }
+}
+

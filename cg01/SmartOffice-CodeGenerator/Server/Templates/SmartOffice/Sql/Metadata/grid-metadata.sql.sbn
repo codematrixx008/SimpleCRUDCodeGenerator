@@ -1,0 +1,13 @@
+-- REVIEW ONLY: fresh module identity and GridID metadata, not full application metadata.
+-- Prerequisites: shared App* tables, reviewed physical table, no existing module metadata.
+SET XACT_ABORT ON;
+BEGIN TRY
+    BEGIN TRANSACTION;
+{{ model.statements }}
+    COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+    THROW;
+END CATCH;
+GO

@@ -1,0 +1,545 @@
+{
+  "SchemaVersion": 3,
+  "Revisions": {},
+  "AppPages": [
+    {
+      "PageID": -1,
+      "PageName": "Contact",
+      "PageTitle": "Contacts",
+      "PageKey": "contacts",
+      "PrimaryTableID": 8900,
+      "ShowInMenu": true,
+      "SortOrder": 30,
+      "IsActive": true
+    }
+  ],
+  "AppTabs": {
+    "Tabs": [
+      {
+        "TabID": -2,
+        "TabName": "Contact",
+        "TabTitle": "Contact",
+        "TabType": "Tab",
+        "SortOrder": 1,
+        "FormID": null,
+        "GridID": null,
+        "IsVisible": false,
+        "IsActive": true
+      }
+    ],
+    "ChildTabs": [
+      {
+        "TabID": -3,
+        "TabName": "list",
+        "TabTitle": "List",
+        "TabType": "List",
+        "SortOrder": 1,
+        "FormID": null,
+        "GridID": -6,
+        "IsVisible": true,
+        "IsActive": true
+      },
+      {
+        "TabID": -4,
+        "TabName": "detail",
+        "TabTitle": "Detail",
+        "TabType": "Detail",
+        "SortOrder": 2,
+        "FormID": null,
+        "GridID": null,
+        "IsVisible": true,
+        "IsActive": true
+      }
+    ]
+  },
+  "AppSections": [
+    {
+      "SectionID": -5,
+      "SectionName": "contact-detail",
+      "SectionTitle": "Contact Details",
+      "SectionType": "Form",
+      "FormID": null,
+      "GridID": null,
+      "SortOrder": 1,
+      "IsCollapsible": true,
+      "DefaultExpanded": true,
+      "IsVisible": true
+    }
+  ],
+  "AppColumns": {
+    "DbColumns": [
+      {
+        "ColumnID": 89001,
+        "TableID": 8900
+      },
+      {
+        "ColumnID": 89002,
+        "TableID": 8900
+      },
+      {
+        "ColumnID": 89003,
+        "TableID": 8900
+      },
+      {
+        "ColumnID": 89004,
+        "TableID": 8900
+      },
+      {
+        "ColumnID": 89005,
+        "TableID": 8900
+      },
+      {
+        "ColumnID": 89006,
+        "TableID": 8900
+      },
+      {
+        "ColumnID": 89007,
+        "TableID": 8900
+      }
+    ]
+  },
+  "AppLayoutMappings": [
+    {
+      "LayoutID": -100,
+      "LayoutType": "Page",
+      "ParentLayoutID": null,
+      "PageID": -1,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 1,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "contact-v1-2900000"
+    },
+    {
+      "LayoutID": -101,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -100,
+      "PageID": null,
+      "TabID": -2,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 1,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "contact-v1-2900001"
+    },
+    {
+      "LayoutID": -102,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -101,
+      "PageID": null,
+      "TabID": -3,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 1,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "contact-v1-2900002"
+    },
+    {
+      "LayoutID": -103,
+      "LayoutType": "Tab",
+      "ParentLayoutID": -101,
+      "PageID": null,
+      "TabID": -4,
+      "SectionID": null,
+      "ColumnID": null,
+      "PositionIndex": 2,
+      "RowNo": null,
+      "ColumnNo": null,
+      "RowSpan": null,
+      "ColSpan": null,
+      "ClientKey": "contact-v1-2900003"
+    },
+    {
+      "LayoutID": -104,
+      "LayoutType": "Section",
+      "ParentLayoutID": -103,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": -5,
+      "ColumnID": null,
+      "PositionIndex": 1,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "contact-v1-2900004"
+    },
+    {
+      "LayoutID": -105,
+      "LayoutType": "Control",
+      "ParentLayoutID": -104,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 89002,
+      "PositionIndex": 1,
+      "RowNo": 1,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "contact-v1-2900005"
+    },
+    {
+      "LayoutID": -106,
+      "LayoutType": "Control",
+      "ParentLayoutID": -104,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 89003,
+      "PositionIndex": 2,
+      "RowNo": 2,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "contact-v1-2900006"
+    },
+    {
+      "LayoutID": -107,
+      "LayoutType": "Control",
+      "ParentLayoutID": -104,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 89004,
+      "PositionIndex": 3,
+      "RowNo": 3,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "contact-v1-2900007"
+    },
+    {
+      "LayoutID": -108,
+      "LayoutType": "Control",
+      "ParentLayoutID": -104,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 89005,
+      "PositionIndex": 4,
+      "RowNo": 4,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "contact-v1-2900008"
+    },
+    {
+      "LayoutID": -109,
+      "LayoutType": "Control",
+      "ParentLayoutID": -104,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 89006,
+      "PositionIndex": 5,
+      "RowNo": 5,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "contact-v1-2900009"
+    },
+    {
+      "LayoutID": -110,
+      "LayoutType": "Control",
+      "ParentLayoutID": -104,
+      "PageID": null,
+      "TabID": null,
+      "SectionID": null,
+      "ColumnID": 89007,
+      "PositionIndex": 6,
+      "RowNo": 6,
+      "ColumnNo": 1,
+      "RowSpan": 1,
+      "ColSpan": 6,
+      "ClientKey": "contact-v1-2900010"
+    }
+  ],
+  "AppLayoutProperties": [
+    {
+      "LayoutID": -100,
+      "Settings": {
+        "LayoutUnits": 12,
+        "DesignPurpose": "Main"
+      }
+    },
+    {
+      "LayoutID": -101,
+      "Settings": {
+        "TableID": 8900
+      }
+    },
+    {
+      "LayoutID": -102,
+      "Settings": {}
+    },
+    {
+      "LayoutID": -103,
+      "Settings": {}
+    },
+    {
+      "LayoutID": -104,
+      "Settings": {
+        "SectionColumns": 6,
+        "AutoHeight": true
+      }
+    },
+    {
+      "LayoutID": -105,
+      "Settings": {}
+    },
+    {
+      "LayoutID": -106,
+      "Settings": {}
+    },
+    {
+      "LayoutID": -107,
+      "Settings": {}
+    },
+    {
+      "LayoutID": -108,
+      "Settings": {}
+    },
+    {
+      "LayoutID": -109,
+      "Settings": {}
+    },
+    {
+      "LayoutID": -110,
+      "Settings": {}
+    }
+  ],
+  "AppGrids": [
+    {
+      "GridID": -6,
+      "TableID": 8900,
+      "RowIdColumnId": 89001,
+      "OpenTabId": -4,
+      "SchemaVersion": 1,
+      "ExecutionMode": "Standard",
+      "ExecutionRouteKey": null
+    }
+  ],
+  "AppGridColumns": [
+    {
+      "GridID": -6,
+      "ColumnID": 89001,
+      "ColumnHeader": "ID",
+      "ColumnOrder": 0,
+      "IsHidden": true,
+      "IsLink": false,
+      "DisplayType": "integer",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -6,
+      "ColumnID": 89002,
+      "ColumnHeader": "Full Name",
+      "ColumnOrder": 1,
+      "IsHidden": false,
+      "IsLink": true,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -6,
+      "ColumnID": 89003,
+      "ColumnHeader": "Email",
+      "ColumnOrder": 2,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -6,
+      "ColumnID": 89004,
+      "ColumnHeader": "Phone",
+      "ColumnOrder": 3,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "text",
+      "Searchable": true,
+      "ValueKind": "phone",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -6,
+      "ColumnID": 89005,
+      "ColumnHeader": "Birth Date",
+      "ColumnOrder": 4,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "date",
+      "Searchable": false,
+      "ValueKind": "date",
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    },
+    {
+      "GridID": -6,
+      "ColumnID": 89007,
+      "ColumnHeader": "Active",
+      "ColumnOrder": 5,
+      "IsHidden": false,
+      "IsLink": false,
+      "DisplayType": "boolean",
+      "Searchable": false,
+      "ValueKind": null,
+      "RendererKey": null,
+      "ColumnWidth": null,
+      "MinWidth": null,
+      "Align": null,
+      "HeaderAlignment": null,
+      "OptionsJson": null,
+      "Pinned": null,
+      "FormatJson": null
+    }
+  ],
+  "AppGridSources": [
+    {
+      "SourceID": -7,
+      "GridID": -6,
+      "TableID": 8900,
+      "ParentSourceId": null,
+      "RelationId": null
+    }
+  ],
+  "ToolbarActions": [
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 1,
+      "ActionOrder": 0,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 2,
+      "ActionOrder": 1,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 3,
+      "ActionOrder": 2,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 14,
+      "ActionOrder": 3,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 15,
+      "ActionOrder": 4,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 101,
+      "ActionOrder": 5,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 102,
+      "ActionOrder": 6,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 16,
+      "ActionOrder": 7,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 103,
+      "ActionOrder": 8,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -3,
+      "SectionId": "",
+      "ActionId": 104,
+      "ActionOrder": 9,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -4,
+      "SectionId": "",
+      "ActionId": 9,
+      "ActionOrder": 0,
+      "IsVisible": true
+    },
+    {
+      "ChildTabId": -4,
+      "SectionId": "",
+      "ActionId": 105,
+      "ActionOrder": 1,
+      "IsVisible": true
+    }
+  ],
+  "DeletedPageIDs": []
+}

@@ -1,0 +1,285 @@
+{
+  "Document": {
+    "SchemaVersion": 3,
+    "Revisions": {
+      "1": "fixture-revision"
+    },
+    "AppPages": [
+      {
+        "PageID": 1,
+        "PageName": "states",
+        "PageTitle": "states",
+        "PageKey": "states",
+        "PrimaryTableID": 8410,
+        "ShowInMenu": true,
+        "SortOrder": 0,
+        "IsActive": true
+      }
+    ],
+    "AppTabs": {
+      "Tabs": [
+        {
+          "TabID": 2,
+          "TabName": "Parent",
+          "TabTitle": "Parent",
+          "TabType": "Parent",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ],
+      "ChildTabs": [
+        {
+          "TabID": 3,
+          "TabName": "Detail",
+          "TabTitle": "Detail",
+          "TabType": "Detail",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ]
+    },
+    "AppSections": [
+      {
+        "SectionID": 180201,
+        "SectionName": "state-detail",
+        "SectionTitle": "State",
+        "SectionType": "Form",
+        "FormID": null,
+        "GridID": null,
+        "SortOrder": 0,
+        "IsCollapsible": true,
+        "DefaultExpanded": true,
+        "IsVisible": true
+      }
+    ],
+    "AppColumns": {
+      "DbColumns": [
+        {
+          "ColumnID": 84101,
+          "TableID": 8410
+        },
+        {
+          "ColumnID": 84102,
+          "TableID": 8410
+        },
+        {
+          "ColumnID": 84103,
+          "TableID": 8410
+        },
+        {
+          "ColumnID": 84104,
+          "TableID": 8410
+        },
+        {
+          "ColumnID": 84105,
+          "TableID": 8410
+        }
+      ]
+    },
+    "AppLayoutMappings": [
+      {
+        "LayoutID": 1,
+        "LayoutType": "Page",
+        "ParentLayoutID": null,
+        "PageID": 1,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-1"
+      },
+      {
+        "LayoutID": 2,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 1,
+        "PageID": null,
+        "TabID": 2,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-2"
+      },
+      {
+        "LayoutID": 3,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 2,
+        "PageID": null,
+        "TabID": 3,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-3"
+      },
+      {
+        "LayoutID": 930018,
+        "LayoutType": "Section",
+        "ParentLayoutID": 3,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": 180201,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": 1,
+        "ColumnNo": 1,
+        "RowSpan": 4,
+        "ColSpan": 4,
+        "ClientKey": "fixture-4"
+      },
+      {
+        "LayoutID": 5,
+        "LayoutType": "Control",
+        "ParentLayoutID": 930018,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84103,
+        "PositionIndex": 0,
+        "RowNo": 1,
+        "ColumnNo": 1,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-5"
+      },
+      {
+        "LayoutID": 6,
+        "LayoutType": "Control",
+        "ParentLayoutID": 930018,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84102,
+        "PositionIndex": 1,
+        "RowNo": 2,
+        "ColumnNo": 1,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-6"
+      },
+      {
+        "LayoutID": 7,
+        "LayoutType": "Control",
+        "ParentLayoutID": 930018,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84104,
+        "PositionIndex": 2,
+        "RowNo": 3,
+        "ColumnNo": 1,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-7"
+      },
+      {
+        "LayoutID": 8,
+        "LayoutType": "Control",
+        "ParentLayoutID": 930018,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84105,
+        "PositionIndex": 3,
+        "RowNo": 4,
+        "ColumnNo": 1,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-8"
+      }
+    ],
+    "AppLayoutProperties": [
+      {
+        "LayoutID": 1,
+        "Settings": {
+          "LayoutUnits": 8
+        }
+      },
+      {
+        "LayoutID": 930018,
+        "Settings": {
+          "SectionColumns": 4,
+          "AutoHeight": true
+        }
+      }
+    ],
+    "AppGrids": [],
+    "AppGridColumns": [],
+    "AppGridSources": [],
+    "ToolbarActions": []
+  },
+  "Columns": [
+    {
+      "TableId": 8410,
+      "ColumnId": 84101,
+      "ColumnName": "Id",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8410,
+      "ColumnId": 84102,
+      "ColumnName": "Name",
+      "FieldName": "name",
+      "DataType": "text",
+      "ColumnHeader": "Name",
+      "LabelKey": "Name",
+      "ControlType": "TXT",
+      "IsRequired": true,
+      "Length": 150
+    },
+    {
+      "TableId": 8410,
+      "ColumnId": 84103,
+      "ColumnName": "Code",
+      "FieldName": "code",
+      "DataType": "text",
+      "ColumnHeader": "Code",
+      "LabelKey": "Code",
+      "ControlType": "TXT",
+      "IsRequired": true,
+      "Length": 30
+    },
+    {
+      "TableId": 8410,
+      "ColumnId": 84104,
+      "ColumnName": "CountryId",
+      "FieldName": "countryId",
+      "DataType": "integer",
+      "ColumnHeader": "Country",
+      "LabelKey": "Country",
+      "ControlType": "DRP",
+      "IsRequired": true,
+      "SourceKey": "Country",
+      "ValueAdapterKey": "NullableNumericOption",
+      "OptionLoadingMode": "eager",
+      "OptionSearchMode": "local"
+    },
+    {
+      "TableId": 8410,
+      "ColumnId": 84105,
+      "ColumnName": "IsActive",
+      "FieldName": "isActive",
+      "DataType": "boolean",
+      "ColumnHeader": "Active",
+      "LabelKey": "Active",
+      "ControlType": "CHK"
+    }
+  ]
+}

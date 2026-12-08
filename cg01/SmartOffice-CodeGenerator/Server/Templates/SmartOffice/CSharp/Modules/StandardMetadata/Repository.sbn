@@ -1,0 +1,83 @@
+using System.Data;
+using System.Globalization;
+using Dapper;
+using {{ model.namespace }}.Infrastructure.Database;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public sealed class {{ model.module_name }}Repository(SqlConnectionFactory connections)
+    : I{{ model.module_name }}Repository
+{
+    private const string Projection = "{{ model.backend_projection }}";
+    private const string Table = "dbo.[{{ model.backend_table }}]";
+    private const string Key = "[{{ model.backend_key }}]";
+    private const string Active = "{{ model.backend_active_predicate }}";
+
+    // Read Operations
+    public async Task<{{ model.module_name }}Dto?> GetAsync(int id, CancellationToken ct)
+    {
+        MasterDataWrite.ValidateId(id);
+        await using var db = connections.Create();
+        return await DbExecutor.Borrow(db, null, ct).SingleOrDefaultAsync<{{ model.module_name }}Dto>($"SELECT {Projection} FROM {Table} WHERE {Key}=@RecordId{Active}", new { RecordId = id });
+    }
+
+    // Write Operations
+    public Task LockAsync(IWriteSession session, CancellationToken ct)
+    {
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        return MasterDataWrite.Lock(db, transaction, ct);
+    }
+
+    public async Task<{{ model.module_name }}Dto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)
+    {
+        MasterDataWrite.ValidateId(id);
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        return await DbExecutor.Borrow(db, transaction, ct).SingleOrDefaultAsync<{{ model.module_name }}Dto>($"SELECT {Projection} FROM {Table} WITH (UPDLOCK) WHERE {Key}=@RecordId{Active}", new { RecordId = id });
+    }
+
+    public Task<{{ model.module_name }}Dto> CreateAsync({{ model.module_name }}Write values, IWriteSession session, CancellationToken ct) => PersistAsync(null, values, session, ct);
+    public Task<{{ model.module_name }}Dto> PatchAsync(int id, {{ model.module_name }}Write values, IWriteSession session, CancellationToken ct) => PersistAsync(id, values, session, ct);
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
+    {
+        MasterDataWrite.ValidateId(id);
+        await using var db = connections.Create();
+        return await DbExecutor.Borrow(db, null, ct).ExecuteAsync($"{{ model.backend_delete_sql }}", new { RecordId = id }) != 0;
+    }
+
+    private async Task<{{ model.module_name }}Dto> PersistAsync(int? id, {{ model.module_name }}Write changes, IWriteSession session, CancellationToken ct)
+    {
+        var (db, transaction) = SqlWriteExecutor.Require(session);
+        var executor = DbExecutor.Borrow(db, transaction, ct);
+        var args = new DynamicParameters();
+        var columns = new List<string>();
+        var parameters = new List<string>();
+        var assignments = new List<string>();
+        // Only generated physical identifiers and supplied fields can enter SQL.
+        void Add(string column, object? value, DbType type)
+        {
+            var parameter = "Value" + columns.Count;
+            columns.Add("[" + column + "]");
+            parameters.Add("@" + parameter);
+            assignments.Add("[" + column + "]=@" + parameter);
+            args.Add(parameter, value, type);
+        }
+{{ model.backend_write_mapping }}
+        if (id.HasValue && columns.Count != 0)
+        {
+            args.Add("RecordId", id.Value, DbType.Int32);
+            await executor.ExecuteAsync($"UPDATE {Table} SET {string.Join(", ", assignments)} WHERE {Key}=@RecordId{Active}", args);
+        }
+        else if (!id.HasValue)
+        {
+            var insert = columns.Count == 0
+                ? $"INSERT {Table} OUTPUT INSERTED.{Key} INTO @created DEFAULT VALUES"
+                : $"INSERT {Table}({string.Join(", ", columns)}) OUTPUT INSERTED.{Key} INTO @created VALUES({string.Join(", ", parameters)})";
+            id = await executor.ScalarAsync<int>($"DECLARE @created TABLE(Id int); {insert}; SELECT Id FROM @created;", args);
+        }
+        return await GetForUpdateAsync(id.Value, session, ct) ?? throw new InvalidOperationException("Saved record was not found.");
+    }
+
+
+}

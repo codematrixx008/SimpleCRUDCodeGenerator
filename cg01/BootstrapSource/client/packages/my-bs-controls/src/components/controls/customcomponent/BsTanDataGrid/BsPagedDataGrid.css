@@ -1,0 +1,129 @@
+/* ===============================
+   BASE
+   =============================== */
+
+/* ===============================
+   LAST COLUMN (Active)
+   =============================== */
+
+/* Stretch only last column */
+.bs-paged-grid-scroll table th:last-child,
+.bs-paged-grid-scroll table td:last-child {
+  width: 100% !important;
+}
+
+/* Header outer wrapper */
+.bs-paged-grid-scroll table th:last-child > div {
+  position: relative;
+  height: 100%;
+}
+
+/* Header content wrapper */
+.bs-paged-grid-scroll table th:last-child > div > div {
+  position: relative;
+  height: 100%;
+}
+
+/* -------------------------------
+   CENTERED TITLE (STABLE)
+   ------------------------------- */
+.bs-paged-grid-scroll table th:last-child .cursor-pointer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* -------------------------------
+   FILTER ICON (RIGHT, STABLE)
+   ------------------------------- */
+.bs-paged-grid-scroll table th:last-child button {
+  position: absolute;
+  right: 10px; /* 🔑 safe distance from edge */
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+/* Show icon on hover */
+.bs-paged-grid-scroll table th:last-child:hover button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* -------------------------------
+   BODY CELL ALIGNMENT
+   ------------------------------- */
+.bs-paged-grid-scroll table td:last-child {
+  text-align: center;
+}
+
+.bs-paged-grid-scroll table td:last-child input[type="checkbox"] {
+  display: block;
+  margin: 0 auto;
+}
+
+/* loader */
+.bs-paged-grid-loader {
+  position: absolute;
+  inset: 0; /* top: 0, right: 0, bottom: 0, left: 0 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.6); /* optional dim */
+  z-index: 1;
+}
+
+/* ===============================
+   SCROLLBAR STYLING
+   =============================== */
+
+/* Firefox */
+.bs-paged-grid-scroll {
+  /* keep layout stable when scrollbar appears */
+  /* scrollbar-gutter: stable both-edges; */
+  /* thin scrollbar + colors */
+  scrollbar-width: thin;
+  scrollbar-color: #b8c0cc transparent;
+  /* avoid overscroll bounce into page */
+  overscroll-behavior: contain;
+}
+
+.bs-paged-grid-scroll:hover {
+  /* darker thumb on hover (Firefox) */
+  scrollbar-color: #9aa6b2 transparent;
+}
+
+/* Chromium/Edge/Safari */
+.bs-paged-grid-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.bs-paged-grid-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bs-paged-grid-scroll::-webkit-scrollbar-thumb {
+  background-color: #b8c0cc;
+  border-radius: 8px;
+  border: 2px solid transparent; /* thinner visual thumb */
+  background-clip: padding-box;
+  min-height: 24px;
+}
+
+.bs-paged-grid-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: #9aa6b2;
+}
+
+.bs-paged-grid-scroll::-webkit-scrollbar-thumb:active {
+  background-color: #7f8a96;
+}
+
+.bs-paged-grid-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}

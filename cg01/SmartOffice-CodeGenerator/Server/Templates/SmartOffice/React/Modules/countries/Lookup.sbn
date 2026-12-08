@@ -1,0 +1,40 @@
+import type { BsLookupQueryDefinition } from 'my-bs-controls';
+import { APPLICATION_GRID_IDS } from '{{ model.imports.i0 }}';
+import { GridQueryProvider } from '{{ model.imports.i1 }}';
+import { CountryService } from '{{ model.imports.i2 }}';
+export const countryLookupDefinition: BsLookupQueryDefinition = {
+    querySource: {
+      mode: 'server',
+      async search({ text, page, pageSize, signal }) {
+        const result = await GridQueryProvider.query(
+          {
+            GridId: APPLICATION_GRID_IDS.countryList,
+            PageNumber: page + 1,
+            PageSize: pageSize,
+            Search: text,
+            IncludeSchema: true,
+            ColumnIds: [84002],
+            Sort: [{ ColumnId: 84002, Direction: 'asc' }],
+            Filters: {
+              Columns: {
+                84004: { Rule: { Id: 'active-country', ColumnId: 84004, Operator: 'isTrue' } },
+              },
+              Advanced: { Id: 'root', Combinator: 'and', Rules: [] },
+            },
+          },
+          signal,
+        );
+        return {
+          totalCount: result.Data.TotalCount,
+          items: result.Data.Rows.map((row) => ({
+            id: Number(row['84001']),
+            text: String(row['84002']),
+          })),
+        };
+      },
+      async resolveById(id, signal) {
+        const row = await CountryService.get(Number(id), { signal });
+        return { id: row.id, text: row.name };
+      },
+    },
+  };

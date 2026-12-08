@@ -1,0 +1,52 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cg-validation-'));
+try {
+  const compiler = process.env.TSC_PATH || require.resolve('typescript/bin/tsc');
+  execFileSync(process.execPath, [compiler, '--strict', '--skipLibCheck', '--target', 'ES2020', '--module', 'commonjs', '--outDir', out, 'src/model/validationRules.ts', 'src/model/metadataChanges.ts'], { stdio: 'inherit' });
+  const model = require(path.join(out, 'model/validationRules.js'));
+  const { getColumnChanges } = require(path.join(out, 'model/metadataChanges.js'));
+  const catalog = JSON.parse(fs.readFileSync('Server/Catalogs/validations.json', 'utf8'));
+  const definitions = catalog.validators;
+  assert.equal(definitions.length, 57);
+  assert.equal(new Set(definitions.map((item) => item.validationId)).size, 57);
+  const definition = (id) => definitions.find((item) => item.validationId === id);
+  const makeRule = (id, parameters = {}) => ({ ...model.createRule(definition(id)), Parameters: parameters });
+  const column = { columnId: 83502, tableId: 8350, columnName: 'ChoiceCode', dataType: 'text', isRequired: true, length: 100, controlType: 'TXT', valueKind: null, validationSettingsJson: JSON.stringify({ EmptyValue: null, ExactNumber: { kind: 'bigint' }, Rules: [makeRule('uppercase')] }) };
+  const rules = model.visibleRules(column);
+  assert.deepEqual(rules.map((r) => r.ValidationId), ['required', 'maxLength', 'uppercase']);
+  assert.deepEqual(model.patchRules(column, rules), {});
+  const next = { ...column, ...model.patchRules(column, [makeRule('maxLength', { max: 80 }), makeRule('alphaNumeric')]) };
+  assert.equal(next.length, 80);
+  assert.equal(next.isRequired, false);
+  assert.deepEqual(JSON.parse(next.validationSettingsJson), { EmptyValue: null, ExactNumber: { kind: 'bigint' }, Rules: [makeRule('alphaNumeric')] });
+  assert.equal(getColumnChanges([column], [next]).length, 1);
+  assert.equal(getColumnChanges([column], [column]).length, 0);
+  const disabled = { ...next, ...model.patchRules(next, [makeRule('maxLength', { max: 80 }), { ...makeRule('alphaNumeric'), Enabled: false }]) };
+  assert.equal(model.readRules(disabled)[0].Enabled, false);
+  const empty = { ...disabled, ...model.patchRules(disabled, []) };
+  assert.equal(empty.length, null);
+  assert.deepEqual(model.readRules(empty), []);
+  assert.equal(model.isCompatible(column, definition('minLength')), true);
+  assert.equal(model.isCompatible({ ...column, dataType: 'integer' }, definition('minLength')), false);
+  assert.equal(model.isCompatible({ ...column, dataType: 'integer' }, definition('range')), true);
+  assert.equal(model.isCompatible({ ...column, controlType: 'MCB' }, definition('minItems')), true);
+  assert.equal(model.isCompatible({ ...column, valueKind: 'localDateTime' }, definition('dateRange')), true);
+  assert.equal(model.isCompatible({ ...column, valueKind: 'bigint' }, definition('range')), false);
+  assert.throws(() => model.readRules({ ...column, validationSettingsJson: '[]' }));
+  assert.throws(() => model.readRules({ ...column, validationSettingsJson: JSON.stringify({ Rules: [makeRule('required')] }) }));
+  assert.throws(() => model.readRules({ ...column, validationSettingsJson: JSON.stringify({ Rules: [makeRule('uppercase'), makeRule('uppercase')] }) }));
+  const { validationSettingsJson, ...legacy } = column;
+  const upgraded = model.upgradeColumnDraft({ original: [legacy], value: [{ ...legacy, length: 50 }] }, [column]);
+  assert.equal(upgraded.original[0].validationSettingsJson, validationSettingsJson);
+  assert.equal(upgraded.value[0].validationSettingsJson, validationSettingsJson);
+  assert.equal(upgraded.value[0].length, 50);
+  assert.equal(model.upgradeColumnDraft({ original: [column], value: [next] }, [column]).value[0].validationSettingsJson, next.validationSettingsJson);
+  console.log('PASS: 57 unique validators, canonical rules, unknown JSON preservation, disabled rules, changed rows, datatype/value-kind filtering, malformed rules and legacy draft migration.');
+} finally {
+  fs.rmSync(out, { recursive: true, force: true });
+}

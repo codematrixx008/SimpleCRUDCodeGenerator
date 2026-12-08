@@ -1,0 +1,57 @@
+/* Explicit integration runner: private disposable fixture, real API/SQL and Chromium. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const {chromium}=require('playwright');
+const f=JSON.parse(fs.readFileSync(process.env.PTS_TEST_FIXTURE,'utf8')),out=path.dirname(process.env.PTS_TEST_FIXTURE);
+const app=process.env.PTS_TEST_APP_URL||'http://127.0.0.1:5173',api=process.env.PTS_TEST_API_URL||'http://127.0.0.1:5089';
+process.env.PTS_TEST_APP=app;process.env.PTS_TEST_API=api+'/api';process.env.PTS_TEST_PASSWORD=f.password;
+const{signIn}=require('./account-test.cjs');const checks=[];
+function check(ok,name){assert.ok(ok,name);checks.push({name,status:'Pass'});console.log('PASS:',name);}
+function sql(text){const file=path.join(out,'six-browser.sql');fs.writeFileSync(file,text);return JSON.parse(execFileSync(process.env.PTS_TEST_DOTNET,[path.resolve(__dirname,'../../server/tests/SelectedPending.Smoke/bin/Release/net8.0/SelectedPending.Smoke.dll'),'--sql',process.env.PTS_TEST_FIXTURE,file],{encoding:'utf8',env:{...process.env,PTS_TEST_DISPOSABLE_SQL:'1'}}));}
+const route=id=>`/app/employee/t/1000/1002/r/${id}`;
+async function ready(page){await page.locator('input[name="fullName"]').waitFor();await page.waitForFunction(()=>!document.querySelector('.app-record-locations')?.getAttribute('aria-busy')?.includes('true')&&!document.querySelector('input[name="fullName"]')?.disabled);}
+async function openSecond(page){await page.getByRole('button',{name:'Keep open and return to List',exact:true}).click();await page.waitForURL(/1001|\/employee$/);const record=await(await page.request.get(app+'/api/employees/'+f.otherEmployeeId)).json();await page.locator('tbody tr').filter({hasText:record.fullName}).first().dblclick();await ready(page);}
+async function run(){
+ sql(`UPDATE dbo.Employee SET FullName=CONCAT('Six baseline ',EmployeeId) WHERE EmployeeId IN(${f.employeeId},${f.otherEmployeeId});SELECT 1 n`);
+ const executablePath=process.env.PTS_TEST_BROWSER_EXECUTABLE||chromium.executablePath();const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote'],env:{...process.env,LD_LIBRARY_PATH:path.dirname(executablePath)+':'+(process.env.LD_LIBRARY_PATH||'')}});
+ let debugPage;try{
+  const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage();debugPage=page;context.setDefaultTimeout(15000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await signIn(page,route(f.employeeId),f.userCode,f.password);await ready(page);
+  await page.waitForFunction(()=>document.title.includes('Detail')&&document.title.includes('Employee'));check(true,'TITLE authenticated Employee Detail has module/page/record title');
+  const original=await page.locator('input[name="fullName"]').inputValue();await page.locator('input[name="fullName"]').fill('Six items draft A');await openSecond(page);await page.locator('input[name="fullName"]').fill('Six items draft B');
+  const bar=page.locator('.app-record-locations');check(await bar.locator('.app-record-item').count()===2,'CLOSE record bar retains two isolated records');
+  await page.getByRole('button',{name:'Close all records',exact:true}).click();let dialog=page.getByRole('dialog',{name:'Close records with unsaved changes'});await dialog.waitFor();
+  check(await dialog.getByRole('group').count()===2,'CLOSE All collects decisions for both dirty records before saving');
+  for(let i=0;i<12;i++)await page.keyboard.press('Tab');check(await dialog.evaluate(el=>el.contains(document.activeElement)),'CLOSE native dialog contains keyboard focus');await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+  check(await bar.locator('.app-record-item').count()===2&&await page.locator('input[name="fullName"]').inputValue()==='Six items draft B','CLOSE Cancel preserves both drafts and current location');
+  await page.getByRole('button',{name:'Close all records',exact:true}).click();dialog=page.getByRole('dialog',{name:'Close records with unsaved changes'});await dialog.waitFor();await dialog.getByRole('button',{name:'Close records',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.app-record-item').length===0,{timeout:25000});
+  const rows=sql(`SELECT EmployeeId,FullName FROM dbo.Employee WHERE EmployeeId IN(${f.employeeId},${f.otherEmployeeId}) ORDER BY EmployeeId`);
+  check(rows.some(x=>x.EmployeeId===f.employeeId&&x.FullName==='Six items draft A')&&rows.some(x=>x.EmployeeId===f.otherEmployeeId&&x.FullName==='Six items draft B'),'CLOSE All invokes each inactive/current registered form Save with correct record');
+  check(/1001|\/employee$/.test(new URL(page.url()).pathname),'CLOSE All falls back to the existing Employee List');
+  await page.goto(app+route(f.employeeId));await ready(page);await page.locator('input[name="fullName"]').fill('Discard me');await page.getByRole('button',{name:/^Close record .*#\d+$/}).click();dialog=page.getByRole('dialog',{name:'Close records with unsaved changes'});await dialog.waitFor();await dialog.getByRole('button',{name:'Discard',exact:true}).click();await dialog.getByRole('button',{name:'Close records',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.app-record-item'));
+  check(sql(`SELECT FullName FROM dbo.Employee WHERE EmployeeId=${f.employeeId}`)[0].FullName==='Six items draft A','CLOSE Discard closes without persisting draft values');
+  await page.goto(app+route(f.employeeId));await ready(page);await page.locator('input[name="email"]').fill('invalid-email');await openSecond(page);await page.locator('input[name="fullName"]').fill('Remain open B');await page.getByRole('button',{name:'Close all records',exact:true}).click();dialog=page.getByRole('dialog',{name:'Close records with unsaved changes'});await dialog.getByRole('button',{name:'Close records',exact:true}).click();await page.locator('.app-record-close-message').waitFor();
+  check(await bar.locator('.app-record-item').count()===2&&await page.locator('input[name="email"]').inputValue()==='invalid-email','CLOSE failed inactive Save retains all entries and activates the invalid form');
+  await page.getByRole('button',{name:'Close all records',exact:true}).click();dialog=page.getByRole('dialog',{name:'Close records with unsaved changes'});await dialog.waitFor();for(const button of await dialog.getByRole('button',{name:'Discard',exact:true}).all())await button.click();await dialog.getByRole('button',{name:'Close records',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.app-record-item'));
+  await page.goto(app+route(f.employeeId));await ready(page);await page.locator('input[name="fullName"]').fill('Partial successful Save A');await openSecond(page);await page.locator('input[name="email"]').fill('invalid-email');
+  await page.getByRole('button',{name:'Close all records',exact:true}).click();dialog=page.getByRole('dialog',{name:'Close records with unsaved changes'});await dialog.getByRole('button',{name:'Close records',exact:true}).click();await page.locator('.app-record-close-message').waitFor();
+  check(await bar.locator('.app-record-item').count()===2&&sql(`SELECT FullName FROM dbo.Employee WHERE EmployeeId=${f.employeeId}`)[0].FullName==='Partial successful Save A','CLOSE later failure retains entries while earlier database Save remains committed');
+  await page.getByRole('button',{name:'Close all records',exact:true}).click();dialog=page.getByRole('dialog',{name:'Close records with unsaved changes'});await dialog.waitFor();for(const button of await dialog.getByRole('button',{name:'Discard',exact:true}).all())await button.click();await dialog.getByRole('button',{name:'Close records',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.app-record-item'));
+  // A transient observation failure must keep the form editable and provide Retry.
+  await page.goto(app+route(f.employeeId));await ready(page);await page.locator('input[name="fullName"]').fill('Warning draft remains');await page.route('**/api/auth/session/status',route=>route.abort());await page.getByRole('button',{name:'Check session',exact:true}).waitFor({timeout:12000});
+  check(await page.locator('input[name="fullName"]').isEditable()&&await page.locator('input[name="fullName"]').inputValue()==='Warning draft remains','SESSION observation network failure preserves editable unsaved form');
+  await page.unroute('**/api/auth/session/status');await page.getByRole('button',{name:'Check session',exact:true}).click();
+  sql(`UPDATE dbo.UserSessions SET ExpiresUtc=DATEADD(second,35,SYSUTCDATETIME()) WHERE UserId=${f.userId} AND RevokedUtc IS NULL AND AbsoluteExpiresUtc>DATEADD(second,35,SYSUTCDATETIME());SELECT 1 n`);
+  await page.getByRole('button',{name:'Extend session',exact:true}).waitFor({timeout:10000});const input=page.locator('input[name="fullName"]');await input.focus();await page.waitForTimeout(1500);check(await input.evaluate(el=>el===document.activeElement),'SESSION countdown never steals input focus');
+  let observations=0;const observe=r=>{if(r.url().includes('/auth/session/status'))observations++;};page.on('request',observe);
+  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=> 'hidden'});document.dispatchEvent(new Event('visibilitychange'));});await page.waitForTimeout(3000);check(observations===0,'SESSION hidden tab pauses routine observation');
+  const resumed=page.waitForResponse(r=>r.url().includes('/auth/session/status'));await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=> 'visible'});document.dispatchEvent(new Event('visibilitychange'));});await resumed;page.off('request',observe);check(true,'SESSION visibility return fetches authoritative timing');
+  await page.getByRole('button',{name:'Extend session',exact:true}).click();await page.locator('.app-session-warning').waitFor({state:'hidden'});check(await input.inputValue()==='Warning draft remains','SESSION explicit Extend renews and preserves the mounted form draft');
+  const manifests=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('pts.navigation.v1:')));check(!JSON.stringify(manifests).includes('Warning draft'),'CLOSE identifiers only are persisted');
+  await page.screenshot({path:path.join(out,'employee-session-and-records.png'),fullPage:true});
+  // Authoritative revocation follows the existing account-clear / sign-in route.
+  sql(`UPDATE dbo.UserSessions SET RevokedUtc=SYSUTCDATETIME() WHERE UserId=${f.userId};SELECT 1 n`);await page.locator('input[name="userCode"]').waitFor({timeout:12000});check((await page.title()).includes('Sign in')&&!await page.locator('.topbar').count(),'SESSION authoritative revocation clears private shell and title');
+  check(!errors.length,'BROWSER no uncaught application errors');await context.close();
+ }catch(error){if(debugPage){fs.writeFileSync(path.join(out,'browser-failure.txt'),await debugPage.locator('body').innerText());await debugPage.screenshot({path:path.join(out,'browser-failure.png')});}throw error;}finally{await browser.close();fs.writeFileSync(path.join(out,'six-browser-results.json'),JSON.stringify({checks,passed:checks.length},null,2));}
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});

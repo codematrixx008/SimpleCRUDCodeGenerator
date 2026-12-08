@@ -1,0 +1,56 @@
+import { APPLICATION_GRID_IDS } from '../../../packages/grid-query-core/src/application-grid-ids.mjs';
+import { crudListToolbarActions, crudDetailToolbarActions } from '../../framework/pageFramework/toolbar/toolbarDefaults';
+import type { AppModuleDefinition } from '../../framework/registry/moduleTypes';
+import { {{ entity_constant }}_IDS as ID } from './ids';
+
+export const {{ entity_key }}Module: AppModuleDefinition = {
+  key: '{{ module_key }}',
+  capability: 'crud',
+  id: ID.{{ entity_key }},
+  routeKey: '{{ module_key }}',
+  label: {{ module_title_json }},
+  labelKey: {{ page_label_key_json }},
+  dataKey: '{{ entity_name }}',
+  contextKey: '{{ entity_key }}',
+  recordLabel: {{ module_title_json }},
+  defaultChildId: ID.{{ entity_key }}List,
+  listScope: 'collection',
+  useGlobalActions: false,
+  listSearchEnabled: false,
+  presentation: { nestedTabs: true },
+  toolbar: { gridTitle: {{ page_title_json }} },
+  loadRecords: () => import('./data/{{ entity_key }}.route').then((module) => module.{{ entity_key }}Records),
+  children: [
+    {
+      id: ID.{{ entity_key }}List,
+      routeKey: 'list',
+      label: 'List',
+      labelKey: 'List',
+      kind: 'list',
+      toolbarActionIds: crudListToolbarActions,
+      componentId: '{{ entity_key }}.list',
+      requiresRecord: false,
+      styleKey: 'List',
+      topSearch: {
+        kind: 'gridId',
+        gridId: APPLICATION_GRID_IDS.{{ grid_key }},
+        searchFields: [{{ grid_search_columns }}],
+      },
+      load: () => import('./pages/{{ entity_name }}List'),
+    },
+    {
+      id: ID.{{ entity_key }}Detail,
+      routeKey: 'detail',
+      label: 'Detail',
+      labelKey: 'Detail',
+      kind: 'details',
+      toolbarActionIds: crudDetailToolbarActions,
+      componentId: '{{ entity_key }}.detail',
+      requiresRecord: false,
+      allowsCreate: true,
+      useSingleListSelection: true,
+      panelClassName: 'bs-page-panel--flush',
+      load: () => import('./pages/{{ entity_name }}Detail'),
+    },
+  ],
+};

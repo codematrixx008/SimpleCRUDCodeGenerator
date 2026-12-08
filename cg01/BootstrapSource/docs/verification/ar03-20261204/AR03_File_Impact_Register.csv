@@ -1,0 +1,88 @@
+﻿Path (relative to project root),Proposed action,Phase,Reason / preservation constraint
+client/src/app/layout/workspace/AppWorkspace.tsx,Modify,P03/P04,Remove applicationLayoutIds import and metadataLayoutIds prop after registry-based IDs are emitted
+client/src/framework/gridById/UnavailableOwnerSectionGrid.tsx,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/framework/sections/OwnedSectionGrid.tsx,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/framework/sections/ownedSection.types.ts,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/modules/addresses/form/AddressDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/addresses/sections/PostalAddressesSection.tsx,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/modules/appChoices/form/AppChoiceDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/appChoicesGroups/form/AppChoiceGroupDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/appChoicesGroups/sections/AppChoiceGroupChoicesSection.tsx,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/modules/applicationLogs/sections/LogExceptionSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/applicationLogs/sections/LogInformationSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/applicationLogs/sections/LogRequestTimelineSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/applicationLogs/sections/RelatedApiRequestSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/cities/form/CityDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/countries/form/CountryDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/departments/form/DepartmentDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/documents/sections/AttachmentLifecycleGrid.tsx,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/modules/documents/sections/DeletedDocumentsSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/documents/sections/DocumentLifecycleSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/employee/form/EmployeeDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/employee/pages/EmployeeDocumentsPage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/employee/pages/EmployeeNotesPage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/employee/sections/EmployeeFileVersionsSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/employee/sections/EmployeeFilesSection.tsx,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/modules/myNotifications/form/MyNotificationDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/myNotifications/pages/MyNotificationComposePage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/myNotifications/pages/MySentNotificationDetail.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/myNotifications/pages/NotificationPreferencesPage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx,Modify,P04/P06,Replace computed prefix lookup with explicit per-section sent/admin conditional IDs and keys; preserve six identities
+client/src/modules/notificationManagement/pages/NotificationActivityPage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/notificationManagement/pages/NotificationComposePage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/notificationManagement/pages/NotificationPoliciesPage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/notificationManagement/pages/NotificationRecipientsPage.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/notificationManagement/sections/NotificationDraftsSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/phoneNumbers/form/PhoneDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/phoneNumbers/sections/PhoneNumbersSection.tsx,Modify,P03/P04,Remove layoutId forwarding; retain appSectionId and owner/CRUD contracts; use exported BS type Pick where needed
+client/src/modules/roles/form/RoleDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/roles/sections/RoleUsersSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/skills/form/SkillDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/states/form/StateDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/users/form/UserCreateForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/users/form/UserDetailForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/users/form/UserSecurityForm.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/users/sections/UserActivitySection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/users/sections/UserRolesSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/modules/users/sections/UserSessionsSection.tsx,Modify,P04/P06,Replace section lookup with direct numeric ID(s); retain all existing section keys and behavior
+client/src/app/metadata/applicationMetadata.ts,Remove after gate,P09,No live runtime imports; migrate all test consumers first; keep SQL untouched
+client/src/app/metadata/applicationMetadata.json,Remove after gate,P09,No live runtime imports; migrate all test consumers first; keep SQL untouched
+client/packages/my-bs-controls/src/page-framework/container/BsPageContainer.tsx,Modify,P03,Derive existing numeric page/tab IDs from registry/context independent of layout map; legacy optional public API may remain for other clients if needed
+client/packages/my-bs-controls/src/page-framework/container/BsPageTabs.tsx,Modify,P03,Derive existing numeric page/tab IDs from registry/context independent of layout map; legacy optional public API may remain for other clients if needed
+client/packages/my-bs-controls/src/page-framework/container/BsPageShell.tsx,Review/retain,P03,Derive existing numeric page/tab IDs from registry/context independent of layout map; legacy optional public API may remain for other clients if needed
+client/packages/my-bs-controls/src/page-framework/layout/BsPageColumns.tsx,Modify,P02,"Opt-in container-responsive grouped columns, token gap and generic full-width/compact label support; keep old page behavior"
+client/packages/my-bs-controls/src/page-framework/layout/BsPageColumns.css,Modify,P02,"Opt-in container-responsive grouped columns, token gap and generic full-width/compact label support; keep old page behavior"
+client/packages/my-bs-controls/src/components/controls/customcomponent/BsSections/BsSectionShell.tsx,Review/retain,P03,Retain appSectionId and sectionId; optional legacy layoutId API can remain for non-SmartOffice consumers; do not add permission logic
+client/packages/my-bs-controls/src/components/controls/customcomponent/BsSections/BsSectionForm.tsx,Review/retain,P02/P03,Pure presentation; existing props and collapse semantics
+client/packages/my-bs-controls/src/components/controls/customcomponent/BsSections/BsSectionGrid.tsx,Review/retain,P03/P07,Keep grid/owner/toolbar behavior and numeric identity forwarding
+client/packages/my-bs-controls/src/page-framework/application/BsModuleHost.tsx,Review/retain,P03,Keep navigation/context/host keys unchanged; verify forwarded props
+client/src/framework/registry/moduleTypes.ts,Review/retain,P03,Existing module and child IDs/componentId; no permission mask or provider yet
+client/src/framework/registry/moduleRegistry.ts,Review/retain,P03,Reuse existing numeric ID validation; test-only cross-catalog verification
+client/src/framework/registry/pageResources.ts,Retain,P03/P10,Preserve query/record scopes; not an authorization registry
+client/src/app/styles/app-form.css,Modify,P02/P05,Generic grouped column geometry and compact-wide behavior; retain account preferences and UI-22R lookup path
+client/src/app/styles/app-control-bridge.css,Review/modify only if needed,P02/P05,"Keep field chrome, control heights, error/focus/lookup behavior across nesting"
+client/src/modules/employee/form/EmployeeDetailForm.css,Modify; conditional remove,P05/P09,Remove field-specific placement and obsolete rules only; preserve used affix/audit styling or move genuinely shared styles before file deletion
+client/src/app/styles/employee-personal-layout.css,Conditional remove,P09,No active TS/TSX class consumer found; verify dynamic class strings/styles/test references; remove main import together if dead
+client/src/main.tsx,Conditional modify,P09,Remove only confirmed dead employee-personal-layout.css import
+client/src/modules/appChoices/form/AppChoiceTranslationEditor.tsx,Review/modify layout only if needed,P06,Existing feature/unsaved guards; do not allocate new metadata ID without approval
+client/src/modules/phoneNumbers/form/PhoneSectionCrudForm.tsx,Review/modify layout only if needed,P06,Embedded editor; owner/ID behavior retained
+client/src/modules/addresses/form/AddressSectionCrudForm.tsx,Review/modify layout only if needed,P06,Embedded editor; owner/ID behavior retained
+client/src/modules/documents/form/DocumentSectionCrudForm.tsx,Review/modify layout only if needed,P06,Preserve file replacement/preview/download/metadata workflow
+client/src/modules/notes/form/NoteSectionCrudForm.tsx,Review/modify layout only if needed,P06,Preserve note editing and owner authorization
+client/src/modules/users/form/UserRoleAssignmentForm.tsx,Review/modify layout only if needed,P06,Independent security flow; do not add PM-01 logic
+scripts/check-ar03-resource-identities.mjs,Add (proposed),P08,Build-time audit from SQL source and TSX AST/registry; no runtime metadata replica
+client/tests/ar03-layout-identity.contract.test.cjs,Add (proposed),P08,"Test direct IDs, layout, no metadata imports, permission-ready identity invariants"
+client/tests/ar03-grouped-layout.browser.mjs,Add (proposed),P08,Mounted group layout and navigation/browser regression; synthetic fixture separate
+AGENTS.md; APPLICATION_FORM_SECTION_RULES.md; APPLICATION_NAVIGATION_RULES.md; client/packages/my-bs-controls/BS_CONTROL_RULES.md; HANDOFF/GENERATOR_REQUIREMENTS.md; README.md; START_HERE.md,Modify documentation (verify exact BS guide location),P11,Document new rules; keep historical evidence and PM-01 V1 unchanged
+client/tests/acceptance-continuation.smoke.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/application-metadata.smoke.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/module-session-wiring.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/notification-phase2.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/notification-phase3.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/notification-phase5.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/notification-workspace.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/ui14-employee-layout.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/ui18-full-width-label.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/ui21-create-edit.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/ui22-grid-form.contract.test.cjs,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"
+client/tests/ui22r-css.browser.py,Modify tests / preserve behavioral assertions,P08,"Replace obsolete implementation/manifest selectors with actual stable identity and layout behavior; keep checks for SQL inventory, scope, collapse, owners, route, preferences and accessibility as applicable"

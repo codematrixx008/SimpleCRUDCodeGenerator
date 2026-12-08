@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "moduleId": "countries",
+      "artifactType": "ListHook",
+      "artifactId": "countries.ListHook",
+      "relativePath": "client/src/modules/countries/hooks/useCountryListPage.ts",
+      "templateKey": "countries.ListHook",
+      "baselineHash": "de84f22d3d2b18812bac6000f5490dbc891457a33a3793902c677789975a015c",
+      "imports": {
+        "i0": "client/src/framework/pageFramework/grid/useAppPageGrid.ts",
+        "i1": "client/src/framework/runtime/applicationUi.ts",
+        "i2": "client/src/modules/countries/ids.ts",
+        "i3": "client/src/modules/countries/data/country.queries.ts",
+        "i4": "client/src/framework/feedback/appConfirmation.tsx"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "DetailHook",
+      "artifactId": "countries.DetailHook",
+      "relativePath": "client/src/modules/countries/hooks/useCountryDetailPage.ts",
+      "templateKey": "countries.DetailHook",
+      "baselineHash": "e587c93750ccdf6fe3957f872213bec4c5f9f8ac21968b0a902f2b34baee6ef5",
+      "imports": {
+        "i0": "client/src/framework/data/api/apiFailure.ts",
+        "i1": "client/src/framework/data/api/crudSaveFailure.ts",
+        "i2": "client/src/framework/runtime/applicationUi.ts",
+        "i3": "client/src/modules/countries/ids.ts",
+        "i4": "client/src/modules/countries/config/country.schema.ts",
+        "i5": "client/src/modules/countries/model/CountryModel.ts",
+        "i6": "client/src/modules/countries/data/country.queries.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Ids",
+      "artifactId": "countries.Ids",
+      "relativePath": "client/src/modules/countries/ids.ts",
+      "templateKey": "countries.Ids",
+      "baselineHash": "dd029cafeb5e3a43f2ddbc3bb31baf75820677f3c2e07a57a5b4771aef35d5f5",
+      "imports": {},
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Api",
+      "artifactId": "countries.Api",
+      "relativePath": "client/src/modules/countries/data/country.api.ts",
+      "templateKey": "countries.Api",
+      "baselineHash": "9354f7d6b6618c08f6ee8ec5c78aeecc84838b7a7952fea6962de53812f3691f",
+      "imports": {
+        "i0": "client/src/framework/data/api/crudApi.ts",
+        "i1": "client/src/modules/countries/model/CountryModel.ts",
+        "i2": "client/src/modules/countries/data/country.provider.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Provider",
+      "artifactId": "countries.Provider",
+      "relativePath": "client/src/modules/countries/data/country.provider.ts",
+      "templateKey": "countries.Provider",
+      "baselineHash": "4a68b6b4da2feca84904add0374f5eb854c6eeed29e6d54ef839242fc100d333",
+      "imports": {
+        "i0": "client/src/framework/data/api/crudApi.ts",
+        "i1": "client/src/modules/countries/model/CountryModel.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Queries",
+      "artifactId": "countries.Queries",
+      "relativePath": "client/src/modules/countries/data/country.queries.ts",
+      "templateKey": "countries.Queries",
+      "baselineHash": "0db9a24e177e17ab2a5e548d9664f94a1fdb76b5d2aea3debf16fecf7edd7930",
+      "imports": {
+        "i0": "client/src/framework/data/api/crudSaveFailure.ts",
+        "i1": "client/packages/grid-query-core/src/application-grid-ids.mjs",
+        "i2": "client/src/framework/data/api/appApi.ts",
+        "i3": "client/src/modules/countries/data/country.service.ts",
+        "i4": "client/src/modules/countries/model/CountryModel.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Service",
+      "artifactId": "countries.Service",
+      "relativePath": "client/src/modules/countries/data/country.service.ts",
+      "templateKey": "countries.Service",
+      "baselineHash": "f85623de7298936babbdad8aa0c41e4b6771f3e955eab1bc207711a9ddf2ec05",
+      "imports": {
+        "i0": "client/src/modules/countries/data/country.api.ts",
+        "i1": "client/src/modules/countries/data/country.provider.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Route",
+      "artifactId": "countries.Route",
+      "relativePath": "client/src/modules/countries/data/country.route.ts",
+      "templateKey": "countries.Route",
+      "baselineHash": "6b71a7c5f854e7bc70187c5616040cd977d7b7fd4df8618b68b3fa61453b04cd",
+      "imports": {
+        "i0": "client/src/modules/countries/data/country.queries.ts",
+        "i1": "client/src/framework/registry/moduleTypes.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Lookup",
+      "artifactId": "countries.Lookup",
+      "relativePath": "client/src/modules/countries/data/countryLookup.api.ts",
+      "templateKey": "countries.Lookup",
+      "baselineHash": "ff4df4a702ba003ae04361812e6f193cfca3679e4bb76e5596723e0976e07891",
+      "imports": {
+        "i0": "client/packages/grid-query-core/src/application-grid-ids.mjs",
+        "i1": "client/src/framework/gridById/gridQuery.provider.ts",
+        "i2": "client/src/modules/countries/data/country.service.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "Module",
+      "artifactId": "countries.Module",
+      "relativePath": "client/src/modules/countries/module.ts",
+      "templateKey": "countries.Module",
+      "baselineHash": "4d4af27b331bb6e6a3ec79788dc44a56c98674dc3ed4bae86823a4ed3f008c2a",
+      "imports": {
+        "i0": "client/packages/grid-query-core/src/application-grid-ids.mjs",
+        "i1": "client/src/framework/registry/moduleTypes.ts",
+        "i2": "client/src/modules/countries/ids.ts",
+        "i3": "client/src/modules/countries/data/country.route.ts",
+        "i4": "client/src/modules/countries/pages/CountryList.tsx",
+        "i5": "client/src/modules/countries/pages/CountryDetail.tsx"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "LookupPopup",
+      "artifactId": "countries.LookupPopup",
+      "relativePath": "client/src/modules/countries/popups/CountrySearchPopup.tsx",
+      "templateKey": "countries.LookupPopup",
+      "baselineHash": "e6a96037ab53009284d4428238046b70069a60e00d3c101bd7d75ead9a16e39d",
+      "imports": {
+        "i0": "client/src/framework/dropdowns/actions/GridLookupPopup.tsx",
+        "i1": "client/src/framework/dropdowns/actions/OptionActionHost.tsx",
+        "i2": "client/packages/grid-query-core/src/application-grid-ids.mjs"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpControllersCountriesController",
+      "artifactId": "countries.CSharpControllersCountriesController",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Controllers/CountriesController.cs",
+      "templateKey": "countries.CSharpControllersCountriesController",
+      "baselineHash": "b01e27b087e8bd5d54e0066f0a48dcaa916d1313cb7dcb39ecbac946fdbf3171",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpDataCountryRepository",
+      "artifactId": "countries.CSharpDataCountryRepository",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+      "templateKey": "countries.CSharpDataCountryRepository",
+      "baselineHash": "d00205eb8e1aadeac367d614a77eb49f6cfe2fc80d4d3ea95bbe67658bb1f747",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpDataIAppCountryQueries",
+      "artifactId": "countries.CSharpDataIAppCountryQueries",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Data/ICountryQueries.cs",
+      "templateKey": "countries.CSharpDataIAppCountryQueries",
+      "baselineHash": "1c4b5b2b2f47fce9095717b8074245f6b808fa7f6dfd99607e63841b0cad74a3",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpDataIAppCountryWriteRepository",
+      "artifactId": "countries.CSharpDataIAppCountryWriteRepository",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Data/ICountryWriteRepository.cs",
+      "templateKey": "countries.CSharpDataIAppCountryWriteRepository",
+      "baselineHash": "82fec76f35a1f3f69d8d1dab14b25c07dae3bc88b8826abb07f81cfbda73ff47",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpInfrastructureCountryHttpRequestReader",
+      "artifactId": "countries.CSharpInfrastructureCountryHttpRequestReader",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Infrastructure/CountryHttpRequestReader.cs",
+      "templateKey": "countries.CSharpInfrastructureCountryHttpRequestReader",
+      "baselineHash": "3510cfb79248b9f4ede2145af985e1cc55fb7c4c91cfc17ad2122b50fc72fef5",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpModelsCountryModels",
+      "artifactId": "countries.CSharpModelsCountryModels",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Models/CountryModels.cs",
+      "templateKey": "countries.CSharpModelsCountryModels",
+      "baselineHash": "d00994c138e4c2d27f157c12a08f4a9bc9c49d87ffb149716ce647e5dc034fca",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpModelsCountryOptionsResult",
+      "artifactId": "countries.CSharpModelsCountryOptionsResult",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Models/CountryOptionsResult.cs",
+      "templateKey": "countries.CSharpModelsCountryOptionsResult",
+      "baselineHash": "8814bbb578d39fabcb0d8f543e00fe0cd0bbb3fbe6f6f18aceafc65c1a5f5dc0",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpModelsRequestsCountryOptionsRequest",
+      "artifactId": "countries.CSharpModelsRequestsCountryOptionsRequest",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Models/Requests/CountryOptionsRequest.cs",
+      "templateKey": "countries.CSharpModelsRequestsCountryOptionsRequest",
+      "baselineHash": "a1e39dacfc0facc9ad3da4150721eafa5d0873632d4f3cbd2dbc44320b70ef60",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpModelsRequestsCountryRequests",
+      "artifactId": "countries.CSharpModelsRequestsCountryRequests",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Models/Requests/CountryRequests.cs",
+      "templateKey": "countries.CSharpModelsRequestsCountryRequests",
+      "baselineHash": "2fb484b2059f49b89d8c3c460255bd5790538ffe2f9d48ae7af1be29b58e40ee",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpServicesCountryService",
+      "artifactId": "countries.CSharpServicesCountryService",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Services/CountryService.cs",
+      "templateKey": "countries.CSharpServicesCountryService",
+      "baselineHash": "eaddf63f4307c65e992efca40d60ac1f56c2850516177916b8ad5e4d387ec743",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpServicesCountryWriteParser",
+      "artifactId": "countries.CSharpServicesCountryWriteParser",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Services/CountryWriteParser.cs",
+      "templateKey": "countries.CSharpServicesCountryWriteParser",
+      "baselineHash": "155bcf843dc279ce04958e27dc8d1384f1eebd143013bc32cb61b2c894fa34b4",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpServicesCountryWriteRules",
+      "artifactId": "countries.CSharpServicesCountryWriteRules",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Services/CountryWriteRules.cs",
+      "templateKey": "countries.CSharpServicesCountryWriteRules",
+      "baselineHash": "a775d0d26cde7e9e2088e00f860c49239094af5044f1dc5ffe8944510237fc6e",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "countries",
+      "artifactType": "CSharpServicesICountryService",
+      "artifactId": "countries.CSharpServicesICountryService",
+      "relativePath": "server/ptsOffice.Api/Modules/Countries/Services/ICountryService.cs",
+      "templateKey": "countries.CSharpServicesICountryService",
+      "baselineHash": "4ed0c51303d61b5eae8fc9a74ff723ff00d56a7161c134b2bdac67e42a6a932b",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "ListHook",
+      "artifactId": "departments.ListHook",
+      "relativePath": "client/src/modules/departments/hooks/useDepartmentListPage.ts",
+      "templateKey": "departments.ListHook",
+      "baselineHash": "32d807fe5a3789e81bc0d556ebc39ba611c2b29a9efa661722d62c9e0946bc31",
+      "imports": {
+        "i0": "client/src/framework/pageFramework/grid/useAppPageGrid.ts",
+        "i1": "client/src/framework/runtime/applicationUi.ts",
+        "i2": "client/src/modules/departments/ids.ts",
+        "i3": "client/src/modules/departments/data/department.queries.ts",
+        "i4": "client/src/framework/feedback/appConfirmation.tsx"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "DetailHook",
+      "artifactId": "departments.DetailHook",
+      "relativePath": "client/src/modules/departments/hooks/useDepartmentDetailPage.ts",
+      "templateKey": "departments.DetailHook",
+      "baselineHash": "1432496c9310314df1b40b1ce763fd31aa71334c8683ba43a26a156b131d460f",
+      "imports": {
+        "i0": "client/src/framework/data/api/apiFailure.ts",
+        "i1": "client/src/framework/data/api/crudSaveFailure.ts",
+        "i2": "client/src/framework/runtime/applicationUi.ts",
+        "i3": "client/src/modules/departments/ids.ts",
+        "i4": "client/src/modules/departments/config/department.schema.ts",
+        "i5": "client/src/modules/departments/model/DepartmentModel.ts",
+        "i6": "client/src/modules/departments/data/department.queries.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Ids",
+      "artifactId": "departments.Ids",
+      "relativePath": "client/src/modules/departments/ids.ts",
+      "templateKey": "departments.Ids",
+      "baselineHash": "91881f38667b8ea588a29802dd9ffdb872cc736abb7d6b78feaab2efa5cd162b",
+      "imports": {},
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Api",
+      "artifactId": "departments.Api",
+      "relativePath": "client/src/modules/departments/data/department.api.ts",
+      "templateKey": "departments.Api",
+      "baselineHash": "9f0cd8c0331cc37364f0f469edd4f04fba523a963a2e3da69608973f20879b8e",
+      "imports": {
+        "i0": "client/src/framework/data/api/crudApi.ts",
+        "i1": "client/src/modules/departments/model/DepartmentModel.ts",
+        "i2": "client/src/modules/departments/data/department.provider.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Provider",
+      "artifactId": "departments.Provider",
+      "relativePath": "client/src/modules/departments/data/department.provider.ts",
+      "templateKey": "departments.Provider",
+      "baselineHash": "82707d67f40bf6d6889a5d6e2e4572ccce0ed2cbea599b94aeda723f98dafb8b",
+      "imports": {
+        "i0": "client/src/framework/data/api/crudApi.ts",
+        "i1": "client/src/modules/departments/model/DepartmentModel.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Queries",
+      "artifactId": "departments.Queries",
+      "relativePath": "client/src/modules/departments/data/department.queries.ts",
+      "templateKey": "departments.Queries",
+      "baselineHash": "bef0576e866432bee66c9b202a94bdbf02fc904ebe65eeb733c4bbfe59f76201",
+      "imports": {
+        "i0": "client/src/framework/data/api/crudSaveFailure.ts",
+        "i1": "client/packages/grid-query-core/src/application-grid-ids.mjs",
+        "i2": "client/src/framework/data/api/appApi.ts",
+        "i3": "client/src/modules/departments/data/department.service.ts",
+        "i4": "client/src/modules/departments/model/DepartmentModel.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Service",
+      "artifactId": "departments.Service",
+      "relativePath": "client/src/modules/departments/data/department.service.ts",
+      "templateKey": "departments.Service",
+      "baselineHash": "8bc370ff141481a7a635e5d8c07abf102f0ed36b6e6373e0a04758db95c39a72",
+      "imports": {
+        "i0": "client/src/modules/departments/data/department.api.ts",
+        "i1": "client/src/modules/departments/data/department.provider.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Route",
+      "artifactId": "departments.Route",
+      "relativePath": "client/src/modules/departments/data/department.route.ts",
+      "templateKey": "departments.Route",
+      "baselineHash": "24dfe818aa0b96bf7901aa8da531d7dd0c389e028dab730bf19d3ca4c735de9d",
+      "imports": {
+        "i0": "client/src/modules/departments/data/department.queries.ts",
+        "i1": "client/src/framework/registry/moduleTypes.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Lookup",
+      "artifactId": "departments.Lookup",
+      "relativePath": "client/src/modules/departments/data/departmentLookup.api.ts",
+      "templateKey": "departments.Lookup",
+      "baselineHash": "236d765532fdecd317d226fbabcc67e6ddfd888884d9ab7efea64cdca8131625",
+      "imports": {
+        "i0": "client/packages/grid-query-core/src/application-grid-ids.mjs",
+        "i1": "client/src/framework/gridById/gridQuery.provider.ts",
+        "i2": "client/src/modules/departments/data/department.service.ts"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "Module",
+      "artifactId": "departments.Module",
+      "relativePath": "client/src/modules/departments/module.ts",
+      "templateKey": "departments.Module",
+      "baselineHash": "31c2be934b2534794054949741e26a5bfed34205eb1e8ae91bc9e804c8b8da9e",
+      "imports": {
+        "i0": "client/packages/grid-query-core/src/application-grid-ids.mjs",
+        "i1": "client/src/framework/registry/moduleTypes.ts",
+        "i2": "client/src/modules/departments/ids.ts",
+        "i3": "client/src/modules/departments/data/department.route.ts",
+        "i4": "client/src/modules/departments/pages/DepartmentList.tsx",
+        "i5": "client/src/modules/departments/pages/DepartmentDetail.tsx"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "LookupPopup",
+      "artifactId": "departments.LookupPopup",
+      "relativePath": "client/src/modules/departments/popups/DepartmentSearchPopup.tsx",
+      "templateKey": "departments.LookupPopup",
+      "baselineHash": "c67a09d583745e5cff9ff95066ce695a05e88c899a552118bc345503cfd64ea8",
+      "imports": {
+        "i0": "client/src/framework/dropdowns/actions/GridLookupPopup.tsx",
+        "i1": "client/src/framework/dropdowns/actions/OptionActionHost.tsx",
+        "i2": "client/packages/grid-query-core/src/application-grid-ids.mjs"
+      },
+      "server": false
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpControllersDepartmentsController",
+      "artifactId": "departments.CSharpControllersDepartmentsController",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Controllers/DepartmentsController.cs",
+      "templateKey": "departments.CSharpControllersDepartmentsController",
+      "baselineHash": "d2aa2dd957ad641c512b48bbd72b1350746b52a73f1ecdd2d96f4077647242d4",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpDataDepartmentRepository",
+      "artifactId": "departments.CSharpDataDepartmentRepository",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+      "templateKey": "departments.CSharpDataDepartmentRepository",
+      "baselineHash": "e34726adec07ca976ca681640ec9621b8869688999cdd02a1b6f2f2941d7638c",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpDataIAppDepartmentQueries",
+      "artifactId": "departments.CSharpDataIAppDepartmentQueries",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Data/IDepartmentQueries.cs",
+      "templateKey": "departments.CSharpDataIAppDepartmentQueries",
+      "baselineHash": "c7cf77ac2ba1b89522273a53a041ce7ffe03ac273e7272bd87e003fba8a618ad",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpDataIAppDepartmentWriteRepository",
+      "artifactId": "departments.CSharpDataIAppDepartmentWriteRepository",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Data/IDepartmentWriteRepository.cs",
+      "templateKey": "departments.CSharpDataIAppDepartmentWriteRepository",
+      "baselineHash": "60d65086b0587806592d0271fded97f605f599cb16664563b37d3b46617bc627",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpInfrastructureDepartmentHttpRequestReader",
+      "artifactId": "departments.CSharpInfrastructureDepartmentHttpRequestReader",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Infrastructure/DepartmentHttpRequestReader.cs",
+      "templateKey": "departments.CSharpInfrastructureDepartmentHttpRequestReader",
+      "baselineHash": "aac98cb6082f2cb9f5555ebdb68c6b94babc349dc2fcd4e162e64941e63e72a2",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpModelsDepartmentModels",
+      "artifactId": "departments.CSharpModelsDepartmentModels",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Models/DepartmentModels.cs",
+      "templateKey": "departments.CSharpModelsDepartmentModels",
+      "baselineHash": "38bd4cdd2735dbbcc58a4e67f192f3c15939b10ff1833950ced648396251cee2",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpModelsRequestsDepartmentOptionsRequest",
+      "artifactId": "departments.CSharpModelsRequestsDepartmentOptionsRequest",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Models/Requests/DepartmentOptionsRequest.cs",
+      "templateKey": "departments.CSharpModelsRequestsDepartmentOptionsRequest",
+      "baselineHash": "957ff403d6eebee58ce0d614cadb2722266a9bef103913dfb3e2c30548615447",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpModelsRequestsDepartmentRequests",
+      "artifactId": "departments.CSharpModelsRequestsDepartmentRequests",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Models/Requests/DepartmentRequests.cs",
+      "templateKey": "departments.CSharpModelsRequestsDepartmentRequests",
+      "baselineHash": "ac8c87022e00ecee210cfab6e7f5bba2ba33cacc562343288c89a83e3e95bd0d",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpServicesDepartmentService",
+      "artifactId": "departments.CSharpServicesDepartmentService",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Services/DepartmentService.cs",
+      "templateKey": "departments.CSharpServicesDepartmentService",
+      "baselineHash": "991fec24dc2976565713ab34cb6e35b097b3f7b6467d78fed4cfa87399e2a2bb",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpServicesDepartmentWriteParser",
+      "artifactId": "departments.CSharpServicesDepartmentWriteParser",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Services/DepartmentWriteParser.cs",
+      "templateKey": "departments.CSharpServicesDepartmentWriteParser",
+      "baselineHash": "c471008097ab4f9c99ee9c9fd938fa0ff23c832e31828d46408c847e262ab51b",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpServicesDepartmentWriteRules",
+      "artifactId": "departments.CSharpServicesDepartmentWriteRules",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Services/DepartmentWriteRules.cs",
+      "templateKey": "departments.CSharpServicesDepartmentWriteRules",
+      "baselineHash": "bb011b0293a5301dda53953400db0270e22a5345e236abc6599438eb90044a64",
+      "imports": {},
+      "server": true
+    },
+    {
+      "moduleId": "departments",
+      "artifactType": "CSharpServicesIDepartmentService",
+      "artifactId": "departments.CSharpServicesIDepartmentService",
+      "relativePath": "server/ptsOffice.Api/Modules/Departments/Services/IDepartmentService.cs",
+      "templateKey": "departments.CSharpServicesIDepartmentService",
+      "baselineHash": "15a61500a7862fd39e443e3e626b11e5dd7eb3396eb55f1777b9968ed38d33cf",
+      "imports": {},
+      "server": true
+    }
+  ]
+}

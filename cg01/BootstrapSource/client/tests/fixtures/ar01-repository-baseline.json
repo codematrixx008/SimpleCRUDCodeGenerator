@@ -1,0 +1,1247 @@
+{
+  "baselineSha256": "07bb8d55c5f3945256e2aca613a64419fdcb1e4dd1f6b2d3698b273e522a898f",
+  "retiredContracts": [
+    "IAccountPreferenceQueries",
+    "IAccountPreferenceWriteRepository",
+    "IAccountRecoveryQueue",
+    "IAddressQueries",
+    "IAddressWriteRepository",
+    "IAppChoiceGroupQueries",
+    "IAppChoiceGroupWriteRepository",
+    "IAppChoiceQueries",
+    "IAppChoiceTranslationWriteRepository",
+    "IAppChoiceWriteRepository",
+    "IApplicationLogQueries",
+    "IAuthAccountMaintenance",
+    "IAuthAccountStore",
+    "IAuthSecurityOperations",
+    "ICityQueries",
+    "ICityWriteRepository",
+    "ICountryQueries",
+    "ICountryWriteRepository",
+    "IDepartmentQueries",
+    "IDepartmentWriteRepository",
+    "IDocumentQueries",
+    "IDocumentWriteRepository",
+    "IDropdownOptionsQueries",
+    "IEmployeeQueries",
+    "IEmployeeWriteRepository",
+    "IEntityTypeQueries",
+    "IGridPreferenceQueries",
+    "IGridPreferenceWriteRepository",
+    "IGridQueries",
+    "INoteQueries",
+    "INoteWriteRepository",
+    "INotificationQueries",
+    "INotificationWriteRepository",
+    "IPhoneQueries",
+    "IPhoneWriteRepository",
+    "IRoleQueries",
+    "IRoleWriteRepository",
+    "ISkillQueries",
+    "ISkillWriteRepository",
+    "IStateQueries",
+    "IStateWriteRepository",
+    "IToolbarQueries",
+    "IUserQueries",
+    "IUserRoleWriteRepository",
+    "IUserSecurityQueries",
+    "IUserSecurityWriteRepository",
+    "IUserWriteRepository"
+  ],
+  "repositories": [
+    {
+      "name": "Department",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Departments/Data/IDepartmentRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+      "signatures": [
+        "Task<DepartmentDto>CreateAsync(DepartmentWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<DepartmentDto>PatchAsync(intid,DepartmentWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<DepartmentDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<DepartmentDto?>GetForUpdateAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "TaskLockAsync(IWriteSessionsession,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+          "start": "public async Task<DepartmentDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "a16c73f14cf32ad7607e10d89162a103c344b32bf0c754dbd0a3029f0ce1afd1"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+          "start": "public Task LockAsync(IWriteSession session, CancellationToken ct)",
+          "sha256": "732fce79426129cfd0e391760e4f04af8c15727ef54463f18644a9c0b2782549"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+          "start": "public async Task<DepartmentDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "ea7da7ed622b87b19cacf07b0255d29d8205a72b46f646ef21cf900f9eef1f45"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+          "start": "public Task<DepartmentDto> CreateAsync(DepartmentWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "6e35c0afe5b5efaa7f7f5fe6093f18f8497a1ee693fa1144bc6cb99ecdb19ab8"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+          "start": "public Task<DepartmentDto> PatchAsync(int id, DepartmentWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "bd50962d4e724dfa616e1ad72c1656421a3e58596aa0a1e91055729e445ec50a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "77dc598591f650b0abad5790dc713df6f995c9f6dec6d8925a73c58e432d32fc"
+        }
+      ]
+    },
+    {
+      "name": "Country",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Countries/Data/ICountryRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+      "signatures": [
+        "Task<CountryDto>CreateAsync(CountryWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<CountryDto>PatchAsync(intid,CountryWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<CountryDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<CountryDto?>GetForUpdateAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "TaskLockAsync(IWriteSessionsession,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+          "start": "public async Task<CountryDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "248593da0a43688d86fca60898fd9a0143b381cafd71c5012cec45f3a475995a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+          "start": "public Task LockAsync(IWriteSession session, CancellationToken ct)",
+          "sha256": "732fce79426129cfd0e391760e4f04af8c15727ef54463f18644a9c0b2782549"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+          "start": "public async Task<CountryDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "3dd5ab2d6220197dde8766bcc10565bb075b780dbbc1865c7b09c8f7745d7205"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+          "start": "public Task<CountryDto> CreateAsync(CountryWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "00d3707893d30b422579f4cbbf49e69dd0399e17e7ea7103401cb6fdf79f63c1"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+          "start": "public Task<CountryDto> PatchAsync(int id, CountryWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "dfb6358476cb1620288599bc05f34e421b6a496706993e4306f035f5a6cdf05b"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Countries/Data/CountryRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "e49adc00cfc6543aea7766ad3f99ff951e31c420b90b5031185db6ada969b249"
+        }
+      ]
+    },
+    {
+      "name": "State",
+      "interfaceFile": "server/ptsOffice.Api/Modules/States/Data/IStateRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+      "signatures": [
+        "Task<StateDto>CreateAsync(StateWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<StateDto>PatchAsync(intid,StateWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<StateDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<StateDto?>GetForUpdateAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "Task<bool>ParentAllowedAsync(intparentId,int?currentParentId,IWriteSessionsession,CancellationTokenct);",
+        "TaskLockAsync(IWriteSessionsession,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+          "start": "public async Task<StateDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "9738164ea6b25d75cf812756a877802ffea8f473d3d5dfbb7814d4e0a2ea19cc"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+          "start": "public Task LockAsync(IWriteSession session, CancellationToken ct)",
+          "sha256": "732fce79426129cfd0e391760e4f04af8c15727ef54463f18644a9c0b2782549"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+          "start": "public async Task<StateDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "3b3a2e2287b8c2d12a71cebbf414f27164a7c61b2485f62e2c2d312a44f5dcce"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+          "start": "public async Task<bool> ParentAllowedAsync(int parentId, int? currentParentId,\n        IWriteSession session, CancellationToken ct)",
+          "sha256": "11cc25c32d4cd26611763b39f2ea145f8a64b15a82b6783482fc02f43a892c3a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+          "start": "public Task<StateDto> CreateAsync(StateWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "bcf0a7ca0144e2e6c4a53654ce392ff0d27dc2af5a7ac69d7ab96960ee1c9565"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+          "start": "public Task<StateDto> PatchAsync(int id, StateWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "1cd85fc59679f89a7b836f58f0ae538c0d9857e9b63007ff79f167385420476a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/States/Data/StateRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "68043ebb7f4e23686b1e52b13c363dffb6a629eec2d3b0152e05e51c1403d848"
+        }
+      ]
+    },
+    {
+      "name": "City",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Cities/Data/ICityRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+      "signatures": [
+        "Task<CityDto>CreateAsync(CityWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<CityDto>PatchAsync(intid,CityWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<CityDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<CityDto?>GetForUpdateAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "Task<bool>ParentAllowedAsync(intparentId,int?currentParentId,IWriteSessionsession,CancellationTokenct);",
+        "TaskLockAsync(IWriteSessionsession,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+          "start": "public async Task<CityDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "81eb894e657c2955fc2df1d63c191e3be764cadc877715efcb561f32867669a3"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+          "start": "public Task LockAsync(IWriteSession session, CancellationToken ct)",
+          "sha256": "732fce79426129cfd0e391760e4f04af8c15727ef54463f18644a9c0b2782549"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+          "start": "public async Task<CityDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "df38bb62679fa5f2484903026af9c6ffddd3ad39dc4d91cecdc940391a009755"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+          "start": "public async Task<bool> ParentAllowedAsync(int parentId, int? currentParentId,\n        IWriteSession session, CancellationToken ct)",
+          "sha256": "01391636b0e033208b3730b47531f9ba1a7f9a45a7b482866360d68159cfc715"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+          "start": "public Task<CityDto> CreateAsync(CityWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "7da8f7c8741962458e6955274b783c6c26d9cb6c63998299169eb4f4cfc1c00b"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+          "start": "public Task<CityDto> PatchAsync(int id, CityWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "006a6918df4a4b3e1b2778ec99c15798e9ceb06127d697f6f532bf634703895f"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Cities/Data/CityRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "47ba0f36bbef13cedb500c730f9c5535e8503f7d39c9a72dc7c8fb6c80a59711"
+        }
+      ]
+    },
+    {
+      "name": "Skill",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Skills/Data/ISkillRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs",
+      "signatures": [
+        "Task<SkillDto>CreateAsync(SkillWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<SkillDto>PatchAsync(intid,SkillWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<SkillDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<SkillDto?>GetForUpdateAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "TaskLockAsync(IWriteSessionsession,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs",
+          "start": "public async Task<SkillDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "908e2f0ec010b2bb0b234d04deb8094d5620966c588c251666629066cfdb7563"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs",
+          "start": "public Task LockAsync(IWriteSession session, CancellationToken ct)",
+          "sha256": "732fce79426129cfd0e391760e4f04af8c15727ef54463f18644a9c0b2782549"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs",
+          "start": "public async Task<SkillDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "faf3c988bc6e41527808387136b71693e347a4849445ca183d5b2edfa40a1acc"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs",
+          "start": "public Task<SkillDto> CreateAsync(SkillWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "7ab6f6791bc35b51e74f37b01f283381063a25d632081159cc79b3cadf2d62ea"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs",
+          "start": "public Task<SkillDto> PatchAsync(int id, SkillWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "e33079457c2beaba272b22cbb9be624c9eafd7f261a2e964944f04949bd27d55"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Skills/Data/SkillRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "9941913842da2115d957cc8c8d73a011ab7629eaba9efd15d421912f2ae359f7"
+        }
+      ]
+    },
+    {
+      "name": "EntityType",
+      "interfaceFile": "server/ptsOffice.Api/Modules/EntityTypes/Data/IEntityTypeRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/EntityTypes/Data/EntityTypeRepository.cs",
+      "signatures": [
+        "Task<EntityTypeDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<IReadOnlyList<EntityTypeDto>>ListAsync(boolactiveOnly,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/EntityTypes/Data/EntityTypeRepository.cs",
+          "start": "public async Task<IReadOnlyList<EntityTypeDto>> ListAsync(bool activeOnly, CancellationToken ct)",
+          "sha256": "bccf1746a2266f20cb404fc0e30c53d3563cdc29dcf0045c842442fd80e99800"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/EntityTypes/Data/EntityTypeRepository.cs",
+          "start": "public async Task<EntityTypeDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "22caf4907b036955734fba24429a18e3f105d211028d8125c3ea1cd7f33948ab"
+        }
+      ]
+    },
+    {
+      "name": "AppChoiceGroup",
+      "interfaceFile": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/IAppChoiceGroupRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+      "signatures": [
+        "Task<AppChoiceGroupDto>CreateAsync(CreateAppChoiceGroupCommandcommand,CancellationTokenct);",
+        "Task<AppChoiceGroupDto?>ByKeyAsync(stringkey,CancellationTokenct);",
+        "Task<AppChoiceGroupDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<AppChoiceGroupDto?>PatchAsync(intid,PatchAppChoiceGroupCommandcommand,CancellationTokenct);",
+        "Task<IReadOnlyList<AppChoiceGroupDto>>AllAsync(CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "Task<object>ListAsync(string?search,intpage,intpageSize,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+          "start": "public async Task<object> ListAsync(string? search, int page, int pageSize, CancellationToken ct)",
+          "sha256": "858f944a15aac26d7f6e0a6a38ea47cf2861c2d724bc14358c659f13c2f43492"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+          "start": "public async Task<IReadOnlyList<AppChoiceGroupDto>> AllAsync(CancellationToken ct)",
+          "sha256": "6bfd328edaebe585ba3be5b04dcaebcfe15c7ac9230fc8971acc882d2bbb5ab6"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+          "start": "public async Task<AppChoiceGroupDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "927d6c0ddc91cd0122444b2b9226af0811b1cfbd834416f4ee9468f4d3080348"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+          "start": "public async Task<AppChoiceGroupDto?> ByKeyAsync(string key, CancellationToken ct)",
+          "sha256": "82c9a329641f064f27334a13d94644a1c011ada54f2fc29f196f441034ad1741"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+          "start": "public async Task<AppChoiceGroupDto> CreateAsync(CreateAppChoiceGroupCommand input, CancellationToken ct)",
+          "sha256": "57a79103ae991b23de9cbf3638d8e8b43b9906b32010d748ffe5a83af9b3957c"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+          "start": "public async Task<AppChoiceGroupDto?> PatchAsync(int id, PatchAppChoiceGroupCommand input, CancellationToken ct)",
+          "sha256": "b4910038851845cabf81e16901a43f45f58b1a818a35072fd920e021cd25e5d9"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoicesGroups/Data/AppChoiceGroupRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "3283af6009cb1669768f108f3bd4da285e166a91d0aaedf9d3e8400042199e0a"
+        }
+      ]
+    },
+    {
+      "name": "AppChoice",
+      "interfaceFile": "server/ptsOffice.Api/Modules/AppChoices/Data/IAppChoiceRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+      "signatures": [
+        "Task<AppChoiceDto>CreateAsync(CreateAppChoiceCommandcommand,CancellationTokenct);",
+        "Task<AppChoiceDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<AppChoiceDto?>PatchAsync(intid,PatchAppChoiceCommandcommand,CancellationTokenct);",
+        "Task<AppChoiceOptionsResult>OptionsAsync(AppChoiceOptionsRequestrequest,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "Task<object>ListAsync(string?groupKey,int?groupId,string?search,intpage,intpageSize,CancellationTokenct);",
+        "Task<object>UsageAsync(string?groupKey,string?name,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+          "start": "public async Task<object> ListAsync(string? groupKey, int? groupId, string? search, int page, int pageSize, CancellationToken ct)",
+          "sha256": "93a4861804b9bccb6e1dcbf141ef83f3e502b079ec43e0f48b6bb3178fdc2369"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+          "start": "public async Task<AppChoiceDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "a3ada70f3842fec51b9bc640a7ad0f7317880a956986df91200aba8c8f215c52"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+          "start": "public async Task<AppChoiceOptionsResult> OptionsAsync(AppChoiceOptionsRequest request, CancellationToken ct)",
+          "sha256": "ba7583ff7437b813c47e9632de512285f409b15e25c5b305e6d470f27941e1ef"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+          "start": "public async Task<AppChoiceDto> CreateAsync(CreateAppChoiceCommand input, CancellationToken ct)",
+          "sha256": "043d31abb816855fb6a5ee2e9d14daffe583081bbfce433e15d827b7f3a50249"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+          "start": "public async Task<AppChoiceDto?> PatchAsync(int id, PatchAppChoiceCommand input, CancellationToken ct)",
+          "sha256": "022b8fc2e9fdb1cf1b24b300ccfac28859bc07aab37050d253fc62318bb80e3c"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "636137fe0010ff6281bf9bd1fd8aecd088077a7617f2b41176a4d33071f1c64d"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceRepository.cs",
+          "start": "public async Task<object> UsageAsync(string? groupKey, string? name, CancellationToken ct)",
+          "sha256": "3c67797db225f8827ea73b3a5669b00226f05c3fccce821e8171a297a0612059"
+        }
+      ]
+    },
+    {
+      "name": "AppChoiceTranslation",
+      "interfaceFile": "server/ptsOffice.Api/Modules/AppChoices/Data/IAppChoiceTranslationRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceTranslationRepository.cs",
+      "signatures": [
+        "Task<bool>Write(intid,stringcode,string?label,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/AppChoices/Data/AppChoiceTranslationRepository.cs",
+          "start": "public async Task<bool> Write(int id, string code, string? label, CancellationToken ct)",
+          "sha256": "25d3721e739173e8ca17dbde3964b5224c366dbec03d7f0dd317dc7d84e7ba5a"
+        }
+      ]
+    },
+    {
+      "name": "DropdownOptions",
+      "interfaceFile": "server/ptsOffice.Api/Modules/DropdownOptions/Data/IDropdownOptionsRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/DropdownOptions/Data/DropdownOptionsRepository.cs",
+      "signatures": [
+        "Task<IReadOnlyList<OptionSqlRow>>QueryAsync(OptionQuery[]queries,intactorId,boolcanManageRoles,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/DropdownOptions/Data/DropdownOptionsRepository.cs",
+          "start": "public async Task<IReadOnlyList<OptionSqlRow>> QueryAsync(OptionQuery[] queries, int actorId, bool canManageRoles, CancellationToken ct)",
+          "sha256": "9ad8ba59956ca88b0d53273e54b4f4e5e0b0e3e4c3b324d85ef43a4f03378230"
+        }
+      ]
+    },
+    {
+      "name": "Phone",
+      "interfaceFile": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/IPhoneRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+      "signatures": [
+        "Task<PhoneDto>CreateAsync(CreatePhoneCommandcommand,CancellationTokenct);",
+        "Task<PhoneDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<PhoneDto?>PatchAsync(intid,PatchPhoneCommandcommand,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "Task<object>DistinctAsync(RelatedListQueryquery,stringcolumnId,CancellationTokenct);",
+        "Task<object>ExportAsync(RelatedExportRequestquery,CancellationTokenct);",
+        "Task<object>ListAsync(RelatedListQueryquery,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+          "start": "public async Task<PhoneDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "e88279c3e3467905f32e377e8df0688ac0aefefd01e2b49a8bf43824369d5ffb"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+          "start": "public async Task<PhoneDto> CreateAsync(CreatePhoneCommand command, CancellationToken ct)",
+          "sha256": "5751d70d12e3fa0c1bab32b19fc695cf8310276bb0dba01437618e560a4d1b48"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+          "start": "public async Task<PhoneDto?> PatchAsync(int id, PatchPhoneCommand command, CancellationToken ct)",
+          "sha256": "950c198fe4ec76b81c987891298a4d31dd52191d868205134f00824dc80df428"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "219877ba4271dac32bba3f2714d41dfcd78010f53f4fc6344f8e0696e413fb42"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+          "start": "public async Task<object> ListAsync(RelatedListQuery query, CancellationToken ct)",
+          "sha256": "68f48bc2304ee4ef2135fd323fa1e2e6ab00cb1d496cf7cded7a30110d47f336"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+          "start": "public async Task<object> DistinctAsync(RelatedListQuery query, string columnId, CancellationToken ct)",
+          "sha256": "4fe91603c5b84c67d662805681e6a096ca500dc9f37c78fc12f7d82194bfe146"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/PhoneNumbers/Data/PhoneRepository.cs",
+          "start": "public async Task<object> ExportAsync(RelatedExportRequest query, CancellationToken ct)",
+          "sha256": "f1e8560fa639c565d2e48d4c29930a604f6ddb179b3678f89bcac61a948786c6"
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Addresses/Data/IAddressRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+      "signatures": [
+        "Task<AddressDto>CreateAsync(CreateAddressCommandcommand,CancellationTokenct);",
+        "Task<AddressDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<AddressDto?>PatchAsync(intid,PatchAddressCommandcommand,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "Task<object>DistinctAsync(RelatedListQueryquery,stringcolumnId,CancellationTokenct);",
+        "Task<object>ExportAsync(RelatedExportRequestquery,CancellationTokenct);",
+        "Task<object>ListAsync(RelatedListQueryquery,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+          "start": "public async Task<AddressDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "2dede856dee680b5760bf9e7bf637ffc3a7681678c8998500b360919dd3a3879"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+          "start": "public async Task<AddressDto> CreateAsync(CreateAddressCommand command, CancellationToken ct)",
+          "sha256": "9d9e63b7423dddaa0dba63003968469dea53d770f7ed1392472492ad61867a1a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+          "start": "public async Task<AddressDto?> PatchAsync(int id, PatchAddressCommand command, CancellationToken ct)",
+          "sha256": "e4351d0f85745169e3a5b87a80deae29f48253f60caec073939fe1d3c2538f04"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "c31ced6384773bddfb0903c71ead635162c6d7c4034aaf787db588833aa3e36f"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+          "start": "public async Task<object> ListAsync(RelatedListQuery query, CancellationToken ct)",
+          "sha256": "0e89bfab29b2c41a6636bcef4cd73c74bf4405c70688b76a16478faf341070b0"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+          "start": "public async Task<object> DistinctAsync(RelatedListQuery query, string columnId, CancellationToken ct)",
+          "sha256": "0fb3867f0ac22b72c43593628d7684bfab108a4d51ca766aae15f44f3408898d"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs",
+          "start": "public async Task<object> ExportAsync(RelatedExportRequest query, CancellationToken ct)",
+          "sha256": "0b4a09c2ef9701e99f9f8099f18ca7a70cab5ac5884ced9a1aeb6f089356a34b"
+        }
+      ]
+    },
+    {
+      "name": "Employee",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Employees/Data/IEmployeeRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+      "signatures": [
+        "Task<EmployeeDto>CreateAsync(EmployeeChangesvalues,int?actor,IWriteSessionsession,CancellationTokenct);",
+        "Task<EmployeeDto>PatchAsync(intid,EmployeeChangesvalues,int?actor,IWriteSessionsession,CancellationTokenct);",
+        "Task<EmployeeDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<EmployeeDto?>GetForUpdateAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "Task<EmployeePreviewRow?>GetPreviewAsync(intemployeeId,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "TaskLockAndAuthorizeAsync(IWriteSessionsession,int?userId,CancellationTokenct);",
+        "TaskNotifyManagerAssignedAsync(EmployeeDto?prior,EmployeeDtosaved,int?userId,IWriteSessionsession,CancellationTokenct);",
+        "TaskValidateReferencesAsync(int?id,EmployeeChangeschanges,EmployeeDto?current,int?userId,IWriteSessionsession,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public async Task<EmployeeDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "2eb5ee9832d24b19222eddf2d13d2f444037e10534ad7d1d176b120d4d47cef9"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public async Task<EmployeePreviewRow?> GetPreviewAsync(int employeeId, CancellationToken ct)",
+          "sha256": "a4ddd5e4623b3fbc46aaf1c6c6036ccf7ca182d2e2630e01b94845a82ffd6cbe"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public async Task LockAndAuthorizeAsync(IWriteSession session, int? userId, CancellationToken ct)",
+          "sha256": "1cd03ccdcdf57e90a9a382556dc1e81aec92de2fe2b4efaa319d84aa83b5e256"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public async Task<EmployeeDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "04c1964160393d97e764d41952157a114547757ec005a74ddd2642c096710249"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public async Task ValidateReferencesAsync(int? id, EmployeeChanges typedChanges, EmployeeDto? current,\n        int? userId, IWriteSession session, CancellationToken ct)",
+          "sha256": "8cc196c610c8bb102c2a9d33544b627d45d3cc789919cf422bef755e994f2272"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public Task<EmployeeDto> CreateAsync(EmployeeChanges changes, int? userId, IWriteSession session, CancellationToken ct)",
+          "sha256": "a99938b422fc3f2fbf337ab70f6ad15a9f83fd1abbcde55623df459a7d29e0c8"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public Task<EmployeeDto> PatchAsync(int id, EmployeeChanges changes, int? userId, IWriteSession session, CancellationToken ct)",
+          "sha256": "d4fd9370a81d522d106a064b517a4bfab98b5eb69e19b5939cd5af7975d2621f"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public async Task NotifyManagerAssignedAsync(EmployeeDto? prior, EmployeeDto saved,\n        int? userId, IWriteSession session, CancellationToken ct)",
+          "sha256": "86acaeed183eb7a7584c05bcd33928e4c9cae10699ff3cf9d158612cdfcb4a9e"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Employees/Data/EmployeeRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "00d074ba70c9caf9ec030f1993c1ed9efd5235a89bc47032b8f3aa18fd6d931d"
+        }
+      ]
+    },
+    {
+      "name": "Document",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Documents/Data/IDocumentRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Documents/Data/DocumentRepository.cs",
+      "signatures": [
+        "Task<DocumentContent>ContentAsync(intid,EntityOwnerowner,CancellationTokenct);",
+        "Task<DocumentContent>VersionContentAsync(intversionId,EntityOwnerowner,CancellationTokenct);",
+        "Task<DocumentLifecycle>LifecycleAsync(intid,EntityOwnerowner,CancellationTokenct);",
+        "Task<DocumentLifecycle>LifecycleWriteAsync(DocumentLifecycleCommandcommand,IFileAssetAvailabilityfiles,CancellationTokenct);",
+        "Task<DocumentRecord>CreateAsync(CreateDocumentCommandcommand,CancellationTokenct);",
+        "Task<DocumentRecord>CreateOnceAsync(BatchDocumentCreateCommandcommand,CancellationTokenct);",
+        "Task<DocumentRecord>GetAsync(intid,EntityOwnerowner,CancellationTokenct);",
+        "Task<DocumentRecord>PatchAsync(PatchDocumentCommandcommand,CancellationTokenct);",
+        "Task<DocumentRecord>ReplaceAsync(ReplaceDocumentFileCommandcommand,CancellationTokenct);",
+        "TaskValidateTypeAsync(int?choice,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentRepository.cs",
+          "start": "public Task<DocumentRecord> CreateAsync(CreateDocumentCommand command, CancellationToken ct)",
+          "sha256": "61151a0e17373b22634e0c97eea7289f2d171e172030baf0653291e2deb1cb2b"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentRepository.cs",
+          "start": "public Task<DocumentRecord> PatchAsync(PatchDocumentCommand command, CancellationToken ct)",
+          "sha256": "0782df64478c7aa9b2b8bc2ad67066d2c787c303f7d543c85e26320d13f1e0c4"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentRepository.cs",
+          "start": "public Task<DocumentRecord> ReplaceAsync(ReplaceDocumentFileCommand command, CancellationToken ct)",
+          "sha256": "c9379a3b9b1ff1aaf8c919bc7c58ff6bbff24c039e860abe000c9efaef41108e"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentRepository.cs",
+          "start": "public async Task<DocumentRecord> GetAsync(int id, EntityOwner owner, CancellationToken ct)",
+          "sha256": "cc45874d86a33b69a166fe6a4633488526e9eabecce3205e619193b1d3a28c1d"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentRepository.cs",
+          "start": "public async Task<DocumentContent> ContentAsync(int id, EntityOwner owner, CancellationToken ct)",
+          "sha256": "e4a0b6b567137e6dfd99456ee7ca4b6ace43eefcc1176528d03c2864920d6187"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentRepository.cs",
+          "start": "public async Task ValidateTypeAsync(int? choice, CancellationToken ct)",
+          "sha256": "a0613f19949e5044e4a4242383823894b60d740b4634421f7cb5ed9ca57c8228"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentLifecycleRepository.cs",
+          "start": "public Task<DocumentRecord> CreateOnceAsync(BatchDocumentCreateCommand command, CancellationToken ct)",
+          "sha256": "aeca5aa37a8d24075146b2d55897914ed35673fef101c3cd36fd54b89844d969"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentLifecycleRepository.cs",
+          "start": "public Task<DocumentLifecycle> LifecycleWriteAsync(DocumentLifecycleCommand command,\n        IFileAssetAvailability files, CancellationToken ct)",
+          "sha256": "2651415b27fce38b7621cebf64b86ada74edddeedbc29e5250d7265d9adaccf8"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentLifecycleRepository.cs",
+          "start": "public async Task<DocumentLifecycle> LifecycleAsync(int id, EntityOwner owner, CancellationToken ct)",
+          "sha256": "7f3927b6b981742b1892cd60c05b48f97f3d83eaf6de086fe01c542f6a5e705b"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentLifecycleRepository.cs",
+          "start": "public async Task<DocumentContent> VersionContentAsync(int versionId, EntityOwner owner, CancellationToken ct)",
+          "sha256": "b33401b4b9f773f4be1aa72a5f0012e1b635031b28e94f84c76e453109a97246"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Documents/Data/DocumentLifecycleRepository.cs",
+          "start": "public async Task<DocumentLifecycle> LifecycleWrite(int id, EntityOwner owner, string action, DocumentLifecycleAction input, int restoreDays, IFileAssetAvailability storage, CancellationToken ct)",
+          "sha256": "99a9ee3cc18b4404d229ad4d50c1e498d2e41595b92478aa369b7225da274c08"
+        }
+      ]
+    },
+    {
+      "name": "Note",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Notes/Data/INoteRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Notes/Data/NoteRepository.cs",
+      "signatures": [
+        "Task<NoteRecord>CreateAsync(CreateNoteCommandcommand,CancellationTokenct);",
+        "Task<NoteRecord>GetAsync(intid,EntityOwnerowner,CancellationTokenct);",
+        "Task<NoteRecord>PatchAsync(PatchNoteCommandcommand,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Notes/Data/NoteRepository.cs",
+          "start": "public Task<NoteRecord> CreateAsync(CreateNoteCommand command, CancellationToken ct)",
+          "sha256": "c058dcf9487b7f2573a902f01be862a3dc3609ab691af25a0eaf0ff52068671d"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Notes/Data/NoteRepository.cs",
+          "start": "public Task<NoteRecord> PatchAsync(PatchNoteCommand command, CancellationToken ct)",
+          "sha256": "fdce98f0678a087d0678422cc51eb4d2469eacf771302e9edf8c88cf9d8e7fdd"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Notes/Data/NoteRepository.cs",
+          "start": "public async Task<NoteRecord> GetAsync(int id, EntityOwner owner, CancellationToken ct)",
+          "sha256": "35b1c27cbf202a6a6d85048a8f37f93c6b04c3b1597f19301deb22bb46587169"
+        }
+      ]
+    },
+    {
+      "name": "Grid",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Grids/Data/IGridRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Grids/Data/GridRepository.cs",
+      "signatures": [
+        "Task<JsonElement>Chooser(intgridId,CancellationTokenct,int?userId=null);",
+        "Task<JsonElement>Distinct(JsonElementrequest,CancellationTokenct,int?userId=null);",
+        "Task<JsonElement>Export(JsonElementrequest,CancellationTokenct,int?userId=null);",
+        "Task<JsonElement>Query(JsonElementrequest,CancellationTokenct,int?userId=null);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridRepository.cs",
+          "start": "async Task IGridExportReader.ReadExport(GridExportCriteria request, int userId, int limit, Func<SqlDataReader, Task> consume, CancellationToken ct)",
+          "sha256": "aca80799b2bfce88894aa6d5813b31c6ad4cc218920751b9ae86813318a0de13"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridRepository.cs",
+          "start": "public async Task<JsonElement> Query(JsonElement request, CancellationToken ct, int? userId = null)",
+          "sha256": "8d4d38f1615c2e6ab4732c8a79fdfd4ff844baccb04dfd1a7336b32553b4630e"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridRepository.cs",
+          "start": "public async Task<JsonElement> Chooser(int gridId, CancellationToken ct, int? userId = null)",
+          "sha256": "a1affdc074a2e97848439b573fe2ccbcaba27face932ace214fc2ed980bdf75a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridRepository.cs",
+          "start": "public async Task<JsonElement> Distinct(JsonElement request, CancellationToken ct, int? userId = null)",
+          "sha256": "8f50b3c25a79269c19ddbcbcdf954bac21eaa98227b6ff49be0d5c555cea203a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridRepository.cs",
+          "start": "public async Task<JsonElement> Export(JsonElement request, CancellationToken ct, int? userId = null)",
+          "sha256": "0ca772a7acd986197b1e899097b8fee6c0ca2dac42341417e839180606800dfc"
+        }
+      ]
+    },
+    {
+      "name": "GridPreference",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Grids/Data/IGridPreferenceRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Grids/Data/GridPreferenceRepository.cs",
+      "signatures": [
+        "Task<object>Effective(intgridId,int?userId,CancellationTokenct);",
+        "Task<object>Reset(ResetGridPreferenceCommandcommand,CancellationTokenct);",
+        "Task<object>Save(SaveGridPreferenceCommandcommand,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridPreferenceRepository.cs",
+          "start": "public Task<object> Save(SaveGridPreferenceCommand command, CancellationToken ct)",
+          "sha256": "975cde179618a5b55715a8edc7b1bd123cb6fc7a4332c39e5191830bac734dbe"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridPreferenceRepository.cs",
+          "start": "public Task<object> Reset(ResetGridPreferenceCommand command, CancellationToken ct)",
+          "sha256": "dbba7810ccce7ef9316381b04eb45635ed3650067bc65eb2353ed13d5a3adb33"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridPreferenceRepository.cs",
+          "start": "public async Task<object> Effective(int gridId, int? userId, CancellationToken ct)",
+          "sha256": "5d940ced488a8c60381df0ff2626fbd7e2761304f5994cb6f948cb9ba2b198d3"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridPreferenceRepository.cs",
+          "start": "public async Task<object> Save(int gridId, int userId, JsonElement body, string? expectedVersion, CancellationToken ct)",
+          "sha256": "1195cea8a0b7ae83e87d55c64ee03c0860c1397d8da24df28948932facbd3101"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Grids/Data/GridPreferenceRepository.cs",
+          "start": "public async Task<object> Reset(int gridId, int userId, string? expectedVersion, CancellationToken ct)",
+          "sha256": "546635912835a944f7d190dac99d2f3a58a3d4490ac32c8ccb7d57e2b1d40a4c"
+        }
+      ]
+    },
+    {
+      "name": "Toolbar",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Toolbar/Data/IToolbarRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Toolbar/Data/ToolbarRepository.cs",
+      "signatures": [
+        "Task<ToolbarOverrideRow[]>ReadAsync(intchildTabId,stringsectionId,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Toolbar/Data/ToolbarRepository.cs",
+          "start": "public async Task<ToolbarOverrideRow[]> ReadAsync(int childTabId, string sectionId, CancellationToken ct)",
+          "sha256": "d91074fb1a9c5fc9b5844bcb03f9fb62a1e587bcaddb9c79eb73846765a58610"
+        }
+      ]
+    },
+    {
+      "name": "ApplicationLog",
+      "interfaceFile": "server/ptsOffice.Api/Modules/ApplicationLogs/Data/IApplicationLogRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/ApplicationLogs/Data/ApplicationLogRepository.cs",
+      "signatures": [
+        "Task<(ApplicationLogDetailRow?Row,intCount)>Related(ApplicationLogDetailRowselected,CancellationTokenct);",
+        "Task<ApplicationLogDetailRow>Detail(longid,stringapplication,CancellationTokenct);",
+        "Task<long>HighWatermark(stringapplication,CancellationTokenct);",
+        "Task<object>Summary(ApplicationLogScopescope,CancellationTokenct);",
+        "Task<string>Reference(longid,stringapplication,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/ApplicationLogs/Data/ApplicationLogRepository.cs",
+          "start": "public async Task<long> HighWatermark(string application, CancellationToken ct)",
+          "sha256": "04ec4aea070c382599cad4e3f3071c896e5f301d67b8a32162face0304bf16fc"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/ApplicationLogs/Data/ApplicationLogRepository.cs",
+          "start": "public async Task<object> Summary(ApplicationLogScope scope, CancellationToken ct)",
+          "sha256": "06fab41b669bb388a8d153cfb98c3bf35233511e1622e22dcc56b7ea53f389c1"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/ApplicationLogs/Data/ApplicationLogRepository.cs",
+          "start": "public async Task<string> Reference(long id, string application, CancellationToken ct)",
+          "sha256": "c8c31028e4875a5bcc10d20d6b87e7fbb4d44d07e5d7cc687b2f82d74a11b945"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/ApplicationLogs/Data/ApplicationLogRepository.cs",
+          "start": "public async Task<ApplicationLogDetailRow> Detail(long id, string application, CancellationToken ct)",
+          "sha256": "a358691b3cb23582c31928f49f7125181c17f41603e8fd68ecb24bb0c71c77f0"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/ApplicationLogs/Data/ApplicationLogRepository.cs",
+          "start": "public async Task<(ApplicationLogDetailRow? Row, int Count)> Related(ApplicationLogDetailRow selected, CancellationToken ct)",
+          "sha256": "6b4b08ec399dd6a486d31244d8ed10e6f049a6a7448ab94dd49d400cfe0ad8f7"
+        }
+      ]
+    },
+    {
+      "name": "AccountPreference",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Settings/Data/IAccountPreferenceRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Settings/Data/AccountPreferenceRepository.cs",
+      "signatures": [
+        "Task<PreferencesSnapshot>GetAsync(intid,CancellationTokenct);",
+        "TaskReset(intuserId,stringkey,CancellationTokenct);",
+        "TaskSave(intuserId,PatchAccountPreferencesCommandchanges,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Settings/Data/AccountPreferenceRepository.cs",
+          "start": "public async Task<PreferencesSnapshot> GetAsync(int userId, CancellationToken ct)",
+          "sha256": "bed2bfdb857c1ef030f326e9f9d2c037b2dfbf23bab0d6df630808118e5a4d80"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Settings/Data/AccountPreferenceRepository.cs",
+          "start": "public async Task Save(int userId, PatchAccountPreferencesCommand command, CancellationToken ct)",
+          "sha256": "2f482c75378587a8cca0f563e38685cba593d789fc77aa9326236fd20930b1c3"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Settings/Data/AccountPreferenceRepository.cs",
+          "start": "public async Task Reset(int userId, string key, CancellationToken ct)",
+          "sha256": "07a1716872d1a43741c458c6355cf25b242657ae7ed772d450018183bfd7adbd"
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Users/Data/IUserRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Users/Data/UserRepository.cs",
+      "signatures": [
+        "Task<UserDto>CreateAsync(CreateUserRequestrequest,intactorUserId,CancellationTokenct);",
+        "Task<UserDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<bool>IsActive(intuserId,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserRepository.cs",
+          "start": "public async Task<UserDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "fc54081ad111bb10ee7e678b39d8dd00ceb7c54c773ca07211a18eb0249d4f67"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserRepository.cs",
+          "start": "public async Task<UserDto> CreateAsync(CreateUserRequest request, int actorUserId, CancellationToken ct)",
+          "sha256": "c5800df9365089dd1aec4e5a4c77619fef4a382bf90defe4e05ff600eb6a3e94"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserRepository.cs",
+          "start": "public async Task<bool> IsActive(int userId, CancellationToken ct)",
+          "sha256": "f6c3bb2ae803d33c8845f57b4e55fa699fee382932cfd3f84f4b447d4caebd6b"
+        }
+      ]
+    },
+    {
+      "name": "Role",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Roles/Data/IRoleRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Roles/Data/RoleRepository.cs",
+      "signatures": [
+        "Task<RoleDto>CreateAsync(RoleWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<RoleDto>PatchAsync(intid,RoleWritevalues,IWriteSessionsession,CancellationTokenct);",
+        "Task<RoleDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<RoleDto?>GetForUpdateAsync(intid,IWriteSessionsession,CancellationTokenct);",
+        "Task<bool>DeleteAsync(intid,CancellationTokenct);",
+        "TaskLockAsync(IWriteSessionsession,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Roles/Data/RoleRepository.cs",
+          "start": "public async Task<RoleDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "753d360e1358b7dfcdb3b1cdcf4938989d7fceef10d675e0e6ddc655ce4401c4"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Roles/Data/RoleRepository.cs",
+          "start": "public Task LockAsync(IWriteSession session, CancellationToken ct)",
+          "sha256": "732fce79426129cfd0e391760e4f04af8c15727ef54463f18644a9c0b2782549"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Roles/Data/RoleRepository.cs",
+          "start": "public async Task<RoleDto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct)",
+          "sha256": "a57f237dbdc344ed3a4d76eb8d6e8ed5caf50d34825c39167a1d4697f98d777d"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Roles/Data/RoleRepository.cs",
+          "start": "public Task<RoleDto> CreateAsync(RoleWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "ba43a614aa509ce0ece48c4eed71c8c3e3b4cce7989faf50fb49a63ff7cb83d3"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Roles/Data/RoleRepository.cs",
+          "start": "public Task<RoleDto> PatchAsync(int id, RoleWrite values, IWriteSession session, CancellationToken ct)",
+          "sha256": "9b7b30991a78a33ed6f7b9c516c01df7d7dd15b8ef42552f5c8cab582c33a433"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Roles/Data/RoleRepository.cs",
+          "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+          "sha256": "cea903d71f3c97e2ec7c4f71ed763ecefe9ef80fd0608153467c8a6b9586b384"
+        }
+      ]
+    },
+    {
+      "name": "UserRole",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Users/Data/IUserRoleRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Users/Data/UserRoleRepository.cs",
+      "signatures": [
+        "Task<UserRoleDto>Assign(intuserId,introleId,intactor,CancellationTokenct);",
+        "Task<int>Remove(intuserId,int[]ids,intactor,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserRoleRepository.cs",
+          "start": "public async Task<UserRoleDto> Assign(int userId, int roleId, int actor, CancellationToken ct)",
+          "sha256": "7315ea4e47c1f25ce68908892335540d99204157d4a964bc3bdef86f31ecf1e2"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserRoleRepository.cs",
+          "start": "public async Task<int> Remove(int userId, int[] ids, int actor, CancellationToken ct)",
+          "sha256": "447138d9802a2527ce530a86efee3a864aec1b2c292eef32fc814264b5aa0ef9"
+        }
+      ]
+    },
+    {
+      "name": "UserSecurity",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Users/Data/IUserSecurityRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+      "signatures": [
+        "Task<PasswordResetIssue>IssueReset(intid,intactor,byte[]hash,CancellationTokenct);",
+        "Task<UserSecurityDto?>GetAsync(intid,CancellationTokenct);",
+        "Task<bool>ConsumeReset(byte[]hash,stringpasswordHash,CancellationTokenct);",
+        "Task<int>Apply(intid,intactor,UserSecurityActioninput,CancellationTokenct);",
+        "TaskLoginFailed(stringcode,CancellationTokenct);",
+        "TaskRecord(intid,int?actor,stringaction,stringresult,CancellationTokenct);",
+        "TaskResetDelivery(intresetId,intid,intactor,booldelivered,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+          "start": "public async Task<UserSecurityDto?> GetAsync(int id, CancellationToken ct)",
+          "sha256": "c37e23f71930c21fbb75c9506abf4647df32e0dea835aa9666c8038e4eed1b33"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+          "start": "public async Task<int> Apply(int id, int actor, UserSecurityAction input, CancellationToken ct)",
+          "sha256": "dc40298df645d765ab72a3899bcf0fe08c26037fcf93209ad9c81161c90d746c"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+          "start": "public async Task Record(int id, int? actor, string action, string result, CancellationToken ct)",
+          "sha256": "cd80c8d59fa56218a40181128eca757170c0852894649ba0b2a68e2c5cfa257b"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+          "start": "public async Task LoginFailed(string code, CancellationToken ct)",
+          "sha256": "c12926155acf7ac9254834f4bb1c1679bf92828ffbcee2d808aecfd517bc9c21"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+          "start": "public async Task<PasswordResetIssue> IssueReset(int id, int actor, byte[] hash, CancellationToken ct)",
+          "sha256": "50a969a0bb02e128e6c5e61410737e2998f15fa7844a9a0e65f4a440c179e9f9"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+          "start": "public async Task ResetDelivery(int resetId, int id, int actor, bool delivered, CancellationToken ct)",
+          "sha256": "3e13d351edbd9e07249f702f9d48229706f9ffeb97e6129a10ae9641f146d0c8"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Users/Data/UserSecurityRepository.cs",
+          "start": "public async Task<bool> ConsumeReset(byte[] hash, string passwordHash, CancellationToken ct)",
+          "sha256": "c269451546dd79e813a21443bc34a650cd4f713b8b6b226ae17e2fc1f00a1bcd"
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Auth/Data/IAccountRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+      "signatures": [
+        "Task<Account?>FindLogin(stringcode,CancellationTokenct);",
+        "Task<AccountActivation?>IssueActivation(intuserId,byte[]hash,CancellationTokenct);",
+        "Task<bool>Activate(byte[]hash,stringpasswordHash,CancellationTokenct);",
+        "Task<bool>Bootstrap(stringcode,stringpasswordHash,CancellationTokenct);",
+        "Task<bool>CreateSession(Accountaccount,GuidsessionId,boolrememberMe,DateTimecreatedUtc,DateTimeexpiresUtc,DateTimeabsoluteExpiresUtc,CancellationTokenct,string?deviceLabel=null);",
+        "Task<int?>FindUserId(stringuserCode,CancellationTokenct);",
+        "Task<string[]>ActivateDemoAccounts(stringpasswordHash,CancellationTokenct);",
+        "TaskRevokeSession(intuserId,GuidsessionId,CancellationTokenct);",
+        "TaskSetDeliveryStatus(longactivationId,booldelivered,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "Task<WebSession?> IAuthSessionStore.FindSession(int userId, Guid sessionId, CancellationToken ct, bool recordActivity)",
+          "sha256": "bbbdc2b5b6f5acf2ea82aa1a66211e5d7a01dbf80f3a65451d519b274319143f"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "Task<DateTime?> IAuthSessionStore.TryRenewSession(WebSession session, DateTime renewalThresholdUtc,\n        DateTime candidateUtc, CancellationToken ct)",
+          "sha256": "7a4d97d0d08b6ac2b8bfbac2be887374ecf1cff9980147435374261e82c1df1e"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task<Account?> FindLogin(string code, CancellationToken ct)",
+          "sha256": "1771488ca13790a3ae9d262d2c31e6f97c5d646f4b24653d0791de6941664ee1"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task<bool> CreateSession(Account account, Guid sessionId, bool rememberMe, DateTime createdUtc, DateTime expiresUtc, DateTime absoluteExpiresUtc, CancellationToken ct, string? deviceLabel = null)",
+          "sha256": "41ea114a55369a083dda0c8bc00ac5c4e4641a2ac341ad3d0645dbee23675394"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task RevokeSession(int userId, Guid sessionId, CancellationToken ct)",
+          "sha256": "0e6582ba1d10aef2b1cee8e989ca47676e36ac1d6d95dbe13a4a577bdf5c565b"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task<AccountActivation?> IssueActivation(int userId, byte[] hash, CancellationToken ct)",
+          "sha256": "b9c16e2f3de23c5fa87c54e375c6c9fe7671bf874a838578af87181e90a75f00"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task SetDeliveryStatus(long activationId, bool delivered, CancellationToken ct)",
+          "sha256": "245017de521d72a98314af6309e0d7d915097eef7842c58b0b30a940d7c2cde2"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task<bool> Activate(byte[] hash, string passwordHash, CancellationToken ct)",
+          "sha256": "a245a900531c70198e053bc81a27343089e43ef5ce36184bfffadbd5789393f3"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task<int?> FindUserId(string userCode, CancellationToken ct)",
+          "sha256": "451d61615ab22a0800531b5c4f3266000bf6a93108047d7acc133eb6e4185c17"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task<string[]> ActivateDemoAccounts(string hash, CancellationToken ct)",
+          "sha256": "fba926ab6df45caa86c26380cb51c3a54790e3a2efbe789593ae233d0abaea83"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRepository.cs",
+          "start": "public async Task<bool> Bootstrap(string code, string hash, CancellationToken ct)",
+          "sha256": "d6408c79646eb39ace30671e57248a29e47450fe405d4f6062fdadfcba11a733"
+        }
+      ]
+    },
+    {
+      "name": "AccountRecovery",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Auth/Data/IAccountRecoveryRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Auth/Data/AccountRecoveryRepository.cs",
+      "signatures": [
+        "TaskEnqueueAsync(stringidentifier,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Auth/Data/AccountRecoveryRepository.cs",
+          "start": "public async Task EnqueueAsync(string identifier, CancellationToken ct)",
+          "sha256": "395c7c690b3f1294d7b357d63ef5e0afbd4b7457766e9512cdec6750ae53b18c"
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "interfaceFile": "server/ptsOffice.Api/Modules/Notifications/Data/INotificationRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Modules/Notifications/Data/NotificationRepository.cs",
+      "signatures": [
+        "Task<Guid>DefaultPreferenceRevision(CancellationTokenct);",
+        "Task<IReadOnlyList<NotificationSignal>>Signals(int[]userIds,CancellationTokenct);",
+        "Task<IReadOnlyList<NotificationWork>>Claim(intsize,intmaximumAttempts,boolpushEnabled,CancellationTokenct);",
+        "TaskAdvanceSignal(NotificationWorkwork,CancellationTokenct);",
+        "TaskComplete(NotificationWorkwork,stringstatus,intretrySeconds,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Modules/Notifications/Data/NotificationRepository.cs",
+          "start": "public async Task<IReadOnlyList<NotificationSignal>> Signals(int[] userIds, CancellationToken ct)",
+          "sha256": "97f9893cba9c654e81b4c14cb68cb2416e5ef5bdb698368d769d29f37ddb5e29"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Notifications/Data/NotificationRepository.cs",
+          "start": "public async Task<Guid> DefaultPreferenceRevision(CancellationToken ct)",
+          "sha256": "e2ac3d18e0c906f9d7680f10a99c3169156a4892393c0d485d1bf73d5d951764"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Notifications/Data/NotificationRepository.cs",
+          "start": "public async Task AdvanceSignal(NotificationWork work, CancellationToken ct)",
+          "sha256": "d319cd46a5ddcffd9c24bca759ca36e28efd1920abeed6c9fdc0dbc63080802d"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Notifications/Data/NotificationRepository.cs",
+          "start": "public async Task<IReadOnlyList<NotificationWork>> Claim(int size, int maximumAttempts, bool pushEnabled, CancellationToken ct)",
+          "sha256": "cff261d08129543c6903533f1267ce9d19dca6218a9778903d9c7c455995335e"
+        },
+        {
+          "file": "server/ptsOffice.Api/Modules/Notifications/Data/NotificationRepository.cs",
+          "start": "public async Task Complete(NotificationWork work, string status, int retrySeconds, CancellationToken ct)",
+          "sha256": "71f48eb9487254c9e989a1031bb7422f47642bceb0496e6a101309c0ebfcdf66"
+        }
+      ]
+    },
+    {
+      "name": "RelatedRecord",
+      "interfaceFile": "server/ptsOffice.Api/Infrastructure/RelatedRecords/IRelatedRecordRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedRecordRepository.cs",
+      "signatures": [
+        "Task<T>Create<T>(RelatedRecordDefinitionspec,IReadOnlyDictionary<string,object?>input,CancellationTokenct)whereT:class;",
+        "Task<T?>Get<T>(RelatedRecordDefinitionspec,intid,CancellationTokenct)whereT:class;",
+        "Task<T?>Patch<T>(RelatedRecordDefinitionspec,intid,IReadOnlyDictionary<string,object?>input,CancellationTokenct)whereT:class;",
+        "Task<bool>Delete(RelatedRecordDefinitionspec,intid,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedRecordRepository.cs",
+          "start": "public async Task<T?> Get<T>(RelatedRecordDefinition spec, int id, CancellationToken ct)\n        where T : class",
+          "sha256": "29b2478c02615f590009147bf42ce1dcfe32a45f2dd16584413a2ec6a36139b5"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedRecordRepository.cs",
+          "start": "public async Task<T> Create<T>(RelatedRecordDefinition spec, IReadOnlyDictionary<string, object?> input, CancellationToken ct)\n        where T : class",
+          "sha256": "a24ce9858bb9f7f89b94bde63ca4dabbcccc9f9c820676cdfc9df493cdaaf393"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedRecordRepository.cs",
+          "start": "public async Task<T?> Patch<T>(RelatedRecordDefinition spec, int id, IReadOnlyDictionary<string, object?> input, CancellationToken ct)\n        where T : class",
+          "sha256": "822e998e9490204f2c3c05184d52423eef927a614e63506c7a650cc01a8d4518"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedRecordRepository.cs",
+          "start": "public async Task<bool> Delete(RelatedRecordDefinition spec, int id, CancellationToken ct)",
+          "sha256": "7a2fc85dad37bd52a297e3e9eaf54d6a75ccc9bb1bd2dca41f833d6f587202d2"
+        }
+      ]
+    },
+    {
+      "name": "RelatedList",
+      "interfaceFile": "server/ptsOffice.Api/Infrastructure/RelatedRecords/IRelatedListRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedListRepository.cs",
+      "signatures": [
+        "Task<object>Distinct(RelatedRecordDefinitionspec,RelatedListQueryquery,stringcolumnId,CancellationTokenct);",
+        "Task<object>Export(RelatedRecordDefinitionspec,RelatedExportRequestrequest,CancellationTokenct);",
+        "Task<object>List(RelatedRecordDefinitionspec,RelatedListQueryquery,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedListRepository.cs",
+          "start": "public async Task<object> List(RelatedRecordDefinition spec, RelatedListQuery query, CancellationToken ct)",
+          "sha256": "4d1834efe5f6b666d08518662aab96ffdd21015228ec6c227362eeaa61ac8a4a"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedListRepository.cs",
+          "start": "public async Task<object> Distinct(RelatedRecordDefinition spec, RelatedListQuery query, string columnId, CancellationToken ct)",
+          "sha256": "bb4278cb255dd5bbfacce26599643ff8cbcaae1762424d48578155e8c7c06ffc"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/RelatedRecords/RelatedListRepository.cs",
+          "start": "public async Task<object> Export(RelatedRecordDefinition spec, RelatedExportRequest request, CancellationToken ct)",
+          "sha256": "55f76a7ef5d465669dc1c76eb2da3133b1a1c320206c8f01379c6c72aa88e893"
+        }
+      ]
+    },
+    {
+      "name": "FileAssetCleanup",
+      "interfaceFile": "server/ptsOffice.Api/Infrastructure/Files/IFileAssetCleanupRepository.cs",
+      "implementationFile": "server/ptsOffice.Api/Infrastructure/Files/FileAssetCleanupRepository.cs",
+      "signatures": [
+        "Task<Guid?>Claim(intid,DateTimecutoff,intattempts,CancellationTokenct);",
+        "Task<IReadOnlyList<FileCleanupCandidate>>Candidates(DateTimecutoff,intlimit,intattempts,CancellationTokenct);",
+        "Task<bool>KnownReferences(CancellationTokenct);",
+        "Task<bool>ProveNoRow(stringkey,CancellationTokenct);",
+        "TaskComplete(intid,Guidclaim,CancellationTokenct);"
+      ],
+      "methods": [
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/Files/FileAssetCleanupRepository.cs",
+          "start": "public async Task<bool> KnownReferences(CancellationToken ct)",
+          "sha256": "97a47631f186af5206aa4c757fec19190643f0128eb11d047125fd0008d42e15"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/Files/FileAssetCleanupRepository.cs",
+          "start": "public async Task<IReadOnlyList<FileCleanupCandidate>> Candidates(DateTime cutoff,int limit,int attempts,CancellationToken ct)",
+          "sha256": "b451e16d129455925fb5268dd1827fe01dc4c9732151a53b8f042b7895717804"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/Files/FileAssetCleanupRepository.cs",
+          "start": "public async Task<Guid?> Claim(int id,DateTime cutoff,int attempts,CancellationToken ct)",
+          "sha256": "61ea190d1cb1467a6655dcc1074da0458467681382e0ae87e4330dd4b1006d0d"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/Files/FileAssetCleanupRepository.cs",
+          "start": "public async Task<bool> ProveNoRow(string key,CancellationToken ct)",
+          "sha256": "a75dac092af5dcea18a9d26a2218688f35f3c9b37fd93f05e38203a7130dc921"
+        },
+        {
+          "file": "server/ptsOffice.Api/Infrastructure/Files/FileAssetCleanupRepository.cs",
+          "start": "public async Task Complete(int id,Guid claim,CancellationToken ct)",
+          "sha256": "87b7ddc74c9e792af54f6c69cca04c7e261b971e723452a01401dcfac0aabfd5"
+        }
+      ]
+    }
+  ],
+  "originalDeclarationCount": 137,
+  "uniqueOriginalDeclarationCount": 135,
+  "newInfrastructureDeclarationCount": 12,
+  "exceptions": {
+    "AccountRepository": [
+      "IAuthSessionStore"
+    ],
+    "GridRepository": [
+      "IGridExportReader"
+    ]
+  }
+}

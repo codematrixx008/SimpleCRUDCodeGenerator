@@ -1,0 +1,9 @@
+# GR-02 runtime continuation
+
+Retrieve `SmartOffice_GR02_20261203_SourceImplemented_VisualAcceptanceOpen_Cumulative.zip`, verify integrity report and read START_HERE, AGENTS and GR-02 rules. Do not reapply patch. Restore locked npm dependencies and run full typecheck/library/build, 8 previously blocked suites and tests in evidence/commands.txt. Use existing authorized local .NET/SQL Server environment; no migration.
+
+1. Employee GridId 1010, Department, Country, Phone/Address, embedded Phone/Address/Profile versions, lookup, Users/roles, notifications and Logs: verify header menu Hide removes the column instantly; restore from existing chooser; drag left/right; resize/auto-fit/pin/unpin; verify last visible stretches and internal RowId stays hidden. Test single remaining column.
+2. Network inspect: first mount config GET/chooser/schema; hide/reorder/resize/pin and sort/filter/page/search must not load configuration; new shown column may fetch row projection. Explicit Refresh reloads configuration plus data. Mutation/notification row refresh is data-only. Check authorization failure, schema mismatch, new scope, retry.
+3. Check header and chooser Apply/Cancel/Reset, order, visibility and widths after refresh/reopen, separately for server-enabled chooser and host/local grids. Arrange-only preserves selection on reset. Two accounts, rapid changes, stale optimistic version, save failure, logout during write; no cross-account data.
+4. Export selected/all rows and compare CSV/JSON/XLS visible column order, hidden columns excluded, row key excluded, pinned visual order, criteria/timezone/language and authorization preserved.
+5. Capture real browser screenshots, network request counts, actual API/SQL assertions and update GR02 activity and Master register; do not promote previous open cases on helper evidence.

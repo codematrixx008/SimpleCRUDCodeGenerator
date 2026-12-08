@@ -1,0 +1,60 @@
+﻿SectionKey,AppSectionId (retain),LegacyLayoutId (SQL retain),Source consumer(s),Migration note
+employee-details,100201,930001,client/src/modules/employee/form/EmployeeDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-employment,100202,930002,client/src/modules/employee/form/EmployeeDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-geography,100203,930003,client/src/modules/employee/form/EmployeeDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-phone-numbers,100204,930004,client/src/modules/employee/form/EmployeeDetailForm.tsx; client/src/modules/employee/form/EmployeeDetailForm.tsx,Same ID in every saved/unsaved or Create/Read branch
+postal-addresses,100205,930005,client/src/modules/employee/form/EmployeeDetailForm.tsx; client/src/modules/employee/form/EmployeeDetailForm.tsx,Same ID in every saved/unsaved or Create/Read branch
+employee-numerics,100206,930006,client/src/modules/employee/form/EmployeeDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-files,100207,930007,client/src/modules/employee/form/EmployeeDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-notes,100208,930008,client/src/modules/employee/form/EmployeeDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-audit,100209,930009,client/src/modules/employee/form/EmployeeDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-documents,100301,930020,client/src/modules/employee/pages/EmployeeDocumentsPage.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-notes-list,100401,930021,client/src/modules/employee/pages/EmployeeNotesPage.tsx,Direct appSectionId; preserve readable sectionId and other props
+department-detail,110201,930010,client/src/modules/departments/form/DepartmentDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+phone-detail,120201,930011,client/src/modules/phoneNumbers/form/PhoneDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+address-detail,130201,930012,client/src/modules/addresses/form/AddressDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+app-choice-detail,140201,930013,client/src/modules/appChoices/form/AppChoiceDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+app-choice-group-detail,150201,930014,client/src/modules/appChoicesGroups/form/AppChoiceGroupDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+group-choices,150202,930015,client/src/modules/appChoicesGroups/form/AppChoiceGroupDetailForm.tsx; client/src/modules/appChoicesGroups/form/AppChoiceGroupDetailForm.tsx,Same ID in every saved/unsaved or Create/Read branch
+skill-detail,160201,930016,client/src/modules/skills/form/SkillDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+country-detail,170201,930017,client/src/modules/countries/form/CountryDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+state-detail,180201,930018,client/src/modules/states/form/StateDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+city-detail,190201,930019,client/src/modules/cities/form/CityDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+application-log-information,200201,930024,client/src/modules/applicationLogs/sections/LogInformationSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+application-log-api-request,200202,930025,client/src/modules/applicationLogs/sections/RelatedApiRequestSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+application-log-exception,200203,930026,client/src/modules/applicationLogs/sections/LogExceptionSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+application-log-timeline,200204,930027,client/src/modules/applicationLogs/sections/LogRequestTimelineSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-detail,210201,930029,client/src/modules/users/form/UserCreateForm.tsx; client/src/modules/users/form/UserDetailForm.tsx,Same ID in every saved/unsaved or Create/Read branch
+role-detail,220201,930030,client/src/modules/roles/form/RoleDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-account-access,210301,930031,client/src/modules/users/form/UserSecurityForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-activation,210302,930032,client/src/modules/users/form/UserSecurityForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-password,210303,930033,client/src/modules/users/form/UserSecurityForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-sign-in-protection,210304,930034,client/src/modules/users/form/UserSecurityForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-sessions,210401,930035,client/src/modules/users/sections/UserSessionsSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-activity,210501,930036,client/src/modules/users/sections/UserActivitySection.tsx,Direct appSectionId; preserve readable sectionId and other props
+user-roles,210601,930037,client/src/modules/users/sections/UserRolesSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+role-users,220301,930038,client/src/modules/roles/sections/RoleUsersSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+document-version-history,100302,930039,client/src/modules/documents/sections/DocumentLifecycleSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+deleted-documents,100303,930040,client/src/modules/documents/sections/DeletedDocumentsSection.tsx,Direct appSectionId; preserve readable sectionId and other props
+employee-file-versions,100210,930041,client/src/modules/employee/sections/EmployeeFileVersionsSection.tsx; client/src/modules/employee/sections/EmployeeFileVersionsSection.tsx,Same ID in every saved/unsaved or Create/Read branch
+my-notification-information,230201,930100,client/src/modules/myNotifications/form/MyNotificationDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+my-notification-action,230202,930101,client/src/modules/myNotifications/form/MyNotificationDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+my-notification-message,230203,930102,client/src/modules/myNotifications/form/MyNotificationDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+my-notification-history,230204,930103,client/src/modules/myNotifications/form/MyNotificationDetailForm.tsx,Direct appSectionId; preserve readable sectionId and other props
+my-notifications-browser-alerts,230701,930104,client/src/modules/myNotifications/pages/NotificationPreferencesPage.tsx,Direct appSectionId; preserve readable sectionId and other props
+my-notifications-quiet-hours,230702,930105,client/src/modules/myNotifications/pages/NotificationPreferencesPage.tsx,Direct appSectionId; preserve readable sectionId and other props
+notification-management-information,240201,930106,client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx,Conditional admin/sent identity pair; inline explicit props
+notification-management-policy,240202,930107,client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx,Conditional admin/sent identity pair; inline explicit props
+notification-management-message,240203,930108,client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx,Conditional admin/sent identity pair; inline explicit props
+sent-notification-information,230801,930109,client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx,Conditional admin/sent identity pair; inline explicit props
+sent-notification-policy,230802,930110,client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx,Conditional admin/sent identity pair; inline explicit props
+sent-notification-message,230803,930111,client/src/modules/notificationManagement/form/NotificationManagementDetailForm.tsx,Conditional admin/sent identity pair; inline explicit props
+notification-compose-information,240701,930112,client/src/modules/notificationManagement/pages/NotificationComposePage.tsx,Direct appSectionId; preserve readable sectionId and other props
+notification-compose-recipients,240702,930113,client/src/modules/notificationManagement/pages/NotificationComposePage.tsx,Direct appSectionId; preserve readable sectionId and other props
+notification-compose-message,240703,930114,client/src/modules/notificationManagement/pages/NotificationComposePage.tsx,Direct appSectionId; preserve readable sectionId and other props
+notification-management-recipients,240301,930115,client/src/modules/notificationManagement/pages/NotificationRecipientsPage.tsx,Direct appSectionId; preserve readable sectionId and other props
+notification-management-activity,240401,930116,client/src/modules/notificationManagement/pages/NotificationActivityPage.tsx,Direct appSectionId; preserve readable sectionId and other props
+notification-management-policies,240601,930117,client/src/modules/notificationManagement/pages/NotificationPoliciesPage.tsx,Direct appSectionId; preserve readable sectionId and other props
+my-notification-compose,230901,930118,client/src/modules/myNotifications/pages/MyNotificationComposePage.tsx,Direct appSectionId; preserve readable sectionId and other props
+sent-notification-recipients,230804,930119,client/src/modules/myNotifications/pages/MySentNotificationDetail.tsx,Direct appSectionId; preserve readable sectionId and other props
+notification-compose-drafts,240704,930120,client/src/modules/notificationManagement/sections/NotificationDraftsSection.tsx,Direct appSectionId; preserve readable sectionId and other props
