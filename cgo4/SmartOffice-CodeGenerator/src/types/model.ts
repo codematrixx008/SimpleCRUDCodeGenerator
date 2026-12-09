@@ -137,6 +137,7 @@ export interface RootExtensions {
   sectionComponent?: import('../model/sectionComponentIdentity').SectionComponentDraft;
   rootKind?: RootKind | null;
   primaryTableId?: number | null;
+  crudModuleId?: number | null;
   purpose?: DesignPurpose;
   sections?: SectionNode[];
   presentation?: PresentationSettings;

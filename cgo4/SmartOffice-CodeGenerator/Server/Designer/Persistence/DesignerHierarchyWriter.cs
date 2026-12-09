@@ -31,6 +31,9 @@ internal static class DesignerHierarchyWriter
                     INSERT dbo.AppPages (PageID, PageName, PageTitle, PageKey, PrimaryTableID, ShowInMenu, SortOrder, IsActive)
                     VALUES (@PageID, @PageName, @PageTitle, @PageKey, @PrimaryTableID, @ShowInMenu, @SortOrder, @IsActive);
                 """, page);
+            // The module link is saved in the same transaction as the Page and its layout.
+            if (page.CrudModuleID.HasValue)
+                await db.ExecuteAsync("UPDATE dbo.AppPages SET CrudModuleID=@CrudModuleID WHERE PageID=@PageID;", page);
         }
         foreach (var tab in document.AppTabs.Tabs.Concat(document.AppTabs.ChildTabs))
         {

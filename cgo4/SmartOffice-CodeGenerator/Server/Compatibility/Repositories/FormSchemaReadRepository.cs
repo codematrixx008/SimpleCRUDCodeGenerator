@@ -143,6 +143,8 @@ public sealed class FormSchemaReadRepository(DbConnectionFactory factory)
     {
         var document = await DesignerReadRepository.ReadAsync(connection, transaction, pageId, cancellationToken);
         if (document is null) return null;
+        if (document.AppPages.Any(p => p.CrudModuleID.HasValue))
+            throw new CodeGenerator.Api.Generation.Models.GenerationException("MPM_SHARED_RENDERER_PENDING", "Registered MPM pages cannot use the legacy generation path. Shared rendering and ownership phases are pending.");
 
         var columnIds = document.AppLayoutMappings
             .Where(layout => layout.LayoutType == "Control" && layout.ColumnID.HasValue)

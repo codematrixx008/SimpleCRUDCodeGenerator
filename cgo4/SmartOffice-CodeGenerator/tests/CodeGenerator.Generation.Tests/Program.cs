@@ -12,6 +12,10 @@ using CodeGenerator.Api.Output.Validators;
 using CodeGenerator.Api.Templating;
 
 var root = Path.GetFullPath(args.Length > 0 ? args[0] : ".");
+if (args.Contains("--mpm-identity", StringComparer.Ordinal))
+{
+    ModuleIdentityChecks.Run(root); return;
+}
 if (args.Contains("--flp-layout", StringComparer.Ordinal))
 {
     await FrameworkLayoutPatternChecks.RunAsync(root); return;

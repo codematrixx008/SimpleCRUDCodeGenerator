@@ -1,6 +1,7 @@
 import { effectiveRootKind } from '../../../model/designerRootRules';
 import type { DesignPurpose } from '../../../types/model';
 import { useEffect, useState } from 'react';
+import { designerApi, type CrudModuleSummary } from '../../../api/designerApi';
 import { isPageName, toPageName } from '../../../model';
 import type { Doc, LocateEntry } from '../../../types/model';
 import type { EditorApi } from '../../../types/ui';
@@ -21,6 +22,20 @@ export default function PageEditor({ entry, doc, api }: PageEditorProps) {
     section => section.sectionType === 'List' || section.controls.some(control => control.columnId != null));
   const [nameDraft, setNameDraft] = useState(page.name);
   const [nameError, setNameError] = useState('');
+  const [modules, setModules] = useState<CrudModuleSummary[]>([]);
+  const [moduleStatus, setModuleStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const committedModuleId = doc.persistence?.committed.AppPages.find(p => p.PageID === doc.persistence?.identities[page.id]?.entityId)?.CrudModuleID;
+  const main = kind === 'Page' && (page.purpose == null || page.purpose === 'Main');
+  const compatibleModules = modules.filter(m => m.TableID === page.primaryTableId);
+  const defaultModule = compatibleModules.find(m => m.IsDefault);
+  useEffect(() => {
+    if (!main || page.primaryTableId == null) return;
+    let active = true;
+    setModuleStatus('loading');
+    designerApi.crudModules().then(rows => { if (active) { setModules(rows); setModuleStatus('ready'); } })
+      .catch(() => { if (active) { setModules([]); setModuleStatus('error'); } });
+    return () => { active = false; };
+  }, [main, page.id, page.primaryTableId]);
 
   useEffect(() => {
     setNameDraft(page.name);
@@ -69,15 +84,27 @@ export default function PageEditor({ entry, doc, api }: PageEditorProps) {
         </Row>
         {/* <Row label="Root type"><span>{kind ?? 'Not selected'}</span></Row> */}
         <Row label="Primary Table">
-          <select className="select" value={page.primaryTableId ?? ''} disabled={hasTableDependencies && page.primaryTableId != null}
-            onChange={(event) => api.update(page.id, { primaryTableId: event.target.value ? Number(event.target.value) : null })}>
+          <select className="select" value={page.primaryTableId ?? ''} disabled={committedModuleId != null || (hasTableDependencies && page.primaryTableId != null)}
+            onChange={(event) => api.update(page.id, { primaryTableId: event.target.value ? Number(event.target.value) : null, crudModuleId: null })}>
             <option value="">Not assigned</option>
             {doc.schemas.tables.tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}
           </select>
         </Row>
+        {main && page.primaryTableId != null && <>
+          <Row label="CRUD Module">
+            <select className="select" aria-label="CRUD Module" value={page.crudModuleId ?? ''}
+              disabled={committedModuleId != null || moduleStatus !== 'ready'}
+              onChange={event => api.update(page.id, { crudModuleId: event.target.value ? Number(event.target.value) : null })}>
+              <option value="">{defaultModule ? `Default for new page: ${defaultModule.ModuleKey}` : 'No reviewed module selected'}</option>
+              {compatibleModules.map(m => <option key={m.CrudModuleID} value={m.CrudModuleID}>{m.ModuleKey}{m.IsDefault ? ' (Default)' : ''}</option>)}
+              {page.crudModuleId != null && !compatibleModules.some(m => m.CrudModuleID === page.crudModuleId) && <option value={page.crudModuleId}>Module #{page.crudModuleId} (unavailable)</option>}
+            </select>
+          </Row>
+          <span className="muted small">{moduleStatus === 'error' ? 'Module catalog could not be loaded.' : committedModuleId != null ? 'Saved module association is protected until ownership reassignment is available.' : 'Choose a reviewed module. New pages reuse the registered default on Final Save; existing pages require explicit mapping.'}</span>
+        </>}
         {/* <Row label="Table ID"><span>{page.primaryTableId ?? '—'}</span></Row> */}
         {hasTableDependencies && page.primaryTableId != null && <span className="muted small">Remove bound controls or grids before changing the primary table. Empty sections can be retained.</span>}
-        {kind && <Row label="Purpose"><select className="select" value={page.purpose ?? (kind === 'Page' ? 'Main' : 'Custom')}
+        {kind && <Row label="Purpose"><select className="select" disabled={committedModuleId != null} value={page.purpose ?? (kind === 'Page' ? 'Main' : 'Custom')}
           onChange={(event) => api.update(page.id, { purpose: event.target.value as DesignPurpose })}>
           {['Main','AddEdit','Search','Lookup','Preview','Custom'].map((purpose) => <option key={purpose}>{purpose}</option>)}
         </select></Row>}

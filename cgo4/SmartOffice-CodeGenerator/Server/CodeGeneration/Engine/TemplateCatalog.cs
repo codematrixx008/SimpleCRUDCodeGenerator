@@ -11,6 +11,10 @@ public static class TemplateCatalog
         new("SG02","React/FormSchema.sbn","client/src/modules/{{ module_key }}/config/{{ section_form_name }}.schema.ts"),
         new("SG03","React/SectionCrudForm.sbn","client/src/modules/{{ module_key }}/form/{{ section_form_name }}.tsx")
     });
+    // MPM ownership classification. These lists do not yet change the legacy renderer.
+    public static bool IsPageTemplate(string id) => id is "R01" or "R04" or "R05" or "R06" or "R07" or "R08" or "R09" or "R13";
+    public static IReadOnlyList<TemplateDefinition> SharedCrud => StandardCrud.Where(t => !IsPageTemplate(t.Id)).ToArray();
+    public static IReadOnlyList<TemplateDefinition> PagePresentation => StandardCrud.Where(t => IsPageTemplate(t.Id)).ToArray();
     // One entry per output file. No module or baseline-specific template selection.
     public static IReadOnlyList<TemplateDefinition> StandardCrud { get; } = Array.AsReadOnly(new TemplateDefinition[]
     {

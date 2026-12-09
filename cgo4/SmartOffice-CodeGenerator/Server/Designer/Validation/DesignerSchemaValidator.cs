@@ -41,6 +41,7 @@ public sealed class DesignerSchemaValidator
         Require(tabs.Tabs is not null && tabs.ChildTabs is not null && document.AppColumns!.DbColumns is not null,
             "Incomplete definition collections.");
         RequireRows(pages, "AppPages");
+        Require(pages.All(p => p.CrudModuleID is null || (p.CrudModuleID > 0 && p.PrimaryTableID > 0)), "A CRUD module association requires positive registered module and table IDs.");
         RequireRows(tabs.Tabs, "parent tabs");
         RequireRows(tabs.ChildTabs, "child tabs");
         RequireRows(sections, "AppSections");

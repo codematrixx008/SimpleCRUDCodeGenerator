@@ -2,7 +2,11 @@ import httpClient from '../util/httpClient';
 import type { DesignerDocument, DesignerGrid, DesignerGridCatalogEntry, DesignerGridRelation, DesignerPage, DesignerSourceFile, DesignerSourceContent } from '../models/designer/DesignerDocument';
 
 export interface DesignerEntityType { EntityTypeId: number; EntityTypeCode: string; EntityTypeName: string }
+export interface CrudModuleSummary { CrudModuleID: number; TableID: number; ModuleKey: string; GeneratedSymbol: string; IsDefault: boolean }
 export const designerApi = {
+  async crudModules(): Promise<CrudModuleSummary[]> {
+    return (await httpClient.get<CrudModuleSummary[]>('/designer/crud-modules')).data;
+  },
   async entityTypes(): Promise<DesignerEntityType[]> {
     return (await httpClient.get<DesignerEntityType[]>('/designer/entity-types')).data;
   },

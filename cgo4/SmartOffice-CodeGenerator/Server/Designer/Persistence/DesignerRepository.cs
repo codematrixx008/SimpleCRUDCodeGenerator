@@ -38,10 +38,14 @@ public sealed class DesignerRepository(DbConnectionFactory factory)
                 throw new MetadataConflictException();
             previous.Add(stored);
         }
+        if (previous.SelectMany(d => d.AppPages).Any(p => p.CrudModuleID.HasValue && request.DeletedPageIDs.Contains(p.PageID)))
+            throw new MetadataValidationException("MPM registered page deletion requires the reviewed shared artifact retirement workflow; not enabled in this checkpoint.");
         var externalGrids = await CheckOwnershipAsync(db, request, previous, connection, transaction, cancellationToken);
 
         // 02. Allocate IDs centrally. Existing positive IDs have already been checked against the scope.
-        var document = DesignerSaveReceipt.Stamp(request, await AllocateAsync(db, request));
+        var allocated = await AllocateAsync(db, request);
+        var resolved = await CrudModuleMetadataRepository.ResolveAsync(connection, transaction, allocated, previous, cancellationToken);
+        var document = DesignerSaveReceipt.Stamp(request, resolved);
         var ownedTabs = previous.SelectMany(item => item.AppTabs.Tabs.Concat(item.AppTabs.ChildTabs)).Select(item => item.TabID).ToArray();
         var ownedSections = previous.SelectMany(item => item.AppSections).Select(item => item.SectionID).ToArray();
 

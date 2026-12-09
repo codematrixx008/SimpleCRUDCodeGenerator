@@ -13,6 +13,7 @@ export interface DesignerPage {
   PageTitle: string;
   PageKey: string;
   PrimaryTableID: number | null;
+  CrudModuleID?: number | null;
   ShowInMenu: boolean;
   SortOrder: number | null;
   IsActive: boolean;

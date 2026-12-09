@@ -234,8 +234,12 @@ export function serializeDesignerDocument(doc: Doc): DesignerDocument {
     pageNames.add(pageName);
     pageKeys.add(pageKey.toLowerCase());
     const primaryTable = page.tabs.map((tab) => findModuleTable(tab, doc.schemas.tables)).find(Boolean);
+    const primaryTableId = page.primaryTableId !== undefined ? page.primaryTableId : oldPage?.PrimaryTableID ?? primaryTable?.id ?? null;
+    if (page.crudModuleId != null && (!Number.isSafeInteger(page.crudModuleId) || page.crudModuleId <= 0 || effectiveRootKind(page) !== 'Page' || primaryTableId == null || (page.purpose != null && page.purpose !== 'Main')))
+      throw new Error('A CRUD module requires a positive reviewed module identity and an assigned Main Page table.');
     result.AppPages.push({ PageID: pageID, PageName: page.name, PageTitle: page.pageTitle ?? oldPage?.PageTitle ?? page.name,
-      PageKey: pageKey, PrimaryTableID: page.primaryTableId !== undefined ? page.primaryTableId : oldPage?.PrimaryTableID ?? primaryTable?.id ?? null,
+      PageKey: pageKey, PrimaryTableID: primaryTableId,
+      ...(page.crudModuleId != null ? { CrudModuleID: page.crudModuleId } : {}),
       ShowInMenu: effectiveRootKind(page) === 'Page' && (page.showInMenu ?? oldPage?.ShowInMenu ?? true), SortOrder: oldPage?.SortOrder ?? pageIndex, IsActive: oldPage?.IsActive ?? true });
     const kind = effectiveRootKind(page);
     const explicitTable = page.primaryTableId == null ? undefined : doc.schemas.tables.tables.find((item) => item.id === page.primaryTableId);

@@ -12,7 +12,8 @@ namespace CodeGenerator.Api.CodeGeneration.Metadata;
 public sealed record RegisteredTableMetadata(AppTable Table, AppColumn[] Columns);
 public sealed record LinkedDesignSnapshot(int PageId, FormSchemaSnapshot Layout, AppTable Table);
 public sealed record AppGenerationSnapshot(FormSchemaSnapshot Layout, AppTable Table, RegisteredTableMetadata[]? RegisteredTables = null,
-    LinkedDesignSnapshot[]? LinkedDesigns = null);
+    LinkedDesignSnapshot[]? LinkedDesigns = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] ModuleIdentity[]? CrudModules = null);
 
 // One consistent snapshot of application-owned metadata. No business-table or catalog queries.
 public sealed class GenerationMetadataReader(DbConnectionFactory factory)
@@ -161,9 +162,11 @@ public sealed class GenerationMetadataReader(DbConnectionFactory factory)
                 return new LinkedDesignSnapshot(p.Key, new(p.Value, t.Columns), t.Table);
             }).ToArray();
             // Keep the ordinary single-design snapshot shape (apart from the optional null property).
+            var boundIds = documents.Values.SelectMany(d => d.AppPages).Select(p => p.CrudModuleID).OfType<int>().ToHashSet();
+            var modules = boundIds.Count == 0 ? null : (await CrudModuleMetadataRepository.ListAsync(connection, tx, ct)).Where(m => boundIds.Contains(m.CrudModuleID)).ToArray();
             return new(new(documents[pageId], primary.Columns), primary.Table,
                 tables.Values.Where(t => t.Table.TableId != primary.Table.TableId || parentIds.Contains(primary.Table.TableId)).ToArray(),
-                linked.Length == 0 ? null : linked);
+                linked.Length == 0 ? null : linked, modules);
         }
     }
 }

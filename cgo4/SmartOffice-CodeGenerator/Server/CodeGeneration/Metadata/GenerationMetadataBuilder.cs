@@ -13,6 +13,24 @@ public static class GenerationMetadataBuilder
 {
     public static GenerationMetadata Build(AppGenerationSnapshot snapshot, int pageId)
     {
+        // Fail closed until the shared renderer, registration and ownership lifecycle are implemented.
+        // A registered module must never be rendered by the legacy PageKey-derived CRUD path.
+        var designs = (snapshot.LinkedDesigns ?? []).Append(new LinkedDesignSnapshot(pageId, snapshot.Layout, snapshot.Table));
+        var registered = new List<(ModuleContract Module, PagePresentation Page)>();
+        foreach (var design in designs)
+        {
+            var page = design.Layout.Document.AppPages.Single();
+            if (page.CrudModuleID is not int moduleId) continue;
+            var identity = (snapshot.CrudModules ?? []).SingleOrDefault(m => m.CrudModuleID == moduleId)
+                ?? throw Invalid($"Missing registered MPM module {moduleId} for PageID {page.PageID}.");
+            var contract = ModuleContract.Build(identity, design.Table, design.Layout.Columns);
+            registered.Add((contract, PagePresentation.Build(design.Layout, contract)));
+        }
+        if (registered.Count > 0)
+        {
+            var plan = ModuleGenerationPlan.Build(registered);
+            throw Invalid($"MPM identity plan contains {plan.Modules.Length} module(s), {plan.Pages.Length} page(s) and {plan.Artifacts.Length} planned ordinary artifacts. Shared renderer/publication phases are pending; legacy generation is disabled for these bindings.");
+        }
         var root = snapshot.Layout.Document.AppLayoutMappings.SingleOrDefault(p => p.PageID == pageId && p.ParentLayoutID is null);
         if (root?.LayoutType == "Component")
         {

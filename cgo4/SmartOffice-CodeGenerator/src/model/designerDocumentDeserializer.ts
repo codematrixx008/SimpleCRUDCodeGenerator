@@ -124,7 +124,7 @@ export function deserializeDesignerDocument(document: DesignerDocument, tables: 
       : undefined;
     if (root.LayoutType !== 'Page' && !direct.some((row) => row.LayoutType === 'Tab')) {
       doc.pages.push({ id, type: 'Page', rootKind: root.LayoutType, name: definition.PageName,
-        pageTitle: definition.PageTitle, primaryTableId: definition.PrimaryTableID, showInMenu: false,
+        pageTitle: definition.PageTitle, primaryTableId: definition.PrimaryTableID, crudModuleId: definition.CrudModuleID, showInMenu: false,
         tabs: [], sections: direct.map((row, index) => section(row, canvasWidth, null, index)),
         purpose: settings(root).DesignPurpose, presentation: settings(root).Presentation, sectionComponent,
         layoutUnits: canvasWidth, tabControl: false, locked: settings(root).Locked });
@@ -143,7 +143,7 @@ export function deserializeDesignerDocument(document: DesignerDocument, tables: 
         index: row.PositionIndex ?? 0, visible: tab.IsVisible, locked: settings(row).Locked ?? false,
         children: children(row.LayoutID).map((item) => child(item, tabId, canvasWidth)) };
     });
-    doc.pages.push({ id, type: 'Page', rootKind: root.LayoutType, primaryTableId: definition.PrimaryTableID, purpose: settings(root).DesignPurpose, presentation: settings(root).Presentation, sectionComponent, name: definition.PageName, pageTitle: definition.PageTitle, showInMenu: definition.ShowInMenu, tabs, layoutUnits: canvasWidth, legacyConversion: legacy || document.AppLayoutMappings.some((row) => row.LayoutType === 'Row' && visited.has(row.LayoutID) && !beforePage.has(row.LayoutID)), tabControl: settings(root).TabControl ?? !!tabs.length, locked: settings(root).Locked });
+    doc.pages.push({ id, type: 'Page', rootKind: root.LayoutType, primaryTableId: definition.PrimaryTableID, crudModuleId: definition.CrudModuleID, purpose: settings(root).DesignPurpose, presentation: settings(root).Presentation, sectionComponent, name: definition.PageName, pageTitle: definition.PageTitle, showInMenu: definition.ShowInMenu, tabs, layoutUnits: canvasWidth, legacyConversion: legacy || document.AppLayoutMappings.some((row) => row.LayoutType === 'Row' && visited.has(row.LayoutID) && !beforePage.has(row.LayoutID)), tabControl: settings(root).TabControl ?? !!tabs.length, locked: settings(root).Locked });
   }
   if (visited.size !== document.AppLayoutMappings.length) throw new Error('Unreachable layout nodes.');
   doc.persistence = { identities, committed: document };

@@ -22,6 +22,15 @@ public sealed class DesignerController(DesignerReadRepository reader, DesignerSe
         return Ok(await DesignerSchemaPrerequisites.InspectAsync(connection, null, cancellationToken));
     }
 
+    [HttpGet("crud-modules")]
+    public async Task<IActionResult> CrudModules(CancellationToken cancellationToken)
+    {
+        await using var connection = factory.CreateConnection();
+        await connection.OpenAsync(cancellationToken);
+        var modules = await CrudModuleMetadataRepository.ListAsync(connection, null, cancellationToken);
+        return new JsonResult(modules.Where(m => m.IsActive).Select(m => new { m.CrudModuleID, m.TableID, m.ModuleKey, m.GeneratedSymbol, m.IsDefault }), ContractOptions);
+    }
+
     [HttpGet("pages")]
     public async Task<IActionResult> Pages(CancellationToken cancellationToken) =>
         new JsonResult(await reader.ListAsync(cancellationToken), ContractOptions);

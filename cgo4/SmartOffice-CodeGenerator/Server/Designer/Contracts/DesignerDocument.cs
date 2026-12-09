@@ -3,13 +3,19 @@ using System.Text.Json;
 namespace CodeGenerator.Api.Models.Designer;
 
 public sealed record DesignerPage(int PageID, string PageName, string PageTitle, string PageKey,
-    int? PrimaryTableID, bool ShowInMenu, int? SortOrder, bool IsActive);
+    int? PrimaryTableID, bool ShowInMenu, int? SortOrder, bool IsActive)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public int? CrudModuleID { get; init; }
+}
 
 public sealed record DesignerCatalogEntry(int PageID, string PageName, string PageTitle, string PageKey,
     int? PrimaryTableID, bool ShowInMenu, int? SortOrder, bool IsActive, int? RootLayoutID,
     string? LayoutType, string? DesignPurpose, int? OwningModulePageID = null,
     string? ComponentName = null, int? AddEditDesignPageID = null)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public int? CrudModuleID { get; init; }
     public DesignerCatalogNode[] Nodes { get; init; } = [];
 }
 

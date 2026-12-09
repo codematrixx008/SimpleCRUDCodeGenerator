@@ -14,9 +14,12 @@ public sealed class DesignerReadRepository(DbConnectionFactory factory)
     public async Task<DesignerPage[]> ListAsync(CancellationToken cancellationToken)
     {
         await using var connection = factory.CreateConnection();
-        return (await connection.QueryAsync<DesignerPage>(new CommandDefinition(
+        await connection.OpenAsync(cancellationToken);
+        var pages = (await connection.QueryAsync<DesignerPage>(new CommandDefinition(
             "SELECT PageID, PageName, PageTitle, PageKey, PrimaryTableID, ShowInMenu, SortOrder, IsActive FROM dbo.AppPages ORDER BY SortOrder, PageID",
             cancellationToken: cancellationToken))).ToArray();
+        var bindings = await CrudModuleMetadataRepository.ReadBindingsAsync(connection, null, pages.Select(p => p.PageID).ToArray(), cancellationToken);
+        return pages.Select(p => bindings.TryGetValue(p.PageID, out var id) ? p with { CrudModuleID = id } : p).ToArray();
     }
 
     public async Task<DesignerCatalogEntry[]> ListDesignsAsync(CancellationToken cancellationToken)
@@ -78,7 +81,8 @@ public sealed class DesignerReadRepository(DbConnectionFactory factory)
             nodes = (await rows.ReadAsync<DesignerCatalogNode>()).ToArray();
         }
         var byPage = nodes.ToLookup(node => node.HostPageID);
-        return entries.Select(entry => entry with { Nodes = byPage[entry.PageID].ToArray() }).ToArray();
+        var bindings = await CrudModuleMetadataRepository.ReadBindingsAsync(connection, transaction, entries.Select(e => e.PageID).Distinct().ToArray(), cancellationToken);
+        return entries.Select(entry => entry with { Nodes = byPage[entry.PageID].ToArray(), CrudModuleID = bindings.TryGetValue(entry.PageID, out var id) ? id : null }).ToArray();
     }
 
     public async Task<DesignerEntityType[]> ListEntityTypesAsync(CancellationToken cancellationToken)
@@ -230,6 +234,8 @@ public sealed class DesignerReadRepository(DbConnectionFactory factory)
             actions = (await results.ReadAsync<DesignerToolbarAction>()).ToArray();
         }
         if (pages.Length == 0) return null;
+        var bindings = await CrudModuleMetadataRepository.ReadBindingsAsync(connection, transaction, pages.Select(p => p.PageID).ToArray(), cancellationToken);
+        pages = pages.Select(p => bindings.TryGetValue(p.PageID, out var id) ? p with { CrudModuleID = id } : p).ToArray();
         if (layouts.Count(row => CodeGenerator.Api.Services.Designer.DesignerRootRules.IsRoot(row.LayoutType) && row.ParentLayoutID is null) != 1)
             throw new MetadataValidationException("The page must have exactly one root layout.");
         const string gridSql = """
