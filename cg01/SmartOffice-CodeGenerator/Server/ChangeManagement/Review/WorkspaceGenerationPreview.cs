@@ -162,7 +162,7 @@ public sealed class WorkspaceGenerationPreview(ModuleCodeGenerator generator)
         if (ordinaryModels.Select(m => m.ModuleKey).Distinct(StringComparer.OrdinalIgnoreCase).Count() != ordinaryModels.Length ||
             ordinaryModels.Select(m => m.EntityName).Distinct(StringComparer.OrdinalIgnoreCase).Count() != ordinaryModels.Length ||
             ordinaryModels.Select(m => m.ServerModuleNamespace).Distinct(StringComparer.OrdinalIgnoreCase).Count() != ordinaryModels.Length ||
-            ordinaryModels.SelectMany(m => new[] { m.ParentTabId, m.ListTabId, m.DetailTabId }).Distinct().Count() != 3 * ordinaryModels.Length ||
+            ordinaryModels.SelectMany(m => m.AllTabIds).Distinct().Count() != ordinaryModels.Sum(m => m.AllTabIds.Length) ||
             ordinaryModels.Select(m => m.GridId).Distinct().Count() != ordinaryModels.Length)
             throw new InvalidOperationException("Conflicting ordinary module identities in the project generation plan.");
         var individual = accumulator.Files().Where(f => !FreshWorkspacePolicy.IsSql(f.RelativePath)).ToArray();
@@ -357,7 +357,7 @@ public sealed class WorkspaceGenerationPreview(ModuleCodeGenerator generator)
             ordinary.Select(m => m.ServerModuleNamespace).Distinct(StringComparer.OrdinalIgnoreCase).Count() != ordinary.Length ||
             modules.Select(m => m.GridId).Distinct().Count() != modules.Length ||
             modules.Select(m => m.GridKey).Distinct(StringComparer.OrdinalIgnoreCase).Count() != modules.Length ||
-            modules.SelectMany(m => m.TabIds).Distinct().Count() != 3 * modules.Length ||
+            modules.SelectMany(m => m.TabIds).Distinct().Count() != modules.Sum(m => m.TabIds.Length) ||
             modules.SelectMany(m => m.Di.Select(d => d.Interface)).Distinct(StringComparer.OrdinalIgnoreCase).Count() != 2 * modules.Length)
             throw new InvalidOperationException("Conflicting ordinary module identities in the output generation plan.");
         var individual = artifacts.Files();
@@ -373,15 +373,24 @@ public sealed class WorkspaceGenerationPreview(ModuleCodeGenerator generator)
         foreach (var section in model.SectionPlans ?? [])
         {
             var definition = section.Definition;
+            var reviewed = definition.Dependencies is { Length: > 0 } ? ReviewedSectionRuntimeProfile.Resolve(section) : null;
             var descriptor = new SectionIntegrationContribution(definition.DesignPageId, definition.OwningModulePageId,
-                definition.ModuleKey, definition.ComponentName, definition.GridId, definition.AddEditDesignPageId, definition.Dependencies ?? []);
+                definition.ModuleKey, definition.ComponentName, definition.GridId, definition.AddEditDesignPageId, definition.Dependencies ?? [], reviewed);
             if (sections.TryGetValue(definition.DesignPageId,out var previous) && JsonSerializer.Serialize(previous) != JsonSerializer.Serialize(descriptor))
                 throw new InvalidOperationException("Conflicting section integration identity.");
             sections[definition.DesignPageId] = descriptor;
             if (definition.Dependencies is { Length: > 0 })
             {
                 foreach (var dep in definition.Dependencies) declaredPaths.Add($"client/src/modules/{definition.ModuleKey}/{dep.Path}");
-                issues.Add(new("OUTPUT_DECLARED_SECTION", "Declared specialized section requires reviewed target runtime dependencies; preview only.", model.PageId));
+                if (reviewed is null)
+                    issues.Add(new("OUTPUT_DECLARED_SECTION", "No matching reviewed specialized runtime profile; preview only.", model.PageId));
+                else
+                {
+                    foreach (var path in reviewed.RequiredHostTextHashes.Keys)
+                        if (individual.Any(f=>string.Equals(f.RelativePath,path,StringComparison.OrdinalIgnoreCase)))
+                            issues.Add(new("OUTPUT_DECLARED_SECTION", "Generated output would overwrite a reviewed authored dependency: " + path, model.PageId));
+                    notes.Add($"Page {model.PageId}: Reviewed external runtime contract {reviewed.ContractId}; target integration is not verified.");
+                }
             }
             else
             {
@@ -543,7 +552,7 @@ public sealed class WorkspaceGenerationPreview(ModuleCodeGenerator generator)
         if(!model.IndependentOnly)models.Insert(0,model);
         if(models.Select(m=>m.ModuleKey).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=models.Count ||
             models.Select(m=>m.EntityName).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=models.Count ||
-            models.SelectMany(m=>new[]{m.ParentTabId,m.ListTabId,m.DetailTabId}).Distinct().Count()!=3*models.Count ||
+            models.SelectMany(m=>m.AllTabIds).Distinct().Count()!=models.Sum(m=>m.AllTabIds.Length) ||
             models.Select(m=>m.GridId).Distinct().Count()!=models.Count)
             throw new InvalidOperationException("Conflicting ordinary module identities in the linked generation plan.");
         foreach(var module in models)
@@ -613,7 +622,20 @@ public sealed class WorkspaceGenerationPreview(ModuleCodeGenerator generator)
                 if(!existing.Exists || dep.Export is string symbol && (existing.Text is null || !DeclaredExportExists(existing.Text,symbol)))
                     decisions.Add(new(path,"Blocked","Declared dependency or named export missing: "+dep.Role,[]));
             }
-            decisions.Add(new(prefix+"sections/"+plan.Definition.ComponentName+".tsx","Blocked","Declared section preview only: native generation and runtime contract compatibility remain pending.",[]));
+            var reviewed=ReviewedSectionRuntimeProfile.Resolve(plan);
+            if (reviewed is null)
+                decisions.Add(new(prefix+"sections/"+plan.Definition.ComponentName+".tsx","Blocked","No matching reviewed specialized runtime profile.",[]));
+            else
+            {
+                foreach (var required in reviewed.RequiredHostTextHashes)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var existing=sources.Read(workspace,required.Key);ReadHash(required.Key,existing.Hash);
+                    if(existing.Text is null || !string.Equals(ReviewedSectionRuntimeProfile.TextHash(existing.Text),required.Value,StringComparison.OrdinalIgnoreCase) || ordinary.Any(f=>string.Equals(f.RelativePath,required.Key,StringComparison.OrdinalIgnoreCase)))
+                        decisions.Add(new(required.Key,"Blocked","Reviewed authored dependency missing, modified, or would be overwritten; review target contract.",[]));
+                }
+                decisions.Add(new(prefix+"sections/"+plan.Definition.ComponentName+".tsx","Blocked","Reviewed source profile available; Existing-target native integration acceptance remains pending.",[]));
+            }
         }
         foreach(var plan in (model.SectionPlans ?? []).Where(p=>p.Definition.Dependencies is not {Length:>0} && p.Definition.ContextBindings is {Length:>0}))
             decisions.Add(new($"client/src/modules/{plan.Definition.ModuleKey}/sections/{plan.Definition.ComponentName}.tsx","Blocked","Declared numeric context preview only: verify existing runtime execution contract before Apply.",[]));

@@ -118,7 +118,9 @@
 .pgw-filters input,.pgw-filters select { height:var(--control-h); max-width:240px; color:var(--fg); background:var(--input-bg); border:1px solid var(--line); border-radius:var(--r-sm); padding:0 var(--sp-6); }
 .pgw-filters span { color:var(--muted); font-size:var(--fs-sm); }
 
-/* Generation-only review uses the existing compact source/diff/tree components. */
-.gow-output-split { min-height: 320px; max-height: 52vh; }
-.gow-output-split .fresh-tabs { display:flex; flex-wrap:wrap; gap:4px; }
-.gow-output-split details pre { max-height: 140px; overflow:auto; }
+/* Output-only and Existing share the same review dock and saved layout preferences. */
+.gow-scope-panel { flex:none; max-height:32vh; overflow:auto; padding:var(--sp-8); border-bottom:1px solid var(--line); background:var(--panel-2); }
+.gow-scope-panel > label { display:inline-flex; align-items:center; gap:var(--sp-4); margin:var(--sp-4); }
+.gow-scope-panel input[type=number] { width:100px; height:var(--control-h); }
+.gow-scope-panel h4,.gow-scope-panel p { margin:var(--sp-4) 0; }
+.gux-issue-context { grid-column:1/-1; color:var(--muted); overflow-wrap:anywhere; }

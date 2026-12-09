@@ -49,6 +49,25 @@ public sealed class GenerationMetadataReader(DbConnectionFactory factory)
             if (projections > 16384) throw new InvalidOperationException("Project metadata projection capacity reached.");
             roots.Add(root.PageId, projection);
         }
+        // A declared hook-backed SectionList consumes an authored non-Standard Main as metadata
+        // only. Do not try to emit ordinary CRUD for that owner; its snapshot is retained in
+        // each dependent component/host/popup for fingerprints, validation and SQL export.
+        var authoredOwners = new HashSet<int>();
+        foreach (var pair in roots)
+        {
+            if (!pair.Value.Layout.Document.AppLayoutMappings.Any(l => l.PageID == pair.Key && l.ParentLayoutID is null && l.LayoutType == "Component")) continue;
+            try
+            {
+                var definition = SectionGridMetadata.ReadDefinition(pair.Value, pair.Key);
+                if (definition.Dependencies is { Length: > 0 } && roots.TryGetValue(definition.OwningModulePageId, out var owner) && !owner.Table.IsStandardGridSource)
+                    authoredOwners.Add(definition.OwningModulePageId);
+            }
+            catch (InvalidOperationException) { /* Invalid component remains a normal blocking candidate. */ }
+        }
+        foreach (var id in authoredOwners) roots.Remove(id);
+        scope = scope.Select(entry => authoredOwners.Contains(entry.PageId)
+            ? entry with { Status = "ReferenceOnly", Reason = "Existing authored module; declared SectionList dependency, no ordinary CRUD generation." }
+            : entry).ToArray();
         await tx.CommitAsync(ct);
         return new ProjectGenerationSnapshot(scope, roots);
     }

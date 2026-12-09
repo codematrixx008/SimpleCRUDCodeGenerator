@@ -1,4 +1,5 @@
 using CodeGenerator.Api.CodeGeneration.Metadata;
+using CodeGenerator.Api.CodeGeneration.Contracts;
 
 namespace CodeGenerator.Api.CodeGeneration.Output;
 
@@ -12,4 +13,4 @@ internal sealed record ModuleIntegrationContribution(int PageId, string ModuleKe
     string RetainedParserReviewPath, string RetainedPopupReviewRoot);
 
 internal sealed record SectionIntegrationContribution(int DesignPageId, int OwnerPageId, string ModuleKey,
-    string ComponentName, int GridId, int? AddEditDesignPageId, SectionDependency[] ExternalDependencies);
+    string ComponentName, int GridId, int? AddEditDesignPageId, SectionDependency[] ExternalDependencies, ReviewedSectionRequirement? ReviewedRuntime = null);

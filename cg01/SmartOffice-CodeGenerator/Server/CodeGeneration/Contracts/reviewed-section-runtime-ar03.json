@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "revision": "AR03-RCS-reviewed-20261209-v1",
+  "contracts": [
+    {
+      "contractId": "AR03-OwnerAddresses-1006",
+      "tableId": 8330,
+      "gridId": 1006,
+      "rowIdColumnId": 83301,
+      "moduleKey": "addresses",
+      "routeKey": "OwnerAddresses",
+      "componentName": "PostalAddressesRelatedSection",
+      "formColumnIds": [
+        83303,
+        83304,
+        83305
+      ],
+      "columns": [
+        {
+          "id": 83301,
+          "wire": "addressId",
+          "sqlType": "int"
+        },
+        {
+          "id": 83302,
+          "wire": "entityId",
+          "sqlType": "nvarchar"
+        },
+        {
+          "id": 83402,
+          "wire": "entityTypeId",
+          "sqlType": "int"
+        },
+        {
+          "id": 83303,
+          "wire": "addressType",
+          "sqlType": "nvarchar"
+        },
+        {
+          "id": 83304,
+          "wire": "completeAddress",
+          "sqlType": "nvarchar"
+        },
+        {
+          "id": 83305,
+          "wire": "map",
+          "sqlType": "bit"
+        }
+      ],
+      "contexts": [
+        {
+          "Name": "entityId",
+          "ValueSource": "ParentKey",
+          "ValueType": "String"
+        },
+        {
+          "Name": "entityTypeId",
+          "ValueSource": "ResolvedOwnerTypeId",
+          "ValueType": "Int32"
+        }
+      ],
+      "dependencies": [
+        {
+          "Role": "FormHook",
+          "Path": "hooks/useAddressSectionCrudForm.ts",
+          "Export": "useAddressSectionCrudForm"
+        },
+        {
+          "Role": "FormSessionProps",
+          "Path": "hooks/useAddressSectionCrudForm.ts",
+          "Export": "AddressCrudSessionProps"
+        },
+        {
+          "Role": "FormSchema",
+          "Path": "config/address.schema.ts",
+          "Export": "ADDRESS_FORM_SCHEMA"
+        },
+        {
+          "Role": "Stylesheet",
+          "Path": "sections/PostalAddressesSection.css",
+          "CssPrefix": "bs-address-fields"
+        },
+        {
+          "Role": "EntityModel",
+          "Path": "model/AddressModel.ts",
+          "Export": "AddressEntity"
+        },
+        {
+          "Role": "FormValues",
+          "Path": "model/AddressModel.ts",
+          "Export": "AddressFormValues"
+        },
+        {
+          "Role": "EmptyValues",
+          "Path": "model/AddressModel.ts",
+          "Export": "emptyAddress",
+          "OwnerColumnID": 83302,
+          "OwnerTypeColumnID": 83402
+        },
+        {
+          "Role": "RecordService",
+          "Path": "data/address.service.ts",
+          "Export": "AddressService"
+        },
+        {
+          "Role": "DeleteMutation",
+          "Path": "data/address.queries.ts",
+          "Export": "useDeleteAddressMutation",
+          "OwnerArgument": "owner"
+        },
+        {
+          "Role": "OwnerHeaders",
+          "Path": "data/address.queries.ts",
+          "Export": "addressOwnerHeaders"
+        }
+      ],
+      "hostFiles": {
+        "client/src/framework/entities/entityType.service.ts": "b93e85c079143666cfac88cadd63a22cbfe802df89327457b91fde0f94a4b814",
+        "client/src/modules/addresses/config/address.schema.ts": "deb425a25ab69f04e20843d72277e81354c7d57b8ebcd2c55b7e8b2abf3fdf06",
+        "client/src/modules/addresses/data/address.api.ts": "7770ed5acb5c1714405c3bd031d6a935c3439076be0b446e6459fb99cb62f17e",
+        "client/src/modules/addresses/data/address.provider.ts": "dab0391f8ee53b9eded6a55828a71c2d2cc1d9a4b39da2471911d790d6038f4f",
+        "client/src/modules/addresses/data/address.queries.ts": "c828176bc1f7ed642579550eae2e85e0f86c735de8330ab8b3024cf619218c4f",
+        "client/src/modules/addresses/data/address.route.ts": "8577566b36c5c03da3db00b25860bcfb62f4dc00bc2d13c2760b6b5dcf09850b",
+        "client/src/modules/addresses/data/address.service.ts": "ed83dec1ef642b1de7a425baefd748cecebd93065466dd51f57641743f39f897",
+        "client/src/modules/addresses/form/AddressDetailForm.tsx": "5eefe89c12bdfd21e5cf9824e7d751a4c0a88b27c65409098d99df38752128ff",
+        "client/src/modules/addresses/form/AddressSectionCrudForm.tsx": "ae178440312cf888c90e67bdf792f4c85efe13add741c0583ac9763d988c0749",
+        "client/src/modules/addresses/hooks/useAddressDetailPage.ts": "5ea861043bd2aa522bf3ce17ca20bac8a22794da8c5da839a18ce6d38e844186",
+        "client/src/modules/addresses/hooks/useAddressListPage.ts": "2f6199766f731b660e2a2eb8389cf736ba4f55323805b8da8ac44bc8662456bf",
+        "client/src/modules/addresses/hooks/useAddressSectionCrudForm.ts": "438ca9dc6e2e0e2ec662c649f2ad7cc01db9925bba2068ff29332a7f1231e1a6",
+        "client/src/modules/addresses/ids.ts": "4e65e05e7405fed4a4ea5a63e762b529d26056ea8991ed1ec6bd31284edb60bb",
+        "client/src/modules/addresses/model/AddressModel.ts": "718d67bb79ceaa6ed7a1d44a04892d690409c52af09a4bb68d88754c648ec3cb",
+        "client/src/modules/addresses/module.ts": "0ee330896509c8161e84e0b68d4c699e063773a2a62704fc3f143b8bde26f523",
+        "client/src/modules/addresses/pages/AddressDetail.tsx": "69c82755502143b5c2426bf863aa8295515f74408428f726a1994aaf9892f2ac",
+        "client/src/modules/addresses/pages/AddressList.tsx": "5f27aacc8a2a14e639192547f8ada11a79f52aac9dd20229660d977efc47a591",
+        "client/src/modules/addresses/sections/PostalAddressesSection.css": "0577571e20b1c8cee75824d90affe42195409bf5a6925802d15848493b5b5835",
+        "client/src/modules/addresses/sections/PostalAddressesSection.tsx": "733c1ec4db59082d1651d60e69db5484017469adfe936dd266ffe4902be97320",
+        "database/StoredProcedures/USP_OwnerAddressesGrid_Execute.sql": "733c450a128467728a582075a97d42358558bb0d3441ee7d0f006b2f3cda9d90",
+        "server/ptsOffice.Api/Modules/Addresses/Controllers/AddressesController.cs": "77edde2e5297ee0525956e9afc7626fa14ccce24e7bf164bef6ee0a106d3ad9e",
+        "server/ptsOffice.Api/Modules/Addresses/Data/AddressRepository.cs": "6639ab13f542d50c80496da4df88df6f238b4ed829efc15e65c6a63dce07c0e5",
+        "server/ptsOffice.Api/Modules/Addresses/Data/IAddressRepository.cs": "fbf50200cdfdd92070c7b8cb8a385e227910f67b421f02acebf2c9173034bd7e",
+        "server/ptsOffice.Api/Modules/Addresses/Infrastructure/AddressHttpRequestReader.cs": "57d5438e42878060a4d6e136a88066dda9b9836e897ef505b84004db768cd933",
+        "server/ptsOffice.Api/Modules/Addresses/Infrastructure/AddressRecordSchema.cs": "dc9a80579e1a4e6cd478d14370e90715857d45fdc672c352ed24299cc99bb5f9",
+        "server/ptsOffice.Api/Modules/Addresses/Models/AddressModels.cs": "595436d49537289264233b263a2f649294cd900b3597d3221e27e4f5670accdf",
+        "server/ptsOffice.Api/Modules/Addresses/Models/Requests/AddressWriteContracts.cs": "0fdf983746b3d7eefd5f5d1db74bf709b1109d28a03b100b530dc8f90c399996",
+        "server/ptsOffice.Api/Modules/Addresses/Services/AddressService.cs": "8687f55574144a9ba53dd5264ede0e6bbf85121cd8e487b9b4cf17ad7995a7e8",
+        "server/ptsOffice.Api/Modules/Addresses/Services/IAddressService.cs": "b31f421b5eedf55cc4ff860afe0c6af8c53986e35103ed08530879799d9644ab"
+      },
+      "formControls": {
+        "83303": "CMB",
+        "83304": "TXA",
+        "83305": "CHK"
+      }
+    }
+  ]
+}

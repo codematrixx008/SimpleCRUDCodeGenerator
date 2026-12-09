@@ -11,7 +11,7 @@ public sealed record ExactNumberMetadata(string Kind, int? Precision, int? Scale
         using var doc = JsonDocument.Parse(c.ValidationSettingsJson);
         var root = doc.RootElement;
         if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("ExactNumber", out var exact)) return null;
-        InvalidOperationException Invalid() => new($"{c.ColumnName}: unsupported exact-number metadata (D009).");
+        InvalidOperationException Invalid() => new($"{c.ColumnName}: unsupported exact-number metadata (D009). TableID={c.TableId}, ColumnID={c.ColumnId}; logical={c.DataType}, SQL={c.SqlDataType ?? "missing"}, precision={c.Precision?.ToString() ?? "missing"}, scale={c.SqlScale?.ToString() ?? "missing"}. Review explicit storage flags and ExactNumber/control settings.");
         if (root.EnumerateObject().Any(p => p.Name is not ("ExactNumber" or "EmptyValue")) ||
             root.EnumerateObject().Select(p => p.Name).Distinct(StringComparer.Ordinal).Count() != root.EnumerateObject().Count() ||
             (root.TryGetProperty("EmptyValue", out var empty) && (empty.ValueKind != JsonValueKind.Null || c.SqlIsNullable != true)) ||

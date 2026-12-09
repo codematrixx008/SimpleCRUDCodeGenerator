@@ -15,7 +15,7 @@ try {
   const {defaultSectionComponentName,validSectionComponentName}=load('sectionComponentIdentity');
   const {defaultSectionGridBinding}=load('sectionGridBinding');
   const {newGridSettings}=load('designerGridSettings');
-  const table=(id,name,fields)=>({id,name,key:name.toLowerCase(),metadata:{tableId:id,primaryKeyColumnId:fields[0][0]},columns:fields.map(([cid,name],i)=>({id:cid,name,key:String(cid),label:name,type:i===0?'integer':'text',metadata:{tableId:id,columnId:cid,fieldName:name,controlType:'TXT',includedInForm:i>0}}))});
+  const table=(id,name,fields)=>({id,name,key:name.toLowerCase(),metadata:{tableId:id,primaryKeyColumnId:fields[0][0]},columns:fields.map(([cid,name],i)=>({id:cid,name,key:String(cid),label:name,type:i===0?'integer':'text',metadata:{tableId:id,columnId:cid,fieldName:name,controlType:'TXT',sqlDataType:i===0||name==='EmployeeId'?'int':'nvarchar',includedInForm:i>0}}))});
   const parent=table(8370,'Employee',[[83701,'EmployeeId'],[83702,'EmployeeName']]);
   const child=table(8320,'Phones',[[83201,'PhoneId'],[83202,'EmployeeId'],[83203,'PhoneNumber']]);
   const tables={tables:[parent,child]};

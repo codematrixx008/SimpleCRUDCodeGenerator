@@ -36,3 +36,21 @@ export const sqlTypesByLogicalType: Record<string, string[]> = {
   float: ['float', 'real'], boolean: ['bit'], date: ['date'], time: ['time'],
   datetime: ['datetime', 'datetime2', 'smalldatetime', 'datetimeoffset'],
 };
+
+/** Advisory preflight for the registered exact-number/collection contract. The API remains authoritative. */
+export function generationStorageReview(column: AppColumn): string[] {
+  const issues: string[] = [];
+  const add = (message: string) => issues.push(message);
+  if (!column.sqlDataType) add('SQL Data Type is not registered.');
+  for (const [key, label] of [['sqlIsNullable', 'Allow SQL NULL'], ['sqlIsIdentity', 'SQL Identity'], ['sqlIsComputed', 'SQL Computed'], ['sqlIsRowVersion', 'SQL RowVersion']] as const) {
+    if (column[key] == null) add(label + ' is not registered.');
+  }
+  if (column.sqlDataType && !(sqlTypesByLogicalType[column.dataType] ?? []).includes(column.sqlDataType)) add('Logical and SQL types differ.');
+  try {
+    const exact = JSON.parse(column.validationSettingsJson ?? '{}')?.ExactNumber;
+    if (exact?.kind === 'bigint' && (column.dataType !== 'integer' || column.sqlDataType !== 'bigint' || column.controlType !== 'NUM')) add('D009: exact BIGINT requires logical integer, SQL bigint and NUM.');
+    if (exact?.kind === 'decimal' && (column.dataType !== 'decimal' || !['decimal','numeric'].includes(column.sqlDataType ?? '') || !Number.isInteger(column.precision) || (column.precision ?? 0) < 1 || (column.precision ?? 0) > 28 || !Number.isInteger(column.sqlScale) || (column.sqlScale ?? -1) < 0 || (column.sqlScale ?? 0) > (column.precision ?? 0) || exact.scale !== column.sqlScale)) add('D009: exact decimal requires matching registered precision and scale.');
+  } catch { add('Validation settings JSON requires review.'); }
+  if (['MCB','MSL'].includes(column.controlType ?? '') && (column.sqlDataType !== 'nvarchar' || column.sqlIsNullable !== false || !column.length || column.length > 4000 || !column.sqlDefaultExpression || !column.optionsJson)) add('Collection requires explicit non-null NVARCHAR storage, length, empty-array default and static options.');
+  return issues;
+}

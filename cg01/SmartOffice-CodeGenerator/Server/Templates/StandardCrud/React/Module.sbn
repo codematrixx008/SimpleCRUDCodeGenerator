@@ -52,5 +52,6 @@ export const {{ entity_key }}Module: AppModuleDefinition = {
       panelClassName: 'bs-page-panel--flush',
       load: () => import('./pages/{{ entity_name }}Detail'),
     },
+{{ additional_detail_tabs }}
   ],
 };

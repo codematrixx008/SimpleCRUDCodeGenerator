@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { designerApi, type DesignerEntityType } from '../../../api/designerApi';
 import { componentSnapshot, linkComponentPatch, validateComponentReferences } from '../../../model/relatedComponentLink';
 import { designChoices } from '../../../model/relatedDesignPlan';
-import { confirmedMappings } from '../../../model/relatedSectionSetup';
+import { confirmedMappings, ownerCandidates, sqlType, keyColumn, suggestOwnerColumn }  from '../../../model/relatedSectionSetup';
 import { defaultSectionGridBinding, isParentDisplayColumn, type SectionGridDraft, type SectionEditorMode } from '../../../model/sectionGridBinding';
 import type { DesignerPage } from '../../../models/designer/DesignerDocument';
 import type { LocateEntry, SectionNode } from '../../../types/model';
@@ -68,9 +68,12 @@ export default function RelatedGridEditor({ entry, api }: { entry: LocateEntry; 
   const value = binding?.designClientKey ? `draft:${binding.designClientKey}` : binding?.AddEditDesignPageID ? String(binding.AddEditDesignPageID) : '';
   return <Panel title="Related records">
     <Check label="Bind to parent record" checked={!!binding} disabled={linked} onChange={enabled => api.update(section.id, {
-      relatedGrid: linked ? binding : enabled ? { ...defaultSectionGridBinding(), ParentColumnID: parent?.metadata?.primaryKeyColumnId } : undefined,
+      relatedGrid: linked ? binding : enabled ? { ...defaultSectionGridBinding(), ParentColumnID: parent?.metadata?.primaryKeyColumnId, RelatedColumnID:parent&&source?suggestOwnerColumn(parent,source):undefined } : undefined,
     })} />
     {binding && <>
+      {parent&&sqlType(keyColumn(parent))!=='int'&&<p role="alert">Register the parent primary key SQL Data Type as int in global metadata.</p>}
+      {source&&binding.OwnerTypeBinding&&sqlType(source.columns.find(c=>c.id===binding.OwnerTypeBinding!.RelatedColumnID))!=='int'&&<p role="alert">Select a distinct owner type field with registered SQL Data Type int (not just logical integer).</p>}
+      {section.gridSettings?.executionMode==='Specialized'&&!linked&&<p className="small">Use Setup to register or link the reviewed reusable specialized contract. Independent placement is legacy and is not a complete generation contract.</p>}
       <Row label="Section Component"><select className="select" aria-label="Section Component" value={componentValue} disabled={linkBusy||linked} onChange={e=>{
         if (!e.target.value) return;
         else void linkComponent(Number(e.target.value));
@@ -81,7 +84,7 @@ export default function RelatedGridEditor({ entry, api }: { entry: LocateEntry; 
       </select></Row>
       {!linked && <>
         <Row label="New Component"><input className="text-input" value={componentName} placeholder="Design name" onChange={e=>setComponentName(e.target.value)} /></Row>
-        <button className="btn sm" type="button" disabled={!section.gridSettings || !componentName.trim() || ((binding.AllowAdd || binding.AllowEdit) && !binding.AddEditDesignPageID && !binding.designClientKey)} onClick={()=>api.createSectionComponent(section.id,componentName.trim())}>Create Reusable SectionList</button>
+        <button className="btn sm" type="button" disabled={!section.gridSettings || section.gridSettings.executionMode==='Specialized' || !componentName.trim() || ((binding.AllowAdd || binding.AllowEdit) && !binding.AddEditDesignPageID && !binding.designClientKey)} onClick={()=>api.createSectionComponent(section.id,componentName.trim())}>Create Reusable SectionList</button>
       </>}
       {binding.componentDesignClientKey && <button type="button" className="btn sm" onClick={()=>api.select('Page',binding.componentDesignClientKey!)}>Open component draft</button>}
       {/* Parent field is resolved from the parent table PK; keep the read-only editor for future use.
@@ -93,7 +96,7 @@ export default function RelatedGridEditor({ entry, api }: { entry: LocateEntry; 
         {parent?.columns.filter(isParentDisplayColumn).map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
       </select></Row>}
       <Row label="Related field"><select aria-label="Related field" className="select" value={binding.RelatedColumnID ?? ''} onChange={e => change({ RelatedColumnID: Number(e.target.value) || undefined })}>
-        <option value="">Select field</option>{source?.columns.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+        <option value="">Select field</option>{binding.RelatedColumnID!=null && parent&&source&&!ownerCandidates(parent,source,section.gridSettings?.executionMode==='Specialized'&&hasOwnerType).some(c=>c.id===binding.RelatedColumnID)&&<option value={binding.RelatedColumnID}>Current field (verify SQL type)</option>}{parent&&source&&ownerCandidates(parent,source,section.gridSettings?.executionMode==='Specialized'&&hasOwnerType).map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
       </select></Row>
       <Row label="Add/Edit Design"><select aria-label="Add/Edit Design" className="select" value={value} disabled={linked} onChange={e => change({ designClientKey: e.target.value.startsWith('draft:') ? e.target.value.slice(6) : undefined,
         AddEditDesignPageID: e.target.value && !e.target.value.startsWith('draft:') ? Number(e.target.value) : undefined })}>
@@ -108,7 +111,7 @@ export default function RelatedGridEditor({ entry, api }: { entry: LocateEntry; 
       {<Check label="Entity-type owner binding" checked={hasOwnerType} onChange={enabled => change({ OwnerTypeBinding: enabled ? { RelatedColumnID: 0, EntityTypeCode: '' } : undefined })} />}
       {binding.OwnerTypeBinding && <>
         <Row label="Owner type field"><select aria-label="Owner type field" className="select" value={binding.OwnerTypeBinding.RelatedColumnID || ''} onChange={e => change({ OwnerTypeBinding: { ...binding.OwnerTypeBinding!, RelatedColumnID: Number(e.target.value) } })}>
-          <option value="">Select field</option>{source?.columns.filter(c => c.id !== binding.RelatedColumnID && (c.metadata?.sqlDataType?.toLowerCase() === 'int' || !c.metadata?.sqlDataType && c.type === 'integer')).map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+          <option value="">Select field</option>{binding.OwnerTypeBinding.RelatedColumnID>0&&!source?.columns.some(c=>c.id===binding.OwnerTypeBinding!.RelatedColumnID&&sqlType(c)==='int')&&<option value={binding.OwnerTypeBinding.RelatedColumnID}>Current field (requires SQL int)</option>}{source?.columns.filter(c => c.id !== binding.RelatedColumnID && c.id!==source.metadata?.primaryKeyColumnId && sqlType(c)==='int').map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
         </select></Row>
         <Row label="Owner type"><select aria-label="Owner type" className="select" disabled={!!entityTypeError} value={binding.OwnerTypeBinding.EntityTypeCode} onChange={e => change({ OwnerTypeBinding: { ...binding.OwnerTypeBinding!, EntityTypeCode: e.target.value } })}>
           <option value="">Select owner type</option>
@@ -120,7 +123,7 @@ export default function RelatedGridEditor({ entry, api }: { entry: LocateEntry; 
       <button type="button" className="btn sm" disabled={!!binding.componentDesignClientKey || (!linked && (!binding.AddEditDesignPageID || !!binding.designClientKey))} onClick={() => api.generateRelatedSection(section.id)}>Generate Related Section</button>
       {error && <div role="alert">{error}</div>}
       <Row label="New design"><input className="text-input" aria-label="New Add/Edit design name" value={name} placeholder={source ? `${source.name}AddEdit` : 'Name'} onChange={e => setName(e.target.value)} /></Row>
-      <button type="button" className="btn sm" disabled={linked || !source || !name.trim()} onClick={() => api.createRelatedDesign(section.id, name.trim())}>Create Add/Edit Design</button>
+      <button type="button" className="btn sm" disabled={linked || section.gridSettings?.executionMode==='Specialized' || !source || !name.trim()} onClick={() => api.createRelatedDesign(section.id, name.trim())}>Create Add/Edit Design</button>
       {binding.designClientKey && <button type="button" className="btn sm" onClick={() => api.select('Page', binding.designClientKey!)}>Open draft design</button>}
       <Check label="Allow Add" checked={binding.AllowAdd} onChange={AllowAdd => change({ AllowAdd })} />
       <Check label="Allow Edit" checked={binding.AllowEdit} onChange={AllowEdit => change({ AllowEdit })} />

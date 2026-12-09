@@ -1,5 +1,5 @@
 import type { AppColumn } from '../models/AppColumn';
-import { sqlTypesByLogicalType, auditRoles, auditRoleSettings, patchAuditRole } from '../model/sqlColumnProperties';
+import { sqlTypesByLogicalType, auditRoles, auditRoleSettings, patchAuditRole, generationStorageReview } from '../model/sqlColumnProperties';
 import { Field, Section } from '../workspace/WorkspaceControls';
 
 // Tri-state values distinguish unconfigured legacy rows from an explicit No.
@@ -11,7 +11,9 @@ function SqlFlag({ value, onChange }: { value: boolean | null | undefined; onCha
 export function SqlColumnProperties({ column, onChange }: { column: AppColumn; onChange: (patch: Partial<AppColumn>) => void }) {
   const types = sqlTypesByLogicalType[column.dataType] ?? [];
   const audit = auditRoleSettings(column);
+  const review = generationStorageReview(column);
   return <Section title="SQL Properties">
+    {review.length > 0 && <div role="note" className="ws-field"><strong>Generation metadata review</strong><span>Table {column.tableId}, Column {column.columnId}</span>{review.map(message => <span key={message}>{message}</span>)}</div>}
     <Field label="SQL Data Type"><select value={column.sqlDataType ?? ''} onChange={e => onChange({ sqlDataType: e.target.value || null })}>
       <option value="">Not set</option>
       {column.sqlDataType && !types.includes(column.sqlDataType) && <option value={column.sqlDataType}>{column.sqlDataType} (review)</option>}

@@ -91,7 +91,7 @@ export function validateMapping(parent: TableSchemaItem, child: TableSchemaItem,
   if (!ownerCandidates(parent, child, specialized && !!binding.OwnerTypeBinding).some(c => c.id === binding.RelatedColumnID))
     throw Error('Confirm a compatible related owner field.');
   const type = binding.OwnerTypeBinding;
-  if (type && (type.RelatedColumnID === binding.RelatedColumnID || !child.columns.some(c => c.id === type.RelatedColumnID && sqlType(c) === 'int') ||
+  if (type && (type.RelatedColumnID === binding.RelatedColumnID || type.RelatedColumnID === child.metadata?.primaryKeyColumnId || !child.columns.some(c => c.id === type.RelatedColumnID && sqlType(c) === 'int') ||
       !type.EntityTypeCode.trim() || type.EntityTypeCode !== type.EntityTypeCode.trim() || type.EntityTypeCode.length > 30))
     throw Error('Confirm a registered entity type and a distinct INT discriminator field.');
 }

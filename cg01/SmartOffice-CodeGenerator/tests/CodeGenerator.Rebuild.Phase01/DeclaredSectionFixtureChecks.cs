@@ -68,6 +68,21 @@ internal static class DeclaredSectionFixtureChecks
             var engine=new ModuleCodeGenerator(server);
             var output=await engine.RenderAsync(normalized);
             if(output.Count!=2 || !output.SequenceEqual(await engine.RenderAsync(normalized)))throw new InvalidOperationException("Expected deterministic SG01 and SG03 only.");
+            // Declared schema is imported, so unused owner dropdowns and omitted-new-schema
+            // settings are not generation diagnostics. Selected control validation stays strict.
+            columns[1].ControlType="DDL"; columns[1].ColumnHeader="Owner"; columns[1].IncludedInForm=true;
+            columns[2].FormatJson="{\"format\":\"authored\"}";
+            var reused=GenerationMetadataBuilder.Build(snapshot,pageId);
+            var reusedForm=GenerationMetadataBuilder.Build(snapshot with {Layout=new(form,columns),LinkedDesigns=[new(ownerId,new(owner,columns),table),new(pageId,new(definition,columns),table)]},formId);
+            if(reused.ReviewNotes.Any(n=>n.StartsWith("D023")) || reusedForm.ReviewNotes.Any(n=>n.StartsWith("D023")))
+                throw new InvalidOperationException("Unused owner fields or imported schema produced irrelevant omission diagnostics.");
+            if(!output.SequenceEqual(await engine.RenderAsync(reused)))throw new InvalidOperationException("Diagnostic relevance changed declared source bytes.");
+            columns[2].ControlType="DDL";
+            try { _=GenerationMetadataBuilder.Build(snapshot,pageId); throw new Exception("Selected dropdown without options accepted."); }
+            catch(InvalidOperationException e) when(e.Message.Contains("Unsupported Add/Edit field")) { }
+            columns[2].ControlType="TXT"; columns[2].FormatJson=null;
+            columns[1].ControlType=null; columns[1].ColumnHeader=null; columns[1].IncludedInForm=null;
+            Console.WriteLine("PASS selected-control diagnostics and reused-schema relevance " + name);
             // SQL review output verifies existing specialized registrations; it must never insert them.
             var sqlDoc=definition with {
                 AppGridSources=[new(gridId+2000,gridId,tableId,null,null)],
@@ -104,6 +119,12 @@ internal static class DeclaredSectionFixtureChecks
             AppGenerationSnapshot WithBinding()=>hostSnapshot with {Layout=new(hostDoc with {AppLayoutProperties=hostDoc.AppLayoutProperties.Select(p=>p.LayoutID==17?DisplaySetting():p).ToArray()},parentColumns)};
             var hostModel=GenerationMetadataBuilder.Build(hostSnapshot,hostPageId);
             if(hostModel.RelatedSections!.Single().ParentDisplayColumnId!=displayId || hostModel.Fields.Single(f=>f.ColumnId==displayId).VisibleFormControl)throw new InvalidOperationException("Hidden display metadata resolution failed.");
+            parentColumns[2].ColumnHeader="Title";
+            parentColumns[2].FormatJson="{\"format\":\"unverified\"}";
+            var generatedSchemaReview=GenerationMetadataBuilder.Build(hostSnapshot,hostPageId);
+            if(!generatedSchemaReview.ReviewNotes.Any(n=>n.StartsWith("D023")) || !generatedSchemaReview.ReviewNotes.Any(n=>n.StartsWith("D029")) || generatedSchemaReview.Fields.Single(f=>f.ColumnId==parentPk+2).FormSchema is not null)
+                throw new InvalidOperationException("Newly generated schemas must retain unsupported-settings diagnostics and binding protection.");
+            parentColumns[2].FormatJson=null; parentColumns[2].ColumnHeader=null;
             var hostOutput=await engine.RenderAsync(hostModel);
             if(!hostOutput.Single(f=>f.TemplateId=="R05").Content.Contains($"ownerName={{savedParentDisplay?.[{displayId}] ?? undefined}}") || !hostOutput.Single(f=>f.TemplateId=="R07").Content.Contains($"{displayId}: record.{displayWire}"))throw new InvalidOperationException("Saved owner display token/output mismatch.");
             var hostForm=hostOutput.Single(f=>f.TemplateId=="R05").Content;
@@ -123,6 +144,34 @@ internal static class DeclaredSectionFixtureChecks
             binding.Remove("ParentDisplayColumnID");
             var omitted=await engine.RenderAsync(GenerationMetadataBuilder.Build(WithBinding(),hostPageId));
             if(omitted.Single(f=>f.TemplateId=="R05").Content.Contains("savedParentDisplay"))throw new InvalidOperationException("Omitted display should not emit a binding.");
+            // Regression for the actual Designer flow: the registered reusable grid lives on a third child.
+            var extra = hostDoc.AppTabs.ChildTabs[1] with { TabID=parentTab+3, TabName="Auxiliary", TabTitle="Other Rows", SortOrder=2 };
+            var multiDoc = hostDoc with {
+                AppTabs=hostDoc.AppTabs with { ChildTabs=hostDoc.AppTabs.ChildTabs.Append(extra).ToArray() },
+                AppLayoutMappings=hostDoc.AppLayoutMappings.Select(l=>l.LayoutID==17 ? l with { ParentLayoutID=18, RowNo=1 } : l)
+                    .Append(hostDoc.AppLayoutMappings.Single(l=>l.LayoutID==13) with { LayoutID=18, TabID=extra.TabID, PositionIndex=2 }).ToArray()
+            };
+            var multi=GenerationMetadataBuilder.Build(hostSnapshot with {Layout=new(multiDoc,parentColumns)},hostPageId);
+            var multiFiles=await engine.RenderAsync(multi);
+            if(multi.DetailTabId!=parentTab+2 || multi.AdditionalDetailTabs?.Single().TabId!=extra.TabID ||
+               !multiFiles.Single(f=>f.TemplateId=="R02").Content.Contains("routeKey: 'tab-"+extra.TabID+"'") ||
+               !multiFiles.Single(f=>f.TemplateId=="R05").Content.Contains("activeChildId === "+extra.TabID) ||
+               multiFiles.Count(f=>f.TemplateId=="SG01")!=1)
+                throw new InvalidOperationException("Additional Detail tab lost its identity, layout or reusable dependency.");
+            var hiddenTabDoc=multiDoc with {AppTabs=multiDoc.AppTabs with {ChildTabs=multiDoc.AppTabs.ChildTabs.Select(t=>t.TabID==extra.TabID?t with {IsVisible=false}:t).ToArray()}};
+            var hiddenOutput=await engine.RenderAsync(GenerationMetadataBuilder.Build(hostSnapshot with {Layout=new(hiddenTabDoc,parentColumns)},hostPageId));
+            if(!hiddenOutput.Single(f=>f.TemplateId=="R02").Content.Contains("access: { view: false }"))
+                throw new InvalidOperationException("Hidden additional Detail tab became visible in the generated application.");
+            var unsupportedForm=multiDoc with {AppLayoutMappings=multiDoc.AppLayoutMappings.Select(l=>l.LayoutID==15?l with {ParentLayoutID=18}:l).ToArray()};
+            try { _=GenerationMetadataBuilder.Build(hostSnapshot with {Layout=new(unsupportedForm,parentColumns)},hostPageId); throw new Exception("Unsupported multi-form composition accepted."); }
+            catch(InvalidOperationException e) when(e.Message.Contains("validated reusable SectionList placements only")) { }
+            // Related-only host remains usable for existing records; no invented input fields.
+            var relatedOnly=multiDoc with {AppLayoutMappings=multiDoc.AppLayoutMappings.Where(l=>l.LayoutID!=16).ToArray()};
+            _=await engine.RenderAsync(GenerationMetadataBuilder.Build(hostSnapshot with {Layout=new(relatedOnly,parentColumns)},hostPageId));
+            var ambiguous=multiDoc with {AppTabs=multiDoc.AppTabs with {ChildTabs=multiDoc.AppTabs.ChildTabs.Select(t=>t.TabID==extra.TabID?t with {TabType="List"}:t).ToArray()}};
+            try { _=GenerationMetadataBuilder.Build(hostSnapshot with {Layout=new(ambiguous,parentColumns)},hostPageId); throw new Exception("Ambiguous List accepted."); }
+            catch(InvalidOperationException e) when(e.Message.Contains("One active List")) { }
+            Console.WriteLine("PASS additional Detail tab, related-only host and ambiguous List rejection "+name);
             Console.WriteLine("PASS native declared section and owner display "+name);
         }
     }

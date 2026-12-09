@@ -10,6 +10,8 @@ internal static class DetailFormTokenBuilder
     internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens, bool independentForm = false)
     {
         tokens.Add("detail_parent_parameter", model.Fields.Any(f => f.WritePolicy?.Parent is not null) ? ", lockParent = false" : "");
+        var hasTabs = !independentForm && model.AdditionalDetailTabs is { Length: > 0 };
+        tokens.Add("detail_child_context", hasTabs ? "  const activeChildId = useBsPageContext().childId;\n" : "");
         var hasRelated = !independentForm && model.RelatedSections is { Length: > 0 };
         var displayIds = hasRelated ? model.RelatedSections!.Where(p=>p.ParentDisplayColumnId.HasValue).Select(p=>p.ParentDisplayColumnId!.Value).Distinct().OrderBy(id=>id).ToArray() : Array.Empty<int>();
         var displayFields = displayIds.Select(id=>model.Fields.Single(f=>f.ColumnId==id)).ToArray();
@@ -27,6 +29,7 @@ internal static class DetailFormTokenBuilder
         var scope = $"cg-{model.ModuleKey}-{model.PageId}";
         var pageContainer = scope + "-page";
         var components = new SortedSet<string>(StringComparer.Ordinal) { "BsFieldScope", "BsPageColumn", "BsPageColumns", "BsSectionForm", "useBsMessages" };
+        if (hasTabs) components.Add("useBsPageContext");
         var css = new StringBuilder();
         var body = new StringBuilder();
         var sections = model.FormLayout.Sections.Where(s => s.Visible).ToArray();
@@ -52,6 +55,7 @@ internal static class DetailFormTokenBuilder
         var fields = model.Fields.ToDictionary(f => f.ColumnId);
         foreach (var section in sections)
         {
+            if (hasTabs) body.AppendLine($"          {{activeChildId === {section.ChildTabId} && (<>");
             var outerColumn = outerFlow
                 ? GroupedFormLayout.OuterColumn(section.Geometry, canvasColumns)
                 : $"<BsPageColumn className=\"{scope}-s{section.LayoutId}-column\">";
@@ -78,6 +82,7 @@ internal static class DetailFormTokenBuilder
                 body.AppendLine($"                defaultOpen={{{Bool(section.DefaultOpen)}}}{unavailableCollapse}{unavailableActions} hasDownloadExports={{{Bool(definition.Dependencies is { Length: > 0 })}}} message={{t({Quote("Save" + model.EntityName + "First")}, {Quote("Save " + model.PageTitle + " first.")})}}/>");
                 body.AppendLine("            )}");
                 body.AppendLine("          </BsPageColumn>");
+                if (hasTabs) body.AppendLine("          </>)}");
                 continue;
             }
             var visible = section.Controls.Where(c => fields[c.ColumnId].VisibleFormControl).ToArray();
@@ -132,6 +137,7 @@ internal static class DetailFormTokenBuilder
             }
             body.AppendLine("            </BsSectionForm>");
             body.AppendLine("          </BsPageColumn>");
+            if (hasTabs) body.AppendLine("          </>)}");
         }
         tokens.Add("detail_form_imports", "import { " + string.Join(", ", components) + " } from 'my-bs-controls';" + (sectionImports.Count == 0 ? "" : "\n"+string.Join("\n",sectionImports)));
         tokens.Add("detail_form_scope", scope);

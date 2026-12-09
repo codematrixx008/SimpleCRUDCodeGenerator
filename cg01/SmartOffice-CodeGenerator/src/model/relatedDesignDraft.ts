@@ -7,6 +7,8 @@ import { defaultSectionGridBinding, type SectionGridDraft } from './sectionGridB
 import { canSetupRelated, confirmedMappings, isSystemColumn, ownerIds, requiredField, validateMapping, writableField } from './relatedSectionSetup';
 import { bundleNames, designChoice, designChoices } from './relatedDesignPlan';
 import { componentSnapshot, linkComponentPatch, validateComponentReferences, type ComponentSnapshot } from './relatedComponentLink';
+import { registeredContractMapping, type RegisteredContractSelection } from './registeredRelatedContract';
+import { slug } from './helpers';
 import { serializeDesignerDocument } from './designerDocumentSerializer';
 
 export interface RelatedDraftRequest {
@@ -15,6 +17,7 @@ export interface RelatedDraftRequest {
   owner: string; form: string;
   /** Only a verified canonical snapshot may be reused. */
   component?: ComponentSnapshot;
+  registeredContract?: RegisteredContractSelection;
   /** Saved form/owner control identities verified via the existing read API. */
   ownerFields?: readonly number[]; existingFormFields?: readonly number[];
 }
@@ -43,7 +46,7 @@ export function createRelatedBundle(doc: Doc, catalog: readonly DesignerPage[], 
   if (!canSetupRelated(entry) || !entry?.section || entry.kind!=='Section') throw Error('Select an unlocked Detail SectionList.');
   const existing=entry.section;
   if (existing.relatedGrid?.ComponentDesignPageID || existing.relatedGrid?.componentDesignClientKey) throw Error('This placement is already linked. Open its shared definition or create a new placement.');
-  if (existing.gridSettings?.gridId != null) throw Error('An existing registered placement cannot be replaced through rapid setup. Use Advanced or a new section.');
+  if (existing.gridSettings?.gridId != null && (existing.gridSettings.executionMode!=='Specialized' || existing.gridSettings.gridId !== (request.registeredContract?.grid.gridId ?? request.component?.grid.gridId))) throw Error('An existing registered placement cannot be replaced through rapid setup. Select its compatible canonical GridID.');
   const parent=doc.schemas.tables.tables.find(t=>t.id===entry.page.primaryTableId);
   const table=doc.schemas.tables.tables.find(t=>t.id===request.tableId);
   if (!parent || !table || entry.tab?.tableId!=null && entry.tab.tableId!==parent.id) throw Error('Parent and related tables must be registered.');
@@ -56,6 +59,45 @@ export function createRelatedBundle(doc: Doc, catalog: readonly DesignerPage[], 
     validateComponentReferences(doc,catalog,table.id,snap.definition);
     const confirmed=confirmedMappings(doc,parent.id,table.id).some(b=>b.RelatedColumnID===binding.RelatedColumnID&&!b.OwnerTypeBinding);
     next=updateNode(doc,existing.id,linkComponentPatch(parent,table,binding,snap,confirmed));
+  } else if (request.registeredContract) {
+    const {profile,grid}=request.registeredContract;
+    const proposed=registeredContractMapping(parent,table,request.registeredContract,binding.OwnerTypeBinding?.EntityTypeCode??'');
+    if (binding.ParentColumnID!==proposed.ParentColumnID || binding.RelatedColumnID!==proposed.RelatedColumnID || binding.OwnerTypeBinding?.RelatedColumnID!==proposed.OwnerTypeBinding?.RelatedColumnID) throw Error('Confirm the declared relationship before registration.');
+    if (designChoices(doc,catalog,table.id,'Component').length) throw Error('A reusable component already exists. Select it instead of creating a duplicate.');
+    const additions:PageNode[]=[];
+    const owners=designChoices(doc,catalog,table.id,'Page');
+    const ownerRef=request.owner==='new'?undefined:designChoice(doc,catalog,table.id,'Page',request.owner);
+    let ownerClientKey=ownerRef?.clientKey;
+    if(ownerRef) {
+      const local=doc.pages.find(p=>p.id===ownerClientKey);
+      const savedId=ownerRef.pageId??(local?doc.persistence?.identities[local.id]?.entityId:undefined);
+      const ownerKey=catalog.find(p=>p.PageID===savedId)?.PageKey??doc.persistence?.committed?.AppPages.find(p=>p.PageID===savedId)?.PageKey??(local?slug(local.name):'');
+      if(ownerKey!==profile.moduleKey)throw Error('Owning module key must match the declared authored module: '+profile.moduleKey);
+    } else {
+      if(owners.length || [...doc.pages.map(p=>slug(p.name)),...catalog.map(p=>p.PageKey)].some(k=>k.toLowerCase()===profile.moduleKey.toLowerCase()))throw Error('Select the existing owning module; do not create a duplicate.');
+      // Existing authored runtime module: register its metadata owner only, not a new Standard grid or CRUD.
+      const name=profile.moduleKey[0].toUpperCase()+profile.moduleKey.slice(1);
+      const owner=initializeTabControl({...makePage(name),rootKind:'Page',purpose:'Main',primaryTableId:table.id,layoutUnits:12,showInMenu:true,sections:[]},doc.schemas.tables,table.id);
+      // Owner anchor represents the existing authored module, not a new standalone list route.
+      owner.tabs[0].children=owner.tabs[0].children.filter(c=>c.childTabType==='Detail').map(c=>({...c,index:0}));
+      additions.push(owner);ownerClientKey=owner.id;
+    }
+    if(request.form==='none')throw Error('The declared hook-backed contract requires its independent Add/Edit form.');
+    const formRef=request.form==='new'?undefined:designChoice(doc,catalog,table.id,'Popup',request.form);
+    let formKey=formRef?.clientKey;
+    const fields=formRef?(formKey?localFormFields(doc.pages.find(p=>p.id===formKey)):request.existingFormFields??[]):profile.formColumnIds;
+    if(fields.length!==profile.formColumnIds.length || profile.formColumnIds.some(id=>!fields.includes(id)))throw Error('Existing popup fields differ from the reviewed authored form. Select a compatible popup or create a new one.');
+    const names=bundleNames(doc,catalog,table);
+    if(!formRef){const popup=makeForm(names.form,table,fields);additions.push(popup);formKey=popup.id;}
+    const component:PageNode={...makePage(names.component),rootKind:'Component',purpose:'Custom',primaryTableId:table.id,layoutUnits:12,showInMenu:false,tabs:[],tabControl:false,
+      sections:[{...makeSection({name:existing.name},0,'List'),gridSettings:structuredClone(grid)}],
+      sectionComponent:{ComponentName:profile.componentName,ownerClientKey,OwningModulePageID:ownerRef?.pageId,addEditClientKey:formKey,AddEditDesignPageID:formRef?.pageId,ContextBindings:profile.contexts,Dependencies:profile.dependencies}};
+    additions.push(component);
+    const withDefinitions={...doc,pages:[...doc.pages,...additions]};
+    const ref=designChoices(withDefinitions,catalog,table.id,'Component').find(c=>c.clientKey===component.id)!;
+    const snapshot=componentSnapshot(withDefinitions,ref);
+    validateComponentReferences(withDefinitions,catalog,table.id,snapshot.definition);
+    next=updateNode(withDefinitions,existing.id,linkComponentPatch(parent,table,binding,snapshot));
   } else {
     if (table.metadata?.isStandardGridSource!==true) throw Error('Specialized execution must reuse a compatible registered SectionList. Configure its missing contract in Advanced.');
     validateMapping(parent,table,binding,false);

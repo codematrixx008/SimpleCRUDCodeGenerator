@@ -45,7 +45,7 @@ export function resolveSectionGridBinding(doc: Doc, page: PageNode, section: Sec
   const parent = doc.schemas.tables.tables.find(t => t.id === page.primaryTableId);
   const related = doc.schemas.tables.tables.find(t => t.id === section.gridSettings?.tableId);
   if (!parent || !related || !binding.ParentColumnID || binding.ParentColumnID !== parent.metadata?.primaryKeyColumnId ||
-      !related.columns.some(c => c.id === binding.RelatedColumnID)) {
+      binding.RelatedColumnID === related.metadata?.primaryKeyColumnId || !related.columns.some(c => c.id === binding.RelatedColumnID)) {
     throw new Error(`${section.name}: select a valid parent primary key and related field.`);
   }
   if ((binding.ComponentDesignPageID || binding.componentDesignClientKey) && (section.gridSettings.executionMode === 'Standard' || section.gridSettings.gridId == null)) {
@@ -63,14 +63,14 @@ export function resolveSectionGridBinding(doc: Doc, page: PageNode, section: Sec
   if (!['popup', 'inline', 'inline-outside'].includes(mode)) throw new Error('Invalid editor mode.');
   const parentType = parent.columns.find(c => c.id === binding.ParentColumnID)?.metadata?.sqlDataType?.toLowerCase();
   const relatedType = related.columns.find(c => c.id === binding.RelatedColumnID)?.metadata?.sqlDataType?.toLowerCase();
-  // Missing types must be resolved at the server against committed AppColumns.
-  if ((parentType && parentType !== 'int') || (relatedType && relatedType !== 'int' &&
-      !(relatedType === 'nvarchar' && binding.OwnerTypeBinding && section.gridSettings.executionMode === 'Specialized')))
+  if (!parentType || !relatedType) throw new Error(`${section.name}: register SQL Data Type for ${!parentType ? parent.name + ' parent primary key' : related.name + ' related owner field'} in global column metadata.`);
+  if (parentType !== 'int' || (relatedType !== 'int' && !(relatedType === 'nvarchar' && binding.OwnerTypeBinding && section.gridSettings.executionMode === 'Specialized')))
     throw new Error('Unsupported owner storage type combination.');
   if (binding.OwnerTypeBinding) {
     const { RelatedColumnID, EntityTypeCode } = binding.OwnerTypeBinding;
     const field = related.columns.find(c => c.id === RelatedColumnID);
-    if (!field || RelatedColumnID === binding.RelatedColumnID || (field.metadata?.sqlDataType != null && field.metadata.sqlDataType.toLowerCase() !== 'int')) throw new Error('Invalid owner type field.');
+    if (!field || RelatedColumnID === binding.RelatedColumnID || RelatedColumnID === related.metadata?.primaryKeyColumnId) throw new Error(`${section.name}: select a distinct owner type field.`);
+    if (field.metadata?.sqlDataType?.toLowerCase() !== 'int') throw new Error(`${section.name}: ${field.name} requires SQL Data Type int in global column metadata.`);
     if (typeof EntityTypeCode !== 'string' || !EntityTypeCode.trim() || EntityTypeCode !== EntityTypeCode.trim() || EntityTypeCode.length > 30) throw new Error('Select a valid entity type code.');
   }
   const componentId = resolveDesignReference(doc, resolvePage, binding.componentDesignClientKey, binding.ComponentDesignPageID, 'SectionList');

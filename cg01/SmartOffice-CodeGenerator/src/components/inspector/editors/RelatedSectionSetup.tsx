@@ -10,6 +10,8 @@ import { localFormFields } from '../../../model/relatedDesignDraft';
 import type { DesignerDocument } from '../../../models/designer/DesignerDocument';
 import { Panel, Row } from '../shared';
 import RelatedSectionFields from './RelatedSectionFields';
+import SpecializedSectionRegistration from './SpecializedSectionRegistration';
+import { suggestRegisteredEntityType } from '../../../model/registeredRelatedContract';
 
 function savedFields(doc:DesignerDocument,id:number):number[]{return layoutsForPage(doc,id).filter(l=>l.LayoutType==='Control'&&l.ColumnID!=null).map(l=>l.ColumnID!);}
 const message=(e:unknown)=>e instanceof Error?e.message:'Related design could not be prepared.';
@@ -22,7 +24,7 @@ export default function RelatedSectionSetup({entry,api,tab,onFields,onAdvanced}:
   const catalog=api.relatedCatalog;
   const pages=catalog?.pages??[];
   const linked=!!(section.relatedGrid?.ComponentDesignPageID||section.relatedGrid?.componentDesignClientKey);
-  const existing=section.gridSettings?.gridId!=null||linked;
+  const existing=linked||section.gridSettings?.gridId!=null&&section.gridSettings.executionMode!=='Specialized';
   const components=table?designChoices(api.doc,pages,table.id,'Component'):[];
   const owners=table?designChoices(api.doc,pages,table.id,'Page'):[];
   const forms=table?designChoices(api.doc,pages,table.id,'Popup'):[];
@@ -69,18 +71,19 @@ export default function RelatedSectionSetup({entry,api,tab,onFields,onAdvanced}:
       const data=selectedRef.pageId?await designerApi.load(selectedRef.pageId):undefined;
       const next=componentSnapshot(current.current,selectedRef,data);
       if(!valid)return;
+      if(section.gridSettings?.gridId!=null && next.grid.gridId!==section.gridSettings.gridId)throw Error('The component uses a different registered GridID. Select a compatible definition.');
       setSnapshot({choice:selected,definition:localDefinition,value:next});
       const declared=next.definition.Dependencies?.find(d=>d.Role==='EmptyValues');
       const prior=parent&&table?confirmedMappings(current.current,parent.id,table.id).filter(b=>!declared||b.RelatedColumnID===declared.OwnerColumnID&&b.OwnerTypeBinding?.RelatedColumnID===declared.OwnerTypeColumnID):[];
       setMapping(old=>({...old,RelatedColumnID:declared?.OwnerColumnID??(prior.length===1?prior[0].RelatedColumnID:old.RelatedColumnID),
-        OwnerTypeBinding:declared?.OwnerTypeColumnID?{RelatedColumnID:declared.OwnerTypeColumnID,EntityTypeCode:prior.length===1?prior[0].OwnerTypeBinding?.EntityTypeCode??'':''}:!declared&&prior.length===1?prior[0].OwnerTypeBinding:undefined}));
+        OwnerTypeBinding:declared?.OwnerTypeColumnID?{RelatedColumnID:declared.OwnerTypeColumnID,EntityTypeCode:old.OwnerTypeBinding?.RelatedColumnID===declared.OwnerTypeColumnID?old.OwnerTypeBinding?.EntityTypeCode??'':prior.length===1?prior[0].OwnerTypeBinding?.EntityTypeCode??'':''}:!declared&&prior.length===1?prior[0].OwnerTypeBinding:undefined}));
     }catch(e){if(valid)setError(message(e));}finally{if(valid)setLoadingComponent(false);}};
     void run();return()=>{valid=false;};
   },[selected,selectedRefId,selectedRefKey,localDefinition,existing,catalog?.pages,parent,table,retryVersion]); // revalidate on catalog or metadata refresh
   useEffect(()=>{
     setEntities([]);setEntityError('');setEntityLoading(false);
     if(!mapping.OwnerTypeBinding)return;
-    let valid=true;setEntityLoading(true);designerApi.entityTypes().then(rows=>{if(valid)setEntities(rows);}).catch(()=>{if(valid)setEntityError('Entity types could not be loaded.');}).finally(()=>{if(valid)setEntityLoading(false);});return()=>{valid=false;};
+    let valid=true;setEntityLoading(true);designerApi.entityTypes().then(rows=>{if(valid){setEntities(rows);setMapping(old=>old.OwnerTypeBinding&&!old.OwnerTypeBinding.EntityTypeCode&&parent?{...old,OwnerTypeBinding:{...old.OwnerTypeBinding,EntityTypeCode:suggestRegisteredEntityType(parent,rows)}}:old);}}).catch(()=>{if(valid)setEntityError('Entity types could not be loaded.');}).finally(()=>{if(valid)setEntityLoading(false);});return()=>{valid=false;};
   },[!!mapping.OwnerTypeBinding,retryVersion]);
   const formRef=forms.find(c=>c.value===formChoice);
   const savedFormFields=savedForm?.pageId===formRef?.pageId?savedForm?.fields??[]:[];
@@ -132,6 +135,7 @@ export default function RelatedSectionSetup({entry,api,tab,onFields,onAdvanced}:
       if(!ok)setError('Design was not changed. Review the validation message and configuration.');
     }catch(e){if(active.current)setError(message(e));}finally{creating.current=false;if(active.current)setBusy(false);}
   };
+  if(parent&&table&&!standard&&!linked&&!components.length&&!catalog?.loading&&!catalog?.error)return <SpecializedSectionRegistration key={section.id+':'+table.id} entry={entry} api={api} parent={parent} table={table} onAdvanced={onAdvanced}/>;
   if(!parent)return <Panel title="Related records"><p role="alert">Assign a registered primary table to the host first.</p></Panel>;
   if(existing)return <Panel title="Related records">
     <Row label="Table"><span>{table?.name??'Unknown'}</span></Row><Row label="GridID"><span>{section.gridSettings?.gridId??'Allocated on Final Save'}</span></Row>

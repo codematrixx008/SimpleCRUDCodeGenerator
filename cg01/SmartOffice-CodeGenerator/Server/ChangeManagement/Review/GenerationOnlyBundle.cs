@@ -116,6 +116,13 @@ internal static class GenerationOnlyBundle
                 if (values.Distinct(StringComparer.OrdinalIgnoreCase).Count() != values.Length)
                     throw new WorkspaceException("OUTPUT_INTEGRATION_COLLISION","Selected and published module contributions conflict: " + key);
             }
+            var tabIds=(registration["modules"]?.AsArray() ?? []).SelectMany(x=>x!["tabIds"]?.AsArray() ?? []).Select(x=>x!.GetValue<int>()).ToArray();
+            if(tabIds.Distinct().Count()!=tabIds.Length)
+                throw new WorkspaceException("OUTPUT_INTEGRATION_COLLISION","Selected and published tab identities conflict.");
+            foreach(var section in registration["sections"]?.AsArray() ?? [])
+            foreach(var required in section?["reviewedRuntime"]?["requiredHostTextHashes"]?.AsObject() ?? new JsonObject())
+                if(map.Keys.Any(path=>string.Equals(path,required.Key,StringComparison.OrdinalIgnoreCase)))
+                    throw new WorkspaceException("OUTPUT_INTEGRATION_COLLISION","Generated output would overwrite a reviewed authored dependency: " + required.Key);
             var moduleKeys=(registration["modules"]?.AsArray() ?? []).Concat(registration["sections"]?.AsArray() ?? []).Select(x=>x!["moduleKey"]!.GetValue<string>()).Distinct().ToArray();
             var external=(registration["declaredExternalPaths"]?.AsArray() ?? []).Select(x=>x!.GetValue<string>()).Where(path=>moduleKeys.Any(module=>path.StartsWith("client/src/modules/"+module+"/",StringComparison.Ordinal))).ToArray();
             registration["declaredExternalPaths"]=JsonSerializer.SerializeToNode(external,Json);

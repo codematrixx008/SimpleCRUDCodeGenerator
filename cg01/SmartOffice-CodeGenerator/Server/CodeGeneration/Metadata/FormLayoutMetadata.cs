@@ -8,7 +8,7 @@ public sealed record FormGeometry(int Row, int Column, int RowSpan, int ColSpan)
 public sealed record FormControlPlacement(int LayoutId, int ColumnId, string? Label, FormGeometry Geometry);
 public sealed record FormSectionPlacement(int SectionId, int LayoutId, string Name, string Title,
     bool Visible, bool Collapsible, bool DefaultOpen, bool AutoHeight, int Columns, FormGeometry Geometry,
-    FormControlPlacement[] Controls, SectionGridPlacement? Related = null);
+    FormControlPlacement[] Controls, SectionGridPlacement? Related = null, int? ChildTabId = null);
 public sealed record FormLayoutMetadata(int CanvasColumns, FormSectionPlacement[] Sections)
 {
     internal static FormLayoutMetadata Build(DesignerDocument doc, int rootId, int detailId, ISet<string> notes, IReadOnlyList<SectionGridPlacement>? related = null)

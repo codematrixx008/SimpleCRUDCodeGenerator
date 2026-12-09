@@ -19,6 +19,7 @@
     <Content Remove="GeneratedOutput/**/*" />
     <None Remove="GeneratedOutput/**/*" />
     <EmbeddedResource Include="Catalogs/validations.json" />
+    <EmbeddedResource Include="CodeGeneration/Contracts/reviewed-section-runtime-ar03.json" LogicalName="ReviewedSectionRuntime.AR03.json" />
     <EmbeddedResource Include="CodeGeneration/Contracts/generation-framework-ar03.json" LogicalName="GenerationFramework.AR03.json" />
     <EmbeddedResource Include="../database/58_Designer_Layout_Extensions.sql" LogicalName="DesignerSql.58.sql" />
     <EmbeddedResource Include="../database/59_Generic_Designer_Roots.sql" LogicalName="DesignerSql.59.sql" />

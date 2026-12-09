@@ -1,0 +1,30 @@
+[
+  {
+    "tableId": 8330, "gridId": 1006, "routeKey": "OwnerAddresses", "moduleKey": "addresses",
+    "componentName": "PostalAddressesRelatedSection", "formColumnIds": [83303, 83304, 83305],
+    "columns": [
+      {"id":83301,"wire":"addressId","sqlType":"int"},
+      {"id":83302,"wire":"entityId","sqlType":"nvarchar"},
+      {"id":83402,"wire":"entityTypeId","sqlType":"int"},
+      {"id":83303,"wire":"addressType","sqlType":"nvarchar"},
+      {"id":83304,"wire":"completeAddress","sqlType":"nvarchar"},
+      {"id":83305,"wire":"map","sqlType":"bit"}
+    ],
+    "contexts": [
+      {"Name":"entityId","ValueSource":"ParentKey","ValueType":"String"},
+      {"Name":"entityTypeId","ValueSource":"ResolvedOwnerTypeId","ValueType":"Int32"}
+    ],
+    "dependencies": [
+      {"Role":"FormHook","Path":"hooks/useAddressSectionCrudForm.ts","Export":"useAddressSectionCrudForm"},
+      {"Role":"FormSessionProps","Path":"hooks/useAddressSectionCrudForm.ts","Export":"AddressCrudSessionProps"},
+      {"Role":"FormSchema","Path":"config/address.schema.ts","Export":"ADDRESS_FORM_SCHEMA"},
+      {"Role":"Stylesheet","Path":"sections/PostalAddressesSection.css","CssPrefix":"bs-address-fields"},
+      {"Role":"EntityModel","Path":"model/AddressModel.ts","Export":"AddressEntity"},
+      {"Role":"FormValues","Path":"model/AddressModel.ts","Export":"AddressFormValues"},
+      {"Role":"EmptyValues","Path":"model/AddressModel.ts","Export":"emptyAddress","OwnerColumnID":83302,"OwnerTypeColumnID":83402},
+      {"Role":"RecordService","Path":"data/address.service.ts","Export":"AddressService"},
+      {"Role":"DeleteMutation","Path":"data/address.queries.ts","Export":"useDeleteAddressMutation","OwnerArgument":"owner"},
+      {"Role":"OwnerHeaders","Path":"data/address.queries.ts","Export":"addressOwnerHeaders"}
+    ]
+  }
+]

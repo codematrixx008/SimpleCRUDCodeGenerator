@@ -8,7 +8,7 @@ namespace CodeGenerator.Api.CodeGeneration.Metadata;
 
 // Saved identity is distinct from host placement and grid identity. All names and IDs originate in App metadata.
 public sealed record SectionGridDefinition(int DesignPageId, string Revision, int OwningModulePageId,
-    string ModuleKey, string ComponentName, int TableId, int GridId, int RowIdColumnId, int? AddEditDesignPageId, SectionContextBinding[]? ContextBindings = null, SectionDependency[]? Dependencies = null);
+    string ModuleKey, string ComponentName, int TableId, int GridId, int RowIdColumnId, int? AddEditDesignPageId, SectionContextBinding[]? ContextBindings = null, SectionDependency[]? Dependencies = null, string? ExecutionRouteKey = null);
 public sealed record SectionGridPlacement(int SectionId, int LayoutId, string Name, string Title,
     SectionGridDefinition Definition, int ParentColumnId, int RelatedColumnId, string ParentWireName, string RelatedWireName,
     string EditorMode, int? OwnerTypeColumnId, string? OwnerTypeWireName, string? EntityTypeCode, bool AllowAdd, bool AllowEdit, bool AllowDelete,
@@ -108,7 +108,7 @@ public static class SectionGridMetadata
             var ownerColumn=target.Layout.Columns.SingleOrDefault(c=>c.TableId==target.Table.TableId && c.ColumnId==factory.OwnerColumnID);
             var typeColumn=target.Layout.Columns.SingleOrDefault(c=>c.TableId==target.Table.TableId && c.ColumnId==factory.OwnerTypeColumnID);
             if(ownerColumn is null || ownerColumn.ColumnId==target.Table.PrimaryKeyColumnId || !SectionOwnerBindingTypes.IsCompatible("int",ownerColumn.SqlDataType,factory.OwnerTypeColumnID is not null,true) || (factory.OwnerTypeColumnID is not null && typeColumn?.SqlDataType!="int") || contexts.Any(c=>c.ValueSource=="ResolvedOwnerTypeId")!=(factory.OwnerTypeColumnID is not null)) throw Invalid("Invalid declared owner columns or context discriminator.");
-            return new(designId,revision,ownerId,module,component,target.Table.TableId,gridId,grid.RowIdColumnId,formId,ContextBindings:contexts,Dependencies:dependencies);
+            return new(designId,revision,ownerId,module,component,target.Table.TableId,gridId,grid.RowIdColumnId,formId,ContextBindings:contexts,Dependencies:dependencies,ExecutionRouteKey:grid.ExecutionRouteKey);
         }
         if (grid.ExecutionMode == "Specialized")
         {
@@ -117,7 +117,7 @@ public static class SectionGridMetadata
                 throw Invalid($"Design {designId}, grid {gridId}: declare the supported numeric context or complete existing dependency contract before generation.");
         }
         else if (contexts.Length != 0) throw Invalid("Standard grids use the existing fixed criteria contract, not named specialized contexts.");
-        return new(designId,revision,ownerId,module,component,target.Table.TableId,gridId,grid.RowIdColumnId,formId,ContextBindings:contexts);
+        return new(designId,revision,ownerId,module,component,target.Table.TableId,gridId,grid.RowIdColumnId,formId,ContextBindings:contexts,ExecutionRouteKey:grid.ExecutionRouteKey);
     }
 
     public static SectionGridPlacement[] ReadPlacements(AppGenerationSnapshot snapshot)

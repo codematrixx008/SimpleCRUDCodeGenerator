@@ -110,6 +110,7 @@ internal static class DesignerRelatedGridWriter
                 throw new MetadataValidationException("A SectionList cannot reference its host design.");
             var parentId = RequiredId(binding, "ParentColumnID");
             var relatedId = RequiredId(binding, "RelatedColumnID");
+            if (relatedId == grid.RowIdColumnId) throw new MetadataValidationException($"{section.SectionTitle}: related owner cannot be the grid primary key.");
             if (binding.TryGetProperty("ParentDisplayColumnID", out var display) && display.ValueKind != JsonValueKind.Null)
             {
                 var displayId = RequiredId(binding,"ParentDisplayColumnID");
@@ -142,9 +143,11 @@ internal static class DesignerRelatedGridWriter
                     string.IsNullOrWhiteSpace(typeCode) || typeCode != typeCode.Trim() || typeCode.Length > 30)
                     throw new MetadataValidationException("Select a valid entity type code.");
                 var typeColumn = RequiredId(genericType, "RelatedColumnID");
-                if (typeColumn == relatedId || await db.ScalarAsync<int>("SELECT COUNT(*) FROM dbo.AppColumns WHERE TableID=@TableID AND ColumnID=@ColumnID AND SqlDataType='int';", new { grid.TableID, ColumnID = typeColumn }) != 1 ||
-                    await db.ScalarAsync<int>("SELECT COUNT(*) FROM dbo.EntityTypes WHERE entityTypeCode=@Code AND isActive=1;", new { Code = typeCode }) != 1)
-                    throw new MetadataValidationException("Owner type field or active entity type is invalid.");
+                if (typeColumn == relatedId || typeColumn == grid.RowIdColumnId) throw new MetadataValidationException($"{section.SectionTitle}: owner and owner type must be distinct non-primary-key columns.");
+                if (await db.ScalarAsync<int>("SELECT COUNT(*) FROM dbo.AppColumns WHERE TableID=@TableID AND ColumnID=@ColumnID AND SqlDataType='int';", new { grid.TableID, ColumnID = typeColumn }) != 1)
+                    throw new MetadataValidationException($"{section.SectionTitle}: AppColumns TableID {grid.TableID}, ColumnID {typeColumn} requires registered SqlDataType=int.");
+                if (await db.ScalarAsync<int>("SELECT COUNT(*) FROM dbo.EntityTypes WHERE entityTypeCode=@Code AND isActive=1;", new { Code = typeCode }) != 1)
+                    throw new MetadataValidationException($"{section.SectionTitle}: entity type {typeCode} is missing or inactive.");
             }
             var add = Flag(binding, "AllowAdd"); var edit = Flag(binding, "AllowEdit"); _ = Flag(binding, "AllowDelete");
             if (!Flag(binding, "RequireSavedParent") || !Flag(binding, "RefreshAfterSave") || !Flag(binding, "RefreshAfterDelete"))
@@ -154,6 +157,8 @@ internal static class DesignerRelatedGridWriter
                 throw new MetadataValidationException("Invalid parent or related column reference.");
             var parentType = await db.ScalarAsync<string?>("SELECT SqlDataType FROM dbo.AppColumns WHERE TableID=@TableID AND ColumnID=@ColumnID;", new { TableID = owner.PrimaryTableID, ColumnID = parentId });
             var relatedType = await db.ScalarAsync<string?>("SELECT SqlDataType FROM dbo.AppColumns WHERE TableID=@TableID AND ColumnID=@ColumnID;", new { grid.TableID, ColumnID = relatedId });
+            if (string.IsNullOrWhiteSpace(parentType) || string.IsNullOrWhiteSpace(relatedType))
+                throw new MetadataValidationException($"{section.SectionTitle}: register AppColumns.SqlDataType for parent TableID {owner.PrimaryTableID}, ColumnID {parentId} and related TableID {grid.TableID}, ColumnID {relatedId} before saving.");
             if (!SectionOwnerBindingTypes.IsCompatible(parentType, relatedType, binding.TryGetProperty("OwnerTypeBinding", out _), grid.ExecutionMode == "Specialized"))
                 throw new MetadataValidationException("Unsupported owner storage type combination.");
             if (add || edit || binding.TryGetProperty("AddEditDesignPageID", out _))

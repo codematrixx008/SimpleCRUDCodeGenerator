@@ -18,7 +18,7 @@ public static class GenerationMetadataBuilder
         {
             var definition = SectionGridMetadata.ReadDefinition(snapshot, pageId);
             var plan = BuildSectionPlan(snapshot, definition);
-            return plan.OwnerModel with { PageId = pageId, Revision = definition.Revision, GridId = definition.GridId, IndependentOnly = true, RelatedSections = null, SectionPlans = CollectSectionPlans(snapshot, [], [plan]) };
+            return plan.OwnerModel with { PageId = pageId, Revision = definition.Revision, GridId = definition.GridId, IndependentOnly = true, RelatedSections = null, SectionPlans = CollectSectionPlans(snapshot, [], [plan]), ReviewNotes = plan.OwnerModel.ReviewNotes.Concat(plan.FormModel?.ReviewNotes ?? []).Distinct().ToArray() };
         }
         if (root?.LayoutType == "Popup")
         {
@@ -109,10 +109,12 @@ public static class GenerationMetadataBuilder
             var auditRole = AuditRoleMetadata.Read(c);
             if (auditRole is not null && c.ColumnId == owner.Table.PrimaryKeyColumnId) throw Invalid("Primary key cannot have an AuditRole.");
             var editable = c.ColumnId!=owner.Table.PrimaryKeyColumnId && c.SqlIsIdentity!=true && c.SqlIsComputed!=true && c.SqlIsRowVersion!=true && c.IsHidden!=true && c.IncludedInForm!=false;
-            var schema = editable ? FormSchemaMetadata.Build(c, wire, notes, c.IsReadOnly == true, c.IsDisabled == true) : null;
+            // No owner schema is emitted for declared dependencies. Validate only the
+            // controls selected by the independent form in BuildFormPlan below.
+            IReadOnlyDictionary<string, object>? schema = null;
             var scalar = c.DataType == "boolean" ? ("bool", "boolean") : ("string", "string");
             return new GenerationField(c.ColumnId, Identifier(c.ColumnName), wire, c.DataType, scalar.Item1, scalar.Item2,
-                editable && schema is not null && c.IsReadOnly != true && c.IsDisabled != true, c.IsRequired, c.Length, c.Precision,
+                editable && c.IsReadOnly != true && c.IsDisabled != true, c.IsRequired, c.Length, c.Precision,
                 c.SqlDataType, c.SqlIsNullable, c.SqlIsIdentity, c.SqlDefaultExpression, c.SqlIsComputed, c.SqlComputedExpression, c.SqlIsRowVersion, c.SqlScale,
                 null, schema, false, c.IsReadOnly == true, c.IsDisabled == true, c.ValueAdapterKey, AuditRole: auditRole);
         }).ToArray();
@@ -149,10 +151,14 @@ public static class GenerationMetadataBuilder
                 var presentation = column.IsHidden != true && column.IncludedInForm != false &&
                     ((column.ControlType == "ROV" && (f.ColumnId == ownerModel.PrimaryKeyColumnId || f.FormReadOnly)) ||
                      (f.FormReadOnly && column.ControlType is ("DAT" or "TIM" or "DTM")));
-                if (f.FormSchema is null && !presentation) throw Invalid("Add/Edit field is not supported by the owning module CRUD contract: " + f.WireName);
+                if (definition.Dependencies is {Length:>0} && !presentation &&
+                    (column.IsHidden == true || column.IncludedInForm == false || f.ColumnId == ownerModel.PrimaryKeyColumnId ||
+                     f.SqlIsIdentity == true || f.SqlIsComputed == true || f.SqlIsRowVersion == true))
+                    throw Invalid("Add/Edit field is not supported by the owning module CRUD contract: " + f.WireName);
+                if (definition.Dependencies is not {Length:>0} && f.FormSchema is null && !presentation) throw Invalid("Add/Edit field is not supported by the owning module CRUD contract: " + f.WireName);
                 if (presentation && definition.Dependencies is {Length:>0} && f.ColumnId != ownerModel.PrimaryKeyColumnId)
                     throw Invalid("Declared form hook does not expose a persisted presentation field: " + f.WireName);
-                var schema = FormSchemaMetadata.Build(column,f.WireName,notes,f.FormReadOnly || presentation,f.FormDisabled,placement.Label)
+                var schema = FormSchemaMetadata.Build(column,f.WireName,notes,f.FormReadOnly || presentation,f.FormDisabled,placement.Label, schemaIsReused: definition.Dependencies is {Length:>0})
                     ?? throw Invalid("Unsupported Add/Edit field: " + f.WireName);
                 return f with { FormSchema=schema, FormCandidate=f.FormCandidate && !presentation, FormReadOnly=f.FormReadOnly || presentation, VisibleFormControl=true, FormOrder=Array.IndexOf(controls,placement) };
             }).ToArray();
@@ -182,7 +188,7 @@ public static class GenerationMetadataBuilder
         var root = doc.AppLayoutMappings.SingleOrDefault(p => p.PageID == pageId && p.LayoutType == "Page" && p.ParentLayoutID is null)
             ?? throw Invalid("Page root missing.");
         var parent = doc.AppLayoutMappings.SingleOrDefault(p => p.ParentLayoutID == root.LayoutID && p.LayoutType == "Tab" && doc.AppTabs.Tabs.Any(t => t.TabID == p.TabID && t.IsActive))
-            ?? throw Invalid("Explicit Parent Tab required; no flat layout fallback.");
+            ?? throw Invalid($"Explicit Parent Tab required; no flat layout fallback. PageID={pageId}, TableID={table.TableId}. Review the saved hierarchy in Designer; legacy layout is not rewritten automatically.");
         var parentId = parent.TabID ?? throw Invalid("Parent Tab ID missing.");
         var properties = doc.AppLayoutProperties.SingleOrDefault(p => p.LayoutID == parent.LayoutID)?.Settings;
         if (properties is { ValueKind: JsonValueKind.Object } settings && settings.TryGetProperty("TableID", out var selected) && selected.ValueKind != JsonValueKind.Null &&
@@ -190,9 +196,15 @@ public static class GenerationMetadataBuilder
             throw Invalid("Parent Tab table differs from Page table.");
         var childMappings = doc.AppLayoutMappings.Where(p => p.ParentLayoutID == parent.LayoutID && p.LayoutType == "Tab").ToArray();
         var children = doc.AppTabs.ChildTabs.Where(t => childMappings.Any(p => p.TabID == t.TabID)).ToArray();
-        if (childMappings.Length != 2 || children.Length != 2 || children.Any(t => !t.IsActive)) throw Invalid("Exactly one active List and Detail required.");
-        var list = children.SingleOrDefault(t => t.TabType == "List") ?? throw Invalid("List missing.");
-        var detail = children.SingleOrDefault(t => t.TabType == "Detail") ?? throw Invalid("Detail missing.");
+        if (children.Length != childMappings.Length || children.Any(t => !t.IsActive) || children.Count(t => t.TabType == "List") != 1 || children.Any(t => t.TabType is not ("List" or "Detail")))
+            throw Invalid("One active List and one or more active Detail tabs are required.");
+        var list = children.Single(t => t.TabType == "List");
+        var navigationGrid = doc.AppGrids.SingleOrDefault(g => g.GridID == list.GridID);
+        var detail = children.SingleOrDefault(t => t.TabType == "Detail" && t.TabID == navigationGrid?.OpenTabId)
+            ?? throw Invalid("List grid must identify its active Detail navigation tab.");
+        var additional = children.Where(t => t.TabType == "Detail" && t.TabID != detail.TabID).OrderBy(t => t.SortOrder).ThenBy(t => t.TabID).ToArray();
+        if (additional.Any(t => t.GridID is not null || t.TabID <= parentId || t.TabID - (long)parentId >= 100))
+            throw Invalid("Additional Detail tabs must use the parent's 100-ID block and contain section metadata, not a page GridID.");
         if (parentId < 1000 || parentId % 100 != 0 || list.TabID <= parentId || list.TabID - (long)parentId >= 100 || detail.TabID <= parentId || detail.TabID - (long)parentId >= 100)
             throw Invalid("Parent/List/Detail IDs must follow the host's 100-ID block contract.");
         var grid = doc.AppGrids.SingleOrDefault(g => g.GridID == list.GridID);
@@ -205,13 +217,17 @@ public static class GenerationMetadataBuilder
         var detailLayout = childMappings.Single(p => p.TabID == detail.TabID);
         var listLayout = childMappings.Single(p => p.TabID == list.TabID);
         if (doc.AppLayoutMappings.Any(p => p.ParentLayoutID == listLayout.LayoutID)) throw Invalid("Standard List uses its page-level GridId.");
-        var sections = doc.AppLayoutMappings.Where(p => p.ParentLayoutID == detailLayout.LayoutID).ToArray();
+        var detailLayouts = childMappings.Where(p => children.Any(t => t.TabType == "Detail" && t.TabID == p.TabID)).ToArray();
+        var sections = doc.AppLayoutMappings.Where(p => detailLayouts.Any(d => p.ParentLayoutID == d.LayoutID)).ToArray();
         var relatedPlacements = SectionGridMetadata.ReadPlacements(snapshot);
-        if (relatedPlacements.Any(p=>!sections.Any(s=>s.LayoutID==p.LayoutId))) throw Invalid("SectionList placement must belong to the Detail tab.");
+        if (relatedPlacements.Any(p=>!sections.Any(s=>s.LayoutID==p.LayoutId))) throw Invalid("SectionList placement must belong to an active Detail tab.");
+        var additionalLayouts = detailLayouts.Where(l => l.TabID != detail.TabID).Select(l => l.LayoutID).ToHashSet();
+        if (sections.Any(s => s.ParentLayoutID is int id && additionalLayouts.Contains(id) && !relatedPlacements.Any(r => r.LayoutId == s.LayoutID)))
+            throw Invalid("Additional Detail tabs support validated reusable SectionList placements only; keep parent form fields in the List grid's Detail tab.");
         if (sections.Length == 0 || sections.Any(p => p.LayoutType != "Section" || !doc.AppSections.Any(s => s.SectionID == p.SectionID && (s.SectionType == "Form" && s.GridID is null || relatedPlacements.Any(r=>r.LayoutId==p.LayoutID && r.SectionId==s.SectionID)))))
             throw Invalid("Detail sections require regular Form metadata or a validated independent SectionList reference.");
         var controls = doc.AppLayoutMappings.Where(p => sections.Any(s => s.LayoutID == p.ParentLayoutID)).ToArray();
-        if (controls.Length == 0 || controls.Any(p => p.LayoutType != "Control" || p.ColumnID is null) || controls.Select(p => p.ColumnID).Distinct().Count() != controls.Length)
+        if (controls.Length == 0 && relatedPlacements.Length == 0 || controls.Any(p => p.LayoutType != "Control" || p.ColumnID is null) || controls.Select(p => p.ColumnID).Distinct().Count() != controls.Length)
             throw Invalid("Use uniquely placed registered Detail controls.");
         // Stable section/control ordering follows the committed layout, not the physical column order.
         var orderedControls = sections.OrderBy(s => s.PositionIndex ?? int.MaxValue).ThenBy(s => s.RowNo ?? int.MaxValue).ThenBy(s => s.ColumnNo ?? int.MaxValue).ThenBy(s => s.LayoutID)
@@ -228,9 +244,34 @@ public static class GenerationMetadataBuilder
         var fields = new List<GenerationField>();
         var notes = new SortedSet<string>(StringComparer.Ordinal);
         var formLayout = FormLayoutMetadata.Build(doc, root.LayoutID, detailLayout.LayoutID, notes, relatedPlacements);
+        if (additional.Length > 0)
+        {
+            var allSections = formLayout.Sections.Select(s => s with { ChildTabId = detail.TabID }).ToList();
+            foreach (var tab in additional)
+            {
+                var layout = childMappings.Single(p => p.TabID == tab.TabID);
+                allSections.AddRange(FormLayoutMetadata.Build(doc, root.LayoutID, layout.LayoutID, notes, relatedPlacements).Sections.Select(s => s with { ChildTabId = tab.TabID }));
+            }
+            formLayout = formLayout with { Sections = allSections.ToArray() };
+        }
         var visiblePlacements = formLayout.Sections.Where(s => s.Visible).SelectMany(s => s.Controls).ToDictionary(c => c.ColumnId);
         if (columns.Count(c => c.SqlIsIdentity == true) > 1 || columns.Count(c => c.SqlIsRowVersion == true) > 1)
             throw Invalid("At most one identity and one RowVersion column per table.");
+        // Report all basic column contract failures together, rather than one failed generation per field.
+        var columnErrors = new List<string>();
+        foreach (var column in columns.OrderBy(c=>c.ColumnId))
+        {
+            try
+            {
+                SqlColumnMetadataRules.Validate(column,column.ColumnId==key.ColumnId);
+                _ = ExactNumberMetadata.Resolve(column);
+                if (string.IsNullOrWhiteSpace(column.ColumnName)) throw Invalid("Missing registered column name.");
+                _ = StaticStringArrayMetadata.Resolve(column,string.IsNullOrWhiteSpace(column.FieldName) ? char.ToLowerInvariant(column.ColumnName[0])+column.ColumnName[1..] : column.FieldName);
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or CodeGenerator.Api.Repositories.MetadataValidationException or JsonException)
+            { columnErrors.Add($"TableID={column.TableId}, ColumnID={column.ColumnId}, {column.ColumnName}: {ex.Message}"); }
+        }
+        if(columnErrors.Count>0) throw Invalid("Column contract review required: " + string.Join(" | ",columnErrors));
         foreach (var column in columns.OrderBy(c => c.ColumnId))
         {
             var property = Identifier(column.ColumnName);
@@ -343,7 +384,8 @@ public static class GenerationMetadataBuilder
             string.IsNullOrWhiteSpace(page.PageTitle) ? page.PageName : page.PageTitle,
             page.PageName, doc.AppGridColumns.Where(c => c.GridID == grid.GridID && c.Searchable).OrderBy(c => c.ColumnOrder).Select(c => c.ColumnID).Distinct().ToArray(),
             fields.ToArray(), notes.ToArray(), formLayout, page.ShowInMenu, page.SortOrder, table.SoftDeleteColumnName, relatedPlacements.Length == 0 ? null : relatedPlacements,
-            ParentTabTitle: doc.AppTabs.Tabs.Single(t => t.TabID == parentId).TabTitle);
+            ParentTabTitle: doc.AppTabs.Tabs.Single(t => t.TabID == parentId).TabTitle,
+            AdditionalDetailTabs: additional.Length == 0 ? null : additional.Select(t => new AdditionalDetailTab(t.TabID, t.TabName, t.TabTitle, t.IsVisible)).ToArray());
     }
 
     private static bool IsReservedDtoMember(string property, string entity) =>

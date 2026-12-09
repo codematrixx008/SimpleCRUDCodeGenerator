@@ -47,8 +47,14 @@ try {
   const patches=[];
   const tree=mod.exports.SqlColumnProperties({column:explicit,onChange:p=>patches.push(JSON.parse(JSON.stringify(p)))});
   assert.equal(tree.props.title,'SQL Properties');
-  const children=tree.props.children;
+  const children=tree.props.children.filter(Boolean);
   assert.equal(children.length,9);
+  const bigint={...row,dataType:'text',controlType:'NUM',validationSettingsJson:'{\"ExactNumber\":{\"kind\":\"bigint\"}}'};
+  assert.ok(props.generationStorageReview(bigint).some(x=>x.includes('D009')));
+  assert.deepEqual(props.generationStorageReview({...bigint,dataType:'integer',sqlDataType:'bigint',sqlIsNullable:true,sqlIsIdentity:false,sqlIsComputed:false,sqlIsRowVersion:false}),[]);
+  const reviewed=mod.exports.SqlColumnProperties({column:bigint,onChange:()=>{}});
+  assert.ok(reviewed.props.children.some(c=>c&&c.props.role==='note'));
+  console.log('PASS GBC exact-number preflight UI and explicit false flags');
   const trigger=(label,value)=>{
     let node=children.find(c=>c.props.label===label).props.children;
     if(typeof node.type==='function')node=node.type(node.props);

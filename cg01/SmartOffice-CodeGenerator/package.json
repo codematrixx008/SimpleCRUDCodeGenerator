@@ -73,7 +73,8 @@
     "test:f04:ui": "node scripts/test-f04-setup-ui.cjs",
     "test:f04:http": "node scripts/test-f04-local-http.mjs",
     "test:saved-pages": "node scripts/test-saved-pages-navigation.cjs && node scripts/test-saved-pages-ui.cjs",
-    "test:bsync:offline-oracles": "python scripts/build-generation-fixtures.py && node scripts/test-generation-oracle.cjs && node scripts/test-generation-regions.cjs && node scripts/test-form-tsx.cjs && node scripts/test-reference-pair.cjs && node scripts/test-target-schema-contract.cjs"
+    "test:bsync:offline-oracles": "python scripts/build-generation-fixtures.py && node scripts/test-generation-oracle.cjs && node scripts/test-generation-regions.cjs && node scripts/test-form-tsx.cjs && node scripts/test-reference-pair.cjs && node scripts/test-target-schema-contract.cjs",
+    "test:output-review": "node scripts/test-gux-review.cjs && node scripts/test-pgw-model.cjs && node scripts/test-gow-review.cjs"
   },
   "dependencies": {
     "axios": "^1.13.0",

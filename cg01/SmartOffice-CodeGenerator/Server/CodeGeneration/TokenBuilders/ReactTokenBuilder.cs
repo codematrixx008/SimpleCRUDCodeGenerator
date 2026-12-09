@@ -37,6 +37,8 @@ public static class ReactTokenBuilder
         tokens.Add("parent_tab_id", model.ParentTabId.ToString(CultureInfo.InvariantCulture));
         tokens.Add("list_tab_id", model.ListTabId.ToString(CultureInfo.InvariantCulture));
         tokens.Add("detail_tab_id", model.DetailTabId.ToString(CultureInfo.InvariantCulture));
+        tokens.Add("additional_detail_tabs", string.Join("\n", (model.AdditionalDetailTabs ?? []).Select(tab =>
+            $"    {{ id: {tab.TabId}, routeKey: 'tab-{tab.TabId}', label: {JsonSerializer.Serialize(tab.Title)}, labelKey: {JsonSerializer.Serialize(tab.Name)}, access: {{ view: {tab.Visible.ToString().ToLowerInvariant()} }}, kind: 'details', toolbarActionIds: crudDetailToolbarActions, componentId: '{model.EntityKey}.tab-{tab.TabId}', requiresRecord: false, allowsCreate: true, useSingleListSelection: true, panelClassName: 'bs-page-panel--flush', load: () => import('./pages/{model.EntityName}Detail') }},")));
         tokens.Add("grid_id", model.GridId.ToString(CultureInfo.InvariantCulture));
         tokens.Add("grid_key", model.GridKey);
         tokens.Add("grid_search_columns", string.Join(", ", model.SearchColumnIds.Select(id => id.ToString(CultureInfo.InvariantCulture))));

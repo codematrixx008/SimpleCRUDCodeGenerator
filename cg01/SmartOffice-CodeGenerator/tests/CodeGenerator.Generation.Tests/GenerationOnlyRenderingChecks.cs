@@ -101,7 +101,29 @@ internal static class GenerationOnlyRenderingChecks
             try { accumulator.Add(new("GOW01","integration/registrations.json","different"),1101); throw new Exception("Conflicting bundle accepted"); }
             catch(WorkspaceException ex) when(ex.Code=="PROJECT_ARTIFACT_COLLISION") { }
             Require(true,"conflicting descriptor bytes rejected");
+            // GBC: a reviewed profile must match the saved route, contexts, fields and dependency roles.
+            var contractJson=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"src/catalogs/related-section-contracts.json"))).RootElement[0];
+            var dependencies=SectionDependency.Read(JsonSerializer.SerializeToElement(new { Dependencies=contractJson.GetProperty("dependencies") }));
+            var contexts=SectionContextBinding.Read(JsonSerializer.SerializeToElement(new { ContextBindings=contractJson.GetProperty("contexts") }));
+            var baseModel=GenerationMetadataBuilder.Build(JsonSerializer.Deserialize<AppGenerationSnapshot>(File.ReadAllBytes(Path.Combine(root,"tests/fixtures/ar02-reverse/departments.json")))!,1100);
+            var formIds=contractJson.GetProperty("formColumnIds").EnumerateArray().Select(x=>x.GetInt32()).ToHashSet();
+            var ownerFields=contractJson.GetProperty("columns").EnumerateArray().Select(x=>baseModel.Fields[0] with {
+                ColumnId=x.GetProperty("id").GetInt32(), WireName=x.GetProperty("wire").GetString()!, SqlDataType=x.GetProperty("sqlType").GetString(),
+                FormSchema=formIds.Contains(x.GetProperty("id").GetInt32()) ? new Dictionary<string,object>{{"ControlType",x.GetProperty("id").GetInt32() switch {83303=>"CMB",83304=>"TXA",83305=>"CHK",_=>"TXT"}}} : null, FormReadOnly=false }).ToArray();
+            var definition=new SectionGridDefinition(3,"fixture",1300,"addresses","PostalAddressesRelatedSection",8330,1006,83301,2,contexts,dependencies,"OwnerAddresses");
+            var ownerModel=baseModel with { TableId=8330, PrimaryKeyColumnId=83301, Fields=ownerFields, ModuleKey="addresses" };
+            var plan=new SectionGenerationPlan(definition,ownerModel,ownerModel,"AddressesaddeditSectionCrudForm");
+            var reviewed=ReviewedSectionRuntimeProfile.Resolve(plan);
+            Require(reviewed is not null && reviewed.RequiredHostTextHashes.Count>=dependencies.Select(d=>d.Path).Distinct().Count(),"reviewed specialized source obligations");
+            Require(ReviewedSectionRuntimeProfile.Resolve(plan with { Definition=definition with { ExecutionRouteKey="ChangedRoute" } }) is null,"changed execution route rejected");
+            Require(ReviewedSectionRuntimeProfile.Resolve(plan with { Definition=definition with { Dependencies=dependencies.Skip(1).ToArray() } }) is null,"unknown dependency shape rejected");
+            Require(ReviewedSectionRuntimeProfile.Resolve(plan with { FormModel=ownerModel with { Fields=ownerFields.Take(2).ToArray() } }) is null,"changed selected form contract rejected");
+            Require(ReviewedSectionRuntimeProfile.Resolve(plan with { Definition=definition with { ContextBindings=[] } }) is null,"changed owner context rejected");
+            var tabs=baseModel with { AdditionalDetailTabs=[new AdditionalDetailTab(9999,"Extra","Extra",true)] };
+            Require(SharedRegistrationComposer.Describe(tabs).TabIds.SequenceEqual(tabs.AllTabIds)&&tabs.AllTabIds.Contains(9999),"additional detail tab included in registration identity");
             var reference=Path.Combine(root,"..","BootstrapSource");
+            if(Directory.Exists(reference) && reviewed is not null)
+                foreach(var required in reviewed.RequiredHostTextHashes) Require(ReviewedSectionRuntimeProfile.TextHash(File.ReadAllText(Path.Combine(reference,required.Key)))==required.Value,"specialized reference provenance: "+required.Key);
             if(Directory.Exists(reference))
                 foreach(var pair in profile.SourceHashes) Require(WorkspaceSourceReader.Hash(File.ReadAllBytes(Path.Combine(reference,pair.Key)))==pair.Value,"profile provenance: "+pair.Key);
         }

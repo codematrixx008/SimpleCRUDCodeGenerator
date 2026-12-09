@@ -15,10 +15,14 @@ public sealed record GenerationField(int ColumnId, string PropertyName, string W
     public string RequestCSharpType => StringArray is null ? CSharpType : "string[]";
 }
 
+public sealed record AdditionalDetailTab(int TabId, string Name, string Title, bool Visible);
+
 public sealed record GenerationMetadata(int PageId, string Revision, int TableId, int PrimaryKeyColumnId, string EntityName,
     string ModuleKey, string ServerModuleNamespace, int ParentTabId, int ListTabId, int DetailTabId,
-    int GridId, string PageTitle, string PageLabelKey, int[] SearchColumnIds, GenerationField[] Fields, string[] ReviewNotes, FormLayoutMetadata FormLayout, bool ShowInMenu = true, int? MenuSortOrder = null, string? SoftDeleteColumnName = null, SectionGridPlacement[]? RelatedSections = null, SectionGenerationPlan[]? SectionPlans = null, bool IndependentOnly = false, bool IndependentFormOnly = false, string? ParentTabTitle = null)
+    int GridId, string PageTitle, string PageLabelKey, int[] SearchColumnIds, GenerationField[] Fields, string[] ReviewNotes, FormLayoutMetadata FormLayout, bool ShowInMenu = true, int? MenuSortOrder = null, string? SoftDeleteColumnName = null, SectionGridPlacement[]? RelatedSections = null, SectionGenerationPlan[]? SectionPlans = null, bool IndependentOnly = false, bool IndependentFormOnly = false, string? ParentTabTitle = null, AdditionalDetailTab[]? AdditionalDetailTabs = null)
 {
     public string EntityKey => char.ToLowerInvariant(EntityName[0]) + EntityName[1..];
     public string GridKey => EntityKey + "List";
+    [System.Text.Json.Serialization.JsonIgnore]
+    public int[] AllTabIds => new[] { ParentTabId, ListTabId, DetailTabId }.Concat((AdditionalDetailTabs ?? []).Select(t=>t.TabId)).ToArray();
 }

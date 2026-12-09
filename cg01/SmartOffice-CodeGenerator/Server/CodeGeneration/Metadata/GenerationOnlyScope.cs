@@ -40,7 +40,8 @@ public static class GenerationOnlyScope
             if (!changed.Contains(id)) Add(id, "ImpactedConsumer");
         foreach (var id in ProjectGenerationDependencies.Closure(pageEdges, reasons.Keys.Select(ProjectGenerationDependencies.Page).ToArray()).Select(PageId).OfType<int>())
             if (!reasons.ContainsKey(id)) Add(id, "RequiredDesign");
-        var blocked = reasons.Keys.Where(id => !fingerprints.ContainsKey(id)).Concat(snapshot.Scope.Where(s => s.Status == "Blocked" && (intent.Scope == "AllEligible" || tracked.Contains(s.PageId) || baseline.ContainsKey(s.PageId))).Select(s => s.PageId)).Distinct().Order().ToArray();
+        var referenceOnly = snapshot.Scope.Where(s => s.Status == "ReferenceOnly").Select(s => s.PageId).ToHashSet();
+        var blocked = reasons.Keys.Where(id => !fingerprints.ContainsKey(id) && !referenceOnly.Contains(id)).Concat(snapshot.Scope.Where(s => s.Status == "Blocked" && (intent.Scope == "AllEligible" || tracked.Contains(s.PageId) || baseline.ContainsKey(s.PageId))).Select(s => s.PageId)).Distinct().Order().ToArray();
         var retired = tracked.Concat(baseline.Keys).Where(id => !fingerprints.ContainsKey(id)).Distinct().Order().ToArray();
         var approvedRetirement = intent.RetirePageIds ?? [];
         if (approvedRetirement.Length > ProjectGenerationScope.MaximumDesigns || approvedRetirement.Distinct().Count() != approvedRetirement.Length || approvedRetirement.Any(id => !retired.Contains(id)))

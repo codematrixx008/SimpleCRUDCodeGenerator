@@ -101,7 +101,7 @@ internal static class FormSchemaMetadata
         ((c.ControlType is "DRP" or "DDL" or "CMB" or "CHS" or "GCB" or "LKP" or "ELK") && !string.IsNullOrWhiteSpace(c.SourceKey) && c.ChoiceGroupId is null ||
          (c.ControlType is "DRP" or "DDL" or "CMB" or "CHS" or "GCB") && c.SourceKey is null && c.ChoiceGroupId is > 0 && c.ChoiceValueMode == "id");
 
-    public static IReadOnlyDictionary<string, object>? Build(AppColumn c, string wire, ISet<string> notes, bool readOnly = false, bool disabled = false, string? layoutLabel = null)
+    public static IReadOnlyDictionary<string, object>? Build(AppColumn c, string wire, ISet<string> notes, bool readOnly = false, bool disabled = false, string? layoutLabel = null, bool schemaIsReused = false)
     {
         IReadOnlyDictionary<string, object>? Defer(string reason)
         {
@@ -202,8 +202,11 @@ internal static class FormSchemaMetadata
         }
         if (c.SourceKey is not null || c.ChoiceGroupId is not null || c.ActionKey is not null)
             notes.Add($"INFO R04 {c.ColumnName}: explicit saved source/action IDs emitted.");
-        if ((c.ValueAdapterKey is not null && !SupportsNumericOptionAdapter(c)) || !SupportsValidationSettings(c) || !SupportsControlSettings(c) ||
-            c.FormatJson is not null)
+        // This note describes omitted generated schema properties. A declared form
+        // imports its registered schema; that schema retains its authored settings.
+        // Control/type/options validation above still applies to selected controls.
+        if (!schemaIsReused && ((c.ValueAdapterKey is not null && !SupportsNumericOptionAdapter(c)) || !SupportsValidationSettings(c) || !SupportsControlSettings(c) ||
+            c.FormatJson is not null))
             notes.Add($"D023 R04 {c.ColumnName}: advanced settings not emitted in initial schema; review before apply.");
         return props;
     }

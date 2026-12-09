@@ -29,7 +29,7 @@ public static class SharedRegistrationComposer
         return new(model.PageId, model.ModuleKey, model.EntityKey, model.EntityKey + "Module",
             "../../modules/" + model.ModuleKey + "/module", model.PageTitle, model.PageLabelKey, model.ShowInMenu,
             model.MenuSortOrder, model.ModuleKey, "api/" + model.ModuleKey, model.GridKey, model.GridId,
-            [model.ParentTabId, model.ListTabId, model.DetailTabId],
+            model.AllTabIds,
             [new(ns + "I" + model.EntityName + "Repository", ns + model.EntityName + "Repository"),
              new(ns + "I" + model.EntityName + "Service", ns + model.EntityName + "Service")],
             new[] { model.PageLabelKey, "RecordsDeletedCount", "PartialDeleteOutcome" }.Distinct(StringComparer.Ordinal).ToArray(),
@@ -357,7 +357,8 @@ public static class SharedRegistrationComposer
                 continue;
             }
             if (name.Equals(model.ModuleKey, StringComparison.OrdinalIgnoreCase)) throw Problem("Case-colliding module folder: " + name);
-            if (idText is not null && ids.Any(id => Matches(idText, @":\s*" + id + @"\s*[,}]").Count != 0)) throw Problem("Tab identity already exists in " + name);
+            if (idText is not null && model.AllTabIds.Any(id => Matches(idText, @":\s*" + id + @"\s*[,}]").Count != 0) ||
+                module is not null && model.AllTabIds.Any(id => Matches(module, @"\bid\s*:\s*" + id + @"\s*[,}]").Count != 0)) throw Problem("Tab identity already exists in " + name);
             if (module is not null && (Matches(module, "\\b(?:key|routeKey)\\s*:\\s*['\"]" + Regex.Escape(model.ModuleKey) + "['\"]").Count != 0 || Matches(module, "\\bcontextKey\\s*:\\s*['\"]" + Regex.Escape(model.EntityKey) + "['\"]").Count != 0 || Matches(module, "\\bcomponentId\\s*:\\s*['\"]" + Regex.Escape(model.EntityKey) + @"\.(list|detail)" + "['\"]").Count != 0))
                 throw Problem("Module/route/context/component identity collision in " + name);
             if (module is not null && HasLiteral(module, "dataKey", model.EntityName)) throw Problem("Data identity already exists in " + name);
