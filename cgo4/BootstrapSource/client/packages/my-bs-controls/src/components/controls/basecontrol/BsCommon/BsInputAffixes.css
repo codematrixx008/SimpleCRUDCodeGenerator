@@ -1,0 +1,55 @@
+/* The rail width includes only rendered actions and the gaps between them. */
+.bs-affix-frame {
+  position: relative;
+  min-width: 0;
+}
+
+.bs-affix-frame > .bs-affix-field {
+  padding-inline:
+    max(var(--bs-affix-padding-inline, .65rem), var(--bs-affix-start, 0px))
+    max(var(--bs-affix-padding-inline, .65rem), var(--bs-affix-end, 0px));
+}
+
+.bs-affix-rail {
+  position: absolute;
+  inset-block: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.bs-affix-rail-start { inset-inline-start: var(--bs-affix-inset, .35rem); }
+.bs-affix-rail-end { inset-inline-end: var(--bs-affix-inset, .35rem); }
+.bs-affix-rail :is(button, a) { pointer-events: auto; }
+
+.bs-input-clear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: var(--bs-control-clear-color, #c62828);
+  cursor: pointer;
+}
+
+.bs-input-clear-button:hover {
+  color: var(--bs-control-clear-hover-color, #a51f1f);
+  background: var(--bs-control-clear-hover-bg, #fff1f1);
+}
+
+.bs-input-clear-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.bs-affix-frame:not(:focus-within) .bs-clear-on-focus,
+.bs-combobox-frame:not(:focus-within) .bs-clear-on-focus,
+.bs-dropdown-trigger:not(:focus-within) .bs-clear-on-focus {
+  display: none;
+}

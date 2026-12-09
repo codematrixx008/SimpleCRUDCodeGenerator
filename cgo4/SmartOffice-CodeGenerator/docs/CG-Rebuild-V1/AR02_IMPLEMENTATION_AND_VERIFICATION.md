@@ -1,0 +1,25 @@
+# AR02 cumulative source implementation and verification
+
+Latest authoritative target: SmartOffice-HRMS-AR02-20261202. All 23 source templates now present (14 React, 9 backend). B05/B07 released from source hold following owner-provided AR02 and authorization. Native execution and production activation NOT accepted. No new ZIP or target repository writes.
+
+## Implementation decisions
+- AR03: `Ar02Baseline` pins the exact owner manifest and 1,771 file hashes; `PlanAr02` uses the existing source-copy skeleton path. New local configuration uses AR02; Existing recognition requires DbExecutor, token-only IWriteExecutor and the same-instance DI declarations. Portable identity mismatch rejected. Old AC01 stays immutable. The clean AR02 source lacks root architecture tooling and the prior AC01-specific Designer composition; do not synthesize them or automatically run SQL. Native copy/apply to an empty destination remains to be tested.
+- AR04: B01 service-only controller, B04 session-free repository interface, B06 read/write service interface. AR02 current business contract used, not old planner.
+- AR05: B02/B03/B08/B09 unchanged template implementation; reference helper source and current offline regressions checked. Native input/error precedence validation still outstanding.
+- AR06: all 14 React paths and reference contracts checked; strict subset TypeScript and syntax probes used manual tokens. No full generated React build or browser execution.
+- AR07/10: AR02 composer supports existing menu/grid/DI reuse, paired central GridId catalog and additive DI preview when both implementation templates and declared metadata are ready. No duplicate registries. Preserve existing translations and smoke source; missing owner architecture script, missing approved translation keys, Grid Export and OpenAPI policies remain review diagnostics. No active DI write; Phase06 gate remains.
+- AR09: B05/B07 use `DbExecutor` and `IWriteExecutor` as in owner reference. All SQL identifiers/values derive from App metadata; reviewed dbo convention; parameters separate from SQL. Locked read, not-found precedence, nonobject handling, conditional registered RowVersion compare, pure WriteRules, then persistence within existing transaction owner. No regenerated common framework. Missing metadata/soft-delete/nonidentity/unsupported storage/dynamic options block writes and DI proposal. Temporal reads use explicit style 126 strings; exact UTC/wire parity and non-null temporal writes remain pending. Standard hard-delete only for tables without registered soft-delete policy, matching the Department reference; broader policy needs review. SQL DDL/SP generation remains Phase05B.
+
+## Executed checks
+- 16 selected generator check commands passed: verify_static, phase02, phase03, R05, R09, backend-input, shared-registration, fresh-model-preview, designer-layout, designer-document, form-tsx, metadata, validation, sql-column-properties, column-properties, new AR02 source guard. See `ar02-implementation-checks.txt` for output. They are source/fixture/oracle/manual-token checks, not C# execution.
+- All 23 Department relative paths exist in AR02. 28 manual-token TS/TSX syntax probes; 23-file tree and 30-file combined example tree. These do not prove actual generated content equality.
+- Original AR02 40/40 owner Node source-contract tests passed again. Exact archive CRC, SHA-256, immutable 1,771 files and closed copy-policy path inventory independently checked.
+- Native .NET SDK and full npm dependencies absent; actual Scriban rendering, native semantic compile, exact-copy initialization, DI resolution, SQL CRUD/rollback and actual browser rendering NOT executed. Native fixture updated with real AR02 copy-plan, B05/B07 output, missing metadata, custom PK, RowVersion, and DI readiness assertions. The pure generated-contract compilation remains separate from a full actual target build.
+- Existing historical failures D028/D032 and historical path-inventory guard are not claimed fixed or retested by this batch.
+
+## Native acceptance sequence on trusted development host
+1. `dotnet build Server/CodeGenerator.Api.csproj`.
+2. `dotnet run --project tests/CodeGenerator.Rebuild.Phase01 -- --fixture Server` (actual Scriban, AR02 copy plan, source syntax and focused generated contracts).
+3. Configure separate AR02 workspace; use isolated development DB and review/run approved metadata migrations manually. Verify AppColumns SQL properties and committed Parent/List/Detail hierarchy.
+4. Generate Department and one independent standard module with complete supported metadata; review 23 files and shared registration diagnostics. Never overwrite the owner repository during acceptance. Use a disposable AR02 copy for actual React/API compilation of reviewed generated candidates, DI resolution and live authenticated CRUD. Confirm captured version, stale conflict, rollback, null/false/zero, and control move/regeneration.
+5. Only after native acceptance and Phase06 ownership/rollback gates enable Apply. SQL DDL/SP generation, single production cutover and end-to-end regression remain planned.

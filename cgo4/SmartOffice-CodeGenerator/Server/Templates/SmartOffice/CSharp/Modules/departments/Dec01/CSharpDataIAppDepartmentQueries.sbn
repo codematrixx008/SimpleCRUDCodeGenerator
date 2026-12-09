@@ -1,0 +1,7 @@
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+{{ model.query_doc }}
+public interface I{{ model.module_name }}Queries
+{
+    Task<{{ model.module_name }}Dto?> GetAsync(int id, CancellationToken ct);
+}

@@ -1,0 +1,154 @@
+.sg-accordion__item {
+  border-top: 1px solid var(--cx-border, #ccc);
+}
+
+/* .sg-accordion__header {
+  width: 100%;
+  padding: 0.75rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: left;
+  background: var(--main-theme-toolight);
+} */
+
+/* Accordion shell for SectionGrid */
+.sg-accordion {
+  border: 1px solid var(--main-theme-light);
+  border-radius: 10px;
+  background: var(--main-theme-toolight);
+  overflow: hidden;
+}
+
+.sg-accordion__header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 0;
+  background: var(--main-theme-toolight);
+  cursor: pointer;
+  text-align: left;
+  /* background: linear-gradient(to bottom, var(--main-theme-toolight), #ffffff); */
+}
+
+.sg-accordion__title { 
+  flex: 1;
+  text-align: left;
+  font-size: 14px;
+}
+
+.sg-accordion__tools {
+  margin-right: -1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sg-accordion__chevron {
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.sg-accordion__title {
+  font-weight: 600;
+  color: var(--main-theme-emboss);
+  /* padding: 3px; */
+}
+
+.sg-accordion__tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sg-accordion__chevron {
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sg-accordion__panel {
+  transition: grid-template-rows 0.22s ease, padding 0.22s ease;
+}
+
+.sg-accordion__panel.closed {
+  display: none;
+}
+
+/* .sg-accordion__content {
+  padding-top: 10px;
+  padding-bottom: 10px;
+} */
+
+.p-2 {
+  padding: 8px;
+}
+.sg-accordion[data-type="sectionGrid"] .sg-accordion__content {
+  overflow-y: visible;
+  height: auto;
+}
+
+.accordiangridbody table.bs-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.accordiangridbody table.bs-grid-table thead {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.accordiangridbody table.bs-grid-table tbody {
+  display: block;
+  overflow-y: auto;
+  width: 100%;
+  height: 400px;
+}
+
+.accordiangridbody table.bs-grid-table tbody {
+  display: block;
+  /* height: 395px; */
+  position: relative;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.accordiangridbody table.bs-grid-table thead tr,
+.accordiangridbody table.bs-grid-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.sg-accordion__panel {
+  /* padding: 0.75rem 1rem; */
+  background: var(--cx-surface, #fafafa);
+  /* border-top: 1px solid var(--cx-border, #ddd); */
+}
+
+/* Headerless mode: parent keeps accordion behavior, child body stays open. */
+.sg-accordion.sg-accordion--headerless {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.sg-accordion.sg-accordion--headerless .sg-accordion__item {
+  border-top: 0;
+}
+
+.sg-accordion.sg-accordion--headerless .sg-accordion__panel {
+  background: transparent;
+}
+
+.sg-accordion.sg-accordion--headerless .sg-accordion__content {
+  padding: 0;
+}

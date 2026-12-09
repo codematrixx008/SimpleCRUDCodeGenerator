@@ -1,0 +1,12 @@
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public interface I{{ model.module_name }}WriteRepository
+{
+    Task LockAsync(IWriteSession session, CancellationToken ct);
+    Task<{{ model.module_name }}Dto?> GetForUpdateAsync(int id, IWriteSession session, CancellationToken ct);
+    Task<{{ model.module_name }}Dto> CreateAsync({{ model.module_name }}Write values, IWriteSession session, CancellationToken ct);
+    Task<{{ model.module_name }}Dto> PatchAsync(int id, {{ model.module_name }}Write values, IWriteSession session, CancellationToken ct);
+    Task<bool> DeleteAsync(int id, CancellationToken ct);
+}

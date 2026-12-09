@@ -1,0 +1,230 @@
+{
+  "Document": {
+    "SchemaVersion": 3,
+    "Revisions": {
+      "1": "fixture-revision"
+    },
+    "AppPages": [
+      {
+        "PageID": 1,
+        "PageName": "notes",
+        "PageTitle": "notes",
+        "PageKey": "notes",
+        "PrimaryTableID": 8440,
+        "ShowInMenu": true,
+        "SortOrder": 0,
+        "IsActive": true
+      }
+    ],
+    "AppTabs": {
+      "Tabs": [
+        {
+          "TabID": 2,
+          "TabName": "Parent",
+          "TabTitle": "Parent",
+          "TabType": "Parent",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ],
+      "ChildTabs": [
+        {
+          "TabID": 3,
+          "TabName": "Detail",
+          "TabTitle": "Detail",
+          "TabType": "Detail",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ]
+    },
+    "AppSections": [
+      {
+        "SectionID": 4,
+        "SectionName": "Details",
+        "SectionTitle": "Details",
+        "SectionType": "Form",
+        "FormID": null,
+        "GridID": null,
+        "SortOrder": 0,
+        "IsCollapsible": false,
+        "DefaultExpanded": true,
+        "IsVisible": true
+      }
+    ],
+    "AppColumns": {
+      "DbColumns": [
+        {
+          "ColumnID": 84401,
+          "TableID": 8440
+        },
+        {
+          "ColumnID": 84402,
+          "TableID": 8440
+        },
+        {
+          "ColumnID": 84403,
+          "TableID": 8440
+        },
+        {
+          "ColumnID": 84404,
+          "TableID": 8440
+        },
+        {
+          "ColumnID": 84405,
+          "TableID": 8440
+        }
+      ]
+    },
+    "AppLayoutMappings": [
+      {
+        "LayoutID": 1,
+        "LayoutType": "Page",
+        "ParentLayoutID": null,
+        "PageID": 1,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-1"
+      },
+      {
+        "LayoutID": 2,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 1,
+        "PageID": null,
+        "TabID": 2,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-2"
+      },
+      {
+        "LayoutID": 3,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 2,
+        "PageID": null,
+        "TabID": 3,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-3"
+      },
+      {
+        "LayoutID": 4,
+        "LayoutType": "Section",
+        "ParentLayoutID": 3,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": 4,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-4"
+      },
+      {
+        "LayoutID": 5,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84402,
+        "PositionIndex": 0,
+        "RowNo": 0,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-5"
+      },
+      {
+        "LayoutID": 6,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 84405,
+        "PositionIndex": 1,
+        "RowNo": 1,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-6"
+      }
+    ],
+    "AppLayoutProperties": [],
+    "AppGrids": [],
+    "AppGridColumns": [],
+    "AppGridSources": [],
+    "ToolbarActions": []
+  },
+  "Columns": [
+    {
+      "TableId": 8440,
+      "ColumnId": 84401,
+      "ColumnName": "NoteId",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8440,
+      "ColumnId": 84402,
+      "ColumnName": "Subject",
+      "FieldName": "subject",
+      "DataType": "text",
+      "ColumnHeader": "Subject",
+      "LabelKey": "Subject",
+      "ControlType": "TXT",
+      "IsRequired": true,
+      "Length": 200
+    },
+    {
+      "TableId": 8440,
+      "ColumnId": 84403,
+      "ColumnName": "CreatedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8440,
+      "ColumnId": 84404,
+      "ColumnName": "ModifiedUtc",
+      "DataType": "datetime",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8440,
+      "ColumnId": 84405,
+      "ColumnName": "NoteHtml",
+      "FieldName": "noteHtml",
+      "DataType": "text",
+      "ColumnHeader": "Note body",
+      "LabelKey": "NoteBody",
+      "ControlType": "RTE",
+      "IsRequired": true,
+      "ControlSettingsJson": "{\"Layout\":\"vertical\"}"
+    }
+  ]
+}

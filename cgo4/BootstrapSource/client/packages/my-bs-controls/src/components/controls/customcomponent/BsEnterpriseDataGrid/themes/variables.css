@@ -1,0 +1,3 @@
+.edg-root{--edg-panel:#fff;--edg-text:#2b3945;--edg-muted:#64778a;--edg-border:#d5e0e8;--edg-header:#e9f3fa;--edg-subtle:#f4f8fb;--edg-hover:#edf7ff;--edg-primary:#348fc6;--edg-selected:#ddf1ff;--edg-header-height:27px;--edg-row-height:34px;--edg-font-size:12px;font-family:Arial,'Segoe UI',sans-serif;font-size:var(--edg-font-size);color:var(--edg-text)}
+.edg-root.edg-dark{--edg-panel:#1d2632;--edg-text:#e2e8f0;--edg-muted:#b9c2cc;--edg-border:#3b4654;--edg-header:#273c4d;--edg-subtle:#283442;--edg-hover:#33485c;--edg-primary:#438fc2;--edg-selected:#244962}
+.edg-root button,.edg-root input,.edg-root select{font:inherit}.edg-root :focus-visible{outline:2px solid var(--edg-primary);outline-offset:1px}.edg-root *{box-sizing:border-box}

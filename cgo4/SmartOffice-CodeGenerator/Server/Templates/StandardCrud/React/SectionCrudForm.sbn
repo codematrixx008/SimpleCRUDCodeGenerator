@@ -1,0 +1,118 @@
+// Independent design: existing BS form coordinator and ordinary child CRUD contract.
+{{ detail_form_imports }}
+import { BsButtonControl, useBsForm } from 'my-bs-controls';
+import { useEffect, useRef, useState } from 'react';
+import { confirmApp } from '../../../framework/feedback/appConfirmation';
+import { useOperationFeedback } from '../../../framework/feedback/useOperationFeedback';
+import { getCrudSaveFailure } from '../../../framework/data/api/crudSaveFailure';
+import type { SectionCrudFormProps, SectionCrudFormState } from '../../../framework/sections/sectionCrudForm.types';
+import { {{ entity_constant }}_FORM_SCHEMA, {{ entity_constant }}_FORM_FIELDS{{ hook_adapter_import }} } from '../config/{{ section_form_name }}.schema';
+import { empty{{ entity_name }}, type {{ entity_name }}FormValues, type {{ entity_name }}Entity } from '../model/{{ entity_name }}Model';
+import { {{ entity_name }}Service } from '../data/{{ entity_key }}.service';
+import { useAdd{{ entity_name }}Mutation, useSave{{ entity_name }}Mutation } from '../data/{{ entity_key }}.queries';
+import { project{{ entity_name }}Create, project{{ entity_name }}Patch } from '../hooks/use{{ entity_name }}DetailPage';
+
+export type {{ section_form_name }}Props = SectionCrudFormProps<{{ entity_name }}FormValues, {{ entity_name }}Entity> & { owner?: Partial<{{ entity_name }}FormValues> };
+const writableFields = {{ section_writable_fields }} as readonly (keyof {{ entity_name }}FormValues)[];
+const selectedFields = {{ section_read_fields }} as readonly (keyof {{ entity_name }}FormValues)[];
+function selected(values: {{ entity_name }}FormValues): {{ entity_name }}FormValues {
+  return Object.fromEntries(selectedFields.filter(k => values[k] !== undefined).map(k => [k, values[k]])) as {{ entity_name }}FormValues;
+}
+function writable(values: {{ entity_name }}FormValues): {{ entity_name }}FormValues {
+  return Object.fromEntries(writableFields.filter(k => values[k] !== undefined).map(k => [k, values[k]])) as {{ entity_name }}FormValues;
+}
+function matchesOwner(record: {{ entity_name }}Entity, owner: Partial<{{ entity_name }}FormValues>) {
+  return Object.entries(owner).every(([key, value]) => Object.is((record as unknown as Record<string, unknown>)[key], value));
+}
+export function {{ section_form_name }}(props: {{ section_form_name }}Props) {
+  const t = useBsMessages();
+  const feedback = useOperationFeedback();
+  const [create] = useAdd{{ entity_name }}Mutation();
+  const [update] = useSave{{ entity_name }}Mutation();
+  const callback = useRef(props); callback.current = props;
+  const source = props.source;
+  const mode = source.kind === 'id' ? 'edit' : source.mode;
+  const id = source.kind === 'id' ? source.id : source.mode === 'edit' ? source.id : undefined;
+  const owner = props.owner ?? {};
+  const ownerKey = JSON.stringify(owner);
+  const ownerFields = new Set(Object.keys(owner));
+  const [values,setValues] = useState<{{ entity_name }}FormValues>(() => ({ ...selected(empty{{ entity_name }}()), ...(source.kind === 'values' ? selected(source.values) : {}), ...owner }));
+  const current = useRef(values);
+  const baseline = useRef(values);
+  const [record,setRecord] = useState<{{ entity_name }}Entity | null>(null);
+  const [loading,setLoading] = useState(mode === 'edit');
+  const [saving,setSaving] = useState(false);
+  const [error,setError] = useState('');
+  const [loadError,setLoadError] = useState(false);
+  const [retry,setRetry] = useState(0);
+  const busy = useRef(false);
+  const committed = useRef(false);
+  const dirty = JSON.stringify(values) !== JSON.stringify(baseline.current);
+  useEffect(() => {
+    if (mode !== 'edit') return;
+    const key = Number(id);
+    if (!Number.isInteger(key) || key <= 0) { setLoadError(true); setLoading(false); setError('Invalid record ID.'); return; }
+    const controller = new AbortController();
+    setLoading(true); setLoadError(false); setError(''); setRecord(null);
+    void {{ entity_name }}Service.get(key,{ signal:controller.signal }).then(row => {
+      if (controller.signal.aborted) return;
+      if (row.{{ primary_key_wire }} !== key || !matchesOwner(row, callback.current.owner ?? {})) throw Error('Record is outside the selected owner.');
+      const persisted = { ...selected(row), ...callback.current.owner };
+      const next = { ...persisted, ...(callback.current.source.kind === 'values' ? selected(callback.current.source.values) : {}), ...callback.current.owner };
+      baseline.current = persisted; current.current = next; setValues(next); setRecord(row);
+    }).catch(cause => { if (!controller.signal.aborted) { setLoadError(true); setError(String(cause)); } })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  },[id,mode,ownerKey,retry]);
+  const disabled = loading || saving || loadError || committed.current;
+  const lockParent = true;
+  void lockParent;
+  const validation = useBsForm<{{ entity_name }}FormValues>({ values, getValues:()=>current.current, fields:{{ entity_constant }}_FORM_FIELDS, recordKey:id ?? 'new',
+    onFieldChange:(field,value)=> {
+      if (busy.current || committed.current || loading || loadError || ownerFields.has(field) || !writableFields.includes(field)) return;
+      current.current = { ...current.current, [field]:value }; setValues(current.current);
+      callback.current.onStateChange?.({ isDirty:JSON.stringify(current.current)!==JSON.stringify(baseline.current), isLoading:false, isSaving:false, hasError:false });
+    }
+  });
+  useEffect(() => {
+    const state:SectionCrudFormState={isDirty:dirty,isLoading:loading,isSaving:saving,hasError:!!error};
+    callback.current.onStateChange?.(state);
+  },[dirty,loading,saving,error]);
+  async function save() {
+    if (disabled || busy.current || committed.current || mode==='edit' && !record) return;
+    const issues=validation.validateFields({{ entity_constant }}_FORM_FIELDS.map(f=>f.field),true).errors;
+    if(Object.keys(issues).length){feedback.invalid();return;}
+    busy.current=true;setSaving(true);setError('');
+    let saved:{{ entity_name }}Entity;
+    try {
+      if(mode==='add') saved=await create(project{{ entity_name }}Create({...writable(current.current),...owner})).unwrap();
+      else {
+        if(!record || !matchesOwner(record,owner)) throw Error('Invalid owner or edit record.');
+        const changes=project{{ entity_name }}Patch(record,{...record,...writable(current.current),...owner});
+        if(!Object.keys(changes).length) return;
+{{ section_revision_guard }}
+        saved=await update({id:record.{{ primary_key_wire }},changes:{{ section_patch_request }}}).unwrap();
+      }
+      committed.current=true;baseline.current={...current.current};
+    } catch(cause) {
+      const failure=getCrudSaveFailure(cause);if(failure.errors)validation.setExternalErrors(failure.errors);
+      feedback.failed(cause);setError(String(cause));return;
+    } finally {busy.current=false;setSaving(false);}
+    // A successful write is never retried because a host callback or grid refresh fails.
+    try {
+      if(!matchesOwner(saved,owner)) throw Error('Saved record owner differs; refresh before continuing.');
+      callback.current.onSaved?.({operation:mode==='add'?'created':'updated',id:String(saved.{{ primary_key_wire }}),record:saved});feedback.success();
+    } catch(cause){setError('Record saved; refresh required: '+String(cause));}
+  }
+  async function cancel(){if(!busy.current && (!dirty || await confirmApp('Discard unsaved changes?')))callback.current.onCancelled?.();}
+  return <div aria-busy={loading||saving}>
+    {loading ? <p role="status">{t('LoadingProgress','Loading…')}</p> : loadError ? <BsButtonControl type="button" onClick={()=>setRetry(n=>n+1)}>Retry load</BsButtonControl> :
+      <BsFieldScope schema={ {{ entity_constant }}_FORM_SCHEMA } controls={ {fieldChrome:'profile',reserveMessageSpace:false} }
+        form={ {form:validation,idPrefix:'{{ section_form_name }}'{{ section_adapter_prop }}} }>
+{{ detail_form_sections }}
+      </BsFieldScope>}
+    {error && <p role="alert">{error}</p>}
+    <BsButtonControl type="button" variant="secondary" disabled={saving} onClick={()=>void cancel()}>Cancel</BsButtonControl>
+    <BsButtonControl type="button" variant="primary" disabled={disabled} onClick={()=>void save()}>{saving?'Saving…':'Save'}</BsButtonControl>
+  </div>;
+}

@@ -1,0 +1,154 @@
+/* =========================================================
+   BsSelectControl.css
+   - Match BsInputControl look/feel
+   - Supports xs/sm/md/lg via form-select-* and wrapper helpers
+   - Subtle invalid: left inset bar (no layout shift)
+   ========================================================= */
+
+/* Base look (match input rounding/transitions) */
+.bs-field-wrapper .bs-field-control .form-select {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.25rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+/* Focus */
+.bs-field-wrapper .bs-field-control .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+/* Disabled / readonly */
+.bs-field-wrapper .bs-field-control .form-select:disabled,
+.bs-field-wrapper .bs-field-control .form-select[readonly] {
+  opacity: 0.75;
+  background: rgba(0, 0, 0, 0.03);
+  cursor: not-allowed;
+}
+
+/* ---------- Sizes ---------- */
+/* xs via wrapper (BsSelectControl adds .bs-select-xs) or custom class form-select-xs */
+.bs-select-xs .form-select,
+.form-select.form-select-xs {
+  min-height: var(--bs-form-control-height, 25px);
+  padding: 0.1rem 1.75rem 0.1rem 0.25rem; /* right space for caret */
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+/* sm (Bootstrap has .form-select-sm, we align spacing with inputs) */
+.bs-field-wrapper .bs-field-control .form-select.form-select-sm {
+  min-height: var(--bs-form-control-height, 32px);
+  padding: 0.25rem 1.75rem 0.25rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+/* md (custom) */
+.bs-field-wrapper .bs-field-control .form-select-md {
+  min-height: var(--bs-form-control-height, 25px);
+  padding: 0.1rem 1.75rem 0.1rem 0.25rem; /* right space for caret */
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+/* md (new updated) */
+.bs-field-wrapper .bs-field-control .form-select.form-select-md {
+  min-height: var(--bs-form-control-height, 25px);
+  padding: 0.1rem 0.25rem; /* right space for caret */
+  font-size: 0.875rem;
+}
+
+/* lg (Bootstrap has .form-select-lg; align spacing with inputs) */
+.bs-field-wrapper .bs-field-control .form-select.form-select-lg {
+  min-height: var(--bs-form-control-height, 48px);
+  padding: 0.6rem 2rem 0.6rem 0.95rem;
+  font-size: 1rem;
+}
+
+/* ---------- Invalid state (no layout shift, inset left bar) ---------- */
+.bs-field-wrapper .bs-field-control .form-select.is-invalid,
+.bs-field-wrapper .bs-field-control .form-select[aria-invalid="true"],
+.bs-field-wrapper .bs-field-control .form-select.is-invalid,
+.bs-field-wrapper .bs-field-control .form-select[aria-invalid="true"] {
+  /* background-image: none; remove default error icon bg */
+  border-color: rgba(0, 0, 0, 0.15) !important; /* keep neutral border */
+  box-shadow: inset 4px 0 0 #dc3545 !important; /* left indicator */
+}
+
+.bs-field-wrapper .bs-field-control .form-select.is-invalid:focus,
+.bs-field-wrapper .bs-field-control .form-select[aria-invalid="true"]:focus {
+  box-shadow: inset 4px 0 0 #dc3545 !important;
+}
+
+/* Hide ONLY Bootstrap invalid "!" icon, keep dropdown arrow */
+.bs-field-wrapper .bs-field-control .form-select.is-invalid,
+.bs-field-wrapper .bs-field-control .form-select[aria-invalid="true"] {
+  background-image: var(--bs-form-select-bg-img);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+}
+
+/* ---------- Underlined variant (if wrapper uses .bs-input-underlined) ---------- */
+.bs-input-underlined .form-select,
+.bs-input-underlined .bs-input-field.form-select {
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0; /* caret sits on the edge */
+  background: transparent;
+}
+
+.bs-input-underlined .form-select:focus,
+.bs-input-underlined .bs-input-field.form-select:focus {
+  border-bottom-color: rgba(13, 110, 253, 0.7);
+  box-shadow: none;
+}
+
+.bs-input-underlined .form-select.is-invalid,
+.bs-input-underlined .form-select[aria-invalid="true"],
+.bs-input-underlined .bs-input-field.form-select.is-invalid,
+.bs-input-underlined .bs-input-field.form-select[aria-invalid="true"] {
+  box-shadow: inset 0 -2px 0 #dc3545 !important; /* bottom indicator */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2) !important; /* keep base thickness */
+}
+
+/* ---------- Tone focus (optional, matches input) ---------- */
+.bs-input-tone-primary:focus-within .form-select {
+  border-color: #0d6efd;
+}
+.bs-input-tone-success:focus-within .form-select {
+  border-color: #198754;
+}
+.bs-input-tone-warning:focus-within .form-select {
+  border-color: #fd7e14;
+}
+.bs-input-tone-error:focus-within .form-select {
+  border-color: #dc3545;
+}
+
+.bs-field-wrapper .bs-field-control .form-select {
+  color: var(--bs-field-label-color);
+}
+
+
+.bs-select-frame { display: flex; width: 100%; min-width: 0; }
+.bs-select-frame .bs-select-input { flex: 1; --bs-affix-inset: 1.55rem; }
+.bs-field-wrapper .bs-field-control .bs-select-frame select.form-select:not([multiple]) {
+  appearance: none;
+  border: 1px solid var(--bs-control-border, #d6d6d6);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%236d7277' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .4rem center;
+  background-size: 14px 14px;
+  padding-inline-end: max(1.55rem, var(--bs-affix-end, 0px));
+}
+[dir="rtl"] .bs-field-wrapper .bs-field-control .bs-select-frame select.form-select:not([multiple]) {
+  background-position: left .4rem center;
+}
+.bs-field-wrapper .bs-field-control .bs-select-frame select.form-select:focus {
+  border-color: var(--bs-control-focus, #82b5d3);
+}

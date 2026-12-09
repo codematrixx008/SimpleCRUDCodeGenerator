@@ -1,0 +1,59 @@
+/* =========================================================
+   BsVariables.css
+   - Tune these to theme the whole app.
+   ========================================================= */
+
+:root {
+  /* Shared dropdown/combobox chrome. Keep these aligned with BS Dropdown's UI. */
+  --bs-control-bg: #ffffff;
+  --bs-control-border: rgba(0, 0, 0, 0.15);
+  --bs-control-border-hover: rgba(0, 0, 0, 0.25);
+  --bs-control-radius: 4px;
+  --bs-control-focus-border: #0d6efd;
+  --bs-control-focus-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+  --bs-control-icon-color: rgba(0, 0, 0, 0.55);
+  --bs-control-placeholder-color: rgba(0, 0, 0, 0.45);
+  --bs-control-disabled-bg: rgba(0, 0, 0, 0.03);
+  --bs-control-menu-border: rgba(0, 0, 0, 0.1);
+  --bs-control-menu-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --bs-control-option-hover: rgba(0, 0, 0, 0.04);
+  --bs-control-option-active: rgba(0, 0, 0, 0.08);
+  --bs-control-option-selected: rgba(13, 110, 253, 0.1);
+  --bs-control-height-xs: 25px;
+  --bs-control-height-sm: 32px;
+  --bs-control-height-md: 25px;
+  --bs-control-height-lg: 48px;
+
+  /* Layout gaps */
+  --bs-field-gap: 0.25rem;
+
+  /* Label colors */
+  --bs-field-label-color: rgba(0, 0, 0, 0.65);
+  --bs-field-label-color-muted: rgba(0, 0, 0, 0.55);
+  --bs-field-required-color: #dc3545;
+
+  /* Label sizes */
+  --bs-field-label-font-xs: 0.875rem;
+  --bs-field-label-font-sm: 0.9rem;
+  --bs-field-label-font-md: 0.875rem;
+  --bs-field-label-font-lg: 1rem;
+
+  /* Message spacing */
+  --bs-field-message-margin-top: 0;
+  --bs-field-message-min-height: 1.5rem;
+
+  /* Message typography (default) */
+  --bs-field-message-font-size: 12px;
+  --bs-field-message-line-height: 1.5rem;
+
+  /* XS overrides */
+  --bs-field-message-min-height-xs: 0.95rem;
+  --bs-field-message-font-size-xs: 0.75rem;
+  --bs-field-message-line-height-xs: 1.5rem;
+
+  /* Status colors */
+  --bs-danger: #dc3545;
+  --bs-success: #198754;
+  --bs-help: rgba(0, 0, 0, 0.55);
+}

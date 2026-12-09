@@ -1,0 +1,36 @@
+.bs-detail-section {
+  min-width: 0;
+  overflow: visible;
+}
+
+.bs-detail-section .inner-section .sg-accordion {
+  border-radius: 0;
+  overflow: visible;
+}
+
+.bs-detail-section-title-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bs-detail-section-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-detail-section-title-actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.bs-detail-section-content {
+  min-width: 0;
+}

@@ -1,0 +1,17 @@
+Gate,Area,Requirement,Status,Evidence / closure
+V01,Section IDs and names,"59 original identities map correctly, six sent/admin variants, branch reuse checked",Passed (source/evidence),"59 identities, six conditional variants; SQL/source AST"
+V02,Page/tab identity,all existing numeric registry IDs and DOM attributes preserved without metadata map,Passed (source/evidence),15 pages/49 tabs and executable mocked component attributes; actual DOM/deep links not run
+V03,Active code,no imports/lookup of deleted files; no copied runtime layout manifest; no unused active `layoutId` dependency,Passed (source/evidence),Retired metadata and app layoutId references removed; source audit
+V04,Database,"all server/database bytes unchanged, SQL manifest pass, identity-only reconciliation; expected table counts preserved",Passed (source/evidence),598 files unchanged; SQL manifest pass
+V05,Developer usability,move ordinary field between columns in isolated fixture by TSX edit only; no CSS/JSON/DB change,Passed (source/evidence),42 fixture field moves; TSX authoring example; no field CSS
+V06,Department,"field controls, validation, disabled, CRUD and dirty navigation unchanged",Partial (runtime open),Department source preserved; mounted CRUD/dirty not run
+V07,Employee,Name/Description/Preferred Contact Methods full width; exact section placement; ID/audit blank in Create,Partial (runtime open),Field binding/row-band checks and fixture; mounted Create/Edit not run
+V08,Geometry,"section-width stacking, viewport XL, 37% responsive/user ratio, compact Geography lookup, 5px gaps, row height, vertical layout",Partial (runtime open),42 fixtures/504 measurements; actual theme/locale/preferences open
+V09,Accessibility,"collapse, focus, labels, radio/checkbox, lookup controls, validation reveal, keyboard order per approved policy",Partial (runtime open),Native fixture focus passed; mounted validation/collapse/accessibility open
+V10,Create/Edit,saved/unavailable related grids and translation gates; no duplicate prerequisite; real owner only,Partial (runtime open),Source contracts and legacy fixture passed; actual owner requests open
+V11,Security,"DN-01, auth, owner rules, Users security and notification actions unchanged; no new permissions enabled",Partial (runtime open),Server hashes and contracts pass; actual auth/owner smoke open
+V12,Grid,"GR-02 layout persistence, GR-03 viewport/cache, selection, normal and All mode, export/order; UI-22 last-column behavior",Partial (runtime open),GR-02/03 source suites pass; live cache/viewport/export open
+V13,Data semantics,"DT-01, UTC formatting, cascade, meeting validation and existing API payloads unchanged",Partial (runtime open),Schemas/server unchanged; source contracts pass; live data semantics open
+V14,Regression,"all executable source/helper checks, full TypeScript and builds, mounted application and SQL/HTTP acceptance tracked separately",Partial (runtime open),498 passed; eight suite loads blocked; full builds/typecheck blocked
+V15,Generator,updated TSX emission contract; no external code modifications or claims of generated-project verification,Passed (source/evidence),Generator contract updated; external generator code not supplied
+V16,Packaging,"deletion-aware patch reconstructs exact cumulative tree; CRC/SHA, Library retrieval/handoff verified",Prepared (delivery gate),CRC/hash/reconstruction to be verified by packaging; Library delivery outside archive

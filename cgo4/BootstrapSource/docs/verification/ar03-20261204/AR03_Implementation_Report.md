@@ -1,0 +1,19 @@
+# AR-03 — TSX-first and permission-ready identities (4 December 2026)
+
+Latest source checkpoint: `SmartOffice_AR03_20261204_SourceImplemented_VisualAcceptanceOpen_Cumulative.zip`. 498 source/helper checks passed, eight suite loads blocked as on exact GR-03 parent. 42 isolated Chromium scenarios/504 measurements, legacy UI-22R 12 scenarios/36 measurements, 52 syntax checks, 59 section and 15 page/49 tab identities matched. Full build and mounted SQL/API/React acceptance remain open. Read `docs/architecture/AR03_Developer_Guide.md`, `docs/verification/ar03-20261204/AR03_Implementation_Report.md`, activity and acceptance registers. Remove retired files when patching, per deletion-aware manifest. Preserve PM-01 V1 locked Library document, all prior checkpoints, database/Server and existing security. Verify delivered integrity JSON; do not redo completed source work or claim production acceptance. Earlier checkpoint instructions below are historical.
+
+---
+
+## Implemented scope
+- All 59 section identities migrated (58 literal calls plus conditional notification helper covering six identities, not a naive text substitution). Direct appSectionId forwarding including owner-unavailable and postal error states. Page/tab identities come from registry, not SQL layout replica. Optional deprecated public BS metadata props remain for other consumers.
+- Deleted React metadata TS and JSON and dead employee-personal-layout.css, removed imports. Retained reduced EmployeeDetailForm.css for legitimate non-placement styles. Eighteen module TSX files now use nested grouped BS columns; 46 application TSX files changed. Grouped multi-control columns supported; Employee Details/Employment/Numerics preserve row-major focus with explicit bands, approved exception. Full-width Name/Description/Preferred Contact Methods preserved. Complex compose/policy/editor/upload, audit and custom search layouts not forced into new wrappers. No permission provider or enforcement.
+- 195 TSX files compared, 459 BS control/scope/wrapper declaration props identical; 52 changed TS/TSX syntax checks pass (not semantic typecheck). No server/database/lockfile/config edits. No SQL migration or data changes. External generator code absent: contract only.
+
+## Executed verification
+448 application and 50 BS tests passed (including six new AR03 checks). Eight application suite starts failed due missing esbuild; exact parent had 442 pass, same eight failures. Module structure, BS consumer and SQL manifest audits pass. Isolated actual Chromium: 42 layout scenarios, 504 field measurements, 42 field moves, two outer XL widths and native row-major focus; additional original UI-22R fixture 12 scenarios/36 measured fields and single visible message passes. These are production CSS fixture tests, not full mounted application. The full typecheck/build attempts are not successful: missing locked npm dependencies (offline ENOTCACHED Vite, online EAI_AGAIN registry DNS); no .NET runtime. Semantic errors cannot be fully ruled out until dependencies restored. No live React/SQL/HTTP/permission/CRUD acceptance. Never label runtime done based on source checks alone.
+
+## Final checklist review
+All 96 approved activities and 16 gates reviewed individually in the CSV registers. Packaging/delivery activities are conditional on successful actual verification; A96 and V16 retained as Prepared within archive, external integrity/upload results close delivery portion. Remaining runtime gates are explicitly partial/blocked. Historical 360-case master IDs and statuses preserved; updated seven relevant cells only. No unrelated status upgraded.
+
+## Rollback
+Restore exact GR-03 cumulative baseline (SHA e2ab2dd417160f7edaa3dac9a8d42b39ef7f8dc416cc7198949ea2efa3b984b7). Patch requires deletion manifest as well as overlay; verify parent and result hashes. No SQL rollback needed.

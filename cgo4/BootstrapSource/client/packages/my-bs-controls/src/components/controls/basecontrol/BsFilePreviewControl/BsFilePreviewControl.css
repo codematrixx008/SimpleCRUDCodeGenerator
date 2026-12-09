@@ -1,0 +1,43 @@
+.bs-file-preview-dialog {
+  width: min(54rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1rem;
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: .5rem;
+}
+
+.bs-file-preview-dialog::backdrop {
+  background: rgb(15 23 42 / 55%);
+}
+
+.bs-file-preview-dialog header,
+.bs-file-preview-dialog footer {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bs-file-preview-dialog h2 {
+  font-size: 1rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.bs-file-preview-dialog :is(object, img) {
+  display: block;
+  width: 100%;
+  margin-block: .75rem;
+}
+
+.bs-file-preview-dialog object {
+  height: min(65vh, 46rem);
+}
+
+.bs-file-preview-dialog img {
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+}

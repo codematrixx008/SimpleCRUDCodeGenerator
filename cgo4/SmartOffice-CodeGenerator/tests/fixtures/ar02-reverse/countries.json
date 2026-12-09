@@ -1,0 +1,531 @@
+{
+  "Layout": {
+    "Document": {
+      "SchemaVersion": 3,
+      "Revisions": {
+        "1700": "offline-reverse-fixture-not-db-revision"
+      },
+      "AppPages": [
+        {
+          "PageID": 1700,
+          "PageName": "Country",
+          "PageTitle": "Countries",
+          "PageKey": "countries",
+          "PrimaryTableID": 8400,
+          "ShowInMenu": true,
+          "SortOrder": 6,
+          "IsActive": true
+        }
+      ],
+      "AppTabs": {
+        "Tabs": [
+          {
+            "TabID": 1700,
+            "TabName": "Country",
+            "TabTitle": "Country",
+            "TabType": "Tab",
+            "SortOrder": 1,
+            "FormID": null,
+            "GridID": null,
+            "IsVisible": false,
+            "IsActive": true
+          }
+        ],
+        "ChildTabs": [
+          {
+            "TabID": 1701,
+            "TabName": "list",
+            "TabTitle": "List",
+            "TabType": "List",
+            "SortOrder": 1,
+            "FormID": null,
+            "GridID": 1013,
+            "IsVisible": true,
+            "IsActive": true
+          },
+          {
+            "TabID": 1702,
+            "TabName": "detail",
+            "TabTitle": "Detail",
+            "TabType": "Detail",
+            "SortOrder": 2,
+            "FormID": null,
+            "GridID": null,
+            "IsVisible": true,
+            "IsActive": true
+          }
+        ]
+      },
+      "AppSections": [
+        {
+          "SectionID": 170201,
+          "SectionName": "country-detail",
+          "SectionTitle": "Country",
+          "SectionType": "Form",
+          "FormID": null,
+          "GridID": null,
+          "SortOrder": 1,
+          "IsCollapsible": true,
+          "DefaultExpanded": true,
+          "IsVisible": true
+        }
+      ],
+      "AppColumns": {
+        "DbColumns": [
+          {
+            "ColumnID": 84001,
+            "TableID": 8400
+          },
+          {
+            "ColumnID": 84002,
+            "TableID": 8400
+          },
+          {
+            "ColumnID": 84003,
+            "TableID": 8400
+          },
+          {
+            "ColumnID": 84004,
+            "TableID": 8400
+          }
+        ]
+      },
+      "AppLayoutMappings": [
+        {
+          "LayoutID": 900006,
+          "LayoutType": "Page",
+          "ParentLayoutID": null,
+          "PageID": 1700,
+          "TabID": null,
+          "SectionID": null,
+          "ColumnID": null,
+          "PositionIndex": 6,
+          "RowNo": null,
+          "ColumnNo": null,
+          "RowSpan": null,
+          "ColSpan": null
+        },
+        {
+          "LayoutID": 2017000,
+          "LayoutType": "Tab",
+          "ParentLayoutID": 900006,
+          "PageID": null,
+          "TabID": 1700,
+          "SectionID": null,
+          "ColumnID": null,
+          "PositionIndex": 1,
+          "RowNo": null,
+          "ColumnNo": null,
+          "RowSpan": null,
+          "ColSpan": null
+        },
+        {
+          "LayoutID": 910015,
+          "LayoutType": "Tab",
+          "ParentLayoutID": 2017000,
+          "PageID": null,
+          "TabID": 1701,
+          "SectionID": null,
+          "ColumnID": null,
+          "PositionIndex": 1,
+          "RowNo": null,
+          "ColumnNo": null,
+          "RowSpan": null,
+          "ColSpan": null
+        },
+        {
+          "LayoutID": 910016,
+          "LayoutType": "Tab",
+          "ParentLayoutID": 2017000,
+          "PageID": null,
+          "TabID": 1702,
+          "SectionID": null,
+          "ColumnID": null,
+          "PositionIndex": 2,
+          "RowNo": null,
+          "ColumnNo": null,
+          "RowSpan": null,
+          "ColSpan": null
+        },
+        {
+          "LayoutID": 930017,
+          "LayoutType": "Section",
+          "ParentLayoutID": 910016,
+          "PageID": null,
+          "TabID": null,
+          "SectionID": 170201,
+          "ColumnID": null,
+          "PositionIndex": 1,
+          "RowNo": 1,
+          "ColumnNo": 1,
+          "RowSpan": 1,
+          "ColSpan": 6
+        },
+        {
+          "LayoutID": 2017001,
+          "LayoutType": "Control",
+          "ParentLayoutID": 930017,
+          "PageID": null,
+          "TabID": null,
+          "SectionID": null,
+          "ColumnID": 84003,
+          "PositionIndex": 1,
+          "RowNo": 1,
+          "ColumnNo": 1,
+          "RowSpan": 1,
+          "ColSpan": 6
+        },
+        {
+          "LayoutID": 2017002,
+          "LayoutType": "Control",
+          "ParentLayoutID": 930017,
+          "PageID": null,
+          "TabID": null,
+          "SectionID": null,
+          "ColumnID": 84002,
+          "PositionIndex": 2,
+          "RowNo": 2,
+          "ColumnNo": 1,
+          "RowSpan": 1,
+          "ColSpan": 6
+        },
+        {
+          "LayoutID": 2017003,
+          "LayoutType": "Control",
+          "ParentLayoutID": 930017,
+          "PageID": null,
+          "TabID": null,
+          "SectionID": null,
+          "ColumnID": 84004,
+          "PositionIndex": 3,
+          "RowNo": 3,
+          "ColumnNo": 1,
+          "RowSpan": 1,
+          "ColSpan": 6
+        }
+      ],
+      "AppLayoutProperties": [
+        {
+          "LayoutID": 900006,
+          "Settings": {
+            "LayoutUnits": 12
+          }
+        },
+        {
+          "LayoutID": 2017000,
+          "Settings": {
+            "TableID": 8400
+          }
+        },
+        {
+          "LayoutID": 930017,
+          "Settings": {
+            "SectionColumns": 6,
+            "AutoHeight": true
+          }
+        }
+      ],
+      "AppGrids": [
+        {
+          "GridID": 1013,
+          "TableID": 8400,
+          "RowIdColumnId": 84001,
+          "OpenTabId": 1702,
+          "SchemaVersion": 1,
+          "ExecutionMode": "Standard",
+          "ExecutionRouteKey": null
+        }
+      ],
+      "AppGridColumns": [
+        {
+          "GridID": 1013,
+          "ColumnID": 84001,
+          "ColumnHeader": "ID",
+          "ColumnOrder": 0,
+          "IsHidden": true,
+          "IsLink": false,
+          "DisplayType": "integer",
+          "Searchable": false,
+          "ValueKind": null,
+          "RendererKey": null,
+          "ColumnWidth": null,
+          "MinWidth": null,
+          "Align": null,
+          "HeaderAlignment": null,
+          "OptionsJson": null,
+          "Pinned": null,
+          "FormatJson": null
+        },
+        {
+          "GridID": 1013,
+          "ColumnID": 84002,
+          "ColumnHeader": "Name",
+          "ColumnOrder": 1,
+          "IsHidden": false,
+          "IsLink": true,
+          "DisplayType": "text",
+          "Searchable": true,
+          "ValueKind": null,
+          "RendererKey": null,
+          "ColumnWidth": null,
+          "MinWidth": null,
+          "Align": null,
+          "HeaderAlignment": null,
+          "OptionsJson": null,
+          "Pinned": null,
+          "FormatJson": null
+        },
+        {
+          "GridID": 1013,
+          "ColumnID": 84003,
+          "ColumnHeader": "Iso Code",
+          "ColumnOrder": 2,
+          "IsHidden": false,
+          "IsLink": false,
+          "DisplayType": "text",
+          "Searchable": true,
+          "ValueKind": null,
+          "RendererKey": null,
+          "ColumnWidth": null,
+          "MinWidth": null,
+          "Align": null,
+          "HeaderAlignment": null,
+          "OptionsJson": null,
+          "Pinned": null,
+          "FormatJson": null
+        },
+        {
+          "GridID": 1013,
+          "ColumnID": 84004,
+          "ColumnHeader": "Active",
+          "ColumnOrder": 3,
+          "IsHidden": false,
+          "IsLink": false,
+          "DisplayType": "boolean",
+          "Searchable": false,
+          "ValueKind": null,
+          "RendererKey": null,
+          "ColumnWidth": null,
+          "MinWidth": null,
+          "Align": null,
+          "HeaderAlignment": null,
+          "OptionsJson": null,
+          "Pinned": null,
+          "FormatJson": null
+        }
+      ],
+      "AppGridSources": [
+        {
+          "SourceID": 1013,
+          "GridID": 1013,
+          "TableID": 8400,
+          "ParentSourceId": null,
+          "RelationId": null
+        }
+      ],
+      "ToolbarActions": [
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 1,
+          "ActionOrder": 0,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 2,
+          "ActionOrder": 1,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 3,
+          "ActionOrder": 2,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 14,
+          "ActionOrder": 3,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 15,
+          "ActionOrder": 4,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 101,
+          "ActionOrder": 5,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 102,
+          "ActionOrder": 6,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 16,
+          "ActionOrder": 7,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 103,
+          "ActionOrder": 8,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1701,
+          "SectionId": "",
+          "ActionId": 104,
+          "ActionOrder": 9,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1702,
+          "SectionId": "",
+          "ActionId": 9,
+          "ActionOrder": 0,
+          "IsVisible": true
+        },
+        {
+          "ChildTabId": 1702,
+          "SectionId": "",
+          "ActionId": 105,
+          "ActionOrder": 1,
+          "IsVisible": true
+        }
+      ]
+    },
+    "Columns": [
+      {
+        "TableId": 8400,
+        "ColumnId": 84001,
+        "ColumnName": "Id",
+        "FieldName": null,
+        "DataType": "integer",
+        "ColumnHeader": null,
+        "LabelKey": null,
+        "ControlType": null,
+        "ValueKind": null,
+        "IsRequired": null,
+        "Length": null,
+        "Precision": null,
+        "IsReadOnly": null,
+        "IsHidden": null,
+        "IncludedInForm": false,
+        "SourceKey": null,
+        "ChoiceGroupId": null,
+        "ChoiceValueMode": null,
+        "ActionKey": null,
+        "SqlDataType": "int",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": true,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      {
+        "TableId": 8400,
+        "ColumnId": 84002,
+        "ColumnName": "Name",
+        "FieldName": "name",
+        "DataType": "text",
+        "ColumnHeader": "Name",
+        "LabelKey": "Name",
+        "ControlType": "TXT",
+        "ValueKind": null,
+        "IsRequired": true,
+        "Length": 150,
+        "Precision": null,
+        "IsReadOnly": null,
+        "IsHidden": null,
+        "IncludedInForm": null,
+        "SourceKey": null,
+        "ChoiceGroupId": null,
+        "ChoiceValueMode": null,
+        "ActionKey": null,
+        "SqlDataType": "nvarchar",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      {
+        "TableId": 8400,
+        "ColumnId": 84003,
+        "ColumnName": "IsoCode",
+        "FieldName": "isoCode",
+        "DataType": "text",
+        "ColumnHeader": "ISO Code",
+        "LabelKey": "IsoCode",
+        "ControlType": "TXT",
+        "ValueKind": null,
+        "IsRequired": true,
+        "Length": 2,
+        "Precision": null,
+        "IsReadOnly": null,
+        "IsHidden": null,
+        "IncludedInForm": null,
+        "SourceKey": null,
+        "ChoiceGroupId": null,
+        "ChoiceValueMode": null,
+        "ActionKey": null,
+        "ValidationSettingsJson": "{\"WritePolicy\":{\"Normalize\":\"upperInvariant\",\"Pattern\":\"^[A-Za-z]{2}$\"}}",
+        "SqlDataType": "char",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false
+      },
+      {
+        "TableId": 8400,
+        "ColumnId": 84004,
+        "ColumnName": "IsActive",
+        "FieldName": "isActive",
+        "DataType": "boolean",
+        "ColumnHeader": "Active",
+        "LabelKey": "Active",
+        "ControlType": "CHK",
+        "ValueKind": null,
+        "IsRequired": null,
+        "Length": null,
+        "Precision": null,
+        "IsReadOnly": null,
+        "IsHidden": null,
+        "IncludedInForm": null,
+        "SourceKey": null,
+        "ChoiceGroupId": null,
+        "ChoiceValueMode": null,
+        "ActionKey": null,
+        "SqlDataType": "bit",
+        "SqlIsNullable": false,
+        "SqlIsIdentity": false,
+        "SqlIsComputed": false,
+        "SqlIsRowVersion": false,
+        "SqlDefaultExpression": "1"
+      }
+    ]
+  },
+  "Table": {
+    "TableId": 8400,
+    "TableName": "Country",
+    "PrimaryKeyColumnId": 84001,
+    "TableLabel": "Countries",
+    "SoftDeleteColumnName": null,
+    "IsStandardGridSource": true
+  },
+  "RegisteredTables": []
+}

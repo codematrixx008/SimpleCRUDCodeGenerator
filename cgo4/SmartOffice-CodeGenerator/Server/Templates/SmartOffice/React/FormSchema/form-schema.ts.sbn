@@ -1,0 +1,14 @@
+{{ model.imports }}
+
+export const {{ model.schema_export }}: readonly SchemaFormFieldInput<{{ model.model_type }}>[] = [
+{{ for field in model.fields ~}}
+{{ field }}
+{{ end ~}}
+];
+
+export const {{ model.fields_export }} =
+  schemaToFieldDefinitions<{{ model.model_type }}>({{ model.schema_export }}{{ if model.has_rules }}, {{ model.rules }}{{ end }});
+{{ if model.has_adapters ~}}
+
+export const {{ model.adapters_export }}: BsFormFieldAdapters<{{ model.model_type }}> = {{ model.adapters }};
+{{ end ~}}

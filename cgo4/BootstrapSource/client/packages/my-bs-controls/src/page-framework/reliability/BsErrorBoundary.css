@@ -1,0 +1,8 @@
+/* Error isolation style stays library-owned; applications can override these tokens. */
+.bs-error-boundary {
+  padding: var(--bs-error-padding, 12px);
+  border: 1px solid var(--bs-error-border, #dfbaba);
+  border-radius: var(--bs-error-radius, 4px);
+  background: var(--bs-error-background, transparent);
+}
+.bs-error-boundary p { margin: 6px 0; }

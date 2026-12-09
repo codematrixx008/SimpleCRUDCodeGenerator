@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CSS scroll contract browser fixture</title>
+<link rel="stylesheet" href="../../packages/my-bs-controls/src/page-framework/container/BsPageShell.css">
+<style>
+  .test-case { width:340px; height:180px; display:flex; flex-direction:column; margin:8px; border:1px solid; }
+  .test-case .bs-page-panel { height:180px; flex:1 1 auto; min-height:0; }
+  .filled { flex:none; height:680px; }
+</style></head><body>
+<div class="bs-page test-case" data-page-layout="list"><section id="docs" class="bs-page-panel bs-page-panel--flush bs-page-panel--scrollable"><div class="filled">Employee Documents</div></section></div>
+<div class="bs-page test-case" data-page-layout="list"><section id="notes" class="bs-page-panel bs-page-panel--flush bs-page-panel--scrollable"><div class="filled">Employee Notes</div></section></div>
+<div class="bs-page test-case" data-page-layout="list"><section id="normal-list" class="bs-page-panel bs-page-panel--flush"><div class="filled">Normal List with grid-owned scroll</div></section></div>
+<div class="bs-page test-case" data-page-layout="detail"><section id="detail" class="bs-page-panel"><div class="filled">Employee Detail</div></section></div>
+<script>
+const computed=id=>{const el=document.getElementById(id);return {overflow:getComputedStyle(el).overflowY, scrolling:el.scrollHeight>el.clientHeight};};
+const checks={docs:computed('docs'),notes:computed('notes'),list:computed('normal-list'),detail:computed('detail')};
+const passed=checks.docs.overflow==='auto'&&checks.docs.scrolling&&checks.notes.overflow==='auto'&&checks.notes.scrolling&&checks.list.overflow==='hidden'&&checks.detail.overflow==='auto';
+document.body.dataset.browserContract=passed?'PASS':'FAIL';
+document.body.dataset.measured=JSON.stringify(checks);
+</script></body></html>

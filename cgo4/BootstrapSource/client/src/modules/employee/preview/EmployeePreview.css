@@ -1,0 +1,50 @@
+.employee-preview {
+  min-height: 0;
+  overflow: auto;
+  padding: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.employee-preview > header {
+  margin: -0.65rem -0.65rem 0.65rem;
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--bs-border-color, var(--bs-preview-border, var(--app-color-border)));
+}
+.employee-preview > header h2 {
+  font-size: var(--app-font-size-0-875rem);
+  line-height: 1.4;
+  margin: 0;
+  flex: 1;
+}
+.employee-preview button {
+  font: inherit;
+  background: var(--bs-tertiary-bg, var(--bs-preview-subtle, var(--app-palette-f4f8fb)));
+  color: inherit;
+  border: 1px solid var(--bs-border-color, var(--bs-preview-border, var(--app-color-border)));
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.45rem;
+}
+.employee-preview h3 {
+  font-size: var(--app-font-size-0-8125rem);
+  font-weight: var(--app-font-weight-600);
+  margin: 0.7rem 0 0.35rem;
+}
+.employee-preview dl {
+  margin: 0;
+}
+.employee-preview dl > div {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) minmax(0, 1.7fr);
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+.employee-preview dt {
+  font-weight: var(--app-font-weight-500);
+  color: var(--bs-secondary-color, var(--bs-preview-muted, var(--app-palette-64778a)));
+}
+.employee-preview dd {
+  margin: 0;
+  white-space: pre-wrap;
+}

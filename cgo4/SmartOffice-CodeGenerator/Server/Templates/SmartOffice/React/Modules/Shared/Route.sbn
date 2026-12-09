@@ -1,0 +1,15 @@
+import { {{ model.module_lower }}Api } from '{{ model.imports.i0 }}';
+import type { ModuleRecordAdapter } from '{{ model.imports.i1 }}';
+
+export const {{ model.module_lower }}Records: ModuleRecordAdapter = {
+  async ensure(environment, id) {
+    const query = environment.store.dispatch(
+      {{ model.module_lower }}Api.endpoints.get{{ model.module_name }}.initiate(Number(id), { subscribe: false }),
+    );
+    try {
+      await query.unwrap();
+    } finally {
+      query.unsubscribe();
+    }
+  },
+};

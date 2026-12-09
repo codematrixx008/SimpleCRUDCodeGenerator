@@ -1,0 +1,86 @@
+[
+  {
+    "key": "countries",
+    "pageId": 1,
+    "childTabId": 3,
+    "expectedRevision": "fixture-revision",
+    "schema": "country.schema.ts",
+    "form": "CountryDetailForm.tsx",
+    "fields": [
+      "isoCode",
+      "name",
+      "isActive"
+    ]
+  },
+  {
+    "key": "countries-explicit-grid",
+    "pageId": 1,
+    "childTabId": 3,
+    "expectedRevision": "fixture-revision",
+    "schema": "country.schema.ts",
+    "form": "CountryDetailForm.tsx",
+    "fields": [
+      "isoCode",
+      "name",
+      "isActive"
+    ]
+  },
+  {
+    "key": "countries-two-sections",
+    "pageId": 1,
+    "childTabId": 3,
+    "expectedRevision": "fixture-revision",
+    "schema": "country.schema.ts",
+    "form": "CountryDetailForm.tsx",
+    "fields": [
+      "isoCode",
+      "name",
+      "isActive"
+    ]
+  },
+  {
+    "key": "departments",
+    "pageId": 101,
+    "childTabId": 103,
+    "expectedRevision": "fixture-revision",
+    "schema": "department.schema.ts",
+    "form": "DepartmentDetailForm.tsx",
+    "fields": [
+      "code",
+      "name",
+      "cityName",
+      "category",
+      "isActive"
+    ]
+  },
+  {
+    "key": "departments-explicit-grid",
+    "pageId": 101,
+    "childTabId": 103,
+    "expectedRevision": "fixture-revision",
+    "schema": "department.schema.ts",
+    "form": "DepartmentDetailForm.tsx",
+    "fields": [
+      "code",
+      "name",
+      "cityName",
+      "category",
+      "isActive"
+    ]
+  },
+  {
+    "key": "departments-two-sections",
+    "pageId": 101,
+    "childTabId": 103,
+    "expectedRevision": "fixture-revision",
+    "schema": "department.schema.ts",
+    "form": "DepartmentDetailForm.tsx",
+    "fields": [
+      "code",
+      "name",
+      "cityName",
+      "category",
+      "isActive"
+    ]
+  }
+]

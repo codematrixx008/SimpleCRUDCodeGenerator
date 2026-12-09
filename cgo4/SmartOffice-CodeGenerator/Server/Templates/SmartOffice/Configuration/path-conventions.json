@@ -1,0 +1,13 @@
+{
+  "modulesRoot": "client/src/modules",
+  "paths": {
+    "TypeScriptModel": "model/{Name}Model.ts",
+    "FormSchema": "config/{name}.schema.ts",
+    "FormTsx": "form/{Name}DetailForm.tsx",
+    "ReactList": "pages/{Name}List.tsx",
+    "ReactDetail": "pages/{Name}Detail.tsx",
+    "ListHook": "hooks/use{Name}ListPage.ts",
+    "DetailHook": "hooks/use{Name}DetailPage.ts",
+    "Ids": "ids.ts"
+  }
+}

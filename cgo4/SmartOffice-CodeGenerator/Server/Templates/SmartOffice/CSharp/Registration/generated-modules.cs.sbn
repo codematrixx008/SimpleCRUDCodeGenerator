@@ -1,0 +1,12 @@
+using Microsoft.Extensions.DependencyInjection;
+{{ model.imports }}
+namespace ptsOffice.Api;
+
+public static class GeneratedModuleRegistration
+{
+    public static IServiceCollection AddGeneratedBusinessModules(this IServiceCollection services)
+    {
+{{ model.statements }}
+        return services;
+    }
+}

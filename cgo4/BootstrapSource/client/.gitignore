@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-examples/
+*.local
+.env*
+.DS_Store
+
+!.env.example
+!.env.mock.example
+!.env.sql.example
+*.tsbuildinfo
+dist-accounting/
+
+qa-results/
+
+dist-library-consumer/

@@ -1,0 +1,46 @@
+[
+  {
+    "folder": "Types",
+    "phase": "All"
+  },
+  {
+    "folder": "Sequences",
+    "phase": "All"
+  },
+  {
+    "folder": "Functions",
+    "phase": "All"
+  },
+  {
+    "folder": "Tables",
+    "phase": "Main"
+  },
+  {
+    "folder": "Tables",
+    "phase": "Deferred"
+  },
+  {
+    "folder": "TableFunctions",
+    "phase": "All"
+  },
+  {
+    "folder": "Views",
+    "phase": "All"
+  },
+  {
+    "folder": "StoredProcedures",
+    "phase": "All"
+  },
+  {
+    "folder": "SeedData",
+    "phase": "All"
+  },
+  {
+    "folder": "Triggers",
+    "phase": "All"
+  },
+  {
+    "folder": "Verification",
+    "phase": "All"
+  }
+]

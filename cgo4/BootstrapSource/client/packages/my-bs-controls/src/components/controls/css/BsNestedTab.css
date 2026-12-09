@@ -1,0 +1,219 @@
+.bsnt-root {
+  font-family: Inter, Roboto, system-ui, Arial, sans-serif;
+  --bsnt-green: #18a24b;
+  --bsnt-green-dark: #138538;
+  --bsnt-bg: #e01212;
+  --bsnt-grey: #f4f7f5;
+  --bsnt-border: #dfeee1;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.bsnt-parent-row,
+.bsnt-child-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* padding: 3px; */
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+
+.bsnt-scroll-wrap {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  border-bottom: 1px solid var(--main-theme-light);
+}
+
+.bsnt-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* firefox */
+}
+
+.bsnt-tabs::-webkit-scrollbar {
+  height: 6px;
+  display: none;
+}
+
+.bsnt-child-row .bsnt-tab-btn.active {
+  background-color: transparent;
+  color: var(--main-theme);
+  font-weight: 600;
+  /* border-bottom: 3px solid; */
+}
+
+.bsnt-child-row .bsnt-tab-btn {
+  position: relative;
+  /* padding-bottom: 8px; */
+}
+
+.bsnt-child-row .bsnt-tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  /* space on left */
+  width: 60%;
+  /* border width */
+  border-bottom: 3px solid;
+}
+
+.bsnt-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  /* gap: 8px; */
+  padding: 6px;
+  min-height: 30px;
+  /* border-radius: 6px; */
+  border-style: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+  /* transition: all 120ms ease-in-out; */
+  color: var(--main-theme);
+}
+
+.bsnt-tab-btn:hover {
+  /* transform: translateY(-1px); */
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+  color: var(--main-theme-emboss);
+  background-color: whitesmoke;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.bsnt-tab-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  background-color: transparent;
+}
+
+.bsnt-tab-btn.active {
+  background: var(--main-theme);
+  /* border-color: var(--bsnt-border); */
+  border-style: none;
+  color: var(--main-theme-toolight);
+  font-weight: 600;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.bsnt-left-arrow,
+.bsnt-right-arrow {
+  height: 28px;
+  min-width: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--main-theme);
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+}
+
+.bsnt-left-arrow[aria-hidden="true"],
+.bsnt-right-arrow[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* child row lighter style */
+.bsnt-child-row {
+  /* background: var(--main-theme-toolight); */
+  border-radius: 1px;
+  margin-top: -10px;
+  /* border-top: 1px solid var(--main-theme-light); */
+  /* border: 1px solid var(--main-theme-light); */
+}
+
+/* content box */
+.bsnt-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  /* flex-direction: column; */
+
+  min-height: 0;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+  overflow-y: auto;
+  /* border: 1px solid var(--main-theme-light); */
+}
+
+/* thin scrollbars for tabs and content */
+.bsnt-tabs {
+  scrollbar-width: thin; /* Firefox */
+}
+
+.bsnt-content {
+  scrollbar-width: thin; /* Firefox */
+}
+
+/* WebKit */
+.bsnt-tabs::-webkit-scrollbar,
+.bsnt-content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  display: block; /* override previous hiding */
+}
+
+.bsnt-tabs::-webkit-scrollbar-track,
+.bsnt-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bsnt-tabs::-webkit-scrollbar-thumb,
+.bsnt-content::-webkit-scrollbar-thumb {
+  background: var(--main-theme-light);
+  border-radius: 6px;
+}
+
+.bsnt-tabs::-webkit-scrollbar-thumb:hover,
+.bsnt-content::-webkit-scrollbar-thumb:hover {
+  background: var(--main-theme-emboss);
+}
+
+/* label with optional icon */
+.bsnt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* responsive small screens - reduce padding */
+@media (max-width: 520px) {
+  .bsnt-tab-btn {
+    padding: 5px 8px;
+    font-size: 14px;
+  }
+
+  .bsnt-left-arrow,
+  .bsnt-right-arrow {
+    min-width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+}
+
+/* Portable accessible overflow buttons: no selection side effects. */
+.bsnt-scroll-wrap { position: relative; min-width: 0; }
+.bsnt-scroll-wrap > .bsnt-tabs { flex: 1 1 auto; min-width: 0; }
+.bsnt-scroll-wrap > .bsnt-tabs > .bsnt-tab-btn { flex: 0 0 auto; }
+.bsnt-scroll-wrap > button.bsnt-left-arrow,
+.bsnt-scroll-wrap > button.bsnt-right-arrow { position: relative; flex: 0 0 28px; cursor: pointer; border: 0; padding: 0; }
+.bsnt-scroll-wrap > button:disabled { opacity: .35; cursor: default; }
+.bsnt-child-container { min-width: 0; }

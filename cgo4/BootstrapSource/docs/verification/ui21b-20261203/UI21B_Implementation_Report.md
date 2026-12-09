@@ -1,0 +1,15 @@
+# UI-21B — Implementation and verification report
+
+## Baseline and scope
+Exact UI-21 cumulative: `SmartOffice_UI21_20261203_SourceImplemented_VisualAcceptanceOpen_Cumulative.zip`, 3584 entries, SHA-256 `445a0d04f85d427573123144757a4f5399cc979ee903c8eee679e47e5823483c`, CRC passed. All A01–A06 implemented at source, no new business/authorization decisions. 9 TS/TSX and 2 locale files changed. Existing session-wiring test updated only for the approved second column and saved/unsaved state, 9 new source contracts. 598 server/database files unchanged; existing Employee, shared framework, BS library code and lockfiles unchanged. No source deletions.
+
+## Execution results
+- 25/25 focused checks passed; 455 distinct checks in final broader run (463 entries including 8 test-file loading failures). Same 8 failing files on exact UI-21 parent fail to start for missing esbuild. No executed assertion failure in final combined run. Source and pure-helper checks only, not live acceptance. Nine new UI-21B source contracts passed. Earlier initial source assertion used `saved.id` for both hooks; corrected assertion to accept existing `result.id` in Choice. No product change from that assertion. A first broad rerun overlapped partial npm install and failed additional dependencies; discarded that run and reran with clean workspace (455/8).
+- Module structure 15 primary + 2 embedded; BS usage 576 TS/TSX, 0 violations; SQL manifest/Base checks passed. 9 changed TS/TSX syntax transpile checks passed. Locale JSON valid.
+- npm offline ENOTCACHED; online retry timeout; npm registry DNS unavailable. Typecheck fails missing types; full build fails missing React/BS/Vite modules. .NET and sqlcmd unavailable. Browser connected context unavailable. No native/SQL/API or actual mounted browser acceptance executed. No dependency or lockfile changes; no screenshots fabricated.
+
+## Activity tracker
+95 activities: 56 source/delivery completed, 5 partial, 29 blocked, 5 prepared for final archive/Library verification. Prepared items become completed only after actual delivery confirmation. No prior historical runtime check promoted. Master verification remains one sheet, five columns, 360 original IDs.
+
+## Design choices and limitations
+Use the existing metadata-only disabled shell (not another grid or owner placeholder); chooser metadata does not guarantee saved-mode column widths. Existing loading and error states retain their behavior. A successful matching GET rather than route ID alone enables related actions; any failed record retrieval leaves actions unavailable. User create/readonly workflows remain separate. Current-file notice is intentionally not a fake preview; file content naturally changes height. Upload unavailable state is unbound and not required for metadata-only save. No change to feature flag, security roles, DN-01 policy, database, schema, data, shared controls or API behavior. Actual focus, geometry and network behavior require closure in runtime-capable environment. See continuation and test rows T01–T30.

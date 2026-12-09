@@ -1,0 +1,58 @@
+Task ID,Phase,Activity,Status,Evidence / Remaining closure
+DN-P01-01,01 Baseline,Initialize latest UI-20 cumulative project,Done (source),"3531 entries, CRC and expected SHA verified."
+DN-P01-02,01 Baseline,Audit Employee owner policy,Done (source),Legacy Access body retained; dedicated method added.
+DN-P01-03,01 Baseline,Verify ADMIN claims and local authentication,Done (source),Actual AccountRoleClaims/AuthSession source audited.
+DN-P01-04,01 Baseline,Audit Documents/Notes endpoints and grid consumers,Done (source),"13 guard calls, 4 scoped GridIds, query/distinct/export and canonical export."
+DN-P01-05,01 Baseline,Identify shared authorization paths to preserve,Done (source),Profile 1032 and shared UI probe isolated; Address/other types unchanged.
+DN-P02-01,02 Backend,Reuse AccountRoleClaims helper,Done (source),Existing GetLocalUserId/HasRoleCode used; helper unchanged.
+DN-P02-02,02 Backend,Implement ADMIN read/write,Done (source),Dedicated AccessDocumentsNotes returns full access.
+DN-P02-03,02 Backend,Preserve normal Employee ownership,Done (source),Existing Access body byte-for-byte unchanged within file.
+DN-P02-04,02 Backend,Preserve explicit grants,Done (source),Non-ADMIN precedence untouched; ADMIN DN-only full grant.
+DN-P02-05,02 Backend,Preserve AllowOwnEdit,Done (source),Existing config and fallback unchanged.
+DN-P02-06,02 Backend,Restrict to Documents/Notes paths,Done (source),13 explicit guard uses; grid IDs 1019/1020/1030/1031; profile probe separate.
+DN-P02-07,02 Backend,Preserve owner validation and transaction guard,Done (source),RequireCore shared; RequireExists and VerifyOwner unchanged.
+DN-P02-08,02 Backend,Preserve record-to-owner checks,Done (source),Repository and SQL source unchanged.
+DN-P03-01,03 Documents,Documents List,Partial,1019 scope + owner-access source verified. Actual runtime blocked.
+DN-P03-02,03 Documents,Document Detail,Partial,Get uses dedicated guard; owner association unchanged. Actual runtime blocked.
+DN-P03-03,03 Documents,Add / Upload Document,Partial,Create and Batch use dedicated guard; file validation/transaction unchanged. Actual runtime blocked.
+DN-P03-04,03 Documents,Edit Document,Partial,Patch and Replace use dedicated guard; version checks unchanged. Actual runtime blocked.
+DN-P03-05,03 Documents,Delete Document,Partial,Lifecycle write uses dedicated guard. Actual runtime blocked.
+DN-P03-06,03 Documents,View / Download Document,Partial,Content guard and repository unchanged. Actual runtime blocked.
+DN-P03-07,03 Documents,Document version history,Partial,1030 and retained VersionContent scoped. Actual runtime blocked.
+DN-P03-08,03 Documents,Deleted docs and restore,Partial,1031 and lifecycle restore scoped. Actual runtime blocked.
+DN-P03-09,03 Documents,Grid search/filter/sort/export,Partial,Common strict owner guard retained; real HTTP/SQL open. Actual runtime blocked.
+DN-P04-01,04 Notes,Notes List,Partial,1020 scope and existing owner-access path. Actual runtime blocked.
+DN-P04-02,04 Notes,Note Detail,Partial,Get uses dedicated guard. Actual runtime blocked.
+DN-P04-03,04 Notes,Add Note,Partial,Create uses dedicated guard. Actual runtime blocked.
+DN-P04-04,04 Notes,Edit Note,Partial,Patch uses dedicated guard. Actual runtime blocked.
+DN-P04-05,04 Notes,Delete Note,Not applicable,No Note Delete operation in existing API or repository; no new feature.
+DN-P04-06,04 Notes,Grid search/filter/sort/export,Partial,Common strict context retained. Actual runtime blocked.
+DN-T01,05 Security/runtime,ADMIN opens new Employee Documents,Blocked,HTTP smoke access + doc flows; mounted tab still required. Native/SQL/API host unavailable; not executed.
+DN-T02,05 Security/runtime,ADMIN opens new Employee Notes,Blocked,HTTP smoke access + note flows; mounted tab still required. Native/SQL/API host unavailable; not executed.
+DN-T03,05 Security/runtime,ADMIN without linked Employee,Blocked,Native claim + disposable ADMIN bootstrap fixture. Native/SQL/API host unavailable; not executed.
+DN-T04,05 Security/runtime,ADMIN with multiple roles,Blocked,Native claim test; actual role assignment/session regression. Native/SQL/API host unavailable; not executed.
+DN-T05,05 Security/runtime,UserCode ADMIN without role,Blocked,Native claim test; no UserCode grant. Native/SQL/API host unavailable; not executed.
+DN-T06,05 Security/runtime,Normal Employee own records,Blocked,Native/HTTP smoke; existing own default. Native/SQL/API host unavailable; not executed.
+DN-T07,05 Security/runtime,Normal Employee foreign owner without grant,Blocked,Native/HTTP negative case. Native/SQL/API host unavailable; not executed.
+DN-T08,05 Security/runtime,Explicit read-only grant,Blocked,Native/HTTP smoke; denied write. Native/SQL/API host unavailable; not executed.
+DN-T09,05 Security/runtime,AllowOwnEdit false,Blocked,Native smoke; isolated API toggle follow-up. Native/SQL/API host unavailable; not executed.
+DN-T10,05 Security/runtime,Unauthenticated request,Blocked,Native early guard and HTTP negative case. Native/SQL/API host unavailable; not executed.
+DN-T11,05 Security/runtime,Invalid Employee ID format,Blocked,Native canonical test and HTTP 400. Native/SQL/API host unavailable; not executed.
+DN-T12,05 Security/runtime,Nonexistent Employee,Blocked,HTTP 404 check. Native/SQL/API host unavailable; not executed.
+DN-T13,05 Security/runtime,Document ID belongs to different owner,Blocked,HTTP 404; repository unchanged. Native/SQL/API host unavailable; not executed.
+DN-T14,05 Security/runtime,Note ID belongs to different owner,Blocked,HTTP 404; repository unchanged. Native/SQL/API host unavailable; not executed.
+DN-T15,05 Security/runtime,Owner removed during write transaction,Blocked,Manual disposable SQL closure step; VerifyOwner retained. Native/SQL/API host unavailable; not executed.
+DN-T16,05 Security/runtime,Unregistered entity type,Blocked,HTTP 404 and generic fallback source audit. Native/SQL/API host unavailable; not executed.
+DN-T17,05 Security/runtime,Employee Addresses,Blocked,HTTP grid 1006 check; existing guard unchanged. Native/SQL/API host unavailable; not executed.
+DN-T18,05 Security/runtime,Employee profile file versions,Blocked,Legacy capability probe and 1032 HTTP negative checks. Native/SQL/API host unavailable; not executed.
+DN-T19,05 Security/runtime,Grid/export owner context tampering,Blocked,Strict context contract; HTTP malformed/foreign tests. Native/SQL/API host unavailable; not executed.
+DN-T20,05 Security/runtime,Non-local identity with ADMIN claim,Blocked,Native actual claim-helper and guard smoke. Native/SQL/API host unavailable; not executed.
+DN-P06-01,06 Delivery,Update permanent application access rules,Done (artifact),AGENTS and reusable integration rule updated.
+DN-P06-02,06 Delivery,Create DN-01 developer guideline,Done (artifact),DN01_Developer_Guide.md.
+DN-P06-03,06 Delivery,Update verification checklist,Done (artifact),57 activity register and 360-case Master workbook.
+DN-P06-04,06 Delivery,Prepare defect resolution report,Done (artifact),DN01_Defect_Resolution_Report.md.
+DN-P06-05,06 Delivery,Prepare actual execution evidence,Done (artifact),"Logs, commands and source inventory; no fabricated runtime."
+DN-P06-06,06 Delivery,Generate updated cumulative ZIP,Prepared,Snapshot before archive verification; see delivery integrity.
+DN-P06-07,06 Delivery,Generate updated clean source ZIP,Prepared,Snapshot before archive verification; see delivery integrity.
+DN-P06-08,06 Delivery,Generate DN-01 patch ZIP,Prepared,Snapshot before archive verification; see delivery integrity.
+DN-P06-09,06 Delivery,Verify archives and save in Library,Prepared,Snapshot before archive verification and Library upload; see delivery receipt.

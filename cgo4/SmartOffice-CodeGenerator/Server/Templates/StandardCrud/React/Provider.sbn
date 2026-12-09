@@ -1,0 +1,13 @@
+import type { CrudService } from '../../../framework/data/api/crudApi';
+import type {
+  {{ entity_name }}Entity,
+  {{ entity_name }}CreateRequest,
+  {{ entity_name }}PatchRequest,
+} from '../model/{{ entity_name }}Model';
+
+export type {{ entity_name }}DataProvider = CrudService<
+  {{ entity_name }}Entity,
+  number,
+  {{ entity_name }}CreateRequest,
+  {{ entity_name }}PatchRequest
+>;

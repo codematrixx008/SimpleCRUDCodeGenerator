@@ -1,0 +1,306 @@
+{
+  "Document": {
+    "SchemaVersion": 3,
+    "Revisions": {
+      "1": "fixture-revision"
+    },
+    "AppPages": [
+      {
+        "PageID": 1,
+        "PageName": "phoneNumbers",
+        "PageTitle": "phoneNumbers",
+        "PageKey": "phoneNumbers",
+        "PrimaryTableID": 8320,
+        "ShowInMenu": true,
+        "SortOrder": 0,
+        "IsActive": true
+      }
+    ],
+    "AppTabs": {
+      "Tabs": [
+        {
+          "TabID": 2,
+          "TabName": "Parent",
+          "TabTitle": "Parent",
+          "TabType": "Parent",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ],
+      "ChildTabs": [
+        {
+          "TabID": 3,
+          "TabName": "Detail",
+          "TabTitle": "Detail",
+          "TabType": "Detail",
+          "SortOrder": 0,
+          "FormID": null,
+          "GridID": null,
+          "IsVisible": true,
+          "IsActive": true
+        }
+      ]
+    },
+    "AppSections": [
+      {
+        "SectionID": 4,
+        "SectionName": "Details",
+        "SectionTitle": "Details",
+        "SectionType": "Form",
+        "FormID": null,
+        "GridID": null,
+        "SortOrder": 0,
+        "IsCollapsible": false,
+        "DefaultExpanded": true,
+        "IsVisible": true
+      }
+    ],
+    "AppColumns": {
+      "DbColumns": [
+        {
+          "ColumnID": 83201,
+          "TableID": 8320
+        },
+        {
+          "ColumnID": 83202,
+          "TableID": 8320
+        },
+        {
+          "ColumnID": 83203,
+          "TableID": 8320
+        },
+        {
+          "ColumnID": 83204,
+          "TableID": 8320
+        },
+        {
+          "ColumnID": 83205,
+          "TableID": 8320
+        },
+        {
+          "ColumnID": 83206,
+          "TableID": 8320
+        }
+      ]
+    },
+    "AppLayoutMappings": [
+      {
+        "LayoutID": 1,
+        "LayoutType": "Page",
+        "ParentLayoutID": null,
+        "PageID": 1,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-1"
+      },
+      {
+        "LayoutID": 2,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 1,
+        "PageID": null,
+        "TabID": 2,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-2"
+      },
+      {
+        "LayoutID": 3,
+        "LayoutType": "Tab",
+        "ParentLayoutID": 2,
+        "PageID": null,
+        "TabID": 3,
+        "SectionID": null,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-3"
+      },
+      {
+        "LayoutID": 4,
+        "LayoutType": "Section",
+        "ParentLayoutID": 3,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": 4,
+        "ColumnID": null,
+        "PositionIndex": 0,
+        "RowNo": null,
+        "ColumnNo": null,
+        "RowSpan": null,
+        "ColSpan": null,
+        "ClientKey": "fixture-4"
+      },
+      {
+        "LayoutID": 5,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83202,
+        "PositionIndex": 0,
+        "RowNo": 0,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-5"
+      },
+      {
+        "LayoutID": 6,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83203,
+        "PositionIndex": 1,
+        "RowNo": 1,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-6"
+      },
+      {
+        "LayoutID": 7,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83205,
+        "PositionIndex": 2,
+        "RowNo": 2,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-7"
+      },
+      {
+        "LayoutID": 8,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83204,
+        "PositionIndex": 3,
+        "RowNo": 3,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-8"
+      },
+      {
+        "LayoutID": 9,
+        "LayoutType": "Control",
+        "ParentLayoutID": 4,
+        "PageID": null,
+        "TabID": null,
+        "SectionID": null,
+        "ColumnID": 83206,
+        "PositionIndex": 4,
+        "RowNo": 4,
+        "ColumnNo": 0,
+        "RowSpan": 1,
+        "ColSpan": 4,
+        "ClientKey": "fixture-9"
+      }
+    ],
+    "AppLayoutProperties": [],
+    "AppGrids": [],
+    "AppGridColumns": [],
+    "AppGridSources": [],
+    "ToolbarActions": []
+  },
+  "Columns": [
+    {
+      "TableId": 8320,
+      "ColumnId": 83201,
+      "ColumnName": "phoneId",
+      "DataType": "integer",
+      "IncludedInForm": false
+    },
+    {
+      "TableId": 8320,
+      "ColumnId": 83202,
+      "ColumnName": "employeeId",
+      "FieldName": "employeeId",
+      "DataType": "integer",
+      "ColumnHeader": "Employee",
+      "LabelKey": "Employee",
+      "ControlType": "CMB",
+      "IsRequired": true,
+      "SourceKey": "PhoneOwner",
+      "Placeholder": "Select Employee",
+      "PlaceholderKey": "SelectEmployee",
+      "OptionLoadingMode": "lazy",
+      "OptionSearchMode": "server"
+    },
+    {
+      "TableId": 8320,
+      "ColumnId": 83203,
+      "ColumnName": "phoneType",
+      "FieldName": "phoneType",
+      "DataType": "text",
+      "ColumnHeader": "Phone Type",
+      "LabelKey": "PhoneType",
+      "ControlType": "CMB",
+      "IsRequired": true,
+      "Length": 60,
+      "Placeholder": "Select Phone Type",
+      "PlaceholderKey": "SelectPhoneType",
+      "OptionsJson": "[\"Mobile\",\"Residence\",\"Business\",\"Other\"]",
+      "ControlSettingsJson": "{\"RetainCurrentOption\":true}"
+    },
+    {
+      "TableId": 8320,
+      "ColumnId": 83204,
+      "ColumnName": "fullPhone",
+      "FieldName": "fullPhone",
+      "DataType": "text",
+      "ColumnHeader": "Phone Number",
+      "LabelKey": "PhoneNumber",
+      "ControlType": "TEL",
+      "IsRequired": true,
+      "Length": 60
+    },
+    {
+      "TableId": 8320,
+      "ColumnId": 83205,
+      "ColumnName": "dial",
+      "FieldName": "dial",
+      "DataType": "boolean",
+      "ColumnHeader": "Dial",
+      "LabelKey": "Dial",
+      "ControlType": "CHK"
+    },
+    {
+      "TableId": 8320,
+      "ColumnId": 83206,
+      "ColumnName": "remarks",
+      "FieldName": "remarks",
+      "DataType": "text",
+      "ColumnHeader": "Remarks",
+      "LabelKey": "Remarks",
+      "ControlType": "TXT",
+      "Length": 500
+    }
+  ]
+}

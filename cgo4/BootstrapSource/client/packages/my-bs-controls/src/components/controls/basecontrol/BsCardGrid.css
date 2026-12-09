@@ -1,0 +1,21 @@
+/* =========================================================
+   BsCardGrid.css
+   - Canonical styles for BsCardGrid only
+   - Keeps Bootstrap column sizing in markup, and spacing hooks here
+   ========================================================= */
+
+.bs-card-grid.bstab-container-fluid {
+  margin-top: calc(1 * var(--bs-gutter-y));
+}
+
+.bs-card-grid.bstab-container-fluid .bsCardGrid-col-container {
+  margin-top: calc(var(--bs-gutter-x) * 0.5);
+}
+
+.bsCardGrid-row-container {
+  min-width: 0;
+}
+
+.bsCardGrid-col-container {
+  min-width: 0;
+}

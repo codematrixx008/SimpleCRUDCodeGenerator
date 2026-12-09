@@ -1,0 +1,137 @@
+/* Shared application skin. BsPageShell/BsModuleListPage own the structural layout.
+   This file contains no module names or business data selectors. */
+:root { --app-page-inline:14px; }
+
+.app-shell .main-area.bs-page {
+  box-sizing:border-box;
+  height:100%;
+  min-height:0;
+  min-width:0;
+  margin-block:0;
+  padding-top:var(--app-navigation-header-height,var(--app-header-height,62px));
+  padding-bottom:0;
+}
+.app-shell .bs-page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  gap:20px;
+  padding:8px 0 6px;
+  flex-wrap:nowrap;
+  position:relative;
+  z-index:44;
+  background:var(--app-page-heading-background,var(--app-color-background));
+}
+.app-shell .bs-page-heading h1 {
+  color:var(--app-page-heading-color,var(--app-color-muted));
+  font-size:var(--app-page-heading-font-size,clamp(22px,1.45vw,29px));
+  font-weight:var(--app-page-heading-font-weight,700);
+  line-height:var(--app-page-heading-line-height,1.2);
+  margin:0;
+}
+/* UI-20: desktop uses a minimum, never a fixed height. Narrow/print remain content-driven. */
+@media screen and (min-width:1051px) {
+  .app-shell .bs-page-heading { min-height:var(--app-page-heading-desktop-min-height,80px); }
+}
+.bs-page-heading .page-heading-levels { flex:1 1 auto; min-width:0; }
+.bs-page-heading .page-heading-level { margin:0; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bs-page-heading .page-heading-level--nested {
+  color:var(--app-page-heading-nested-color,var(--app-page-heading-color,var(--app-color-muted)));
+  font-size:var(--app-page-heading-nested-font-size,18px);
+  font-weight:var(--app-page-heading-nested-font-weight,600);
+  line-height:var(--app-page-heading-nested-line-height,1.2);
+}
+.bs-page-heading .heading-tools {
+  display:flex;
+  flex:0 1 auto;
+  min-width:82px;
+  max-width:calc(100% - min(24%,230px));
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  gap:var(--bs-page-toolbar-gap,4px);
+  align-self:flex-start;
+  align-items:center;
+  justify-content:flex-end;
+  margin-left:auto;
+}
+.bs-page-heading .heading-tools > .action-menu { order:100; flex:0 0 auto; margin-left:auto; }
+.bs-page-heading .heading-tools > .page-grid-toolbar { order:50; flex:0 0 auto; min-width:0; }
+.bs-page-heading .heading-tools > .small-tool[hidden] { display:none !important; }
+.bs-page-heading .heading-tools > .small-tool.yellow:not(:disabled):hover { color:var(--app-page-action-notes-hover-color,var(--app-palette-e7cd58)); }
+.bs-page-heading .heading-tools > .small-tool.violet:not(:disabled):hover { color:var(--app-page-action-export-hover-color,var(--app-palette-8b83c9)); }
+.bs-page-heading .heading-tools > .small-tool.red:not(:disabled):hover { color:var(--app-page-action-print-hover-color,var(--app-palette-e6716e)); }
+.bs-page-heading .heading-tools > .small-tool.green:not(:disabled):hover { color:var(--app-page-action-phone-hover-color,var(--app-palette-62b979)); }
+.bs-page-heading .heading-tools > .small-tool.light-violet:not(:disabled):hover { color:var(--app-page-action-email-hover-color,var(--app-palette-9c91d9)); }
+.bs-page-heading .heading-tools > .action-menu > .main-menu-button {
+  color:var(--bs-page-toolbar-icon-color,var(--app-palette-404145));
+  background:var(--bs-page-toolbar-button-bg,transparent);
+  border-color:var(--bs-page-toolbar-button-border-color,transparent);
+  border-radius:var(--bs-page-toolbar-button-radius,20px);
+  transition:background-color .12s,border-color .12s;
+}
+.bs-page-heading .heading-tools > .action-menu > .main-menu-button:not(:disabled):hover {
+  background:var(--bs-page-toolbar-button-hover-bg,var(--app-palette-e6edf3));
+  border-color:var(--bs-page-toolbar-button-hover-border-color,transparent);
+  color:var(--app-page-menu-hover-color,var(--app-palette-338bc7));
+}
+.app-shell .bs-page-work-area { border:0; background:var(--app-palette-f2f3fa); box-shadow:inset 0 1px var(--app-palette-eaf9ff); }
+.app-shell .bs-page .bs-page-panel { min-height:0; }
+.app-shell .bs-page[data-page-layout="list"] .bs-page-panel { padding:0; background:transparent; }
+.app-shell .bs-page[data-page-layout="list"] .bs-page-work-area { box-shadow:none; }
+.app-shell .bs-page > footer.app-footer { flex:0 0 auto; min-height:29px; margin-top:0; }
+
+@media screen and (width > 768px) {
+  .app-shell .main-area { padding-left:var(--app-page-inline); padding-right:var(--app-page-inline); }
+  .app-shell .topbar { height:var(--app-header-height,62px); }
+  .app-shell .sidebar { top:var(--app-header-height,62px); }
+  .app-shell .primary-tabs,
+  .app-shell .primary-tabs button { height:var(--so-tab-primary-height,33px); }
+  .app-shell .secondary-tabs { height:var(--so-tab-secondary-height,35px); }
+}
+@media screen and (max-width:1050px) {
+  .app-shell .bs-page-heading { height:auto; min-height:0; gap:7px; padding-bottom:10px; }
+  .bs-page-heading .page-heading-levels { flex:1 1 0; }
+}
+@media screen and (max-width:768px) {
+  .app-shell .bs-page-heading { padding:10px 1px; flex-wrap:wrap; height:auto; min-height:0; }
+  .bs-page-heading .heading-tools { max-width:100%; min-width:0; flex-wrap:wrap; }
+  .bs-page-heading .page-heading-levels { flex-basis:100%; }
+  .app-shell .bs-page-heading h1 { font-size:var(--app-page-heading-mobile-font-size,17px); }
+  .bs-page-heading .page-heading-level--nested { font-size:var(--app-page-heading-nested-mobile-font-size,15px); }
+}
+@media print {
+  .app-shell .main-area.bs-page { height:auto; min-height:0; display:block; overflow:visible; }
+}
+
+/* One screen budget for authenticated module workspaces. The fixed topbar is
+   accounted for inside the main border box; the child panel owns content scroll.
+   Auth, print and standalone routes are not affected by this module-page rule. */
+@media screen {
+  /* Leaf kind, not grid layout, determines page padding. Custom grid tabs also
+     receive the non-List inset; the existing scroll owner remains unchanged. */
+  .app-shell .bs-page[data-page-layout] > .bs-page-tab-layout > .bs-page-work-area > .bs-page-panel.app-child-content-padded {
+    box-sizing:border-box;
+    padding: 10px 0;
+  }
+  /* UI-20: Detail forms only. Keep generic BS grid and vertical gutter unchanged. */
+  .app-shell .bs-page-panel.app-detail-content { background:var(--app-detail-canvas-bg); }
+  .app-shell .app-detail-content .bs-page-columns--grid {
+    column-gap:var(--app-detail-section-column-gap);
+  }
+  /* Older collection wrappers already contributed the same inset. Apply it once. */
+  .app-shell .app-child-content-padded :is(.bs-entity-master-form,.bs-entity-related,.employee-detail-body) { padding-block:0; }
+  html:has(.app-shell > .bs-page[data-page-layout]),
+  body:has(.app-shell > .bs-page[data-page-layout]) { margin:0; height:100%; overflow:clip; }
+  .app-shell:has(> .bs-page[data-page-layout]) {
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    min-width:0;
+    overflow:clip;
+  }
+  .app-shell > .bs-page[data-page-layout] { box-sizing:border-box; height:100%; min-height:0; }
+}
+

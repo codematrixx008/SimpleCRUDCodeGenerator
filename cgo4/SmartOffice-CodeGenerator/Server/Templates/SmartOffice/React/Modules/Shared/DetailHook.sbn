@@ -1,0 +1,176 @@
+import { failureMessage } from '{{ model.imports.i0 }}';
+import { getCrudSaveFailure } from '{{ model.imports.i1 }}';
+{{ if model.use_operation_feedback == "yes" }}
+import { useOperationFeedback } from '{{ model.imports.i7 }}';
+import { useRef } from 'react';
+{{ else }}
+import { useRef, useState } from 'react';
+{{ end }}
+import {
+  ActionId,
+  bsStandardAction,
+  useBsEntityCreate,
+  useBsMessages,
+  useBsPageActions,
+  useBsPageContext,
+  useBsPageHeader,
+  useBsPendingPage,
+  type BsEntityBinding,
+} from 'my-bs-controls';
+import { useWorkspaceCommands } from '{{ model.imports.i2 }}';
+import { {{ model.ids_export }} } from '{{ model.imports.i3 }}';
+import { {{ model.fields_export }}{{ model.fields_adapter_import }} } from '{{ model.imports.i4 }}';
+import {{ model.detail_model_import }} from '{{ model.imports.i5 }}';
+import {
+  useGet{{ model.module_name }}Query,
+  useAdd{{ model.module_name }}Mutation,
+  useSave{{ model.module_name }}Mutation,
+} from '{{ model.imports.i6 }}';
+
+export const {{ model.module_lower }}Binding: BsEntityBinding<{{ model.module_name }}Entity, {{ model.module_name }}FormValues> = {
+  idPrefix: '{{ model.module_lower }}-detail',
+  sections: {{ model.section_binding }},
+{{ model.field_adapter_binding }}  getRecordId: (record) => record.{{ model.record_key }},
+  getFields: (record) => ({
+{{ model.field_projection }}
+  }),
+  withFields: (record, values) => ({ ...record, ...values }),
+};
+
+function errorMessage(error: unknown) {
+  return failureMessage(error);
+}
+
+export function use{{ model.module_name }}DetailPage() {
+  const page = useBsPageContext();
+  const t = useBsMessages();
+  const creating = page.recordId === null;
+  const id = Number(page.recordId);
+  const valid = Number.isInteger(id) && id > 0 && id <= 2147483647;
+  const query = useGet{{ model.module_name }}Query(id, { skip: creating || !valid });
+  useBsPageHeader([
+    {
+      tab: t('{{ model.module_name }}', '{{ model.module_name }}'),
+      value: {{ model.header_value }} ?? t(creating ? 'New' : 'Detail', creating ? 'New' : 'Detail'),
+    },
+  ]);
+  return { ...query, creating, valid };
+}
+
+export function use{{ model.module_name }}Actions(
+  save: () => Promise<boolean> | Promise<void>,
+  dirty: boolean,
+  saving: boolean,
+) {
+  const { navigateWithinWorkspace } = useWorkspaceCommands();
+  useBsPageActions([
+    bsStandardAction(ActionId.Save, { disabled: !dirty || saving, onClick: () => void save() }),
+    bsStandardAction(ActionId.BackToList, {
+      disabled: saving,
+      {{ model.back_to_list }}
+    }),
+  ]);
+}
+
+export function use{{ model.module_name }}CreateSession() {
+  const page = useBsPageContext();
+  const { navigateWithinWorkspace, recordCreated } = useWorkspaceCommands();
+  const [create] = useAdd{{ model.module_name }}Mutation();
+{{ if model.use_operation_feedback == "yes" }}
+  const feedback = useOperationFeedback();
+{{ else }}
+  const [message, setMessage] = useState('');
+{{ end }}
+  const savedId = useRef<number>();
+  const form = useBsEntityCreate<{{ model.create_session_type }}, {{ model.module_name }}Entity>({
+    sessionKey: page.scopeKey,
+    initial: empty{{ model.module_name }}(),
+    schema: {{ model.fields_export }},
+{{ if model.use_operation_feedback == "yes" }}
+    invalid: feedback.invalid,
+    failed: feedback.failed,
+{{ else }}
+    invalid: () => setMessage('Correct the highlighted fields.'),
+    failed: (error) => setMessage(errorMessage(error)),
+{{ end }}
+    commit: {
+      kind: 'repository',
+      create: async (values) => {
+        try {
+          const saved = await create({{ model.create_projection }}).unwrap();
+          savedId.current = saved.{{ model.record_key }};
+          recordCreated(String(saved.{{ model.record_key }}));
+{{ if model.use_operation_feedback == "yes" }}
+          feedback.success();
+{{ end }}
+          return { ok: true, value: saved };
+        } catch (error) {
+          const message = errorMessage(error);
+{{ if model.use_operation_feedback != "yes" }}
+          setMessage(message);
+{{ end }}
+          return getCrudSaveFailure(error, message);
+        }
+      },
+    },
+  });
+  useBsPendingPage(page.scopeKey, {
+    isDirty: () => form.isDirty,
+    save: form.save,
+    discard: form.discard,
+  });
+  use{{ model.module_name }}Actions(
+    async () => {
+      if ((await form.save()) && savedId.current)
+        await navigateWithinWorkspace(
+          {{ model.ids_export }}.{{ model.module_lower }},
+          {{ model.ids_export }}.{{ model.module_lower }}Detail,
+          String(savedId.current),
+        );
+    },
+    form.isDirty,
+    form.saving,
+  );
+{{ if model.use_operation_feedback == "yes" }}
+  return { page, form };
+{{ else }}
+  return { page, form, message };
+{{ end }}
+}
+
+export function use{{ model.module_name }}EditSession(record: {{ model.module_name }}Entity) {
+  const [update] = useSave{{ model.module_name }}Mutation();
+{{ if model.use_operation_feedback == "yes" }}
+  const feedback = useOperationFeedback();
+{{ else }}
+  const [message, setMessage] = useState('');
+{{ end }}
+  const commit = {
+    kind: 'repository' as const,
+    async persist(next: {{ model.module_name }}Entity{{ model.edit_context_parameter }}) {
+      try {
+{{ model.edit_revision_guard }}        const saved = await update({
+          id: record.{{ model.record_key }},
+          changes: { {{ model.patch_projection }}{{ model.row_version_suffix }} },
+        }).unwrap();
+{{ if model.use_operation_feedback == "yes" }}
+        feedback.success();
+{{ else }}
+        setMessage('Saved successfully');
+{{ end }}
+        return { ok: true as const, value: saved{{ model.edit_revision_result }} };
+      } catch (error) {
+        const message = errorMessage(error);
+{{ if model.use_operation_feedback != "yes" }}
+        setMessage(message);
+{{ end }}
+        return getCrudSaveFailure(error, message);
+      }
+    },
+  };
+{{ if model.use_operation_feedback == "yes" }}
+  return { commit, feedback };
+{{ else }}
+  return { commit, message, setMessage };
+{{ end }}
+}

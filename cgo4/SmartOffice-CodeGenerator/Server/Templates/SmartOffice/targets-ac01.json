@@ -1,0 +1,1437 @@
+[
+  {
+    "tableId": 8380,
+    "relativePath": "client/src/modules/departments/config/department.schema.ts",
+    "modelType": "DepartmentFormValues",
+    "modelImport": "../model/DepartmentModel",
+    "schemaExport": "DEPARTMENT_FORM_SCHEMA",
+    "fieldsExport": "DEPARTMENT_FORM_FIELDS",
+    "modelFields": [
+      "code",
+      "name",
+      "cityName",
+      "category",
+      "isActive"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": []
+  },
+  {
+    "tableId": 8400,
+    "relativePath": "client/src/modules/countries/config/country.schema.ts",
+    "modelType": "CountryFormValues",
+    "modelImport": "../model/CountryModel",
+    "schemaExport": "COUNTRY_FORM_SCHEMA",
+    "fieldsExport": "COUNTRY_FORM_FIELDS",
+    "modelFields": [
+      "isoCode",
+      "name",
+      "isActive"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "preservedPattern": {
+      "fieldName": "isoCode",
+      "pattern": "^[a-z]{2}$",
+      "flags": "i",
+      "message": "Enter a two-letter ISO code."
+    }
+  },
+  {
+    "tableId": 8480,
+    "relativePath": "client/src/modules/roles/config/role.schema.ts",
+    "modelType": "RoleFormValues",
+    "modelImport": "../model/RoleModel",
+    "schemaExport": "ROLE_FORM_SCHEMA",
+    "fieldsExport": "ROLE_FORM_FIELDS",
+    "modelFields": [
+      "code",
+      "name",
+      "isActive",
+      "description"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": []
+  },
+  {
+    "tableId": 8390,
+    "relativePath": "client/src/modules/skills/config/skill.schema.ts",
+    "modelType": "SkillFormValues",
+    "modelImport": "../model/SkillModel",
+    "schemaExport": "SKILL_FORM_SCHEMA",
+    "fieldsExport": "SKILL_FORM_FIELDS",
+    "modelFields": [
+      "applicationAreas",
+      "code",
+      "name",
+      "isActive"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": []
+  },
+  {
+    "tableId": 8410,
+    "relativePath": "client/src/modules/states/config/state.schema.ts",
+    "modelType": "StateFormValues",
+    "modelImport": "../model/StateModel",
+    "schemaExport": "STATE_FORM_SCHEMA",
+    "fieldsExport": "STATE_FORM_FIELDS",
+    "adaptersExport": "STATE_FIELD_ADAPTERS",
+    "modelFields": [
+      "code",
+      "name",
+      "isActive",
+      "countryId"
+    ],
+    "allowedSources": [
+      "Country"
+    ],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": []
+  },
+  {
+    "tableId": 8420,
+    "relativePath": "client/src/modules/cities/config/city.schema.ts",
+    "modelType": "CityFormValues",
+    "modelImport": "../model/CityModel",
+    "schemaExport": "CITY_FORM_SCHEMA",
+    "fieldsExport": "CITY_FORM_FIELDS",
+    "adaptersExport": "CITY_FIELD_ADAPTERS",
+    "modelFields": [
+      "code",
+      "name",
+      "isActive",
+      "stateId"
+    ],
+    "allowedSources": [
+      "State"
+    ],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": []
+  },
+  {
+    "tableId": 8360,
+    "relativePath": "client/src/modules/appChoicesGroups/config/appChoiceGroup.schema.ts",
+    "modelType": "AppChoiceGroupWrite",
+    "modelImport": "../model/AppChoiceGroupModel",
+    "schemaExport": "APP_CHOICE_GROUP_FORM_SCHEMA",
+    "fieldsExport": "APP_CHOICE_GROUP_FORM_FIELDS",
+    "modelFields": [
+      "groupKey",
+      "groupName",
+      "notes",
+      "isActive"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "preservedPattern": {
+      "fieldName": "groupKey",
+      "pattern": "^[a-z][a-z0-9-]{1,79}$",
+      "flags": "",
+      "message": "Use a stable lowercase group key (e.g. employee-type)"
+    }
+  },
+  {
+    "tableId": 8370,
+    "relativePath": "client/src/modules/employee/config/employee.schema.ts",
+    "modelType": "EmployeeFormValues",
+    "modelImport": "../model/EmployeeModel",
+    "schemaExport": "EMPLOYEE_FORM_SCHEMA",
+    "fieldsExport": null,
+    "adaptersExport": "EMPLOYEE_FIELD_ADAPTERS",
+    "modelFields": [
+      "remoteWorkAllowed",
+      "preferredContactMethods",
+      "employeeCode",
+      "fullName",
+      "description",
+      "notesHtml",
+      "email",
+      "phone",
+      "website",
+      "isActive",
+      "consentStatus",
+      "age",
+      "largeReferenceNo",
+      "quantity",
+      "salaryAmount",
+      "salaryCurrencyId",
+      "growthPercent",
+      "approximateMeasurement",
+      "birthDate",
+      "workStartTime",
+      "meetingLocalAt",
+      "meetingTimeZoneId",
+      "extraDataJson",
+      "genderChoiceId",
+      "statusChoiceId",
+      "employmentTypeChoiceId",
+      "sourceChoiceId",
+      "customLabel",
+      "departmentId",
+      "managerEmployeeId",
+      "countryId",
+      "stateId",
+      "cityId",
+      "photoFileId",
+      "resumeFileId"
+    ],
+    "allowedSources": [
+      "Currency",
+      "TimeZone",
+      "Department",
+      "EmployeeManager",
+      "Country",
+      "StateByCountry",
+      "CityByState"
+    ],
+    "allowedActions": [
+      "manage.appChoices",
+      "lookup.department",
+      "lookup.manager",
+      "lookup.country",
+      "lookup.state",
+      "lookup.city"
+    ],
+    "allowedChoiceGroupIds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "externalOptionFields": [
+      "consentStatus",
+      "customLabel"
+    ],
+    "region": {
+      "sourceHash": "1d350245d982109d18a40e9bdd935ffa406be9487ae7919141de7218eb477c9c",
+      "start": 595,
+      "length": 9136,
+      "guards": [
+        {
+          "fieldName": "remoteWorkAllowed",
+          "columnId": 83750,
+          "properties": {
+            "ControlType": "SWT",
+            "PhysicalColumnName": "RemoteWorkAllowed"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "preferredContactMethods",
+          "columnId": 83751,
+          "properties": {
+            "ControlType": "MCB",
+            "Options": [
+              {
+                "Value": "email",
+                "LabelKey": "Email",
+                "Label": "Email"
+              },
+              {
+                "Value": "phone",
+                "LabelKey": "Phone",
+                "Label": "Phone"
+              },
+              {
+                "Value": "sms",
+                "LabelKey": "Sms",
+                "Label": "SMS"
+              }
+            ],
+            "PhysicalColumnName": "PreferredContactMethodsJson"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "employeeCode",
+          "columnId": 83703,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "EmployeeCode"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "fullName",
+          "columnId": 83702,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "FullName"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "description",
+          "columnId": 83704,
+          "properties": {
+            "ControlType": "TXA",
+            "PhysicalColumnName": "Description"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "notesHtml",
+          "columnId": 83735,
+          "properties": {
+            "ControlType": "RTE",
+            "PhysicalColumnName": "NotesHtml"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "email",
+          "columnId": 83705,
+          "properties": {
+            "ControlType": "EML",
+            "PhysicalColumnName": "Email"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "phone",
+          "columnId": 83706,
+          "properties": {
+            "ControlType": "TEL",
+            "PhysicalColumnName": "Phone"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "website",
+          "columnId": 83707,
+          "properties": {
+            "ControlType": "URL",
+            "PhysicalColumnName": "Website"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "isActive",
+          "columnId": 83708,
+          "properties": {
+            "ControlType": "CHK",
+            "PhysicalColumnName": "IsActive"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "consentStatus",
+          "columnId": 83709,
+          "properties": {
+            "ControlType": "RAD",
+            "PhysicalColumnName": "ConsentStatus"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "age",
+          "columnId": 83710,
+          "properties": {
+            "ControlType": "SPN",
+            "PhysicalColumnName": "Age"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "largeReferenceNo",
+          "columnId": 83711,
+          "properties": {
+            "ControlType": "NUM",
+            "PhysicalColumnName": "LargeReferenceNo"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "quantity",
+          "columnId": 83712,
+          "properties": {
+            "ControlType": "DEC",
+            "PhysicalColumnName": "Quantity"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "salaryAmount",
+          "columnId": 83713,
+          "properties": {
+            "ControlType": "CUR",
+            "PhysicalColumnName": "SalaryAmount"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "salaryCurrencyId",
+          "columnId": 83714,
+          "properties": {
+            "ControlType": "CMB",
+            "SourceKey": "Currency",
+            "PhysicalColumnName": "SalaryCurrencyId",
+            "OptionLoadingMode": "eager",
+            "OptionSearchMode": "local"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "growthPercent",
+          "columnId": 83715,
+          "properties": {
+            "ControlType": "PCT",
+            "PhysicalColumnName": "GrowthPercent"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "approximateMeasurement",
+          "columnId": 83716,
+          "properties": {
+            "ControlType": "NUM",
+            "PhysicalColumnName": "ApproximateMeasurement"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "birthDate",
+          "columnId": 83717,
+          "properties": {
+            "ControlType": "DAT",
+            "PhysicalColumnName": "BirthDate"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "workStartTime",
+          "columnId": 83718,
+          "properties": {
+            "ControlType": "TIM",
+            "PhysicalColumnName": "WorkStartTime"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "meetingLocalAt",
+          "columnId": 83719,
+          "properties": {
+            "ControlType": "DTM",
+            "PhysicalColumnName": "MeetingLocalAt"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "meetingTimeZoneId",
+          "columnId": 83720,
+          "properties": {
+            "ControlType": "CMB",
+            "SourceKey": "TimeZone",
+            "PhysicalColumnName": "MeetingTimeZoneId",
+            "OptionLoadingMode": "eager",
+            "OptionSearchMode": "local"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "extraDataJson",
+          "columnId": 83736,
+          "properties": {
+            "ControlType": "JSE",
+            "PhysicalColumnName": "ExtraDataJson"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "genderChoiceId",
+          "columnId": 83730,
+          "properties": {
+            "ControlType": "CMB",
+            "ActionKey": "manage.appChoices",
+            "ChoiceGroupId": 1,
+            "ChoiceValueMode": "id",
+            "PhysicalColumnName": "GenderChoiceId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "statusChoiceId",
+          "columnId": 83731,
+          "properties": {
+            "ControlType": "CMB",
+            "ActionKey": "manage.appChoices",
+            "ChoiceGroupId": 2,
+            "ChoiceValueMode": "id",
+            "PhysicalColumnName": "StatusChoiceId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "employmentTypeChoiceId",
+          "columnId": 83732,
+          "properties": {
+            "ControlType": "CMB",
+            "ActionKey": "manage.appChoices",
+            "ChoiceGroupId": 3,
+            "ChoiceValueMode": "id",
+            "PhysicalColumnName": "EmploymentTypeChoiceId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "sourceChoiceId",
+          "columnId": 83733,
+          "properties": {
+            "ControlType": "CMB",
+            "ActionKey": "manage.appChoices",
+            "ChoiceGroupId": 4,
+            "ChoiceValueMode": "id",
+            "PhysicalColumnName": "SourceChoiceId",
+            "OptionColumns": [
+              {
+                "key": "code",
+                "header": "Code",
+                "searchable": true
+              },
+              {
+                "key": "label",
+                "header": "Name"
+              }
+            ]
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "customLabel",
+          "columnId": 83724,
+          "properties": {
+            "ControlType": "CMB",
+            "PhysicalColumnName": "CustomLabel",
+            "RetainCurrentOption": true
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "departmentId",
+          "columnId": 83725,
+          "properties": {
+            "ControlType": "LKP",
+            "SourceKey": "Department",
+            "ActionKey": "lookup.department",
+            "PhysicalColumnName": "DepartmentId",
+            "OptionColumns": [
+              {
+                "key": "code",
+                "header": "Code"
+              },
+              {
+                "key": "label",
+                "header": "Name"
+              },
+              {
+                "key": "cityName",
+                "header": "CityName"
+              }
+            ]
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "managerEmployeeId",
+          "columnId": 83726,
+          "properties": {
+            "ControlType": "LKP",
+            "SourceKey": "EmployeeManager",
+            "ActionKey": "lookup.manager",
+            "PhysicalColumnName": "ManagerEmployeeId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "countryId",
+          "columnId": 83727,
+          "properties": {
+            "ControlType": "LKP",
+            "SourceKey": "Country",
+            "ActionKey": "lookup.country",
+            "PhysicalColumnName": "CountryId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "stateId",
+          "columnId": 83728,
+          "properties": {
+            "ControlType": "LKP",
+            "SourceKey": "StateByCountry",
+            "ActionKey": "lookup.state",
+            "OptionDependsOn": {
+              "countryId": "countryId"
+            },
+            "PhysicalColumnName": "StateId",
+            "ResetOnFilterChange": false
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "cityId",
+          "columnId": 83729,
+          "properties": {
+            "ControlType": "LKP",
+            "SourceKey": "CityByState",
+            "ActionKey": "lookup.city",
+            "OptionDependsOn": {
+              "stateId": "stateId"
+            },
+            "PhysicalColumnName": "CityId",
+            "ResetOnFilterChange": false
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "photoFileId",
+          "columnId": 83737,
+          "properties": {
+            "ComponentType": "Textbox",
+            "PhysicalColumnName": "PhotoFileId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "resumeFileId",
+          "columnId": 83738,
+          "properties": {
+            "ComponentType": "Textbox",
+            "PhysicalColumnName": "ResumeFileId"
+          },
+          "exact": false
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [
+        {
+          "fieldName": "genderChoiceId",
+          "property": "ChoiceGroup",
+          "expression": "EMPLOYEE_CHOICE_GROUPS.genderChoiceId"
+        },
+        {
+          "fieldName": "statusChoiceId",
+          "property": "ChoiceGroup",
+          "expression": "EMPLOYEE_CHOICE_GROUPS.statusChoiceId"
+        },
+        {
+          "fieldName": "employmentTypeChoiceId",
+          "property": "ChoiceGroup",
+          "expression": "EMPLOYEE_CHOICE_GROUPS.employmentTypeChoiceId"
+        },
+        {
+          "fieldName": "sourceChoiceId",
+          "property": "ChoiceGroup",
+          "expression": "EMPLOYEE_CHOICE_GROUPS.sourceChoiceId"
+        }
+      ],
+      "adapterFields": [
+        "meetingTimeZoneId",
+        "genderChoiceId",
+        "statusChoiceId",
+        "employmentTypeChoiceId",
+        "sourceChoiceId",
+        "departmentId",
+        "managerEmployeeId",
+        "countryId",
+        "stateId",
+        "cityId",
+        "salaryCurrencyId"
+      ]
+    }
+  },
+  {
+    "tableId": 8320,
+    "relativePath": "client/src/modules/phoneNumbers/config/phone.schema.ts",
+    "modelType": "PhoneFormValues",
+    "modelImport": "../model/PhoneModel",
+    "schemaExport": "PHONE_FORM_SCHEMA",
+    "fieldsExport": "PHONE_FORM_FIELDS",
+    "modelFields": [
+      "employeeId",
+      "phoneType",
+      "dial",
+      "fullPhone",
+      "remarks"
+    ],
+    "allowedSources": [
+      "PhoneOwner"
+    ],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [],
+    "region": {
+      "sourceHash": "4e99a0fea05a2d86feeeeafe4cbd646f1570fdcb98549ca07bfad5fa89f62275",
+      "start": 1785,
+      "length": 1273,
+      "guards": [
+        {
+          "fieldName": "employeeId",
+          "columnId": 83202,
+          "properties": {
+            "ControlType": "CMB",
+            "SourceKey": "PhoneOwner",
+            "PhysicalColumnName": "employeeId",
+            "OptionLoadingMode": "lazy",
+            "OptionSearchMode": "server"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "phoneType",
+          "columnId": 83203,
+          "properties": {
+            "ControlType": "CMB",
+            "Options": [
+              "Mobile",
+              "Residence",
+              "Business",
+              "Other"
+            ],
+            "PhysicalColumnName": "phoneType",
+            "RetainCurrentOption": true
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "dial",
+          "columnId": 83205,
+          "properties": {
+            "ControlType": "CHK",
+            "PhysicalColumnName": "dial"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "fullPhone",
+          "columnId": 83204,
+          "properties": {
+            "ControlType": "TEL",
+            "PhysicalColumnName": "fullPhone"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "remarks",
+          "columnId": 83206,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "remarks"
+          },
+          "exact": false
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [
+        {
+          "fieldName": "phoneType",
+          "property": "Options",
+          "expression": "PHONE_TYPE_OPTIONS"
+        }
+      ],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8330,
+    "relativePath": "client/src/modules/addresses/config/address.schema.ts",
+    "modelType": "AddressFormValues",
+    "modelImport": "../model/AddressModel",
+    "schemaExport": "ADDRESS_FORM_SCHEMA",
+    "fieldsExport": "ADDRESS_FORM_FIELDS",
+    "modelFields": [
+      "entityTypeId",
+      "entityId",
+      "addressType",
+      "completeAddress",
+      "map"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [
+      "entityTypeId",
+      "entityId"
+    ],
+    "region": {
+      "sourceHash": "deb425a25ab69f04e20843d72277e81354c7d57b8ebcd2c55b7e8b2abf3fdf06",
+      "start": 1740,
+      "length": 1312,
+      "guards": [
+        {
+          "fieldName": "entityTypeId",
+          "columnId": 83402,
+          "properties": {
+            "ControlType": "CMB",
+            "PhysicalColumnName": "entityTypeId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "entityId",
+          "columnId": 83302,
+          "properties": {
+            "ControlType": "CMB",
+            "PhysicalColumnName": "entityId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "addressType",
+          "columnId": 83303,
+          "properties": {
+            "ControlType": "CMB",
+            "Options": [
+              "Mailing",
+              "Business",
+              "Home",
+              "Other"
+            ],
+            "PhysicalColumnName": "addressType",
+            "RetainCurrentOption": true
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "completeAddress",
+          "columnId": 83304,
+          "properties": {
+            "ControlType": "TXA",
+            "PhysicalColumnName": "completeAddress"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "map",
+          "columnId": 83305,
+          "properties": {
+            "ControlType": "CHK",
+            "PhysicalColumnName": "map"
+          },
+          "exact": false
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [
+        {
+          "fieldName": "addressType",
+          "property": "Options",
+          "expression": "ADDRESS_TYPE_OPTIONS"
+        }
+      ],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8440,
+    "relativePath": "client/src/modules/notes/config/note.schema.ts",
+    "modelType": "NoteValues",
+    "modelImport": "../model/NoteModel",
+    "schemaExport": "NOTE_FORM_SCHEMA",
+    "fieldsExport": "NOTE_FORM_FIELDS",
+    "modelFields": [
+      "subject",
+      "noteHtml"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [],
+    "region": {
+      "sourceHash": "eb2f883e34f0e5294bfde5cd60595e22a1cbae7fda84f2b66ecfce29026584c4",
+      "start": 263,
+      "length": 443,
+      "guards": [
+        {
+          "fieldName": "subject",
+          "columnId": 84402,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "Subject"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "noteHtml",
+          "columnId": 84405,
+          "properties": {
+            "ControlType": "RTE",
+            "PhysicalColumnName": "NoteHtml"
+          },
+          "exact": false
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8430,
+    "relativePath": "client/src/modules/documents/config/document.schema.ts",
+    "modelType": "DocumentFormValues",
+    "modelImport": null,
+    "schemaExport": "DOCUMENT_FORM_SCHEMA",
+    "fieldsExport": "DOCUMENT_FORM_FIELDS",
+    "modelFields": [
+      "title",
+      "documentTypeChoiceId",
+      "file"
+    ],
+    "allowedSources": [],
+    "allowedActions": [
+      "manage.appChoices"
+    ],
+    "allowedChoiceGroupIds": [
+      5
+    ],
+    "externalOptionFields": [],
+    "region": {
+      "sourceHash": "18dd531f54ef08844791b5e48c0799e66da07510488200c4c9df273dc76f0ed1",
+      "start": 318,
+      "length": 864,
+      "guards": [
+        {
+          "fieldName": "title",
+          "columnId": 84302,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "Title"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "documentTypeChoiceId",
+          "columnId": 84303,
+          "properties": {
+            "ControlType": "CMB",
+            "ActionKey": "manage.appChoices",
+            "ChoiceGroupId": 5,
+            "ChoiceValueMode": "id",
+            "PhysicalColumnName": "DocumentTypeChoiceId"
+          },
+          "exact": false
+        }
+      ],
+      "virtualFields": [
+        {
+          "fieldName": "file",
+          "properties": {
+            "ColumnName": "file",
+            "IsVirtual": true,
+            "ColumnHeader": "Document file",
+            "LabelKey": "DocumentFile",
+            "ControlType": "DRZ",
+            "IsRequired": true,
+            "Accept": ".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg",
+            "MaxSizeBytes": 10485760
+          }
+        }
+      ],
+      "expressions": [],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8350,
+    "relativePath": "client/src/modules/appChoices/config/appChoice.schema.ts",
+    "modelType": "AppChoiceWrite",
+    "modelImport": "../model/AppChoiceModel",
+    "schemaExport": "APP_CHOICE_FORM_SCHEMA",
+    "fieldsExport": "APP_CHOICE_FORM_FIELDS",
+    "modelFields": [
+      "groupId",
+      "choiceCode",
+      "choiceName",
+      "notes",
+      "isActive"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [
+      "groupId"
+    ],
+    "region": {
+      "sourceHash": "46da6533eab33bcd6b99a745b1da4d16b446d67c374643a921f262891b1fd4ce",
+      "start": 301,
+      "length": 1104,
+      "guards": [
+        {
+          "fieldName": "groupId",
+          "columnId": 83506,
+          "properties": {
+            "ControlType": "CMB",
+            "PhysicalColumnName": "GroupId"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "choiceCode",
+          "columnId": 83502,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "ChoiceCode"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "choiceName",
+          "columnId": 83503,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "ChoiceName"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "notes",
+          "columnId": 83505,
+          "properties": {
+            "ControlType": "TXA",
+            "PhysicalColumnName": "Notes"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "isActive",
+          "columnId": 83504,
+          "properties": {
+            "ControlType": "CHK",
+            "PhysicalColumnName": "IsActive"
+          },
+          "exact": false
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8610,
+    "relativePath": "client/src/modules/appChoices/config/appChoice.schema.ts",
+    "modelType": "ChoiceTranslationValues",
+    "modelImport": null,
+    "schemaExport": "CHOICE_TRANSLATION_SCHEMA",
+    "fieldsExport": "CHOICE_TRANSLATION_FIELDS",
+    "modelFields": [
+      "language",
+      "displayLabel"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [],
+    "region": {
+      "sourceHash": "46da6533eab33bcd6b99a745b1da4d16b446d67c374643a921f262891b1fd4ce",
+      "start": 1808,
+      "length": 542,
+      "guards": [
+        {
+          "fieldName": "language",
+          "columnId": 86103,
+          "properties": {
+            "ControlType": "CMB",
+            "Options": [
+              {
+                "Value": "en",
+                "Label": "English"
+              },
+              {
+                "Value": "hi",
+                "Label": "\u0939\u093f\u0902\u0926\u0940"
+              }
+            ],
+            "PhysicalColumnName": "LanguageCode"
+          },
+          "exact": false
+        },
+        {
+          "fieldName": "displayLabel",
+          "columnId": 86104,
+          "properties": {
+            "ControlType": "TXT",
+            "PhysicalColumnName": "DisplayLabel"
+          },
+          "exact": false
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [
+        {
+          "fieldName": "language",
+          "property": "Options",
+          "expression": "Object.entries(languages).map(([Value, Label]) => ({ Value, Label }))"
+        }
+      ],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8470,
+    "relativePath": "client/src/modules/users/config/user.schema.ts",
+    "modelType": "UserFormValues",
+    "modelImport": "../model/UserModel",
+    "schemaExport": "USER_FORM_SCHEMA",
+    "fieldsExport": "USER_FORM_FIELDS",
+    "modelFields": [
+      "id",
+      "userCode",
+      "displayName",
+      "employeeId",
+      "isActive",
+      "activatedUtc",
+      "createdUtc"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [],
+    "region": {
+      "sourceHash": "2d59bb9d689b2790c0a36f959581f40da9a6f0586d553727aef15ea666c1683d",
+      "start": 231,
+      "length": 1558,
+      "guards": [
+        {
+          "fieldName": "id",
+          "columnId": 84701,
+          "properties": {
+            "ColumnName": "id",
+            "TableId": 8470,
+            "ColumnId": 84701,
+            "PhysicalColumnName": "UserId",
+            "ColumnHeader": "User ID",
+            "LabelKey": "UserId",
+            "ControlType": "NUM",
+            "Precision": 0,
+            "IsReadOnly": true
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "userCode",
+          "columnId": 84702,
+          "properties": {
+            "ColumnName": "userCode",
+            "TableId": 8470,
+            "ColumnId": 84702,
+            "PhysicalColumnName": "UserCode",
+            "ColumnHeader": "Login ID",
+            "LabelKey": "LoginId",
+            "ControlType": "TXT",
+            "IsReadOnly": true
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "displayName",
+          "columnId": 84703,
+          "properties": {
+            "ColumnName": "displayName",
+            "TableId": 8470,
+            "ColumnId": 84703,
+            "PhysicalColumnName": "DisplayName",
+            "ColumnHeader": "Display name",
+            "LabelKey": "DisplayName",
+            "ControlType": "TXT",
+            "IsReadOnly": true
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "employeeId",
+          "columnId": 84704,
+          "properties": {
+            "ColumnName": "employeeId",
+            "TableId": 8470,
+            "ColumnId": 84704,
+            "PhysicalColumnName": "EmployeeId",
+            "ColumnHeader": "Employee ID",
+            "LabelKey": "EmployeeId",
+            "ControlType": "NUM",
+            "Precision": 0,
+            "IsReadOnly": true
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "isActive",
+          "columnId": 84705,
+          "properties": {
+            "ColumnName": "isActive",
+            "TableId": 8470,
+            "ColumnId": 84705,
+            "PhysicalColumnName": "IsActive",
+            "ColumnHeader": "Active",
+            "LabelKey": "Active",
+            "ControlType": "CHK",
+            "IsReadOnly": true,
+            "IsDisabled": true
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "activatedUtc",
+          "columnId": 84706,
+          "properties": {
+            "ColumnName": "activatedUtc",
+            "TableId": 8470,
+            "ColumnId": 84706,
+            "PhysicalColumnName": "ActivatedUtc",
+            "ColumnHeader": "Activated",
+            "LabelKey": "ActivatedUtc",
+            "ControlType": "DTM",
+            "ValueKind": "instant",
+            "IsReadOnly": true
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "createdUtc",
+          "columnId": 84707,
+          "properties": {
+            "ColumnName": "createdUtc",
+            "TableId": 8470,
+            "ColumnId": 84707,
+            "PhysicalColumnName": "CreatedUtc",
+            "ColumnHeader": "Created",
+            "LabelKey": "CreatedUtc",
+            "ControlType": "DTM",
+            "ValueKind": "instant",
+            "IsReadOnly": true
+          },
+          "exact": true
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8520,
+    "relativePath": "client/src/modules/users/config/userRole.schema.ts",
+    "modelType": "UserRoleValues",
+    "modelImport": "../model/UserRoleModel",
+    "schemaExport": "USER_ROLE_FORM_SCHEMA",
+    "fieldsExport": "USER_ROLE_FORM_FIELDS",
+    "modelFields": [
+      "roleId"
+    ],
+    "allowedSources": [
+      "Role"
+    ],
+    "allowedActions": [
+      "lookup.role"
+    ],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [],
+    "region": {
+      "sourceHash": "1a4504156a7ffd028fd0ef2cdb43f3bf8d5adff6dbdded9e4974d95c40321c91",
+      "start": 240,
+      "length": 378,
+      "guards": [
+        {
+          "fieldName": "roleId",
+          "columnId": 85203,
+          "properties": {
+            "ColumnName": "roleId",
+            "TableId": 8520,
+            "ColumnId": 85203,
+            "PhysicalColumnName": "RoleId",
+            "LookupInputMode": "combobox",
+            "SourceKey": "Role",
+            "ActionKey": "lookup.role",
+            "OptionColumns": [
+              {
+                "key": "code",
+                "header": "Code"
+              },
+              {
+                "key": "label",
+                "header": "Name"
+              }
+            ],
+            "ColumnHeader": "Role",
+            "LabelKey": "Role",
+            "ControlType": "LKP",
+            "IsRequired": true,
+            "EmptyValue": null
+          },
+          "exact": true
+        }
+      ],
+      "virtualFields": [],
+      "expressions": [],
+      "adapterFields": []
+    }
+  },
+  {
+    "tableId": 8470,
+    "relativePath": "client/src/modules/users/config/userSecurity.schema.ts",
+    "modelType": "UserSecurity",
+    "modelImport": "../model/UserSecurityModel",
+    "schemaExport": "USER_SECURITY_SCHEMA",
+    "fieldsExport": "USER_SECURITY_FIELDS",
+    "modelFields": [
+      "isActive",
+      "employeeActive",
+      "isActivated",
+      "activatedUtc",
+      "passwordSet",
+      "passwordChangedUtc",
+      "failedLoginCount",
+      "lockedUntilUtc"
+    ],
+    "allowedSources": [],
+    "allowedActions": [],
+    "allowedChoiceGroupIds": [],
+    "externalOptionFields": [],
+    "region": {
+      "sourceHash": "82305a0020bc99836fce0cc8e401d23ff5dedea0a0bf8139d88c746e4f5d3be2",
+      "start": 239,
+      "length": 1848,
+      "guards": [
+        {
+          "fieldName": "isActive",
+          "columnId": 84705,
+          "properties": {
+            "ColumnName": "isActive",
+            "TableId": 8470,
+            "ColumnId": 84705,
+            "PhysicalColumnName": "IsActive",
+            "ColumnHeader": "Account active",
+            "LabelKey": "AccountActive",
+            "ControlType": "CHK",
+            "IsReadOnly": true,
+            "IsDisabled": true
+          },
+          "exact": true,
+          "placement": {
+            "baseHeader": "Active",
+            "baseLabelKey": "Active",
+            "header": "Account active",
+            "labelKey": "AccountActive"
+          }
+        },
+        {
+          "fieldName": "activatedUtc",
+          "columnId": 84706,
+          "properties": {
+            "ColumnName": "activatedUtc",
+            "TableId": 8470,
+            "ColumnId": 84706,
+            "PhysicalColumnName": "ActivatedUtc",
+            "ColumnHeader": "Activated on",
+            "LabelKey": "ActivatedUtc",
+            "ControlType": "DTM",
+            "IsReadOnly": true,
+            "ValueKind": "instant"
+          },
+          "exact": true,
+          "placement": {
+            "baseHeader": "Activated",
+            "baseLabelKey": "ActivatedUtc",
+            "header": "Activated on",
+            "labelKey": "ActivatedUtc"
+          }
+        },
+        {
+          "fieldName": "passwordChangedUtc",
+          "columnId": 84710,
+          "properties": {
+            "ColumnName": "passwordChangedUtc",
+            "TableId": 8470,
+            "ColumnId": 84710,
+            "PhysicalColumnName": "PasswordChangedUtc",
+            "ColumnHeader": "Password changed on",
+            "LabelKey": "PasswordChangedUtc",
+            "ControlType": "DTM",
+            "IsReadOnly": true,
+            "ValueKind": "instant"
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "failedLoginCount",
+          "columnId": 84708,
+          "properties": {
+            "ColumnName": "failedLoginCount",
+            "TableId": 8470,
+            "ColumnId": 84708,
+            "PhysicalColumnName": "FailedLoginCount",
+            "ColumnHeader": "Failed login attempts",
+            "LabelKey": "FailedLoginAttempts",
+            "ControlType": "NUM",
+            "IsReadOnly": true,
+            "Precision": 0
+          },
+          "exact": true
+        },
+        {
+          "fieldName": "lockedUntilUtc",
+          "columnId": 84709,
+          "properties": {
+            "ColumnName": "lockedUntilUtc",
+            "TableId": 8470,
+            "ColumnId": 84709,
+            "PhysicalColumnName": "LockedUntilUtc",
+            "ColumnHeader": "Locked until",
+            "LabelKey": "LockedUntilUtc",
+            "ControlType": "DTM",
+            "IsReadOnly": true,
+            "ValueKind": "instant"
+          },
+          "exact": true
+        }
+      ],
+      "virtualFields": [
+        {
+          "fieldName": "employeeActive",
+          "properties": {
+            "ColumnName": "employeeActive",
+            "IsVirtual": true,
+            "ColumnHeader": "Employee allows sign-in",
+            "LabelKey": "EmployeeAllowsSignIn",
+            "ControlType": "CHK",
+            "IsReadOnly": true,
+            "IsDisabled": true
+          }
+        },
+        {
+          "fieldName": "isActivated",
+          "properties": {
+            "ColumnName": "isActivated",
+            "IsVirtual": true,
+            "ColumnHeader": "Activated",
+            "LabelKey": "Activated",
+            "ControlType": "CHK",
+            "IsReadOnly": true,
+            "IsDisabled": true
+          }
+        },
+        {
+          "fieldName": "passwordSet",
+          "properties": {
+            "ColumnName": "passwordSet",
+            "IsVirtual": true,
+            "ColumnHeader": "Password set",
+            "LabelKey": "PasswordSet",
+            "ControlType": "CHK",
+            "IsReadOnly": true,
+            "IsDisabled": true
+          }
+        }
+      ],
+      "expressions": [],
+      "adapterFields": []
+    }
+  }
+]

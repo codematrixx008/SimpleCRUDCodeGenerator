@@ -1,0 +1,62 @@
+﻿GridId,ColumnId,Old English catalog caption,Proposed English display caption,SQL metadata action
+1010,83721,Created Utc,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1011,83806,Created Utc,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1019,84304,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1020,84403,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1021,84502,Time,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1022,84502,Time,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1024,84707,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1025,84806,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1026,84903,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1031,84304,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1037,86307,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1038,86307,Created,Created At,Approval required for SQL metadata synchronization; no SQL edit
+1010,83734,Modified Utc,Modified At,Approval required for SQL metadata synchronization; no SQL edit
+1019,84305,Modified,Modified At,Approval required for SQL metadata synchronization; no SQL edit
+1020,84404,Modified,Modified At,Approval required for SQL metadata synchronization; no SQL edit
+1031,84305,Modified,Modified At,Approval required for SQL metadata synchronization; no SQL edit
+1024,84706,Activated,Activated At,Approval required for SQL metadata synchronization; no SQL edit
+1026,84904,Expires,Expires At,Approval required for SQL metadata synchronization; no SQL edit
+1037,86309,Expires,Expires At,Approval required for SQL metadata synchronization; no SQL edit
+1038,86309,Expires,Expires At,Approval required for SQL metadata synchronization; no SQL edit
+1033,86210,Expires on,Expires At,Approval required for SQL metadata synchronization; no SQL edit
+1034,86210,Expires on,Expires At,Approval required for SQL metadata synchronization; no SQL edit
+1035,86210,Expires on,Expires At,Approval required for SQL metadata synchronization; no SQL edit
+1036,86210,Expires on,Expires At,Approval required for SQL metadata synchronization; no SQL edit
+1026,84905,Maximum expiry,Maximum Expiry,Approval required for SQL metadata synchronization; no SQL edit
+1026,84907,Revoked,Revoked At,Approval required for SQL metadata synchronization; no SQL edit
+1026,84910,Last activity,Last Activity At,Approval required for SQL metadata synchronization; no SQL edit
+1027,85006,When,Occurred At,Approval required for SQL metadata synchronization; no SQL edit
+1040,86506,Occurred,Occurred At,Approval required for SQL metadata synchronization; no SQL edit
+1028,85110,Assigned on,Assigned At,Approval required for SQL metadata synchronization; no SQL edit
+1029,85110,Assigned on,Assigned At,Approval required for SQL metadata synchronization; no SQL edit
+1031,84307,Deleted,Deleted At,Approval required for SQL metadata synchronization; no SQL edit
+1031,84308,Restore until,Restore Until,Approval required for SQL metadata synchronization; no SQL edit
+1030,85509,Version date,Version Created At,Approval required for SQL metadata synchronization; no SQL edit
+1032,85810,Version date,Version Created At,Approval required for SQL metadata synchronization; no SQL edit
+1033,86205,Received,Received At,Approval required for SQL metadata synchronization; no SQL edit
+1034,86205,Received,Received At,Approval required for SQL metadata synchronization; no SQL edit
+1035,86205,Received,Received At,Approval required for SQL metadata synchronization; no SQL edit
+1036,86205,Received,Received At,Approval required for SQL metadata synchronization; no SQL edit
+1033,86207,Read on,Read At,Approval required for SQL metadata synchronization; no SQL edit
+1034,86207,Read on,Read At,Approval required for SQL metadata synchronization; no SQL edit
+1035,86207,Read on,Read At,Approval required for SQL metadata synchronization; no SQL edit
+1036,86207,Read on,Read At,Approval required for SQL metadata synchronization; no SQL edit
+1039,86406,Read,Read At,Approval required for SQL metadata synchronization; no SQL edit
+1041,86406,Read,Read At,Approval required for SQL metadata synchronization; no SQL edit
+1033,86208,Postponed until,Postponed Until,Approval required for SQL metadata synchronization; no SQL edit
+1034,86208,Postponed until,Postponed Until,Approval required for SQL metadata synchronization; no SQL edit
+1035,86208,Postponed until,Postponed Until,Approval required for SQL metadata synchronization; no SQL edit
+1036,86208,Postponed until,Postponed Until,Approval required for SQL metadata synchronization; no SQL edit
+1039,86409,Postponed until,Postponed Until,Approval required for SQL metadata synchronization; no SQL edit
+1041,86409,Postponed until,Postponed Until,Approval required for SQL metadata synchronization; no SQL edit
+1033,86209,Starts on,Starts At,Approval required for SQL metadata synchronization; no SQL edit
+1034,86209,Starts on,Starts At,Approval required for SQL metadata synchronization; no SQL edit
+1035,86209,Starts on,Starts At,Approval required for SQL metadata synchronization; no SQL edit
+1036,86209,Starts on,Starts At,Approval required for SQL metadata synchronization; no SQL edit
+1037,86308,Starts,Starts At,Approval required for SQL metadata synchronization; no SQL edit
+1038,86308,Starts,Starts At,Approval required for SQL metadata synchronization; no SQL edit
+1039,86407,Acknowledged,Acknowledged At,Approval required for SQL metadata synchronization; no SQL edit
+1041,86407,Acknowledged,Acknowledged At,Approval required for SQL metadata synchronization; no SQL edit
+1039,86408,Closed,Closed At,Approval required for SQL metadata synchronization; no SQL edit
+1041,86408,Closed,Closed At,Approval required for SQL metadata synchronization; no SQL edit

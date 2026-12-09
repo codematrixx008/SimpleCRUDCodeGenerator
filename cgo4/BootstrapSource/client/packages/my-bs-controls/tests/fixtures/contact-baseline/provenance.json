@@ -1,0 +1,19 @@
+{
+  "purpose": "Unmodified latest Contact host source for source contracts only; no authenticated runtime acceptance inferred.",
+  "library_archive": "PTS_Office_Contact_Complete_New_Chat_Handoff.zip",
+  "library_archive_sha256": "bc9780f8a47a890ac4c795d485810eddbe6aefb4cb4fc327998df3471f6a4744",
+  "inner_archive": "02_Latest_Project/PTS_Office_Contact_P00_P10_Updated_Verification_Checkpoint.zip",
+  "inner_archive_sha256": "90294e86d11e8f09d957465cceb2c41cedfd5dd76632aba9db3123fa203ca540",
+  "files": [
+    {
+      "file": "src/modules/contacts/form/ContactDetailForm.tsx",
+      "archive_member": "PTS_Office_Contact/client/src/modules/contacts/form/ContactDetailForm.tsx",
+      "sha256": "43af79e660190e3a33af356c8346ded33949e7252589dde11ff8c77df31b9502"
+    },
+    {
+      "file": "src/modules/contacts/pages/ContactDetail.tsx",
+      "archive_member": "PTS_Office_Contact/client/src/modules/contacts/pages/ContactDetail.tsx",
+      "sha256": "e6db073e7726b84772525f0207c606b3a2149090f0d920b3559e096743eb1084"
+    }
+  ]
+}

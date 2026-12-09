@@ -1,0 +1,593 @@
+/* Minimal scoped visual adapter for the original BasicCRUD controls.
+ * Original Reference .profile-field/.modal-field geometry remains authoritative.
+ * Do not add Bootstrap's global stylesheet or alter enterprise grid styles.
+ */
+.app-shell .app-bs-pilot-field .app-bs-input-wrap { --bs-control-bg: var(--app-color-surface); --bs-control-border: var(--app-form-control-border,var(--app-palette-d6d6d6)); --bs-control-radius: 0px; --bs-control-height-md: var(--app-user-input-height, var(--app-form-control-height,25px)); }
+.app-shell .app-bs-input-wrap .bs-field-wrapper,
+.app-shell .app-bs-input-wrap .bs-field-control,
+.app-shell .app-bs-input-wrap .bs-input,
+.app-shell .app-bs-input-wrap .bs-date,
+.app-shell .app-bs-input-wrap .bs-combobox { width: 100%; min-width:0; }
+.app-shell .app-bs-input-wrap .bs-field-message:empty { display: none; }
+.app-shell .app-bs-input-wrap .bs-input-field.form-control,
+.app-shell .app-bs-input-wrap .bs-date-field.form-control,
+.app-shell .app-bs-input-wrap .bs-number-field.form-control {
+  min-height:0; padding-block:2px;
+  border: 1px solid var(--app-form-control-border,var(--app-palette-d6d6d6)); border-radius:0;
+  font: 600 var(--app-form-control-font-size,12.5px) Arial,Helvetica,sans-serif;
+  background:var(--app-color-surface); box-shadow:none; color:var(--app-color-text); width:100%;
+}
+.app-shell .app-bs-input-wrap input:is(.bs-input-field,.bs-date-field,.bs-number-field).form-control { height:var(--app-form-control-height,25px); }
+.app-shell .app-bs-input-wrap .bs-combobox-frame { height:var(--app-form-control-height,25px); min-height:0; border-radius:0; }
+.app-shell .app-bs-input-wrap .bs-combobox-input { height:100%; font:600 var(--app-form-control-font-size,12.5px) Arial,Helvetica,sans-serif; padding:0 6px; }
+.app-shell .app-bs-input-wrap .bs-combobox-action { min-width:20px; padding:0 3px; }
+.app-shell .app-bs-input-wrap .bs-combobox-trailing>button { min-width:24px; padding:0 3px; font-size: var(--app-font-size-11px); }
+.app-shell .app-bs-input-wrap input:focus:not(:focus-visible) { outline: none; }
+/* Left border validation, same BS convention. */
+.app-shell .app-bs-input-wrap .is-invalid,
+.app-shell .app-bs-input-wrap [aria-invalid="true"]:not(.bs-combobox-input),
+.app-shell .app-bs-input-wrap .bs-combobox--invalid .bs-combobox-frame { border-left:3px solid var(--app-form-invalid-accent,var(--app-palette-e63946))!important; box-shadow:none; }
+/* Native Reference modal geometry is vertical unless navbar user selects horizontal. */
+.app-shell .bs-modal-field .bs-modal-control { width:100%; min-width:0; }
+.app-shell .bs-modal-field .bs-field-message:empty { display: none; }
+.app-shell .bs-modal-field .bs-field-wrapper {width:100%;}
+.app-shell .bs-modal-field .bs-input-field.form-control { height:var(--app-form-modal-control-min-height,34px); width:100%; border:1px solid var(--app-palette-bfcbd3); border-radius:2px; padding-block:7px; font:400 13px Arial,Helvetica,sans-serif; }
+.app-shell .bs-modal-field .bs-combobox-frame { height:var(--app-form-modal-control-min-height,34px); min-height:0; border-radius:2px; border:1px solid var(--app-palette-bfcbd3); }
+.app-shell .bs-modal-field .bs-combobox-input { font:400 13px Arial,Helvetica,sans-serif; }
+.app-shell .bs-modal-field .is-invalid,
+.app-shell .bs-modal-field .bs-combobox--invalid .bs-combobox-frame {border-left:3px solid var(--app-form-invalid-accent,var(--app-palette-e63946))!important;box-shadow:none;}
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .app-bs-input-wrap .bs-combobox-frame {height:var(--app-user-input-height);}
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-date-field.form-control,.bs-number-field.form-control) {font-size:var(--app-user-input-font);}
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .app-bs-input-wrap input:is(.bs-input-field,.bs-date-field,.bs-number-field).form-control {height:var(--app-user-input-height);}
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .app-bs-input-wrap .bs-combobox-input {font-size:var(--app-user-input-font);}
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .bs-modal-field .bs-combobox-frame {height:var(--app-user-input-height);}
+.bs-combobox-popup {z-index:12000;}
+.bs-choice-backdrop {z-index:11500;}
+.bs-choice-manager {width:min(670px,96vw);}
+.bs-choice-note {padding:12px 18px 2px; margin:0; font-size: var(--app-font-caption);}
+.bs-choice-list {margin:10px 18px; border:1px solid var(--app-color-border); max-height:300px; overflow-y:auto;}
+.bs-choice-row {display:flex; align-items:center; gap:8px; padding:6px; border-bottom:1px solid var(--app-palette-e6ebef); font-size: var(--app-font-caption);}
+.bs-choice-row>span {flex:1;min-width:80px;}
+.bs-choice-row small {color:var(--app-palette-6d7277);}
+.bs-choice-row button {background:white;border:1px solid var(--app-palette-bfcbd3); padding:4px 6px;cursor:pointer;}
+.bs-choice-inactive {text-decoration:line-through;color:var(--app-palette-89929a);}
+.bs-choice-edit-form {display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;}
+.bs-choice-edit-form label {font-size: var(--app-font-caption);font-weight: var(--app-font-weight-600);}
+.bs-choice-edit-form input {flex:1;min-width:140px;height:30px;border:1px solid var(--app-palette-bfcbd3);}
+.bs-choice-manager>.bs-field-error {margin:0 18px;}
+@media(max-width:768px){.bs-choice-row {flex-wrap:wrap;}.bs-choice-row>span{flex-basis:100%;}}
+
+/* Navbar-selected horizontal mode must align the actual <label> in the pilot modal. */
+.app-shell[data-app-form-layout="horizontal"] .bs-modal-field > label {text-align:right;}
+/* Portal combobox suggestions use the same compact Reference typography. */
+.bs-combobox-popup {font: 12.5px Arial,Helvetica,sans-serif;}
+
+/* The legacy modal input selector must not force padding/min-height inside the combobox frame. */
+.app-shell .bs-modal-field .bs-combobox-input {min-height:0;height:100%;padding:0 7px;box-sizing:border-box;}
+
+/* CP05: Professional compact Reference BS chrome. Scoped: vendor grid remains untouched. */
+.app-shell .app-bs-pilot-field .app-bs-input-wrap {
+  --bs-control-border: var(--app-form-control-border, var(--app-palette-d6d6d6));
+  --bs-control-border-hover: var(--app-bs-border-hover,var(--app-palette-b5c9d7));
+  --bs-control-focus-border: var(--app-palette-84b7d5);
+  --bs-control-focus-shadow: none;
+  --bs-control-icon-color: var(--app-palette-83919b);
+}
+.app-shell .app-bs-input-wrap .bs-combobox-frame {
+  border: 1px solid var(--app-form-control-border);
+  box-shadow: none;
+  color: var(--app-color-text);
+  background: var(--app-color-surface);
+}
+.app-shell .app-bs-input-wrap .bs-combobox-frame:hover { border-color:var(--app-palette-bbcbd5); }
+.app-shell .app-bs-input-wrap .bs-combobox-frame:focus-within { border-color:var(--app-bs-border-focus,var(--app-palette-82b5d3)); box-shadow:none; }
+.app-shell .app-bs-input-wrap .bs-combobox-frame:has(:focus-visible) { outline: 2px solid var(--app-color-focus); outline-offset: 1px; }
+.app-shell .app-bs-input-wrap .bs-combobox-input {
+  border: 0 !important; outline:none !important; box-shadow:none !important;
+  background:transparent; min-height:0; padding:0 5px;
+}
+.app-shell .app-bs-input-wrap .bs-combobox-action,
+.app-shell .app-bs-input-wrap .bs-combobox-trailing > button {
+  min-width:19px; padding:0 3px; border:0;
+  border-radius:0; background:transparent;
+}
+.app-shell .app-bs-input-wrap .bs-combobox-action:not(.bs-clear-on-focus),
+.app-shell .app-bs-input-wrap .bs-combobox-trailing > button:not(.bs-clear-on-focus) { color:var(--app-bs-icon-muted,var(--app-palette-82919b)); }
+.app-shell .app-bs-input-wrap .bs-combobox-trailing > button {
+  min-width:21px; border-left:1px solid var(--app-palette-f0f2f4);
+}
+.app-shell .app-bs-input-wrap .bs-combobox-trailing > button svg { display:block; }
+.app-shell .app-bs-input-wrap .bs-combobox-action:not(.bs-clear-on-focus):hover,
+.app-shell .app-bs-input-wrap .bs-combobox-trailing > button:not(.bs-clear-on-focus):hover { background:var(--app-bs-icon-hover-bg,var(--app-palette-eef6fa)); color:var(--app-palette-3c7699); }
+.app-shell .app-bs-input-wrap .bs-combobox-toggle svg {width:13px;height:13px;}
+/* Focus stays inside field when Tab moves input -> Clear -> arrow -> Manage. */
+.app-shell .app-bs-input-wrap .bs-combobox-action:focus-visible,
+.app-shell .app-bs-input-wrap .bs-combobox-trailing > button:focus-visible {
+  outline:1px solid var(--app-palette-5198c8);outline-offset:-2px;
+}
+.app-shell .bs-modal-control .bs-combobox-frame { border-color:var(--app-palette-c5d0d7);box-shadow:none; }
+.app-shell .bs-modal-control .bs-combobox-action,
+.app-shell .bs-modal-control .bs-combobox-trailing > button {min-width:24px;background:transparent;border:0;}
+.app-shell .bs-modal-control .bs-combobox-action:not(.bs-clear-on-focus),
+.app-shell .bs-modal-control .bs-combobox-trailing > button:not(.bs-clear-on-focus) {color:var(--app-palette-83919b);}
+.app-shell .bs-modal-control .bs-combobox-input {border:none!important;box-shadow:none!important;}
+.app-shell .bs-modal-control .bs-combobox-frame:focus-within {border-color:var(--app-palette-8fbfd8);box-shadow:none;}
+/* Retain BS error's red left edge without converting every border to red. */
+.app-shell .app-bs-pilot-field .bs-combobox--invalid .bs-combobox-frame,
+.app-shell .bs-modal-field .bs-combobox--invalid .bs-combobox-frame {
+  border-left:3px solid var(--app-form-invalid-accent,var(--app-palette-e63946))!important;
+}
+/* Focus and hover never cause a heavy dark outline on any pilot control. */
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control) {
+  border-color:var(--app-form-control-border, var(--app-palette-d6d6d6));box-shadow:none;
+}
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control):focus {border-color:var(--app-bs-border-focus,var(--app-palette-82b5d3));box-shadow:none;}
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control).is-invalid,
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control)[aria-invalid="true"] {
+  border-left:3px solid var(--app-form-invalid-accent,var(--app-palette-e63946))!important;
+}
+/* Explicit color override: vendor BS Input applies neutral `border-color:...!important`
+ * and can otherwise erase the red part of a left-border shorthand. */
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control).is-invalid,
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control)[aria-invalid="true"],
+.app-shell .bs-modal-control :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control)[aria-invalid="true"] {
+  border-left-width:3px!important;
+  border-left-color:var(--app-form-invalid-accent,var(--app-palette-e63946))!important;
+}
+/* Guaranteed visible BS-style red left accent: legacy vendor sheets set neutral
+ * border-color !important, so an inset stripe protects the error indication. */
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control).is-invalid,
+.app-shell .app-bs-input-wrap :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control)[aria-invalid="true"],
+.app-shell .bs-modal-control :is(.bs-input-field.form-control,.bs-number-field.form-control,.bs-date-field.form-control)[aria-invalid="true"],
+.app-shell .app-bs-input-wrap .bs-combobox--invalid .bs-combobox-frame,
+.app-shell .bs-modal-control .bs-combobox--invalid .bs-combobox-frame {
+  box-shadow:inset 3px 0 0 var(--app-form-invalid-accent,var(--app-palette-e63946))!important;
+}
+
+/* App density and color tokens. The library positions and shows the actions. */
+.app-shell .app-bs-input-wrap {
+  --bs-affix-padding-inline: 6px;
+  --bs-affix-inset: 3px;
+  --bs-control-clear-color: var(--app-bs-clear-action-color, var(--app-palette-c62828));
+  --bs-control-clear-hover-color: var(--app-bs-clear-action-hover-color, var(--app-palette-a51f1f));
+  --bs-control-clear-hover-bg: var(--app-bs-clear-action-hover-bg, var(--app-palette-fff1f1));
+}
+.app-shell .bs-modal-field {
+  --bs-affix-padding-inline: 9px;
+  --bs-affix-inset: 4px;
+}
+.app-shell .app-bs-input-wrap :is(.bs-input-field,.bs-number-field,.bs-date-field).bs-affix-field {
+  --bs-affix-padding-inline: 6px;
+}
+.app-shell .bs-modal-field .bs-input-field.bs-affix-field {
+  --bs-affix-padding-inline: 9px;
+}
+.app-shell .app-bs-input-wrap :is(.bs-input-clear,.bs-date-clear,.bs-number-clear),
+.app-shell .bs-modal-control .bs-input-clear {
+  width:19px;
+  height:calc(var(--app-form-control-height,25px) - 4px);
+  border-radius:0;
+}
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .app-bs-input-wrap :is(.bs-input-clear,.bs-date-clear,.bs-number-clear) {
+  height:calc(var(--app-user-input-height) - 4px);
+}
+
+
+/* Public presentation contract, also available to auth and portal surfaces. */
+:root,.app-shell {
+ --bs-primary:var(--app-color-primary); --bs-danger:var(--app-color-danger); --bs-success:var(--app-color-success);
+ --bs-body-bg:var(--app-color-surface); --bs-body-color:var(--app-color-text); --bs-border-color:var(--app-color-border);
+ --bs-control-font-family:var(--app-font-family); --bs-control-font-size:var(--app-form-control-font-size);
+ --bs-field-label-font-md:var(--app-form-label-font-size); --bs-field-label-color:var(--app-color-text);
+ --bs-field-label-width:var(--app-form-profile-label-width); --bs-field-label-align:end;
+ --bs-field-column-gap:var(--app-form-label-gap); --bs-focus-color:var(--app-color-focus);
+}
+.app-shell,.auth-screen {font-family:var(--app-font-family)}
+.bs-field-wrapper {font-family:var(--bs-control-font-family,inherit);min-width:0}
+.bs-layout-horizontal .bs-field-control :is(.bs-input-field,.bs-date-field,.bs-number-field) {font-family:var(--bs-control-font-family);font-size:var(--bs-control-font-size)}
+.profile-field .field-label {white-space:normal;overflow-wrap:anywhere}
+.app-shell[data-app-form-layout="horizontal"][data-app-custom-label-width="true"] :is(.app-section-fields,.modal-field,.profile-field) {
+    --bs-field-label-width: var(--app-user-label-width, var(--app-form-profile-label-width));
+}
+.app-actions,.app-notification-actions,.user-security-actions {display:flex;flex-wrap:wrap;align-items:center;gap:var(--app-action-gap)}
+.app-actions>.bs-btn-wrapper,.app-notification-actions>.bs-btn-wrapper {flex:0 1 auto;min-width:0}
+.app-shell .bs-btn:focus-visible,.auth-screen .bs-btn:focus-visible {outline:2px solid var(--bs-focus-color);outline-offset:2px}
+.app-shell :is(input,textarea,[role="combobox"]):focus-visible {outline:2px solid var(--app-color-focus);outline-offset:1px}
+/* The BS wrapper is the flex item; keep original navigation geometry on its child. */
+.sidebar > .bs-btn-wrapper {
+    display: flex;
+    flex-shrink: 0;
+    width: 100%;
+}
+.sidebar .sidebar-link {
+    width: 100%;
+    padding: 7px 0;
+    font-weight: var(--app-sidebar-font-weight);
+    font-size: var(--app-sidebar-font-size);
+    color: var(--app-sidebar-text);
+}
+.sidebar-expanded .sidebar .sidebar-link,
+.app-mobile-navigation .sidebar .sidebar-link { padding-inline-start: 18px; }
+.sidebar .sidebar-link.active,
+.sidebar .sidebar-link:hover:not(:disabled) {
+    background: var(--app-sidebar-active-bg);
+}
+.app-shell .sidebar .sidebar-link .bs-btn-content,.app-mobile-navigation .sidebar .sidebar-link .bs-btn-content {display:flex;align-items:center;justify-content:inherit;gap:14px;width:100%}
+.app-shell .sidebar .sidebar-link .bs-btn-content>span {display:none}
+.app-shell.sidebar-expanded .sidebar .sidebar-link .bs-btn-content>span,.app-mobile-navigation .sidebar .sidebar-link .bs-btn-content>span {display:inline}
+.sidebar > .bs-btn-wrapper:has(> .sidebar-expand) { order: -1; }
+.sidebar .sidebar-expand { flex: 1 1 auto; min-height: 44px; padding: 6px; }
+.sidebar .sidebar-expand .bs-btn-content { width: 100%; justify-content: center; }
+.sidebar .bs-btn:focus-visible { outline-color: var(--app-header-focus); outline-offset: -2px; }
+@media (max-width: 768px) {
+    .sidebar .sidebar-expand { min-height: 40px; }
+}
+.app-navbar-card>.bs-btn-wrapper,.app-navbar-card-body>.bs-btn-wrapper {display:flex;width:100%}
+.app-navbar-card .bs-btn-content {max-width:100%}
+.global-search>.bs-field-wrapper {flex:1 1 0;width:auto;min-width:0}
+.global-search>.bs-field-wrapper:first-child {flex:0 1 clamp(96px,12vw,154px)}
+.global-search>.bs-btn-wrapper {flex:0 0 auto;align-self:stretch}
+.global-search .bs-btn {height:100%;border-radius:0}
+.global-search .bs-field-message:empty {display:none}
+.global-search .bs-input-wrapper,.global-search .bs-dropdown,.global-search .bs-dropdown-frame {min-width:0}
+.global-search .bs-dropdown,.global-search .bs-dropdown-value,.global-search .bs-dropdown-search-inline {color:var(--app-color-text)}
+/* Search chrome is independent of account form density. Keep the BS controls. */
+.global-search .bs-dropdown { background: var(--app-color-surface); }
+.global-search .bs-dropdown-trigger {
+    min-height: 33px;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    color: var(--app-header-search-module-color);
+    font-size: var(--app-header-search-module-font-size);
+}
+.global-search .bs-dropdown-value { color: inherit; }
+.global-search .bs-input-field.form-control {
+    min-height: 33px;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    font-size: var(--app-header-search-input-font-size);
+}
+.global-search > .bs-btn-wrapper > .bs-btn {
+    background: var(--app-header-search-button-bg);
+    color: var(--app-color-on-primary);
+    border: 0;
+    padding-inline: 10px;
+}
+.global-search :is(input, .bs-dropdown-trigger):focus-visible {
+    outline: 1px solid var(--app-bs-border-focus,var(--app-color-focus));
+    outline-offset: -1px;
+    box-shadow: none;
+}
+@media (max-width: 1600px) {
+    .global-search .bs-dropdown-trigger { font-size: var(--app-font-size-13px); }
+}
+@media (max-width: 768px) {
+    .global-search .bs-input-field.form-control { font-size: var(--app-font-caption); }
+}
+.Bs-dialog-box {color:var(--app-color-text);background:var(--app-color-surface);font-family:var(--app-font-family);max-height:calc(100dvh - 24px)}
+.Bs-dialog-body {min-height:0;overflow:auto}
+.Bs-dialog-header,.Bs-dialog-footer {background:var(--app-color-background);border-color:var(--app-color-border)}
+.Bs-dialog-title {font-size:var(--app-font-size-14px)}
+.Bs-dialog-message {color:inherit}
+.Bs-dialog-footer:empty {display:none}
+.Bs-dialog-box.app-navigation-confirm {padding:0}
+.app-close-record-actions,.app-close-record-choice {display:flex;flex-wrap:wrap;align-items:center;gap:var(--app-action-gap)}
+.app-mobile-navigation.Bs-dialog-box {margin:0 auto 0 0;height:calc(100dvh - 24px)}
+.bs-checkbox-label,.bs-radio-label {font-size:var(--bs-control-font-size,var(--app-font-body));font-family:var(--app-font-family)}
+.app-actions-end {justify-content:flex-end;margin-block-start:var(--app-action-gap)}
+.topbar .brand { padding: 0; }
+.topbar .brand {
+    background: transparent;
+    color: var(--app-color-on-primary);
+    text-shadow: 0 1px 2px var(--app-header-action-fg);
+}
+.topbar .top-action {
+    background: var(--app-header-action-bg);
+    color: var(--app-header-action-fg);
+}
+.topbar .top-action:hover:not(:disabled) { background: var(--app-header-action-hover-bg); }
+.app-shell { --bs-section-header-bg: var(--app-section-header-bg); }
+.topbar .topbar-home {
+    flex: 0 0 auto;
+    width: 56px;
+    padding: 0;
+    background: var(--app-header-home-bg);
+    color: var(--app-header-home-fg);
+}
+.topbar .topbar-home:hover:not(:disabled) { background: var(--app-header-home-hover-bg); }
+/* White reference glyph; retain a dark edge for visibility against the light blue surface. */
+.topbar .topbar-home svg { filter: drop-shadow(0 0 1px var(--app-header-home-icon-shadow)); }
+.app-shell .topbar .bs-btn:focus-visible { outline-color: var(--app-header-focus); outline-offset: -2px; }
+@media (max-width: 1200px) {
+    .topbar .topbar-home { width: 40px; }
+}
+.app-shell .edg-root {--edg-text:var(--app-color-text);--edg-muted:var(--app-color-muted)}
+.profile-field.bs-profile-layout-vertical {grid-template-columns:minmax(0,1fr)}
+.profile-field.bs-profile-layout-vertical>.field-label {text-align:start}
+.bs-anchored-popover .profile-field.bs-profile-layout-horizontal {grid-template-columns:var(--bs-field-label-width,30%) minmax(0,1fr)}
+@media(max-width:768px) {
+ .app-shell .topbar {column-gap:5px}
+ .app-shell .topbar>.bs-btn-wrapper:first-child {flex:1 1 0;min-width:0}
+ .app-shell .topbar .brand {min-width:0;width:calc(100% - 35px);margin-inline-start:35px;padding:0;overflow:hidden}
+ .app-shell .topbar .brand .bs-btn-content {display:block;min-width:0;max-width:100%}
+ .app-shell .topbar .brand-smart {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .app-shell .topbar .topbar-home {display:flex;width:30px;height:30px;margin:0;padding:0}
+ .app-shell .topbar-spacer {display:none}
+ .app-shell .topbar-actions {gap:4px}
+ .app-shell .topbar .top-action {min-width:30px;height:30px;padding-inline:5px}
+}
+
+
+/* Phase 2: form presentation contract. Account density affects fields only;
+ * standalone BS consumers, navigation, grid rows and ordinary buttons keep their sizes. */
+.app-shell :is(.app-section-fields, .app-bs-pilot-field),
+.bs-modal-field {
+    --bs-form-control-height: var(--app-user-input-height, var(--app-form-control-height));
+    --bs-form-control-font: var(--app-user-input-font, var(--app-form-control-font-size));
+    --bs-form-control-weight: var(--app-form-control-font-weight, 600);
+    --bs-control-height-xs: var(--bs-form-control-height);
+    --bs-control-height-sm: var(--bs-form-control-height);
+    --bs-control-height-md: var(--bs-form-control-height);
+    --bs-control-height-lg: var(--bs-form-control-height);
+    --bs-control-font-size: var(--bs-form-control-font);
+    --bs-field-label-font-xs: var(--bs-form-control-font);
+    --bs-field-label-font-sm: var(--bs-form-control-font);
+    --bs-field-label-font-md: var(--bs-form-control-font);
+    --bs-field-label-font-lg: var(--bs-form-control-font);
+    --bs-control-border: var(--app-form-control-border);
+    --bs-control-bg: var(--app-color-surface);
+    --bs-control-focus-border: var(--app-color-focus);
+    --bs-control-placeholder-color: var(--app-color-muted);
+    --bs-option-row-gap: 3px;
+    --bs-option-column-gap: 8px;
+}
+.app-shell .app-bs-pilot-field,
+.app-shell .app-section-fields .bs-field-wrapper:not(.bs-modal-field *) {
+    --bs-control-radius: 0px;
+}
+.bs-modal-field {
+    --bs-form-control-height: var(--app-user-input-height, var(--app-form-modal-control-min-height));
+    --bs-form-control-font: var(--app-user-input-font, var(--app-form-modal-font-size));
+    --bs-form-control-weight: 400;
+    --bs-control-radius: 2px;
+    --bs-control-border: var(--app-palette-bfcbd3);
+}
+.app-shell .profile-field .app-bs-input-wrap {
+    height: auto;
+    min-height: var(--bs-form-control-height, var(--app-form-control-height));
+    min-width: 0;
+}
+/* Content-driven fields and multi-value controls retain natural height. */
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(
+    input.bs-input-field.form-control, input.bs-number-field.form-control,
+    input.bs-date-field.form-control, .bs-temporal-frame > input.form-control, .bs-date-range-date > input.form-control, select.form-select:not([multiple])
+) {
+    box-sizing: border-box;
+    height: var(--bs-form-control-height);
+    min-height: var(--bs-form-control-height);
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 0;
+    font-family: var(--app-font-family);
+    font-size: var(--bs-form-control-font);
+    font-weight: var(--bs-form-control-weight);
+    line-height: 1.25;
+    border: 1px solid var(--bs-control-border);
+    border-radius: var(--bs-control-radius);
+}
+/* Preserve the input variants and the floating label layout outside compact profiles. */
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .form-floating > :is(input.form-control, select.form-select) {
+    height: auto;
+    min-height: 3.5rem;
+    padding-block: 1.625rem .625rem;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-dropdown-trigger, .bs-combobox-frame) {
+    box-sizing: border-box;
+    min-height: var(--bs-form-control-height);
+    height: auto;
+    font-family: var(--app-font-family);
+    font-size: var(--bs-form-control-font);
+    font-weight: var(--bs-form-control-weight);
+    border-radius: var(--bs-control-radius);
+    min-width: 0;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-combobox-input {
+    height: auto;
+    min-height: 0;
+    padding-block: 0;
+    font: inherit;
+    line-height: 1.25;
+    min-width: 0;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-trigger {
+    padding-inline: 5px 3px;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-dropdown-arrow-btn, .bs-dropdown-clear-btn) {
+    flex: 0 0 auto;
+    padding: 2px;
+    margin-inline: 2px 0;
+    color: var(--bs-control-icon-color);
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-search-inline {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    background: transparent;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-value {
+    font: inherit;
+    overflow-wrap: anywhere;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-select2 .bs-dropdown-multiple-values {
+    min-width: 0;
+    max-width: 100%;
+    gap: 3px;
+    padding-block: 2px;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-select2 .bs-dropdown-tag {
+    font: inherit;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 4px;
+    overflow-wrap: anywhere;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-tag-remove { flex-shrink: 0; }
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-trigger:has(:focus-visible),
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-trigger:focus-visible,
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-combobox-frame:has(:focus-visible) {
+    outline: 2px solid var(--app-color-focus);
+    outline-offset: 1px;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-dropdown-arrow-btn, .bs-dropdown-clear-btn, .bs-dropdown-tag-remove):focus-visible {
+    outline: 2px solid var(--app-color-focus);
+    outline-offset: -2px;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(input.bs-input-field, input.bs-date-field, input.bs-number-field, select.form-select, textarea.form-control):is(:disabled, [readonly]) {
+    background-color: var(--app-color-background);
+    color: var(--app-color-text);
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(input.bs-input-field, input.bs-date-field, input.bs-number-field, textarea.form-control)::placeholder {
+    color: var(--bs-control-placeholder-color);
+    opacity: 1;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-field-message:not(:empty) {
+    height: auto;
+    overflow-wrap: anywhere;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-field-message-text {
+    font-size: var(--app-form-error-font-size, 11px);
+    line-height: 1.35;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-field-required { margin-inline-start: 2px; }
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) textarea.form-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--bs-form-control-height);
+    height: auto;
+    border: 1px solid var(--bs-control-border);
+    border-radius: var(--bs-control-radius);
+    font-family: var(--app-font-family);
+    font-size: var(--bs-form-control-font);
+    font-weight: var(--bs-form-control-weight);
+    line-height: 1.35;
+    resize: vertical;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-radio-wrapper, .bs-checkbox-wrapper) {
+    gap: 5px;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-radio-label, .bs-checkbox-label) {
+    font-size: var(--bs-form-control-font);
+    overflow-wrap: anywhere;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-entity-lookup-actions {
+    align-self: center;
+    padding-bottom: 0;
+    flex-shrink: 0;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-entity-lookup-actions button {
+    min-height: var(--bs-form-control-height);
+    padding: 0 5px;
+    border-radius: var(--bs-control-radius);
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-file-upload, .bs-file-upload-actions) {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-file-upload, .bs-rte) {
+    border-color: var(--bs-control-border);
+    max-width: 100%;
+    min-width: 0;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-rte-content { overflow-wrap: anywhere; }
+/* Portal typography does not depend on inheriting the application shell. Keep existing layers. */
+:is(.bs-combobox-popup, .bs-option-table-popup, .bs-dropdown-menu--anchored, .bs-entity-picker-dialog) {
+    font-family: var(--app-font-family);
+    color: var(--app-color-text);
+    background-color: var(--app-color-surface);
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+}
+
+/* Composite actions and date ranges share field geometry without affecting popup inputs. */
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(input.bs-input-field, input.bs-number-field, input.bs-date-field, .bs-temporal-frame > input.form-control, .bs-date-range-date > input, select.form-select, textarea.form-control)[aria-invalid="true"] {
+    box-shadow: inset 3px 0 0 var(--app-form-invalid-accent) !important;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(input.bs-input-field, input.bs-number-field, input.bs-date-field, .bs-temporal-frame > input.form-control, .bs-date-range-date > input, select.form-select, textarea.form-control):focus-visible {
+    outline: 2px solid var(--app-color-focus);
+    outline-offset: 1px;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-input-clear-button, .bs-dropdown-clear-btn) {
+    width: 19px;
+    height: min(19px, calc(var(--bs-form-control-height) - 4px));
+    border-radius: 0;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-clear-btn {
+    color: var(--bs-control-clear-color, var(--app-bs-clear-action-color));
+}
+
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-field-label {
+    font-weight: var(--app-form-label-font-weight, 600);
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-temporal-picker-button {
+    padding: 2px;
+    color: var(--bs-control-icon-color);
+}
+
+/* Ordinary buttons use the library's original chrome. Field affordances retain compact geometry. */
+.app-shell .app-section-fields .bs-btn {
+    border-radius: var(--bs-btn-radius, 4px);
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-image-upload-preview {
+    max-width: 100%;
+    border-color: var(--bs-control-border);
+}
+.bs-file-preview-dialog {
+    box-sizing: border-box;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+}
+.bs-file-preview-dialog :is(header, footer) { flex-wrap: wrap; }
+/* Explicit variant requests retain their meaning inside the compact form contract. */
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(
+    .bs-input-rounded .bs-input-field, .bs-number-input.bs-input-rounded .bs-number-field,
+    .bs-date-rounded .bs-date-field, .bs-dropdown-rounded .bs-dropdown-trigger
+) {
+    border-radius: calc(var(--bs-form-control-height) / 2);
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(
+    .bs-input-underlined .bs-input-field, .bs-number-underline .bs-number-field,
+    .bs-date-underlined .bs-date-field, .bs-dropdown-underlined .bs-dropdown-trigger
+) {
+    border-inline: 0;
+    border-top: 0;
+    border-radius: 0;
+    background: transparent;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(
+    .bs-input-filled .bs-input-field, .bs-number-filled .bs-number-field,
+    .bs-date-filled .bs-date-field, .bs-dropdown-filled .bs-dropdown-trigger
+) {
+    background-color: var(--app-color-background);
+}
+
+/* UI-06–12: same geometry for all visible temporal inputs and compound actions. */
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-temporal-frame > input.bs-affix-field {
+    width:100%; max-width:100%; min-width:0; box-sizing:border-box;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-trigger:has(> .bs-combobox-trailing) {
+    padding-block:0; padding-inline-end:0; align-items:stretch;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-dropdown-trigger:has(> .bs-combobox-trailing) > :not(.bs-combobox-trailing) { align-self:center; }
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-combobox-trailing > .bs-btn-wrapper > .bs-btn {
+    min-height:0; height:auto; min-width:24px; padding:0 4px; border:0;
+    border-inline-start:1px solid var(--bs-control-menu-border); border-radius:0;
+    color:var(--bs-control-icon-color); background:transparent; box-shadow:none;
+}
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) :is(.bs-dropdown-trigger,.bs-combobox-frame):has(.bs-combobox-trailing :focus-visible) { outline:none; }
+:is(.app-shell .app-section-fields, .app-shell .app-bs-input-wrap, .bs-modal-field) .bs-combobox-trailing :is(button,.bs-btn):focus-visible { outline:1px solid var(--app-color-focus); outline-offset:-2px; }
+

@@ -1,0 +1,169 @@
+/* Scoped Reference form layout preferences — never alter the grid engine. */
+/* Existing uses the reference defaults; explicit preferences are opt-in. */
+.app-shell[data-app-form-layout="vertical"] .profile-field {
+  grid-template-columns: minmax(0,1fr);
+  align-items: stretch;
+  gap: 3px;
+  padding-block: 3px;
+}
+.app-shell[data-app-form-layout="vertical"] .profile-field .field-label {
+  text-align: left;
+  white-space: normal;
+}
+.app-shell[data-app-form-layout="horizontal"] .modal-field {
+  display: grid;
+  grid-template-columns: var(--app-user-label-width, 33.333%) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--app-form-label-gap, 4px);
+}
+.app-shell[data-app-form-layout="horizontal"] .modal-field > span { text-align: right; }
+/* Width is adjustable only on explicitly selected horizontal layout. */
+.app-shell[data-app-form-layout="horizontal"][data-app-custom-label-width="true"] .profile-field:not(.bs-profile-layout-vertical),
+.app-shell[data-app-form-layout="horizontal"][data-app-custom-label-width="true"] .business-info-fields .profile-field:not(.bs-profile-layout-vertical),
+.app-shell[data-app-form-layout="horizontal"][data-app-custom-label-width="true"] .kyc-sides .profile-field:not(.bs-profile-layout-vertical),
+.app-shell[data-app-form-layout="horizontal"][data-app-custom-label-width="true"] .kyc-sides > div:last-child .profile-field:not(.bs-profile-layout-vertical),
+.app-shell[data-app-form-layout="horizontal"][data-app-custom-label-width="true"] .extra-fields .profile-field:not(.bs-profile-layout-vertical) {
+  grid-template-columns: var(--app-field-label-width, var(--app-user-label-width)) minmax(0, 1fr);
+}
+/* User size is opt-in, scoped to form controls, and does not affect grid rows/toolbars. */
+.app-shell[data-app-form-size="xs"] { --app-user-input-height: var(--app-density-xs-height); --app-user-input-font: var(--app-density-xs-font); --app-user-row-height: var(--app-density-xs-row-height); }
+.app-shell[data-app-form-size="sm"] { --app-user-input-height: var(--app-density-sm-height); --app-user-input-font: var(--app-density-sm-font); --app-user-row-height: var(--app-density-sm-row-height); }
+.app-shell[data-app-form-size="md"] { --app-user-input-height: var(--app-density-md-height); --app-user-input-font: var(--app-density-md-font); --app-user-row-height: var(--app-density-md-row-height); }
+.app-shell[data-app-form-size="lg"] { --app-user-input-height: var(--app-density-lg-height); --app-user-input-font: var(--app-density-lg-font); --app-user-row-height: var(--app-density-lg-row-height); }
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .profile-field { min-height: var(--app-user-row-height); }
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .profile-input-wrap:not(.app-bs-input-wrap) { height: var(--app-user-input-height); }
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .profile-input-wrap:not(.app-bs-input-wrap) :is(input:not([type="checkbox"], [type="radio"]), select) {
+  height: var(--app-user-input-height); font-size: var(--app-user-input-font);
+}
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .field-label { font-size: var(--app-user-input-font); }
+.app-shell[data-app-form-size]:not([data-app-form-size="existing"]) .modal-field:not(.bs-modal-field) :is(input,select,textarea) {
+  min-height: var(--app-user-input-height); font-size: var(--app-user-input-font);
+}
+/* BasicCRUD BS control invalid convention: 3px red accent ONLY at the left edge. */
+.app-shell .app-control-invalid,
+.app-shell .profile-input-wrap:not(.app-bs-input-wrap) :is(input,select,textarea)[aria-invalid="true"],
+.app-shell .modal-field:not(.bs-modal-field) :is(input,select,textarea)[aria-invalid="true"] {
+  border: 1px solid var(--app-form-control-border, var(--app-palette-d6d6d6));
+  border-left: 3px solid var(--app-form-invalid-accent, var(--app-palette-e63946));
+  box-shadow: none;
+  background-image: none;
+}
+.app-shell .app-control-invalid:focus,
+.app-shell .profile-input-wrap:not(.app-bs-input-wrap) :is(input,select,textarea)[aria-invalid="true"]:focus,
+.app-shell .modal-field:not(.bs-modal-field) :is(input,select,textarea)[aria-invalid="true"]:focus {
+  border-left: 3px solid var(--app-form-invalid-accent, var(--app-palette-e63946));
+  box-shadow: none;
+}
+.app-shell .bs-field-error { color: var(--app-palette-bb2635); font-size: var(--app-form-error-font-size, 11px); font-weight: var(--app-font-weight-500); margin-top: 2px; }
+.app-shell .profile-field:has(.bs-field-error) .profile-input-wrap { height: auto; min-height: var(--app-form-control-height, 25px); }
+/* Future BS adapters use this class, not global Bootstrap overrides. */
+.app-shell .app-bs-field-error { border-left: 3px solid var(--app-form-invalid-accent, var(--app-palette-e63946)); }
+/* Keep inline error text in the control column when modal labels switch horizontal. */
+.app-shell[data-app-form-layout="horizontal"] .modal-field > .bs-field-error { grid-column: 2; }
+
+/* Whole page blocks use BsPageColumns/BsPageColumn. Fields within a block stack. */
+.app-section-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--app-section-field-row-gap, 3px);
+  column-gap: 3px;
+  grid-auto-rows: var(--app-section-field-auto-rows, auto);
+  align-items: start;
+  min-width: 0;
+}
+/* UI-20: the row rhythm includes its gap (25px + 3px = 28px by default).
+   Keep breathing room after tall controls and validation feedback. The selected
+   account density replaces the row budget; vertical and modal/search layouts
+   retain their existing geometry. */
+.app-shell:not([data-app-form-layout="vertical"]) .app-detail-content {
+  --app-section-field-row-gap: var(--app-detail-form-row-gap);
+  --app-detail-field-row-min: calc(var(--app-user-row-height, var(--app-form-row-min-height)) - var(--app-detail-form-row-gap));
+  --app-section-field-auto-rows: minmax(var(--app-detail-field-row-min), auto);
+}
+.app-shell:not([data-app-form-layout="vertical"]) .app-detail-content .app-section-fields > .profile-field:not(.bs-profile-layout-vertical) {
+  min-height: var(--app-detail-field-row-min);
+}
+.app-section-fields > * { min-width: 0; }
+.app-section-fields .field-label { white-space: normal; overflow-wrap: anywhere; }
+
+/* Mixed-width profile fields: a two-column spanning row retains one column's
+   label width. Opt in on a spanning field ONLY at its two-column breakpoint. */
+.app-section-fields {
+  --app-paired-column-gap: var(--app-form-paired-column-gap);
+  --app-paired-wide-label-width: calc((100% - var(--app-paired-column-gap)) * var(--app-user-label-ratio, var(--app-form-profile-label-ratio)) / 2);
+}
+
+/* Explicit compact-wide sections keep a half-column label budget at all
+   horizontal widths. Lookups wrap the profile field in BS layout containers;
+   scope the rule to the field chrome, never to nested dialog/popup forms.
+   Vertical layout continues to use the existing single-track grid. */
+.app-shell:not([data-app-form-layout="vertical"]) .app-section-compact-wide-labels
+  .app-section-fields > .profile-field:not(.bs-profile-layout-vertical),
+.app-shell:not([data-app-form-layout="vertical"]) .app-section-compact-wide-labels
+  .app-section-fields > .bs-entity-lookup > .bs-entity-lookup-main > .bs-entity-lookup-field > .profile-field:not(.bs-profile-layout-vertical) {
+  --app-field-label-width: var(--app-paired-wide-label-width);
+}
+
+/* Conditional fields stay hidden even when their base wrapper uses display:grid. */
+.app-shell :is(.profile-field, .bs-field-wrapper)[hidden] {
+  display: none !important;
+}
+
+/* Custom search uses dialog width, not the desktop viewport, for its page columns. */
+.app-custom-search-fields {
+  container: custom-search / inline-size;
+  min-width: 0;
+}
+@container custom-search (max-width: 719px) {
+  .app-custom-search-fields .bs-page-columns--grid > .bs-page-column {
+    grid-column: span 12;
+  }
+}
+.app-custom-search-dialog > .Bs-dialog-footer {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.app-custom-search-dialog.Bs-dialog-box {
+  overflow: hidden !important; /* wide dialog's inline overflow is otherwise on the entire box */
+  min-height: 0;
+}
+.app-custom-search-dialog > :is(.Bs-dialog-header, .Bs-dialog-footer) {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.app-custom-search-dialog > .Bs-dialog-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+/* Explicit full-width groups in paired TSX layouts, independent of field names. */
+@container bs-nested-columns (min-width: 460px) {
+  .app-shell:not([data-app-form-layout="vertical"]) .bs-page-columns[data-bs-paired-labels="true"] > [data-bs-paired-label="true"] > .profile-field:not(.bs-profile-layout-vertical),
+  .app-shell:not([data-app-form-layout="vertical"]) .bs-page-columns[data-bs-paired-labels="true"] > [data-bs-paired-label="true"] > .bs-entity-lookup > .bs-entity-lookup-main > .bs-entity-lookup-field > .profile-field:not(.bs-profile-layout-vertical) {
+    --app-field-label-width: var(--app-paired-wide-label-width);
+  }
+}
+
+/* Nested BS field groups inherit the same form density; no per-column app class. */
+.app-shell .app-detail-content .bs-page-columns--grid[data-bs-page-responsive="container"] {
+  column-gap: var(--bs-page-columns-gap, var(--app-form-paired-column-gap, 5px));
+}
+.app-shell:not([data-app-form-layout="vertical"]) .app-detail-content
+  .bs-page-columns[data-bs-page-responsive="container"] > .bs-page-column > .profile-field:not(.bs-profile-layout-vertical) {
+  min-height: var(--app-detail-field-row-min);
+}
+.bs-page-columns[data-bs-paired-labels="true"] {
+  --app-paired-column-gap: var(--bs-page-columns-gap, var(--app-form-paired-column-gap));
+  --app-paired-wide-label-width: calc((100% - var(--app-paired-column-gap)) * var(--app-user-label-ratio, var(--app-form-profile-label-ratio)) / 2);
+}
+/* UI-22R: compact label policy applies through authored single-column groups too. */
+.app-shell:not([data-app-form-layout="vertical"]) .app-section-compact-wide-labels
+  .bs-page-columns[data-bs-page-responsive="container"] > .bs-page-column > .profile-field:not(.bs-profile-layout-vertical),
+.app-shell:not([data-app-form-layout="vertical"]) .app-section-compact-wide-labels
+  .bs-page-columns[data-bs-page-responsive="container"] > .bs-page-column > .bs-entity-lookup > .bs-entity-lookup-main > .bs-entity-lookup-field > .profile-field:not(.bs-profile-layout-vertical) {
+  --app-field-label-width: var(--app-paired-wide-label-width);
+}

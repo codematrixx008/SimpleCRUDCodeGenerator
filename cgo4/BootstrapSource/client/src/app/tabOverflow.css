@@ -1,0 +1,4 @@
+/* Keep the tab viewport flexible so the page shell leaves room for its scroll controls. */
+.bs-page[data-page-layout] .so-tab-overflow > :is(.primary-tabs, .secondary-tabs) {
+  flex: 1 1 0;
+}

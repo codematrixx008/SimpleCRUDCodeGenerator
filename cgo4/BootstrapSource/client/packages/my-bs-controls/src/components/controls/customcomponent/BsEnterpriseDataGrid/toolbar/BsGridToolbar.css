@@ -1,0 +1,102 @@
+/* Application-theme page toolbar; none of these styles are imported by BsBaseDataGrid. */
+.page-grid-toolbar { position: relative; font-family: inherit; }
+/* Page commands are icon-only, sized to match the five original Reference toolbar icons. */
+.page-grid-toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--bs-page-toolbar-gap, 4px); }
+.page-grid-button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: 0 0 36px; padding: 0; border: 1px solid var(--bs-page-toolbar-button-border-color, transparent); background: var(--bs-page-toolbar-button-bg, transparent); color: var(--bs-page-toolbar-icon-color, #404145); border-radius: var(--bs-page-toolbar-button-radius, 20px); cursor: pointer; transition: background-color .12s, border-color .12s, color .12s; }
+.page-grid-button:not(:disabled):hover { background: var(--bs-page-toolbar-button-hover-bg, #e6edf3); border-color: var(--bs-page-toolbar-button-hover-border-color, transparent); }
+.page-grid-button:focus-visible, .grid-icon-button:focus-visible, .section-grid-toolbar .section-menu-button:focus-visible, .page-grid-popover button:focus-visible, .page-grid-popover input:focus-visible, .page-grid-popover select:focus-visible { outline: 2px solid #167bc5; outline-offset: 2px; }
+.page-grid-button:disabled { opacity: .36; cursor: not-allowed; }
+.page-grid-button-primary { color: var(--bs-page-toolbar-icon-color, #404145); }
+.page-grid-button-edit { color: var(--bs-page-toolbar-icon-color, #404145); }
+.page-grid-button-danger { color: var(--bs-page-toolbar-icon-color, #404145); }
+.page-grid-button-filter { color: var(--bs-page-toolbar-icon-color, #404145); }
+.page-grid-button-sort { color: var(--bs-page-toolbar-icon-color, #404145); }
+.page-grid-button-active { border-color: var(--bs-page-toolbar-button-border-color, transparent); background: var(--bs-page-toolbar-button-bg, transparent); }
+.page-grid-count { position: absolute; top: -5px; right: -5px; display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 15px; padding: 0 3px; border: 1px solid #fff; background: #2a88c4; color: #fff; border-radius: 9px; font-size: 9px; line-height: 1; font-weight: 700; }
+.page-grid-toolbar-separator { height: 22px; border-left: 1px solid #cbd7df; margin: 0 2px; }
+.page-grid-selected { color: #547082; font-size: 11px; margin-left: 3px; white-space: nowrap; }
+.page-grid-popover { position: absolute; right: 0; top: calc(100% + 8px); width: min(400px, calc(100vw - 34px)); max-height: min(590px, calc(100vh - 140px)); display: flex; flex-direction: column; background: #fff; color: #2f4352; z-index: 120; border: 1px solid #b5cbd9; border-radius: 7px; box-shadow: 0 10px 28px #23394c3d; font-size: 12px; }
+.page-grid-popover-title { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #ebf3f9; border-bottom: 1px solid #d1e0e9; }
+.page-grid-popover-title strong { font-size: 14px; }
+.page-grid-popover-title button, .page-grid-applied-row button { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; flex-shrink: 0; border: 0; background: transparent; color: #537187; cursor: pointer; border-radius: 4px; }
+.page-grid-popover-title button:hover, .page-grid-applied-row button:hover { color: #b53932; background: #f8ebeb; }
+.page-grid-search-label { display: grid; gap: 5px; padding: 12px 14px; font-weight: 600; }
+.page-grid-search-label input, .page-grid-sort-editor select { width: 100%; border: 1px solid #b9cfdd; border-radius: 4px; padding: 7px 8px; color: #293f4e; font-size: 12px; background: #fff; }
+.page-grid-rules-heading { padding: 8px 14px; background: #f7fafc; display: flex; justify-content: space-between; font-weight: 700; }
+.page-grid-rules-heading small { color: #6f8796; font-size: 11px; font-weight: normal; }
+.page-grid-applied-list { max-height: 220px; overflow: auto; }
+.page-grid-applied-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px 6px 14px; border-bottom: 1px solid #e7eef4; }
+.page-grid-applied-row > span { min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
+.page-grid-empty { padding: 12px 14px; margin: 0; color: #748a99; line-height: 1.5; }
+.page-grid-popover-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 11px 14px; border-top: 1px solid #e4ebf0; }
+.page-grid-popover-footer button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #bad0df; color: #31556c; background: #fff; border-radius: 4px; padding: 7px 10px; cursor: pointer; font-size: 12px; }
+.page-grid-popover-footer button:disabled { opacity: .45; cursor: not-allowed; }
+.page-grid-popover-footer .page-grid-popover-primary { color: #fff; background: #318ac5; border-color: #318ac5; }
+.page-grid-sort-editor { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 12px 14px; }
+.page-grid-sort-editor label { display: grid; gap: 5px; min-width: 0; font-weight: 600; }
+@media (max-width: 700px) { .page-grid-toolbar-actions { justify-content: flex-start; } .page-grid-button { width: 33px; height: 33px; flex-basis: 33px; } .page-grid-popover { left: 0; right: auto; } .page-grid-sort-editor { grid-template-columns: 1fr; } }
+
+.page-grid-advanced-rule { padding-left: 25px; background: #fbfdfe; }
+
+/* Section controls live with their own feature toolbar; no full-width text buttons. */
+.section-grid-toolbar { position: relative; min-width: 0; container-type: inline-size; }
+.section-grid-toolbar .grid-section-title { min-height: 34px; gap: 8px; }
+.grid-section-title { display:flex; align-items:center; justify-content:space-between; padding:1px 7px; background:var(--bs-section-header-bg,linear-gradient(#f8fbfd,#e1e8eb 80%,#d1dee4)); color:var(--bs-section-header-color,#404248); font-size:var(--bs-section-header-font-size,16px); }
+.grid-section-title > strong { font-weight:var(--bs-section-title-weight,800); }
+/* Inside a shared section, the shell supplies ALL header chrome. No nested header strip. */
+.bs-section__heading-content > .section-grid-toolbar { width:100%; min-width:0; }
+.bs-section__header .grid-section-title { min-height:0; padding:0; background:transparent; color:inherit; font-size:inherit; }
+.section-grid-toolbar .grid-section-title > strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.section-grid-toolbar .grid-actions { display: flex; gap: 3px; align-items: center; flex-shrink: 0; }
+.section-grid-toolbar .grid-actions > button { opacity: 1; }
+.section-grid-toolbar .grid-actions .action-menu { position: relative; }
+.section-grid-toolbar .grid-actions .section-menu-button,
+.section-grid-toolbar .grid-actions .grid-icon-button { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 25px; width: 25px; height: 25px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #668396; cursor: pointer; }
+.section-grid-toolbar .grid-actions .section-menu-button svg { width: 19px; height: 19px; }
+.section-grid-toolbar .grid-actions .section-menu-button:hover,
+.section-grid-toolbar .grid-actions .grid-icon-button:not(:disabled):hover { border-color: #bad7e8; background: #e2eff8; }
+.section-grid-toolbar .grid-actions .grid-icon-button:disabled { opacity: .35; cursor: not-allowed; }
+.section-grid-toolbar .grid-actions .grid-icon-add { color: #328db8; }
+.section-grid-toolbar .grid-actions .grid-icon-edit { color: #8286b9; }
+.section-grid-toolbar .grid-actions .grid-icon-delete { color: #c47776; }
+.section-grid-toolbar .grid-actions .grid-icon-filter { color: #518ca9; }
+.section-grid-toolbar .grid-actions .grid-icon-sort { color: #5d7caa; }
+.section-grid-toolbar .grid-actions .grid-icon-active { border-color: #a4c8e0; background: #ecf6fd; }
+.page-grid-button-filter .grid-icon-count, .section-grid-toolbar .grid-icon-count { position: absolute; top: -4px; right: -5px; display: inline-flex; justify-content: center; align-items: center; height: 14px; min-width: 14px; padding: 0 2px; border: 1px solid #fff; border-radius: 9px; background: #2a88c4; color: #fff; font-size: 9px; font-weight: 700; }
+.section-grid-toolbar .grid-actions .dropdown-menu-panel { z-index: 130; width: 205px; }
+.section-grid-selected { font-size: 11px; color: #507185; margin-right: 3px; font-weight: normal; white-space: nowrap; }
+.section-grid-toolbar .page-grid-popover { top: calc(100% + 5px); right: 0; z-index: 140; }
+.section-grid-toolbar .page-grid-applied-list { max-height: 190px; }
+.section-grid-toolbar .section-grid-divider { flex: 0 0 1px; width: 1px; height: 18px; background: #bbcbd5; margin: 0 2px; }
+@container (max-width: 490px) {
+  .section-grid-toolbar .grid-actions .section-grid-extra { display: none; }
+  .section-grid-toolbar .section-grid-selected { display: none; }
+}
+@media (max-width: 700px) {
+  .section-grid-toolbar .page-grid-popover { left: auto; right: 0; }
+}
+
+/* Shared appearance for the applied-filter action. */
+.grid-filter-applied { color:var(--bs-page-toolbar-icon-color, #404145)!important; }
+.grid-filter-red-x { position:absolute;top:-5px;right:-5px;border-radius:100%;color:#fff;background:#c92531;stroke-width:3px;padding:1px;width:15px;height:15px;box-shadow:0 0 0 1px white; }
+.page-grid-button-settings { color:var(--bs-page-toolbar-icon-color, #404145); }
+/* Original per-action colors are visible only while hovering enabled page buttons.
+   Normal, active and disabled states keep the neutral #404145 token. */
+.page-grid-toolbar-actions .page-grid-button-primary:not(:disabled):hover { color: var(--bs-page-grid-add-hover-color, #338bc7); }
+.page-grid-toolbar-actions .page-grid-button-edit:not(:disabled):hover { color: var(--bs-page-grid-edit-hover-color, #7b83c7); }
+.page-grid-toolbar-actions .page-grid-button-danger:not(:disabled):hover { color: var(--bs-page-grid-delete-hover-color, #df7773); }
+.page-grid-toolbar-actions .page-grid-button-filter:not(:disabled):hover { color: var(--bs-page-grid-filter-hover-color, #518fa9); }
+.page-grid-toolbar-actions .page-grid-button-sort:not(:disabled):hover { color: var(--bs-page-grid-sort-hover-color, #577da8); }
+.page-grid-toolbar-actions .page-grid-button-settings:not(:disabled):hover { color: var(--bs-page-grid-settings-hover-color, #397ca2); }
+
+.section-grid-toolbar .grid-actions { justify-content:flex-end; }
+.section-grid-toolbar .grid-actions > .action-menu { order:100; margin-left:auto; }
+.section-grid-toolbar .grid-section-title > strong { flex:1; }
+
+/* Single-line quick-access buttons (no wrapping or horizontal scrollbar). */
+.bs-page-heading .page-grid-toolbar-actions { flex-wrap:nowrap !important; white-space:nowrap; gap:var(--bs-page-toolbar-gap, 4px); }
+.bs-page-heading .page-grid-toolbar-actions > [hidden] { display:none !important; }
+
+/* Registry-driven quick-action wrapper: hide the entire slot on overflow. */
+.page-grid-toolbar-actions .page-grid-action-slot { display:inline-flex; align-items:center; flex:0 0 auto; gap:var(--bs-page-toolbar-gap, 4px); }
+.page-grid-toolbar-actions .page-grid-action-slot[hidden] { display:none !important; }

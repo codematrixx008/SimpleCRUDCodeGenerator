@@ -1,0 +1,62 @@
+.app-top-search.global-search-wrap {
+  width: min(38vw, 560px);
+  min-width: 195px;
+}
+/* UI-20: retain BS controls and anchored popup behavior; reproduce reference proportions. */
+.app-shell .app-top-search .global-search > .bs-field-wrapper:first-child .bs-dropdown-trigger {
+  font-size: var(--app-font-size-13px);
+  border-radius: 6px 0 0 6px;
+  border-inline-end: 1px solid var(--app-form-control-border);
+  padding-inline-start: 9px;
+}
+.app-shell .app-top-search .global-search .bs-input-field.form-control {
+  min-width: 0;
+  padding-inline-start: 9px;
+}
+.app-shell .app-top-search .global-search > .bs-btn-wrapper {
+  flex: 0 0 var(--app-header-search-button-width);
+  min-width: 0;
+}
+.app-shell .app-top-search .global-search > .bs-btn-wrapper > .bs-btn {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 0;
+}
+.app-shell .app-top-search .global-search > .bs-btn-wrapper:last-child > .bs-btn {
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
+}
+.app-shell .app-top-search .global-search > .bs-btn-wrapper > .bs-btn:not(:disabled):hover {
+  background: var(--app-header-search-button-hover-bg);
+}
+
+.app-top-search-spinner { animation: app-top-search-spin 900ms linear infinite; }
+@keyframes app-top-search-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .app-top-search-spinner { animation: none; }
+}
+
+.app-top-search-error {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  z-index: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--app-palette-c98686);
+  border-radius: 4px;
+  background: var(--app-color-surface);
+  color: var(--app-palette-812727);
+  font-size: var(--app-font-size-13px);
+}
+
+@media (max-width: 768px) {
+  .app-top-search.global-search-wrap {
+    order: 1;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+  }
+  .app-top-search .global-search > .bs-field-wrapper:first-child {
+    flex-basis: clamp(96px, 32vw, 116px);
+  }
+}

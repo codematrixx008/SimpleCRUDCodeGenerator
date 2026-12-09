@@ -1,0 +1,6 @@
+.edg-column-chooser{position:absolute;right:0;top:calc(100% + 4px);z-index:40;width:235px;border:1px solid var(--edg-border);background:var(--edg-panel);box-shadow:0 6px 20px #1122;border-radius:5px;padding:9px;color:var(--edg-text)}
+.edg-column-chooser>div,.edg-column-chooser footer{display:flex;justify-content:space-between;align-items:center;gap:5px}.edg-column-chooser button{border:0;background:transparent;cursor:pointer;color:var(--edg-primary);padding:5px}.edg-column-chooser>input{border:1px solid var(--edg-border);width:100%;padding:7px;margin:8px 0;color:var(--edg-text);background:var(--edg-panel)}.edg-column-chooser section{max-height:220px;overflow:auto}.edg-column-chooser label{display:flex;gap:9px;align-items:center;padding:6px 4px;cursor:pointer}
+
+/* The public API can show the chooser even when its built-in grid toolbar is hidden. */
+.edg-floating-column-chooser { position: absolute; right: 10px; top: 9px; z-index: 35; width: 235px; }
+.edg-floating-column-chooser .edg-column-chooser { top: 0; right: 0; }

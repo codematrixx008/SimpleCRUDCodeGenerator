@@ -1,0 +1,94 @@
+{
+  "status": "review-only App metadata corrections; not saved or generator-ready",
+  "tableId": 8370,
+  "columns": [
+    {
+      "columnId": 83709,
+      "columnName": "ConsentStatus",
+      "SqlDataType": "bit",
+      "SqlIsNullable": true,
+      "OptionsJson": "[{\"Value\":\"true\",\"LabelKey\":\"Yes\",\"Label\":\"Yes\"},{\"Value\":\"false\",\"LabelKey\":\"No\",\"Label\":\"No\"},{\"Value\":\"null\",\"LabelKey\":\"Unspecified\",\"Label\":\"Unspecified\"}]",
+      "source": "EmployeeDetailForm.tsx consent radio options; 051_Employee.sql"
+    },
+    {
+      "columnId": 83751,
+      "columnName": "PreferredContactMethodsJson",
+      "SqlDataType": "nvarchar",
+      "Length": 100,
+      "SqlIsNullable": false,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "SqlDefaultExpression": "N'[]'",
+      "source": "051_Employee.sql and AppColumnProperties static option seed"
+    },
+    {
+      "columnId": 83736,
+      "columnName": "ExtraDataJson",
+      "SqlDataType": "nvarchar",
+      "SqlIsNullable": true,
+      "source": "051_Employee.sql; JSON object or array check; retain existing JSE and EmptyValue:null"
+    },
+    {
+      "columnId": 83724,
+      "columnName": "CustomLabel",
+      "SqlDataType": "nvarchar",
+      "SqlIsNullable": true,
+      "Length": 100,
+      "source": "051_Employee.sql; retain seeded Creatable and RetainCurrentOption settings"
+    },
+    {
+      "columnId": 83711,
+      "columnName": "LargeReferenceNo",
+      "DataType": "integer",
+      "SqlDataType": "bigint",
+      "SqlIsNullable": true,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "Precision": null,
+      "SqlScale": null,
+      "source": "051_Employee.sql; existing AppColumnProperties ExactNumber contract; BIGINT metadata DataType corrected to integer storage (logical wire still string)"
+    },
+    {
+      "columnId": 83712,
+      "columnName": "Quantity",
+      "DataType": "decimal",
+      "SqlDataType": "decimal",
+      "SqlIsNullable": false,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "Precision": 18,
+      "SqlScale": 3,
+      "source": "051_Employee.sql; existing AppColumnProperties ExactNumber contract; BIGINT metadata DataType corrected to integer storage (logical wire still string)"
+    },
+    {
+      "columnId": 83713,
+      "columnName": "SalaryAmount",
+      "DataType": "decimal",
+      "SqlDataType": "decimal",
+      "SqlIsNullable": false,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "Precision": 19,
+      "SqlScale": 4,
+      "source": "051_Employee.sql; existing AppColumnProperties ExactNumber contract; BIGINT metadata DataType corrected to integer storage (logical wire still string)"
+    },
+    {
+      "columnId": 83715,
+      "columnName": "GrowthPercent",
+      "DataType": "decimal",
+      "SqlDataType": "decimal",
+      "SqlIsNullable": false,
+      "SqlIsIdentity": false,
+      "SqlIsComputed": false,
+      "SqlIsRowVersion": false,
+      "Precision": 9,
+      "SqlScale": 4,
+      "source": "051_Employee.sql; existing AppColumnProperties ExactNumber contract; BIGINT metadata DataType corrected to integer storage (logical wire still string)"
+    }
+  ],
+  "note": "No production metadata updates. Radio string tokens are reviewed encoding of actual typed reference options, not original seed values."
+}

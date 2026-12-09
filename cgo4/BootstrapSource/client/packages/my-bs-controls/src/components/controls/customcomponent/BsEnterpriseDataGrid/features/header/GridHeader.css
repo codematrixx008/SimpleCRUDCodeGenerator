@@ -1,0 +1,9 @@
+.edg-table thead th{position:sticky;top:0;z-index:4;height:var(--edg-header-height, 27px);text-align:left;background:var(--edg-header);font-weight:600;border-right:1px solid var(--edg-border);border-bottom:1px solid var(--edg-border);white-space:nowrap;user-select:none;padding:0;box-sizing:border-box}
+.edg-table thead .edg-head-inner{display:flex;align-items:center;height:100%;gap:3px;padding:0 5px;position:relative}
+.edg-head-sort{flex:1;min-width:0;text-align:left;background:transparent;border:0;color:inherit;padding:2px;cursor:pointer;display:flex;gap:5px;align-items:center;overflow:hidden}.edg-head-sort>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.edg-sort-mark{color:var(--edg-primary);font-size:11px}.edg-head-menu-button{border:0;background:transparent;display:grid;place-items:center;padding:2px;color:var(--edg-muted);cursor:pointer;opacity:.65}.edg-table th:hover .edg-head-menu-button,.edg-head-menu-button:focus-visible{opacity:1}
+.edg-resize-handle{position:absolute;right:0;top:0;bottom:0;width:5px;cursor:col-resize;z-index:2}.edg-resize-handle:hover{background:var(--edg-primary)}.edg-table th[draggable=true]{cursor:grab}.edg-head-filtered{color:var(--edg-primary)}
+
+/* Compact header controls must not inflate the shared header height. */
+.edg-head-sort, .edg-head-menu-button { min-height:0; max-height:100%; }
+.edg-head-sort > svg, .edg-head-menu-button > svg { flex-shrink:0; }
+.edg-table thead th .edg-checkbox { margin:0; vertical-align:middle; }

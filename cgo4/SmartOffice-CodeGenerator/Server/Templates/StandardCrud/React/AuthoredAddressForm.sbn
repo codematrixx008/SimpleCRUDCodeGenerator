@@ -1,0 +1,82 @@
+// Adapted from immutable HRMS-AR02; use existing protected form hook.
+import { BsButtonControl, BsFieldScope, useBsMessages, {{ authored_control_imports }} } from 'my-bs-controls';
+import { ADDRESS_FORM_SCHEMA } from '../config/{{ section_form_name }}.schema';
+import { useAddressSectionCrudForm } from '../hooks/useAddressSectionCrudForm';
+import type { AddressCrudSessionProps } from '../hooks/useAddressSectionCrudForm';
+
+/** Public typed contract for a developer-provided FormComponent. */
+export type {{ section_form_name }}Props = AddressCrudSessionProps;
+
+/** Complete independent Address editor: fields AND actions live in one TSX file. */
+export function {{ section_form_name }}(props: {{ section_form_name }}Props) {
+  const uiText = useBsMessages();
+  const form = useAddressSectionCrudForm(props);
+  const blocked = form.saving || form.loading || !form.loaded;
+  const ownerFields = new Set<string>();
+  const t = uiText;
+  return (
+    <div className="bs-address-crud-form" aria-busy={form.loading || form.saving}>
+      <div className="bs-address-crud-heading">
+        <strong>{form.mode === 'add' ? uiText('NewPostalAddress', 'New Postal Address') : uiText('EditPostalAddress', 'Edit Postal Address')}</strong>
+        {form.recordId && (
+          <small className="bs-address-edit-id">{uiText('EditingAddress', 'Editing Address: ' + '{' + '{id}}', { id: form.recordId })}</small>
+        )}
+      </div>
+      {props.owner && (
+        <div className="bs-address-owner">
+          <span className="bs-address-owner-label">{props.owner.ownerTypeName || uiText('Owner', 'Owner')}:</span>
+          <span className="bs-address-owner-name">
+            {props.owner.displayName?.trim() || uiText('NameUnavailable', 'Name unavailable')}
+          </span>
+        </div>
+      )}
+      {form.loading ? (
+        <p className="bs-address-load-state" role="status">
+          {uiText('LoadingAddress', 'Loading Address...')}
+        </p>
+      ) : form.loadError ? (
+        <div className="bs-address-load-state">
+          <p role="alert" className="bs-address-error">
+            {form.message}
+          </p>
+          <BsButtonControl type="button" variant="secondary" onClick={form.retry}>
+            {uiText('RetryLoad', 'Retry load')}
+          </BsButtonControl>
+        </div>
+      ) : (
+        <BsFieldScope
+          schema={ADDRESS_FORM_SCHEMA}
+          controls={ { fieldChrome: 'profile', reserveMessageSpace: false }}
+          form={ { form: form.validation, idPrefix: 'address-section' }}
+        >
+          {{ authored_form_controls }}
+        </BsFieldScope>
+      )}
+      {form.message && !form.loadError && (
+        <p role="alert" className="bs-address-error">
+          {form.message}
+        </p>
+      )}
+      {(form.errors.entityId || form.errors.entityTypeId || form.errors.addressId) && (
+        <p role="alert" className="bs-address-error">
+          {form.errors.entityId || form.errors.entityTypeId || form.errors.addressId}
+        </p>
+      )}
+      <div className="bs-address-crud-actions">
+        <BsButtonControl type="button" variant="secondary" disabled={form.saving} onClick={form.cancel}>
+          {uiText('Cancel', 'Cancel')}
+        </BsButtonControl>
+        <BsButtonControl
+          variant="primary"
+          type="button"
+          disabled={blocked}
+          onClick={() => {
+            void form.save();
+          }}
+        >
+          {form.saving ? 'Saving...' : form.mode === 'add' ? 'Save Address' : 'Update Address'}
+        </BsButtonControl>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,12 @@
+using System.Text.Json.Serialization;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public sealed record {{ model.module_name }}Dto
+{
+{{ model.backend_dto_properties }}
+}
+
+// Module-specific sparse writes; SQL mapping is generated from the committed contract.
+public sealed record {{ model.module_name }}Write({{ model.backend_change_parameters }});

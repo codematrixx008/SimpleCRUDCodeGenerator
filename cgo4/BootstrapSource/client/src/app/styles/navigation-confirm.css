@@ -1,0 +1,7 @@
+/* Shown only for dirty form navigation; normal page/tabs remain unchanged. */
+.app-navigation-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; background:rgba(0,0,0,.28); }
+.app-navigation-confirm { background:var(--app-color-surface); color:var(--app-palette-30343b); border:1px solid var(--app-palette-b9cedd); border-radius:8px; padding:20px; max-width:min(420px,calc(100vw - 30px)); box-shadow:0 10px 40px rgba(0,0,0,.19); }
+.app-navigation-confirm p {margin:10px 0 20px;}
+.app-navigation-confirm-actions {display:flex;justify-content:flex-end;gap:8px;}
+.app-navigation-confirm-actions button {padding:5px 12px;border-radius:5px;border:1px solid var(--app-palette-bed0dc);background:var(--app-palette-f7fafc);cursor:pointer;}
+.app-navigation-confirm-actions button:last-child {background:var(--app-palette-2b85b7);color: var(--app-color-on-primary);}

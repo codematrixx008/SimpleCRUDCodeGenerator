@@ -1,0 +1,15 @@
+import { {{ entity_key }}Api } from './{{ entity_key }}.queries';
+import type { ModuleRecordAdapter } from '../../../framework/registry/moduleTypes';
+
+export const {{ entity_key }}Records: ModuleRecordAdapter = {
+  async ensure(environment, id) {
+    const query = environment.store.dispatch(
+      {{ entity_key }}Api.endpoints.get{{ entity_name }}.initiate(Number(id), { subscribe: false }),
+    );
+    try {
+      await query.unwrap();
+    } finally {
+      query.unsubscribe();
+    }
+  },
+};

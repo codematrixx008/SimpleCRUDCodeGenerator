@@ -1,0 +1,3 @@
+# SmartOffice mandatory development contract
+
+Before changing any Designer or React generation/layout logic, read `docs/FRAMEWORK_LAYOUT_GENERATION_CONTRACT.md` (FLP-V1, owner-approved direction 2026-12-09). It supersedes earlier generated-CSS fallback instructions. Use metadata-derived existing framework component patterns; never generate per-module layout CSS or add positioning props to mirror coordinates. Preserve metadata, Real Project and BootstrapSource. No module-specific hardcoding. Unsupported structural patterns require explicit review, not CSS fallback. Run FLP regression checks; do not claim native acceptance without actual execution. Keep existing safety/write-validation gates. Any architecture change needs explicit owner approval.

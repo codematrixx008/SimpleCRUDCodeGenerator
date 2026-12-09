@@ -1,0 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+using {{ model.namespace }}.Shared.Application;
+
+namespace {{ model.namespace }}.Modules.{{ model.server_module_namespace }};
+
+public sealed record Create{{ model.module_name }}Request
+{
+{{ model.backend_request_properties }}
+}
+
+public sealed record Create{{ model.module_name }}Command({{ model.module_name }}Write Changes, MasterDataInputState Input);
+public sealed record Patch{{ model.module_name }}Command(MasterDataInputState Input, string? ExpectedRowVersion, {{ model.module_name }}Write Changes);

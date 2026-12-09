@@ -1,0 +1,10 @@
+/* Import once in the consuming application. Bootstrap's stylesheet is an external peer. */
+@import "./components/controls/basecontrol/BsCommon/BsVariables.css";
+@import "./components/controls/basecontrol/BsCommon/BsControls.css";
+@import "./components/controls/css/BaseComponents.css";
+@import "./components/controls/css/DataTable.css";
+@import "./components/controls/css/BsNestedTab.css";
+@import "./components/controls/customcomponent/BsSections/BsSections.css";
+@import "./components/controls/basecontrol/BsRichTextEditor/BsRichTextEditor.css";
+
+@import "./components/controls/basecontrol/BsTabControl/BsTabControl.css";

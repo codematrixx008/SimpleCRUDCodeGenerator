@@ -1,0 +1,2 @@
+.bs-form-error-summary { color: var(--bs-danger, #dc3545); }
+.bs-form-error-summary button { color: inherit; border: 0; background: none; padding: 0; text-align: left; text-decoration: underline; }

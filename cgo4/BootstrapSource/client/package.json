@@ -1,0 +1,47 @@
+{
+  "name": "bts-office-employee",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "build:library": "npm --prefix packages/my-bs-controls run build",
+    "rebuild:sql": "node ../scripts/rebuild-combined.mjs",
+    "build:popup-distribution": "npm --prefix packages/my-bs-controls run build:distribution",
+    "format:modules": "prettier --write \"src/modules/**/*.{ts,tsx,css,json}\"",
+    "format:modules:check": "prettier --check \"src/modules/**/*.{ts,tsx,css,json}\"",
+    "check:module-structure": "node ../scripts/check-module-structure.mjs",
+    "check:react-server-contracts": "node --test tests/architecture-react-contracts.test.cjs",
+    "test:architecture-contracts": "node --test tests/architecture-react-contracts.test.cjs"
+  },
+  "dependencies": {
+    "@microsoft/signalr": "8.0.17",
+    "@reduxjs/toolkit": "^2.13.0",
+    "bootstrap": "^5.3.3",
+    "clsx": "^2.1.1",
+    "i18next": "25.6.3",
+    "lucide-react": "^0.468.0",
+    "my-bs-controls": "file:packages/my-bs-controls",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "15.7.4",
+    "react-redux": "^9.3.0",
+    "react-router": "7.18.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "0.25.12",
+    "jsdom": "26.0.0",
+    "playwright": "^1.64.1",
+    "prettier": "3.6.2",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.7",
+    "zustand": "^5.0.16"
+  }
+}

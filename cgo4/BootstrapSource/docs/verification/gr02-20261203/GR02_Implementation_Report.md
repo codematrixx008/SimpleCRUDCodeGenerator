@@ -1,0 +1,22 @@
+# GR-02 implementation and verification report
+
+## Baseline and root cause
+Exact DT-01 cumulative (3650 archive entries, SHA-256 f9fe0777e534e9654d191b5f11855cb04cbad5d2b6a7822890c28ab61fb7fe7d). The prior GridId adapter re-reconciled the host state with authoritative server column order/visibility each time the state changed, reversing hide and drag operations. Replaced continuous reconciliation with snapshot hydration and shared active layout acceptance. Corrected drag target index in both directions. Existing SQL-owned identity and projection semantics remain in place.
+
+## Implemented
+- `BsGridIdAdapter` snapshots configuration only for initial identity/scope or explicit refresh/retry; layout state remains authoritative and is emitted to the host. Normal row requests use current projection without schema reload. New shown IDs expand the projection; already loaded columns can hide/reorder without row reload. Schema mismatch prompts explicit Refresh, not an automatic configuration reload.
+- `bsGridIdLayout` centralizes authorized pool, hydration, state acceptance, preference derivation, chooser changes and projection expansion. Internal RowId cannot become visible/exported/pinned. Last visible field cannot be hidden.
+- `BsBaseDataGrid` and toolbar separate explicit configuration refresh from existing row-only refresh; use the move-order helper; enforce column restrictions; commit resize persistence on pointer completion. Existing page/section hooks that supply a custom refresh callback are routed accordingly; diagnostic log token refresh remains a new authorized scope.
+- Header and chooser use the same active layout. Existing server chooser supports saved visibility, order, widths via current PUT/DELETE and optimistic versions; ordinary host/local grids retain their current persistence boundary. Full chooser reset restores defaults; arrange-only chooser can restore approved hidden snapshot columns and retains selected columns during order reset. No new persistent pin field. Writes serialized per adapter and account/session/GridId, guarded against session switch. No automatic rollback of visible layout after write failure; explicit Refresh reloads successfully saved preference.
+- App transport forwards existing numeric ColumnIds for data/distinct and active ordered visible IDs for export. No API schema change. Existing authorization, query scope and export criteria remain in force.
+
+## Scope decisions and limitations
+Configuration is a new load when GridId, owner context, account, session or authorized diagnostic scope changes. Retry is an explicit configuration action. The numeric server preference payload is unchanged, so pinning is host/local; only existing server-enabled chooser grids write preferences to server. Other grids retain their existing host/local scope, not a new persistence mechanism. Arrange-only restoration is bounded by its current approved/default metadata pool. Preserve server-approved selectable columns; no new fields enabled. Actual browser request counts and live export behavior remain unverified. No server/database changes or fresh DB setup required. Prior DT-A01–A04 and MV-01–MV-06 remain held.
+
+## Actual verification
+- 12/12 new targeted helper/source-contract tests passed; included in 429 application successes. 50 BS tests passed. Total 479 successful checks. Exact parent: 417 application passes, same eight suite load failures from missing esbuild (not failed feature assertions). Counts obtained in this session with Node 22.16.0 and strip-types flag.
+- Application module audit: 15 primary, 2 embedded, 110 module TSX inspected. BS consumer audit: 576 TS/TSX, zero violations. SQL manifest: 141 classified files, Base hashes/procedure names verified.
+- npm offline restore ENOTCACHED (Vite package); registry DNS probe exit 2; production build exit 1 due missing dependencies/types. Full semantic typecheck and mounted browser/SQL/API acceptance cannot be claimed. The existing master workbook remains unchanged; GR02 activity register and master runtime register add the new acceptance gate without promoting historical cases.
+- For actual local acceptance see `GR02_Development_Continuation.md`. All 15 requested activities covered by source implementation/audit and targeted runtime plan, not all runtime tested.
+
+- All 18 changed/new TS/TSX files passed TypeScript transpile syntax diagnostics (not semantic typecheck).

@@ -1,0 +1,587 @@
+.topbar .app-notification-trigger {
+  position: relative;
+}
+
+.app-notification-badge {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 0;
+  min-width: 16px;
+  padding: 0 3px;
+  border-radius: 9px;
+  background: var(--app-color-danger);
+  color: var(--app-color-on-primary);
+  font-size: var(--app-font-size-10px);
+  line-height: 16px;
+  text-align: center;
+}
+
+.app-notification-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.app-notification-status {
+  font-size: var(--app-font-caption);
+  margin: 8px 11px;
+}
+
+.app-notification-actions .app-navbar-card-action {
+  width: auto;
+  padding-inline: 6px;
+  color: var(--bs-primary-text-emphasis, var(--app-color-focus));
+}
+
+.app-notification-actions .app-navbar-card-action:disabled {
+  opacity: 0.65;
+}
+
+.app-notification-gate-notice {
+  position: fixed;
+  z-index: 12;
+  inset-inline-end: 12px;
+  inset-block-end: 16px;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border: 1px solid var(--bs-border-color, var(--app-color-border));
+  border-inline-start: 4px solid var(--app-palette-b65d17);
+  border-radius: 6px;
+  background: var(--bs-body-bg, var(--app-color-surface));
+  color: var(--bs-body-color, var(--app-palette-172b3a));
+}
+
+.app-notification-gate {
+  width: min(420px, calc(100vw - 28px));
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--bs-border-color, var(--app-color-border));
+  border-radius: 6px;
+  background: var(--bs-body-bg, var(--app-color-surface));
+  color: var(--bs-body-color, var(--app-palette-172b3a));
+}
+
+.app-notification-gate h2 {
+  font-size: var(--app-font-size-18px);
+}
+
+.app-notification-gate::backdrop {
+  background: rgb(14 32 46 / 46%);
+}
+
+.app-notification-severity {
+  width: fit-content;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--bs-secondary-text-emphasis, var(--app-palette-374957));
+  font-size: var(--app-font-caption);
+}
+
+.app-notification-severity[data-severity^='Critical'] {
+  color: var(--bs-danger-text-emphasis, var(--app-palette-8b1c28));
+}
+
+.app-notification-severity[data-severity='Warning'] {
+  color: var(--bs-warning-text-emphasis, var(--app-color-warning));
+}
+
+.app-notification-note {
+  display: grid;
+  margin-block: 6px;
+  gap: 3px;
+}
+
+.app-notification-note input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.app-notification-operations {
+  padding: 1rem;
+}
+
+.app-notification-operations-table {
+  overflow-x: auto;
+}
+
+/* Full-lock screen replaces the authenticated workspace, not a dismissible popup. */
+.app-notification-full-lock {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--bs-tertiary-bg, var(--app-palette-e8eef4));
+  color: var(--bs-body-color, var(--app-palette-172b3a));
+}
+.app-notification-full-lock-panel {
+  width: min(560px, 100%);
+  padding: 1.5rem;
+  border: 1px solid var(--bs-border-color, var(--app-color-border));
+  border-radius: 6px;
+  background: var(--bs-body-bg, var(--app-color-surface));
+}
+.app-notification-full-lock-panel h1 {
+  font-size: var(--app-font-size-1-5rem);
+}
+.app-notification-full-lock-panel h2 {
+  font-size: var(--app-font-size-1-1rem);
+}
+.app-notification-full-lock-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Notification workspaces use the existing application skin without a Bootstrap reset. */
+.app-notification-actions-end {
+  justify-content: flex-end;
+}
+.app-notification-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.app-notification-recipient-actions {
+  padding: 8px;
+}
+.app-notification-recipient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-notification-recipient-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-notification-severities {display:flex;align-items:center;flex-wrap:wrap;gap:var(--app-action-gap);padding-block:3px}
+.app-notification-compose-footer {justify-content:flex-start;padding-block:8px}
+.app-action-destructive {color:var(--app-color-danger);margin-inline-start:8px}
+.app-notification-message-fields {--bs-field-label-width:var(--app-user-wide-label-width,calc(var(--app-form-profile-label-width) * .5))}
+.app-notification-control-action {padding-inline-start:calc(var(--bs-field-label-width) + 6px)}
+
+/* NT-01: Bell-only density. Keep the shared notification pages and lock unchanged. */
+.bs-anchored-popover.app-navbar-card.app-notification-popover {
+  padding: 0;
+  border-radius: var(--app-notification-popup-radius);
+  overflow: visible;
+}
+
+.app-notification-popup {
+  --bs-btn-sm-font-size: var(--app-font-size-11-5px);
+  --bs-btn-sm-padding-block: 0px;
+  --bs-btn-sm-padding-inline: 4px;
+  --bs-btn-min-height: var(--app-notification-compact-height);
+  --bs-control-font-family: var(--app-font-family);
+  --bs-control-font-size: var(--app-font-size-11-5px);
+  --bs-control-radius: var(--app-notification-popup-radius);
+  --notification-text: var(--bs-body-color, var(--app-color-text));
+  --notification-muted: var(--bs-secondary-color, var(--app-color-muted));
+  --notification-surface: var(--bs-body-bg, var(--app-color-surface));
+  --notification-border: var(--bs-border-color, var(--app-color-border));
+  --notification-primary: var(--bs-primary, var(--app-color-primary));
+  --notification-action: var(--bs-primary-text-emphasis, var(--app-color-primary-hover));
+  --notification-selected: color-mix(in srgb, var(--notification-primary) 14%, var(--notification-surface));
+  --notification-unread: color-mix(in srgb, var(--notification-primary) 6%, var(--notification-surface));
+  --notification-subtle: color-mix(in srgb, var(--notification-text) 3%, var(--notification-surface));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: var(--app-notification-popup-max-height);
+  font-family: var(--app-font-family);
+  font-size: var(--app-font-size-11-5px);
+  line-height: 1.3;
+  color: var(--notification-text);
+}
+
+.app-notification-popup > :not(.app-notification-content) {
+  flex: 0 0 auto;
+}
+
+.app-notification-popup .bs-btn {
+  box-sizing: border-box;
+  font-weight: var(--app-font-weight-400);
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.app-notification-popup :is(.bs-btn, .app-notification-more-trigger, [role='menuitem']):focus-visible {
+  outline: 2px solid var(--bs-control-focus-border, var(--app-color-focus));
+  outline-offset: -2px;
+}
+
+.app-notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-notification-action-gap);
+  min-height: 29px;
+  box-sizing: border-box;
+  padding: 2px var(--app-notification-padding-inline);
+  border-bottom: 1px solid var(--notification-border);
+}
+
+.app-notification-heading,
+.app-notification-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--app-notification-action-gap);
+}
+
+.app-notification-heading {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 0;
+}
+
+.app-notification-heading h2 {
+  margin: 0;
+  font-size: var(--app-font-size-13px);
+  font-weight: var(--app-font-weight-600);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.app-notification-caption,
+.app-notification-row-meta,
+.app-notification-empty p {
+  color: var(--notification-muted);
+  font-size: var(--app-font-size-11px);
+}
+
+.app-notification-header-actions {
+  flex: none;
+}
+
+.app-notification-popup :is(.app-notification-icon-action, .app-notification-more-trigger) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--app-notification-compact-height);
+  min-height: var(--app-notification-compact-height);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--app-notification-popup-radius);
+  background: transparent;
+  color: var(--notification-text);
+  cursor: pointer;
+}
+
+.app-notification-popup :is(.app-notification-icon-action, .app-notification-more-trigger):hover,
+.app-notification-more-trigger[aria-expanded='true'] {
+  background: var(--notification-selected);
+}
+
+.app-notification-more .dropdown-menu-panel {
+  z-index: 2;
+  width: max-content;
+  min-width: 0;
+  max-width: min(264px, calc(100vw - 64px));
+  padding: 2px 0;
+  border: 1px solid var(--notification-border);
+  border-radius: var(--app-notification-popup-radius);
+  background: var(--notification-surface);
+  color: var(--notification-text);
+}
+
+.app-notification-more .dropdown-menu-panel button {
+  min-height: var(--app-notification-compact-height);
+  padding: 4px 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.app-notification-more .dropdown-menu-panel button:not(:disabled):is(:hover, :focus-visible) {
+  background: var(--notification-selected);
+}
+
+.app-notification-more .dropdown-menu-panel button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.app-notification-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--app-notification-content-gap);
+  padding: 2px 4px 3px;
+  border-bottom: 1px solid var(--notification-border);
+}
+
+.app-notification-tabs > .bs-btn-wrapper {
+  min-width: 0;
+}
+
+.app-notification-popup .app-notification-bucket {
+  width: 100%;
+  height: 100%;
+  padding-inline: 1px;
+  border-color: transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--notification-text);
+  white-space: nowrap;
+}
+
+.app-notification-popup .app-notification-bucket[aria-pressed='true'] {
+  color: var(--notification-action);
+  background: var(--notification-selected);
+  font-weight: var(--app-font-weight-600);
+  box-shadow: inset 0 -2px var(--notification-primary);
+}
+
+.app-notification-popup .app-notification-bucket:not(:disabled):hover {
+  background: var(--notification-selected);
+}
+
+.app-notification-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--app-notification-action-gap);
+  box-sizing: border-box;
+  min-height: 25px;
+  padding-inline: var(--app-notification-padding-inline);
+  border-bottom: 1px solid var(--notification-border);
+}
+
+.app-notification-filter .bs-checkbox-wrapper {
+  align-items: center;
+  min-height: var(--app-notification-compact-height);
+  gap: 5px;
+}
+
+.app-notification-filter .bs-checkbox-visual {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1px solid var(--notification-muted);
+  border-radius: 2px;
+  background: var(--notification-surface);
+}
+
+.app-notification-filter .bs-checkbox-checked .bs-checkbox-visual {
+  background: var(--notification-primary);
+  border-color: var(--notification-primary);
+}
+
+.app-notification-filter .bs-checkbox-label {
+  font: inherit;
+  color: var(--notification-text);
+}
+
+.app-notification-filter .bs-checkbox-container {
+  font: inherit;
+}
+
+.app-notification-filter .bs-checkbox-input:focus-visible + .bs-checkbox-visual,
+.app-notification-filter .bs-checkbox-focused .bs-checkbox-visual {
+  outline: 2px solid var(--notification-primary);
+  outline-offset: 2px;
+}
+
+.app-notification-content {
+  flex: 0 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.app-notification-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.app-notification-item {
+  display: grid;
+  grid-template-columns: var(--app-notification-icon-box) minmax(0, 1fr);
+  gap: 8px;
+  padding: var(--app-notification-row-padding-block) var(--app-notification-padding-inline);
+  overflow-wrap: anywhere;
+}
+
+.app-notification-item + .app-notification-item {
+  border-top: 1px solid var(--notification-border);
+}
+
+.app-notification-item[data-unread='true'] {
+  background: var(--notification-unread);
+}
+
+.app-notification-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--app-notification-icon-box);
+  height: var(--app-notification-icon-box);
+  border-radius: var(--app-notification-popup-radius);
+  color: var(--notification-muted);
+  background: color-mix(in srgb, currentColor 10%, var(--notification-surface));
+}
+
+.app-notification-popup [data-severity='Broadcast'] {
+  color: var(--notification-action);
+}
+
+.app-notification-popup [data-severity='Warning'] {
+  color: var(--bs-warning-text-emphasis, var(--app-color-warning));
+}
+
+.app-notification-popup [data-severity^='Critical'] {
+  color: var(--bs-danger-text-emphasis, var(--app-color-danger));
+}
+
+.app-notification-item-body {
+  display: grid;
+  min-width: 0;
+  gap: var(--app-notification-content-gap);
+}
+
+.app-notification-row-meta,
+.app-notification-subject-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--app-notification-action-gap);
+  flex-wrap: wrap;
+}
+
+.app-notification-popup .app-notification-severity {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--app-font-size-11px);
+}
+
+.app-notification-subject {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--app-font-body);
+  font-weight: var(--app-font-weight-600);
+}
+
+.app-notification-unread {
+  flex: 0 0 6px;
+  height: 6px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--notification-primary);
+}
+
+.app-notification-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.app-notification-popup .app-notification-actions {
+  margin: 0;
+  gap: var(--app-notification-action-gap);
+}
+
+.app-notification-popup .app-notification-text-action {
+  border-color: transparent;
+  background: transparent;
+  color: var(--notification-action);
+  font-weight: var(--app-font-weight-600);
+  padding-inline: 0;
+  text-align: start;
+}
+
+.app-notification-popup .app-notification-text-action:not(:disabled):hover {
+  background: var(--notification-selected);
+  text-decoration: underline;
+}
+
+.app-notification-popup .app-notification-status {
+  margin: 4px var(--app-notification-padding-inline);
+  font-size: var(--app-font-size-11px);
+  overflow-wrap: anywhere;
+}
+
+.app-notification-popup .app-notification-status p {
+  margin: 0 0 2px;
+}
+
+.app-notification-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 10px var(--app-notification-padding-inline);
+}
+
+.app-notification-empty p {
+  margin: 0;
+}
+
+.app-notification-empty svg {
+  color: var(--notification-muted);
+}
+
+.app-notification-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-notification-action-gap);
+  box-sizing: border-box;
+  min-height: 33px;
+  padding: 4px var(--app-notification-padding-inline);
+  border-top: 1px solid var(--notification-border);
+  background: var(--notification-subtle);
+  border-radius: 0 0 var(--app-notification-popup-radius) var(--app-notification-popup-radius);
+}
+
+.app-notification-popup .app-notification-new {
+  font-weight: var(--app-font-weight-600);
+  padding-inline: 6px;
+}
+
+.app-notification-pagination {
+  padding: 2px var(--app-notification-padding-inline);
+  gap: var(--app-notification-action-gap);
+  border-top: 1px solid var(--notification-border);
+}
+
+@media (max-width: 340px) {
+  .app-notification-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-notification-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* Very short windows/zoom: use a single shell scroller to keep all actions reachable. */
+@media (max-height: 360px) {
+  .bs-anchored-popover.app-navbar-card.app-notification-popover {
+    overflow-y: auto;
+  }
+  .app-notification-popup {
+    max-height: none;
+    flex: none;
+  }
+  .app-notification-content {
+    overflow: visible;
+  }
+}
+
+@media (pointer: coarse) {
+  .app-notification-popup {
+    --app-notification-compact-height: 32px;
+  }
+}

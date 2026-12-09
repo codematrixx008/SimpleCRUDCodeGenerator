@@ -1,0 +1,39 @@
+{
+  "name": "Department",
+  "interfaceFile": "server/ptsOffice.Api/Modules/Departments/Data/IDepartmentRepository.cs",
+  "implementationFile": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+  "signatures": [
+    "Task<DepartmentDto>CreateAsync(DepartmentWritevalues,CancellationTokenct);",
+    "Task<DepartmentDto>PatchAsync(intid,DepartmentWritevalues,CancellationTokenct);",
+    "Task<DepartmentDto?>GetAsync(intid,CancellationTokenct);",
+    "Task<DepartmentDto?>GetForUpdateAsync(intid,CancellationTokenct);",
+    "Task<bool>DeleteAsync(intid,CancellationTokenct);"
+  ],
+  "methods": [
+    {
+      "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+      "start": "public async Task<DepartmentDto?> GetAsync(int id, CancellationToken ct)",
+      "sha256": "ed75321f3ea4b71e841cfbaedcfbacd4d1048a46a2bf784535b5457f26ad6ffc"
+    },
+    {
+      "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+      "start": "public async Task<DepartmentDto?> GetForUpdateAsync(int id, CancellationToken ct)",
+      "sha256": "65298173ee27a0e7892faa38e2453aea69d08ee121112d6d30d2e843b4751bc7"
+    },
+    {
+      "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+      "start": "public Task<DepartmentDto> CreateAsync(DepartmentWrite values, CancellationToken ct)",
+      "sha256": "e08d630686f975f6ef76d95c184f03734be3a309dc44ccafb78b0e3cf6241dc5"
+    },
+    {
+      "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+      "start": "public Task<DepartmentDto> PatchAsync(int id, DepartmentWrite values, CancellationToken ct)",
+      "sha256": "93c533c59c638ed5acb6e9e879d8245ae16b52512e6d090972553d8e5d5959fd"
+    },
+    {
+      "file": "server/ptsOffice.Api/Modules/Departments/Data/DepartmentRepository.cs",
+      "start": "public async Task<bool> DeleteAsync(int id, CancellationToken ct)",
+      "sha256": "d8ba26a45b925c51760affd5d4d4f3524275a572815a3595bf16cf8bfcfa8912"
+    }
+  ]
+}

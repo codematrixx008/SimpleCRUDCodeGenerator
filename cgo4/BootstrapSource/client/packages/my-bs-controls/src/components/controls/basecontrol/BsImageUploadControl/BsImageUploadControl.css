@@ -1,0 +1,19 @@
+.bs-image-upload-control {
+  width: 100%;
+}
+
+.bs-image-upload-preview-wrap {
+  margin-bottom: 0.45rem;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+}
+
+.bs-image-upload-preview {
+  width: 112px;
+  height: 88px;
+  object-fit: contain;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.375rem;
+  background: var(--bs-body-bg, #fff);
+}

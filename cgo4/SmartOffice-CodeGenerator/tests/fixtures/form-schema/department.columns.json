@@ -1,0 +1,75 @@
+[
+  {
+    "TableId": 8380,
+    "ColumnId": 83801,
+    "ColumnName": "Id",
+    "DataType": "integer",
+    "IncludedInForm": false
+  },
+  {
+    "TableId": 8380,
+    "ColumnId": 83802,
+    "ColumnName": "Name",
+    "DataType": "text",
+    "FieldName": "name",
+    "ColumnHeader": "Name",
+    "LabelKey": "Name",
+    "ControlType": "TXT",
+    "IsRequired": true,
+    "Length": 150
+  },
+  {
+    "TableId": 8380,
+    "ColumnId": 83803,
+    "ColumnName": "Code",
+    "DataType": "text",
+    "FieldName": "code",
+    "ColumnHeader": "Code",
+    "LabelKey": "Code",
+    "ControlType": "TXT",
+    "IsRequired": true,
+    "Length": 30
+  },
+  {
+    "TableId": 8380,
+    "ColumnId": 83804,
+    "ColumnName": "CityName",
+    "DataType": "text",
+    "FieldName": "cityName",
+    "ColumnHeader": "City Name",
+    "LabelKey": "CityName",
+    "ControlType": "TXT",
+    "Length": 150,
+    "ValidationSettingsJson": "{\"EmptyValue\":null}"
+  },
+  {
+    "TableId": 8380,
+    "ColumnId": 83805,
+    "ColumnName": "IsActive",
+    "DataType": "boolean",
+    "FieldName": "isActive",
+    "ColumnHeader": "Active",
+    "LabelKey": "Active",
+    "ControlType": "CHK"
+  },
+  {
+    "TableId": 8380,
+    "ColumnId": 83806,
+    "ColumnName": "CreatedUtc",
+    "DataType": "datetime",
+    "IncludedInForm": false
+  },
+  {
+    "TableId": 8380,
+    "ColumnId": 83807,
+    "ColumnName": "Category",
+    "DataType": "text",
+    "FieldName": "category",
+    "ColumnHeader": "Department Category",
+    "LabelKey": "DepartmentCategory",
+    "ControlType": "DRP",
+    "Searchable": true,
+    "OptionsJson": "[{\"Value\":\"operations\",\"LabelKey\":\"Operations\",\"Label\":\"Operations\"},{\"Value\":\"support\",\"LabelKey\":\"Support\",\"Label\":\"Support\"},{\"Value\":\"management\",\"LabelKey\":\"Management\",\"Label\":\"Management\"}]",
+    "ValidationSettingsJson": "{\"EmptyValue\":null}"
+  }
+]

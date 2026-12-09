@@ -1,0 +1,15 @@
+# UI-21 — Source implementation and verification report
+
+**Status:** Employee source implementation delivered; actual visual acceptance and build open. Parent: `SmartOffice_DN01_20261203_SourceImplemented_RuntimeAcceptanceOpen_Cumulative.zip`, 3,554 entries, CRC PASS, SHA-256 `6d86fe1bd5de6a032b28ed6a710d1cca49f08cef2bed948e1958dfa1f37feda0`. All 10 decisions and 12 rules incorporated; 130 activities tracked. 11 production files modified/new (4 generic BS presentation files, 2 locale resources, 3 Employee files, 2 reusable framework files). 598 Server/Database files byte-for-byte unchanged. No SQL/API/authorization/business change; no lockfile change. Other modules audited without changing conflicts. DN-01 profile access guard stays separate. No project-specific data touched.
+
+## Actual execution
+
+- Targeted: 22/22 checks pass, includes 8 new UI-21 tests, 6 UI-14 and 8 DN-01 contracts. Only superseded UI-14 conditional-ID assertion updated. Source and isolated pure helpers, not React mount.
+- Broader: 436 passed; 9 test-file load failures. Original DN-01 parent reproduced all nine. Eight missing `esbuild`; Toast required Node 22 strip-types. Reran Toast with `--experimental-strip-types`: 10 passed. Thus 446 distinct successful checks, 8 dependency-blocked test files; targeted checks overlap broader. No failed executable assertions in final outcomes.
+- Module structure: 15 primary/2 embedded, 110 module TSX. BS control audit: 576 TS/TSX, 0 violations. Database manifest: 141 SQL files; Base hashes and USP naming passed. Eight TS/TSX transpilation syntax checks and two locale JSON parses passed. Syntax only, not typecheck.
+- Offline npm ci ENOTCACHED; registry DNS unresolved; online attempt exceeded tool deadline. Typecheck and application build failed with missing packages/types, BS library build failed (`vite` missing). Full type correctness not established. Native .NET and SQL tools absent; connected browser unavailable (originating browser context required). No mounted UI, API, SQL, or browser screenshots. Do not mark browser gates Passed.
+- No historical acceptance status silently promoted. Existing UI-20, DN-01 and AR-02 browser gates remain open. Prior native/SQL evidence retained. See actual logs under evidence/ and integrity manifest.
+
+## Implementation details / limitations
+
+Normal GridId schema query requires an owner. The unavailable shell uses the existing chooser metadata and optional saved grid preferences, then an empty local BS grid without owner/data ports. The actual full grid for saved records is untouched. Disabled menu/toolbar and inert grid prevent mouse, keyboard and editor actions. Metadata-only API may not expose full sizing/export capabilities: use valid saved preference widths when available, verify exact geometry in real browser; no fake owner query or new API. Existing profile authorization remains hidden on access denial or pending access. Its Create shell is visible but not enabled. Those are intentional decisions to protect security, not permission changes. No additional business-specific module changes without owner approval (A01–A06 audit).

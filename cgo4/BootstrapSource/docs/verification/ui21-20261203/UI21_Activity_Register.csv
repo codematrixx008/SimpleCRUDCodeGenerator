@@ -1,0 +1,131 @@
+Task ID,Phase,Activity,Status,Evidence / Remaining closure
+UI21-P01-01,01 Baseline,Retrieve latest DN-01 cumulative ZIP,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P01-02,01 Baseline,Verify ZIP entries CRC SHA-256,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P01-03,01 Baseline,Read permanent application rules,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P01-04,01 Baseline,Create protected baseline and working copy,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P01-05,01 Baseline,Audit Employee Create/Edit conditional rendering,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P01-06,01 Baseline,Audit existing BS disabled and availability mechanisms,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P01-07,01 Baseline,Identify owner-dependent hooks and API requests,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P01-08,01 Baseline,Create implementation and verification tracker,Completed (source),"Exact parent, inspected rules and inventory; source audit and activity register."
+UI21-P02-01,02 Shared availability,Reuse existing section availability contract,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P02-02,02 Shared availability,Define saved-owner availability condition,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P02-03,02 Shared availability,Preserve header and collapse/expand,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P02-04,02 Shared availability,Preserve grid columns in disabled state,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P02-05,02 Shared availability,Disable unavailable toolbar actions,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P02-06,02 Shared availability,Prevent owner-dependent grid data requests,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P02-07,02 Shared availability,Prevent keyboard and double-click actions,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P02-08,02 Shared availability,Prevent popup editors opening,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P02-09,02 Shared availability,Display standard prerequisite message,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P02-10,02 Shared availability,Preserve existing authorization checks,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P02-11,02 Shared availability,Restore availability with saved owner,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P02-12,02 Shared availability,Preserve GridId and BS architecture,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-01,03 Employee form,Remove ID visibility dependency,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-02,03 Employee form,Display empty ID in Create,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P03-03,03 Employee form,Retain read-only ID in Edit,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-04,03 Employee form,Preserve Employee Details field order,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-05,03 Employee form,Preserve full-width Name/Description,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-06,03 Employee form,Preserve Employment layout,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-07,03 Employee form,Preserve Geography layout,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-08,03 Employee form,Preserve Numeric Values placement,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-09,03 Employee form,Display six audit fields in Create,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P03-10,03 Employee form,Preserve Extra Data JSON,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P04-01,04 Phone / Address,Always render Phone Numbers,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P04-02,04 Phone / Address,Always render Postal Addresses,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P04-03,04 Phone / Address,Apply shared availability,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P04-04,04 Phone / Address,Preserve existing grid configuration and dimensions,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P04-05,04 Phone / Address,Disable Phone actions before Save,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P04-06,04 Phone / Address,Disable Address actions before Save,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P04-07,04 Phone / Address,Prevent Phone owner data API,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P04-08,04 Phone / Address,Prevent Address owner data API,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P04-09,04 Phone / Address,Prevent stale owner context,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P04-10,04 Phone / Address,Verify availability after successful Save,Blocked,Actual saved/failed/Cancel browser flow not executed; see continuation.
+UI21-P04-11,04 Phone / Address,Preserve popup editors,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P04-12,04 Phone / Address,Preserve Phone FK and generic Address,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-01,05 Files / versions,Always render Profile File Versions,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-02,05 Files / versions,Disable history before Save,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-03,05 Files / versions,Prevent owner-access requests without saved ID,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-04,05 Files / versions,Disable version download/restore/actions,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P05-05,05 Files / versions,Preserve Photo upload in Create,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-06,05 Files / versions,Preserve Resume upload in Create,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-07,05 Files / versions,Preserve temporary file handling/Save,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-08,05 Files / versions,Preserve DN-01 profile authorization,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P05-09,05 Files / versions,Verify versions after Save,Blocked,Actual saved/failed/Cancel browser flow not executed; see continuation.
+UI21-P05-10,05 Files / versions,Verify failed Save and Cancel,Blocked,Actual saved/failed/Cancel browser flow not executed; see continuation.
+UI21-P06-01,06 Tabs / Save,Retain Documents tab in Create,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P06-02,06 Tabs / Save,Retain Notes tab in Create,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P06-03,06 Tabs / Save,Preserve record-dependent disabled state,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P06-04,06 Tabs / Save,Prevent unavailable child navigation,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P06-05,06 Tabs / Save,Preserve successful Save navigation,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P06-06,06 Tabs / Save,Refresh using persisted ID,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P06-07,06 Tabs / Save,Keep disabled after failed Save,Partial,Source mechanism/guard retained or implemented; mounted interaction and/or exact geometry still unverified.
+UI21-P06-08,06 Tabs / Save,Preserve Cancel/Back/unsaved changes,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P06-09,06 Tabs / Save,Preserve GT-16 navigation,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P06-10,06 Tabs / Save,Preserve Global Search navigation,Completed (source),Implementation or unchanged contract checked in source; runtime covered separately by T01–T25. See UI21 contract logs and guide.
+UI21-P07-01,07 Application-wide audit,Department,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-02,07 Application-wide audit,Country,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-03,07 Application-wide audit,State,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-04,07 Application-wide audit,City,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-05,07 Application-wide audit,Skill,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-06,07 Application-wide audit,Phone,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-07,07 Application-wide audit,Users,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-08,07 Application-wide audit,Roles,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-09,07 Application-wide audit,App Choices,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-10,07 Application-wide audit,Documents,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-11,07 Application-wide audit,Notes,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-12,07 Application-wide audit,Remaining module inventory,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-13,07 Application-wide audit,Shared audit field components,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P07-14,07 Application-wide audit,Comparative audit report,Completed (source),"See application-wide audit; A01–A06 remain approval candidates, not changed."
+UI21-P08-01,08 UI-20 consistency,Section horizontal gap 5px,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-02,08 UI-20 consistency,Internal form column gap 5px,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-03,08 UI-20 consistency,Default label ratio 37%,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-04,08 UI-20 consistency,Default control height 25px,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-05,08 UI-20 consistency,Normal row rhythm 28px,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-06,08 UI-20 consistency,Equal desktop columns,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-07,08 UI-20 consistency,Responsive stacking,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-08,08 UI-20 consistency,Single Detail scrollbar,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-09,08 UI-20 consistency,Light/dark theme,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-P08-10,08 UI-20 consistency,Form Layout & Size preferences,Partial,Existing UI-20 files/layout retained; related source regressions pass; actual responsive/theme browser gate open.
+UI21-T01,09 Combined verification,Open New Employee: all approved sections visible,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T02,09 Combined verification,Open saved Employee: same order and columns,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T03,09 Combined verification,Compare Employee ID placement,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T04,09 Combined verification,Compare Audit fields placement,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T05,09 Combined verification,Phone before Save disabled,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T06,09 Combined verification,Address before Save disabled,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T07,09 Combined verification,Profile Versions before Save disabled,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T08,09 Combined verification,Inspect actual network: no owner-dependent requests,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T09,09 Combined verification,Click disabled Add/Edit/Delete,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T10,09 Combined verification,Disabled keyboard shortcuts,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T11,09 Combined verification,Disabled double-click,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T12,09 Combined verification,Successful Save enables eligible sections,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T13,09 Combined verification,Failed Save retains disabled state,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T14,09 Combined verification,Cancel New Employee,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T15,09 Combined verification,Photo upload Create,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T16,09 Combined verification,Resume upload Create,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T17,09 Combined verification,Documents/Notes before Save disabled,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T18,09 Combined verification,Documents/Notes after ADMIN Save,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T19,09 Combined verification,Normal Employee unauthorized access,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T20,09 Combined verification,Profile versions no privilege expansion,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T21,09 Combined verification,Switch Edit to Create: no stale owner,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T22,09 Combined verification,Switch between saved records,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T23,09 Combined verification,Horizontal/vertical preferences,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T24,09 Combined verification,Responsive viewport comparison,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T25,09 Combined verification,Collapse/expand sections,Blocked,"Mounted app, dependencies and/or native SQL/API unavailable; exact closure in continuation guide."
+UI21-T26,09 Combined verification,TypeScript compilation,Blocked,npm restore unavailable; missing module/types or Vite. See build logs.
+UI21-T27,09 Combined verification,Production application build,Blocked,npm restore unavailable; missing module/types or Vite. See build logs.
+UI21-T28,09 Combined verification,Existing automated regressions,Partial,446 distinct successful checks; 8 esbuild suites unavailable; parent failures reproduced.
+UI21-T29,09 Combined verification,Architecture and BS audits,Completed (source),"Three audits passed; 15+2 modules, 576 TS/TSX, 141 SQL."
+UI21-T30,09 Combined verification,Protected Server/Database hashes,Completed (source),"598 Server/Database files unchanged, no deletion. Integrity report."
+UI21-P10-01,10 Documentation / delivery,Approved decision register,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-02,10 Documentation / delivery,Create/Edit comparison report,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-03,10 Documentation / delivery,Application-wide audit report,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-04,10 Documentation / delivery,Implementation report,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-05,10 Documentation / delivery,File-wise change register,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-06,10 Documentation / delivery,Permanent UI-21 developer guide,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-07,10 Documentation / delivery,Update permanent application rules,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-08,10 Documentation / delivery,Updated Master Excel,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-09,10 Documentation / delivery,Detailed UI-21 activity checklist,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-10,10 Documentation / delivery,Actual execution evidence,Completed (source),Delivered documentation/evidence; source only.
+UI21-P10-11,10 Documentation / delivery,Cumulative ZIP,Prepared,Archive and Library delivery verified externally at package completion; frozen checklist predates final uploads.
+UI21-P10-12,10 Documentation / delivery,Clean Source ZIP,Prepared,Archive and Library delivery verified externally at package completion; frozen checklist predates final uploads.
+UI21-P10-13,10 Documentation / delivery,Patch ZIP,Prepared,Archive and Library delivery verified externally at package completion; frozen checklist predates final uploads.
+UI21-P10-14,10 Documentation / delivery,CRC SHA Library upload and handoff,Prepared,Archive and Library delivery verified externally at package completion; frozen checklist predates final uploads.

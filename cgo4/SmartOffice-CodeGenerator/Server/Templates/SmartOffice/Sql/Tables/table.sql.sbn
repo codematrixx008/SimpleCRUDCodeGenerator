@@ -1,0 +1,6 @@
+-- REVIEW ONLY: fresh physical table; never run on an existing populated database.
+CREATE TABLE dbo.{{ model.table_name }}
+(
+{{ model.definitions }}
+);
+GO
