@@ -20,6 +20,9 @@ export interface SavedPagesPanelProps {
   onOpen: (pageId: number, layoutId?: number) => void;
   onRefresh: () => void;
   onNewPage: () => void;
+  pendingDeleteIds?: readonly number[];
+  onDeleteDesign?: (pageId: number, module: boolean) => void;
+  onUndoDelete?: (pageId: number) => void;
   onRelatedSource?: (payload: Extract<DragPayload,{source:'related'}>) => void;
   relatedChoices?: Record<number,string>;
   view?: ExplorerView;
@@ -28,7 +31,7 @@ export interface SavedPagesPanelProps {
 function allNodes(nodes: ExplorerNode[]): ExplorerNode[] { return nodes.flatMap(n=>[n,...allNodes(n.children??[])]); }
 const EMPTY_TABLES: TableSchemaItem[] = [];
 export default function SavedPagesPanel({ pages, tables = EMPTY_TABLES, workspaceId = 'default', selectedId, selectedLayoutId, loading, error, busy,
-  onOpen, onRefresh, onNewPage, onRelatedSource, relatedChoices, view='modules', onViewChange }: SavedPagesPanelProps) {
+  onOpen, onRefresh, onNewPage, pendingDeleteIds, onDeleteDesign, onUndoDelete, onRelatedSource, relatedChoices, view='modules', onViewChange }: SavedPagesPanelProps) {
   const [query, setQuery] = useState('');
   const [usage, setUsage] = useState<number | null>(null);
   const [menu, setMenu] = useState<{node:ExplorerNode;x:number;y:number}|null>(null);
@@ -54,13 +57,20 @@ export default function SavedPagesPanel({ pages, tables = EMPTY_TABLES, workspac
   const reveal=(n:ExplorerNode,next:ExplorerView)=>{const id=next==='pages'?(n.hostPageId??n.pageId):n.pageId; if(id==null)return;setQuery('');setUsage(null);setFocus({pageId:id,layoutId:next==='pages'?(n.hostLayoutId??n.layoutId):n.layoutId});onViewChange?.(next);};
   const reusePayload=(n:ExplorerNode):Extract<DragPayload,{source:'related'}>|undefined=>{
     const p=pages.find(p=>p.PageID===n.pageId);
-    if(!p||n.layoutId!=null||!onRelatedSource||!p.IsActive||p.LayoutType!=='Component'||p.DesignPurpose!=='Custom'||!p.ComponentName||!p.OwningModulePageID||p.PrimaryTableID==null||loading||error)return;
+    if(!p||pendingDeleteIds?.includes(p.PageID)||n.layoutId!=null||!onRelatedSource||!p.IsActive||p.LayoutType!=='Component'||p.DesignPurpose!=='Custom'||!p.ComponentName||!p.OwningModulePageID||p.PrimaryTableID==null||loading||error)return;
     const choice=relatedChoices?.[p.PageID];
     if(!choice)return;
     return {source:'related',kind:'component',tableId:p.PrimaryTableID,workspaceId,component:choice};
   };
   const actions=(n:ExplorerNode):MenuItem[]=>{
     const result:MenuItem[]=[]; const p=pages.find(p=>p.PageID===n.pageId);
+    const target = n.modulePageId ?? n.pageId;
+    if (target != null && pendingDeleteIds?.includes(target)) {
+      if (onUndoDelete) result.push({label:'Undo pending deletion',onClick:()=>onUndoDelete(target)});
+      return result;
+    }
+    if (target != null && (n.modulePageId != null || n.kind === 'design') && onDeleteDesign)
+      result.push({label:n.modulePageId != null?'Delete Module':'Delete Design',onClick:()=>onDeleteDesign(target,n.modulePageId != null)});
     const reuse=reusePayload(n);if(reuse)result.push({label:'Add to current Detail',onClick:()=>onRelatedSource?.(reuse)});
     const placement=n.hostPageId!=null&&n.hostLayoutId!=null;
     if(n.pageId!=null)result.push({label:n.layoutId!=null?'Go to placement':n.kind==='reference'?'Open Component / Design':'Open Design',onClick:()=>onOpen(n.pageId!,n.layoutId)});
@@ -77,16 +87,22 @@ export default function SavedPagesPanel({ pages, tables = EMPTY_TABLES, workspac
   const usageRoots=usage==null||view!=='pages'?roots:[...pages.flatMap(p=>(p.Nodes??[]).filter(n=>n.ComponentDesignPageID===usage||(n.ComponentDesignPageID!=null?pages.find(c=>c.PageID===n.ComponentDesignPageID)?.AddEditDesignPageID:n.AddEditDesignPageID)===usage).map(n=>({id:`find:${p.PageID}:${n.LayoutID}`,label:`${p.PageName} → ${n.Name}`,kind:'reference' as const,pageId:p.PageID,layoutId:n.LayoutID,hostPageId:p.PageID,hostLayoutId:n.LayoutID}))),...pages.filter(p=>p.AddEditDesignPageID===usage).map(p=>({id:`find:form:${p.PageID}`,label:`${p.ComponentName??p.PageName} → Add/Edit`,kind:'reference' as const,pageId:p.PageID}))];
   const toItem=(n:ExplorerNode):TreeItem=>{
     const open=expanded[n.id]??activePath.includes(n.id);
+    const target = n.modulePageId ?? n.pageId;
+    const pending = target != null && pendingDeleteIds?.includes(target);
+    const deleteLabel = n.modulePageId != null ? 'Delete module' : 'Delete design';
     const select=()=>{setFocus(null);setDiagnostic(n.diagnostic??'');if(n.pageId!=null)onOpen(n.pageId,n.layoutId);else if(n.hostPageId!=null&&n.hostLayoutId!=null)onOpen(n.hostPageId,n.hostLayoutId);};
     const options=actions(n);const reuse=reusePayload(n);
-    return {id:n.id,label:n.label,title:[n.title??n.label,n.diagnostic].filter(Boolean).join(' — '),searchText:`${n.label} ${n.title??''} ${n.diagnostic??''}`,
+    return {id:n.id,label:pending? n.label+' (pending deletion)' : n.label,title:[n.title??n.label,n.diagnostic].filter(Boolean).join(' — '),searchText:`${n.label} ${n.title??''} ${n.diagnostic??''}`,
       icon:n.kind==='folder'?'folder':n.kind==='tab'?'tabLayout':n.kind==='section'?'listLayout':n.kind==='warning'?'eyeOff':n.kind==='reference'?'arrowRight':'file',
       iconClassName:n.kind==='folder'?'folder':n.kind==='reference'?'module':'design',expanded:open,onToggle:()=>updateExpanded({[n.id]:!open}),
       selected:activePath[activePath.length-1]===n.id, disabled:busy,children:n.children?.map(toItem),
       draggable:!!reuse&&!busy,onDragStart:reuse&&!busy?e=>startDrag(e,reuse):undefined,
-      onSelect:n.kind!=='folder'?select:undefined,
+      onSelect:n.kind!=='folder'&&!pending?select:undefined,
       onContextMenu:options.length&&!busy?e=>{e.preventDefault();e.stopPropagation();setMenu({node:n,x:e.clientX,y:e.clientY});}:undefined,
-      trailing:options.length>0&&!busy?<button type="button" className="icon-mini dne-menu-trigger" title={`Actions for ${n.label}`} aria-label={`Actions for ${n.label}`} onClick={e=>{const r=e.currentTarget.getBoundingClientRect();setMenu({node:n,x:r.left,y:r.bottom});}}>⋯</button>:undefined,
+      trailing:options.length>0&&!busy?<>{target != null && (n.modulePageId != null || n.kind === 'design') && (
+        pending ? onUndoDelete && <button type="button" className="icon-mini" title="Undo pending deletion" aria-label={'Undo deletion of '+n.label} onClick={()=>onUndoDelete(target)}><Icon name="undo" /></button>
+          : onDeleteDesign && <button type="button" className="icon-mini" title={deleteLabel} aria-label={deleteLabel+' '+n.label} onClick={()=>onDeleteDesign(target,n.modulePageId != null)}><Icon name="trash" /></button>
+      )}<button type="button" className="icon-mini dne-menu-trigger" title={`Actions for ${n.label}`} aria-label={`Actions for ${n.label}`} onClick={e=>{const r=e.currentTarget.getBoundingClientRect();setMenu({node:n,x:r.left,y:r.bottom});}}>⋯</button></>:undefined,
     };
   };
   const focused=full.find(n=>n.id===activePath[activePath.length-1]);

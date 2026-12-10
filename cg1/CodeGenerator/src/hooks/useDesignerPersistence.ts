@@ -37,12 +37,12 @@ export function useDesignerPersistence(tables: TableSchema, workspaceId = 'defau
       setHasUncertainSave(!cleared);
       return cleared;
     },
-    save: (doc: Doc, reconcilePrevious = false) => run(async () => {
+    save: (doc: Doc, reconcilePrevious = false, reviewedDeletionRevisions?: ReadonlyMap<number, string>) => run(async () => {
       if(legacyWorkspaceData(workspaceId).receipt)throw new Error('Unassociated legacy Final Save receipt. Export and reconcile it in its originating workspace before saving.');
       const previousAttempt = readSaveAttempt(workspaceId);
       const payload = reconcilePrevious && previousAttempt
         ? previousAttempt
-        : prepareSaveAttempt(serializeDesignerDocument(doc), previousAttempt);
+        : prepareSaveAttempt(serializeDesignerDocument(doc, reviewedDeletionRevisions), previousAttempt);
       // If local storage is unavailable, do not initiate a write that cannot be safely reconciled.
       writeSaveAttempt(payload, workspaceId);
       let saved;

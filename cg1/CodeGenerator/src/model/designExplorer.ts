@@ -5,7 +5,7 @@ export type ExplorerView = 'modules' | 'pages';
 export type ExplorerKind = 'folder' | 'design' | 'tab' | 'section' | 'reference' | 'warning';
 export interface ExplorerNode {
   id: string; label: string; kind: ExplorerKind; title?: string;
-  pageId?: number; layoutId?: number; hostPageId?: number; hostLayoutId?: number;
+  modulePageId?: number; pageId?: number; layoutId?: number; hostPageId?: number; hostLayoutId?: number;
   children?: ExplorerNode[]; diagnostic?: string;
 }
 export const isMainDesign = (p: DesignerPage) => (!p.LayoutType || p.LayoutType === 'Page') && (!p.DesignPurpose || p.DesignPurpose === 'Main');
@@ -45,11 +45,11 @@ export function buildDesignExplorer(pages: DesignerPage[], tables: TableSchemaIt
   const design = (p: DesignerPage, id = `design:${p.PageID}`, children: ExplorerNode[] = []): ExplorerNode => {
     const owner = ownerOf(p);
     const diagnostic = isSectionDesign(p) && !owner ? 'Reusable SectionList has no valid committed owning module. Open the design, select the owner and Final Save.' : undefined;
-    return {id,label:labelOf(p),kind:'design',pageId:p.PageID,title:`${p.PageTitle || p.PageName} · ${p.LayoutType ?? 'Page'}${owner ? ` · Owner: ${owner.PageName}` : ''}${diagnostic ? ` · ${diagnostic}` : ''}`,diagnostic,children};
+    return {id,label:labelOf(p),kind:'design',pageId:p.PageID,title:`${p.PageTitle || p.PageName} Â· ${p.LayoutType ?? 'Page'}${owner ? ` Â· Owner: ${owner.PageName}` : ''}${diagnostic ? ` Â· ${diagnostic}` : ''}`,diagnostic,children};
   };
   const ref = (id: number, key: string, n: DesignerCatalogNode, name?: string): ExplorerNode => {
     const p = byId.get(id);
-    return p ? {id:key,label:name ?? labelOf(p),kind:'reference',pageId:id,hostPageId:n.HostPageID,hostLayoutId:n.LayoutID,title:`Reference to ${p.PageName} · ${p.ComponentName ?? p.DesignPurpose ?? p.LayoutType ?? 'Design'}`}
+    return p ? {id:key,label:name ?? labelOf(p),kind:'reference',pageId:id,hostPageId:n.HostPageID,hostLayoutId:n.LayoutID,title:`Reference to ${p.PageName} Â· ${p.ComponentName ?? p.DesignPurpose ?? p.LayoutType ?? 'Design'}`}
       : {id:key,label:`Missing design ${id}`,kind:'warning',hostPageId:n.HostPageID,hostLayoutId:n.LayoutID,diagnostic:`Saved reference ${id} does not resolve. Review placement and Final Save.`};
   };
   const placementWarning = (n: DesignerCatalogNode) => n.ComponentDesignPageID == null ? 'Inline / legacy SectionList. No independent component identity. Open placement and use Create Reusable SectionList, select its owning module and Final Save if an independent reusable design is intended.' : undefined;
@@ -70,12 +70,12 @@ export function buildDesignExplorer(pages: DesignerPage[], tables: TableSchemaIt
       if (seen.has(n.LayoutID)) return [];
       const children = walk(n.LayoutID,new Set([...seen,n.LayoutID]));
       if (n.LayoutType === 'Row') return children; // legacy row is a layout wrapper, not a design
-      const node: ExplorerNode = {id:`layout:${p.PageID}:${n.LayoutID}`,label:n.Name,kind:n.LayoutType==='Section'?'section':'tab',pageId:p.PageID,layoutId:n.LayoutID,title:`${n.Name} · ${n.SectionType ?? n.TabType ?? n.LayoutType}`,diagnostic:placementWarning(n) && isPlacement(n) ? placementWarning(n) : undefined,children:[...children,...placementChildren(n)]};
+      const node: ExplorerNode = {id:`layout:${p.PageID}:${n.LayoutID}`,label:n.Name,kind:n.LayoutType==='Section'?'section':'tab',pageId:p.PageID,layoutId:n.LayoutID,title:`${n.Name} Â· ${n.SectionType ?? n.TabType ?? n.LayoutType}`,diagnostic:placementWarning(n) && isPlacement(n) ? placementWarning(n) : undefined,children:[...children,...placementChildren(n)]};
       return [node];
     });
     return p.RootLayoutID == null ? [] : walk(p.RootLayoutID,new Set([p.RootLayoutID]));
   };
-  const usageNodes = (p: DesignerPage) => (usages.get(p.PageID) ?? []).map(n=>({id:`usage:${p.PageID}:${n.HostPageID}:${n.LayoutID}`,label:`${byId.get(n.HostPageID)?.PageName ?? n.HostPageID} → ${n.Name}`,kind:'reference' as const,pageId:n.HostPageID,layoutId:n.LayoutID,hostPageId:n.HostPageID,hostLayoutId:n.LayoutID}));
+  const usageNodes = (p: DesignerPage) => (usages.get(p.PageID) ?? []).map(n=>({id:`usage:${p.PageID}:${n.HostPageID}:${n.LayoutID}`,label:`${byId.get(n.HostPageID)?.PageName ?? n.HostPageID} â†’ ${n.Name}`,kind:'reference' as const,pageId:n.HostPageID,layoutId:n.LayoutID,hostPageId:n.HostPageID,hostLayoutId:n.LayoutID}));
   const ownDesign = (p: DesignerPage) => {
     const children: ExplorerNode[] = [];
     if (p.AddEditDesignPageID != null) {
@@ -87,7 +87,7 @@ export function buildDesignExplorer(pages: DesignerPage[], tables: TableSchemaIt
     return design(p,`design:${p.PageID}`,children);
   };
   const reusable = pages.filter(p=>isSectionDesign(p)&&p.IsActive&&p.PrimaryTableID!=null&&!!ownerOf(p)&&(p.AddEditDesignPageID==null||pages.some(f=>f.PageID===p.AddEditDesignPageID&&f.IsActive&&f.LayoutType==='Popup'&&f.DesignPurpose==='AddEdit'&&f.PrimaryTableID===p.PrimaryTableID)));
-  const reusableFolder = () => folder('reusable-components','Reusable Components',sort(reusable.map(p=>{const n=ownDesign(p);return {...n,id:`reusable:${p.PageID}`,kind:'reference' as const,title:`Drag to a Detail section · ${n.title??n.label}`,children:undefined};})));
+  const reusableFolder = () => folder('reusable-components','Reusable Components',sort(reusable.map(p=>{const n=ownDesign(p);return {...n,id:`reusable:${p.PageID}`,kind:'reference' as const,title:`Drag to a Detail section Â· ${n.title??n.label}`,children:undefined};})));
   if (view === 'pages') {
     const roots = sort(main.map(p=>design(p,`page:${p.PageID}`,hierarchy(p))));
     const independent = pages.filter(p=>!isMainDesign(p) && !(usages.get(p.PageID)?.length));
@@ -97,20 +97,23 @@ export function buildDesignExplorer(pages: DesignerPage[], tables: TableSchemaIt
   }
   const groups = new Map<string,{label:string; categories:Map<string,ExplorerNode[]>}>();
   const ensure = (id:string,label:string) => { let g=groups.get(id); if(!g){g={label,categories:new Map()};groups.set(id,g);} return g; };
-  const groupFor = (p: DesignerPage) => { const owner=ownerOf(p); return owner ? ensure(`owner:${owner.PageID}`,tableNames.get(owner.PrimaryTableID ?? -1) && (mainByTable.get(owner.PrimaryTableID ?? -1)?.length ?? 0)===1 ? tableNames.get(owner.PrimaryTableID ?? -1)! : owner.PageName) : ensure(`unassigned:${p.PrimaryTableID ?? 'none'}`,`${tableNames.get(p.PrimaryTableID ?? -1) ?? (p.PrimaryTableID==null?'Unassigned':`Table ${p.PrimaryTableID}`)} · Unassigned`); };
+  const groupFor = (p: DesignerPage) => { const owner=ownerOf(p); return owner ? ensure(`owner:${owner.PageID}`,tableNames.get(owner.PrimaryTableID ?? -1) && (mainByTable.get(owner.PrimaryTableID ?? -1)?.length ?? 0)===1 ? tableNames.get(owner.PrimaryTableID ?? -1)! : owner.PageName) : ensure(`unassigned:${p.PrimaryTableID ?? 'none'}`,`${tableNames.get(p.PrimaryTableID ?? -1) ?? (p.PrimaryTableID==null?'Unassigned':`Table ${p.PrimaryTableID}`)} Â· Unassigned`); };
   const add = (g:ReturnType<typeof ensure>,category:string,node:ExplorerNode) => g.categories.set(category,[...(g.categories.get(category)??[]),node]);
   for (const p of pages) add(groupFor(p),categoryOf(p),ownDesign(p));
   for (const n of placements) {
     const host = byId.get(n.HostPageID); if(!host)continue;
-    if(n.ComponentDesignPageID != null) add(groupFor(host),'Used Components', { ...ref(n.ComponentDesignPageID,`host:${n.HostPageID}:${n.LayoutID}`,n), title:`${host.PageName} → ${n.Name}`,children:[...placementChildren(n).filter(c=>!c.id.endsWith(':component'))] });
+    if(n.ComponentDesignPageID != null) add(groupFor(host),'Used Components', { ...ref(n.ComponentDesignPageID,`host:${n.HostPageID}:${n.LayoutID}`,n), title:`${host.PageName} â†’ ${n.Name}`,children:[...placementChildren(n).filter(c=>!c.id.endsWith(':component'))] });
     else {
       const owners=n.GridTableID==null?[]:mainByTable.get(n.GridTableID)??[];
-      const g=owners.length===1?groupFor(owners[0]):ensure(`unassigned:${n.GridTableID??'none'}`,`${tableNames.get(n.GridTableID??-1)??'Unassigned'} · Unassigned`);
+      const g=owners.length===1?groupFor(owners[0]):ensure(`unassigned:${n.GridTableID??'none'}`,`${tableNames.get(n.GridTableID??-1)??'Unassigned'} Â· Unassigned`);
       add(g,'Inline Sections',{id:`inline:${n.HostPageID}:${n.LayoutID}`,label:n.Name,kind:'section',pageId:n.HostPageID,layoutId:n.LayoutID,hostPageId:n.HostPageID,hostLayoutId:n.LayoutID,title:`Placed in ${host.PageName} (not an independent design)`,diagnostic:placementWarning(n),children:placementChildren(n)});
     }
   }
   const categories=['Pages','Sections','Forms / Popups','Lookups','Search Designs','Other Designs','Inline Sections','Used Components'];
   const roots=sort([...groups].map(([id,g])=>folder(id,g.label,categories.filter(c=>g.categories.has(c)).map(c=>folder(`${id}:${c}`,c,sort(g.categories.get(c)!))))));
+  for (const root of roots) {
+    if (root.id.startsWith('owner:')) root.modulePageId = Number(root.id.slice('owner:'.length));
+  }
   if(reusable.length)roots.push(reusableFolder());
   return roots;
 }

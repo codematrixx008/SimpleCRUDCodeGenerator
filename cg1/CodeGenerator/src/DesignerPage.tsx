@@ -1,5 +1,8 @@
 import GenerateProjectDialog from './components/generation/GenerateProjectDialog';
 import { validateProjectGeneration } from './model/generationEligibility';
+import { discardDesignerDrafts } from './model/discardDesignerDrafts';
+import { restorePendingDesignerDeletion } from './model/designerPendingDeletion';
+import { mergeLoadedDesignerDocument } from './model/mergeLoadedDesignerDocument';
 import { relatedDesignUsages } from './model/relatedDesignUsage';
 import { pendingRelatedMetadata, findRelatedMetadataBlocker, removeReviewedRelatedDraft, type RelatedMetadataBlocker } from './services/relatedMetadataGuard';
 import { relatedDraftAlreadyCommitted } from './model/relatedMetadataDraftState';
@@ -154,6 +157,7 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
   const [metadataResolutionError,setMetadataResolutionError]=useState('');
   useGuardDocument({ dirty: store.dirty, busy: persistence.busy || startupPending || loadingPage || !!metadataEdit || !!metadataBlocker, saveDraft: store.saveNow, discard: store.discard });
   const [savedPagesOpen, setSavedPagesOpen] = useState(false);
+  const [closeDraftKeys, setCloseDraftKeys] = useState<string[]>([]);
   const [generationTarget, setGenerationTarget] = useState(false);
 
   const tabs = useDesignerDocumentTabs(doc, workspaceId, resolvePageLocation(doc, initialLocation).pageId);
@@ -162,8 +166,22 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
     setActivePath(path);
     tabs.setState(state => path.pageId ? activateDesignTab(state,path.pageId) : {...state,activeKey:null});
   };
+  const [deletionReview, setDeletionReview] = useState<{
+    title: string; designs: string[]; links: string[]; blocked: boolean; confirm: () => void;
+  } | null>(null);
   const pendingSummary = useMemo(() => pendingDesignerSummary(doc), [doc]);
   const pendingRoots = useMemo(()=>new Set([...pendingSummary.direct,...pendingSummary.affected]),[pendingSummary]);
+  const savedDeletions = doc.pendingPageDeletes ?? [];
+  const pendingMetadata = pendingRelatedMetadata(doc, catalog.pages);
+  const saveDetails = [
+    ...doc.pages.filter(p => pendingRoots.has(p.id)).map(p => p.name + (p.legacyConversion ? ' - Legacy conversion' :
+      pendingSummary.affected.has(p.id) ? ' - Dependency affected' : ' - Design changes')),
+    ...savedDeletions.map(id => (doc.persistence?.committed.AppPages.find(p => p.PageID === id)?.PageName ?? 'Design #' + id) + ' - Pending deletion'),
+    ...(store.dirty ? ['Local edits pending browser draft save'] : []),
+    ...(pendingMetadata ? [pendingMetadata] : []),
+    ...(persistence.hasUncertainSave ? ['Previous Final Save needs reconciliation'] : []),
+    ...(store.storageError || tabs.storageError ? ['Browser recovery storage needs repair'] : []),
+  ];
   const [selection, setSelection] = useState<Selection | null>(null);
   const [selectedControlIds, setSelectedControlIds] = useState<string[]>([]);
   const [controlListSelection, setControlListSelection] = useState<string[]>([]);
@@ -1103,6 +1121,105 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
     store.commit((d) => ids.reduce((next, id) => updateNode(next, id, { locked }), d));
   };
 
+  const deletionBlocked = startupPending || loadingPage || persistence.busy || persistence.hasUncertainSave ||
+    !!metadataEdit || !!metadataBlocker || !!store.storageError || !!tabs.storageError;
+
+  const undoPendingDelete = (pageId: number) => {
+    if (deletionBlocked) {
+      notify('Resolve the pending Designer operation before restoring this design.', 'warn');
+      return;
+    }
+    try {
+      if (!store.ref.current.pendingPageDeletes?.includes(pageId)) return;
+      store.commit(d => restorePendingDesignerDeletion(d, pageId));
+      notify('Saved design restored to the draft.');
+    } catch (failure) {
+      notify(getApiFailure(failure).message, 'warn');
+    }
+  };
+
+  const stageDesignDeletion = async (target: string | number, module = false) => {
+    if (deletionBlocked || opening.current || deletionReview) {
+      notify('Resolve the pending Designer operation before deleting.', 'warn');
+      return;
+    }
+    if (catalog.loading || catalog.error) {
+      notify('Refresh the design catalog before deleting a design.', 'warn');
+      return;
+    }
+    const before = store.ref.current;
+    let working = before;
+    const pageIdOf = (key: string) => working.persistence?.identities[key]?.entityId;
+    const loadRoot = async (pageId: number) => {
+      if (!working.pages.some(p => pageIdOf(p.id) === pageId))
+        working = mergeLoadedDesignerDocument(working, await persistence.load(pageId));
+    };
+    opening.current = true;
+    setLoadingPage(true);
+    try {
+      if (typeof target === 'number') await loadRoot(target);
+      const root = working.pages.find(p => typeof target === 'number' ? pageIdOf(p.id) === target : p.id === target);
+      if (!root) throw new Error('The requested design is missing.');
+      const rootId = pageIdOf(root.id);
+      const targets = new Set([root.id]);
+      if (module && rootId != null) {
+        const owners = relatedDesignUsages(working, catalog.pages, root).filter(usage => usage.role === 'Owning module');
+        for (const owner of owners) {
+          if (owner.pageId != null) await loadRoot(owner.pageId);
+          const owned = working.pages.find(p => owner.clientKey === p.id || owner.pageId != null && owner.pageId === pageIdOf(p.id));
+          if (owned) targets.add(owned.id);
+        }
+        for (const owned of working.pages.filter(p => targets.has(p.id))) {
+          const form = owned.sectionComponent;
+          if (!form) continue;
+          if (form.AddEditDesignPageID != null && !before.pendingPageDeletes?.includes(form.AddEditDesignPageID))
+            await loadRoot(form.AddEditDesignPageID);
+          const linked = working.pages.find(p => form.addEditClientKey === p.id || form.AddEditDesignPageID != null && form.AddEditDesignPageID === pageIdOf(p.id));
+          if (linked) targets.add(linked.id);
+        }
+      }
+      const designs = working.pages.filter(p => targets.has(p.id));
+      const deletedIds = designs.flatMap(p => {
+        const id = pageIdOf(p.id);
+        return id != null ? [id] : [];
+      });
+      const registered = working.persistence?.committed.AppPages.find(p => deletedIds.includes(p.PageID) && p.CrudModuleID != null);
+      if (registered) throw new Error(registered.PageName + ' is registered under MPM. Its deletion requires the reviewed shared-artifact retirement workflow.');
+      if (designs.some(p => p.locked)) throw new Error('Unlock the designs before deleting them.');
+      const links = designs.flatMap(p => relatedDesignUsages(working, catalog.pages, p).map(usage => ({
+        ...usage,
+        internal: usage.pageId != null ? deletedIds.includes(usage.pageId) :
+          usage.clientKey != null && targets.has(locate(working, usage.clientKey)?.page.id ?? ''),
+        design: p.name,
+      })));
+      const external = links.filter(link => !link.internal);
+      const source = (p: PageNode) => working.schemas.tables.tables.find(table => table.id === p.primaryTableId)?.name
+        ?? (p.primaryTableId != null ? 'Table ' + p.primaryTableId : 'No primary table');
+      setDeletionReview({
+        title: module ? 'Delete Module' : 'Delete Design',
+        designs: designs.map(p => p.name + ' (' + source(p) + ')'),
+        links: links.map(link => link.design + ' - ' + link.role + ' - ' + link.label + (link.internal ? '' : ' (blocks deletion)')),
+        blocked: external.length > 0,
+        confirm: () => {
+          setDeletionReview(null);
+          if (store.ref.current !== before) {
+            notify('The working draft changed. Review the deletion again.', 'warn');
+            return;
+          }
+          store.commit(() => ({...working, pages:working.pages.filter(p => !targets.has(p.id)),
+            pendingPageDeletes:[...new Set([...(working.pendingPageDeletes ?? []), ...deletedIds])]}));
+          if (active.pageId && targets.has(active.pageId)) resetSelection();
+          notify(deletedIds.length ? 'Deletion pending. Final Save commits it to SQL.' : 'Design removed from the draft.', 'warn');
+        },
+      });
+    } catch (failure) {
+      notify(getApiFailure(failure).message, 'warn');
+    } finally {
+      opening.current = false;
+      setLoadingPage(false);
+    }
+  };
+
   const removeById = (id: string): boolean => {
     const found = locate(doc, id, active.pageId);
     if (!found) return false;
@@ -1112,22 +1229,7 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
       return false;
     }
     if (found.kind === 'Page') {
-      if (catalog.loading || catalog.error) { notify('Refresh the design catalog before deleting a definition.', 'warn'); return false; }
-      const usages=relatedDesignUsages(store.ref.current,catalog.pages,found.page);
-      if(usages.length){notify(`Cannot delete a referenced design. Used by ${usages[0].label}${usages.length>1?` and ${usages.length-1} more`:''}. Remove the references first.`, 'warn');return false;}
-      askConfirm(`Delete page “${found.page.name}” and all its contents?`, 'Delete page').then((ok) => {
-        if (!ok) return;
-        const current=store.ref.current.pages.find(p=>p.id===id);
-        if(!current || catalog.loading || catalog.error || relatedDesignUsages(store.ref.current,catalog.pages,current).length){notify('Design references changed. Review usages before deleting.', 'warn');return;}
-        store.commit((d) => {
-          const next = removeNode(d, id);
-          const pageID = d.persistence?.identities[id]?.entityId;
-          return pageID ? { ...next, pendingPageDeletes: [...new Set([...(d.pendingPageDeletes ?? []), pageID])] } : next;
-        });
-        if (selectedControlIds.includes(id)) setSelectedControlIds([]);
-        if (selection?.id === id) setSelection(null);
-        notify('Page removed from draft. Final Save commits the deletion.', 'warn');
-      });
+      void stageDesignDeletion(id);
       return false;
     }
     store.commit((d) => removeNode(d, id));
@@ -1665,19 +1767,51 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
     notify(ok ? 'Draft saved to this browser' : 'Could not save draft', ok ? 'ok' : 'warn');
   };
 
+  const reviewingDeletionSave = useRef(false);
   const finalSave = async () => {
-    if (startupPending || loadingPage || persistence.busy || metadataEdit || metadataBlocker) return;
+    if (startupPending || loadingPage || persistence.busy || metadataEdit || metadataBlocker || deletionReview || closeDraftKeys.length || reviewingDeletionSave.current) return;
     if(store.storageError||tabs.storageError){notify('Repair recovery storage with Save Draft before Final Save.','warn');return;}
     const reconcilePrevious = persistence.hasUncertainSave;
     if(!reconcilePrevious&&guardRelatedMetadata())return;
+    const current = store.ref.current;
+    const protectedDeletions = current.persistence?.committed.AppPages.filter(p =>
+      p.CrudModuleID != null && current.pendingPageDeletes?.includes(p.PageID)) ?? [];
+    if (!reconcilePrevious && protectedDeletions.length) {
+      notify('Undo the pending deletion of ' + protectedDeletions.map(p => p.PageName).join(', ') +
+        ' in Module Explorer. MPM retirement requires a separate reviewed workflow.', 'warn');
+      return;
+    }
     if (reconcilePrevious && !(await askConfirm(
       'Retry the exact earlier Final Save request? Its committed response will replace the current working design. Export any newer local edits first.',
       'Reconcile Previous Final Save',
     ))) return;
-    if (!reconcilePrevious && store.ref.current.pendingPageDeletes?.length && !(await askConfirm(
-      'Permanently delete the selected saved pages and their owned layout metadata? Shared grid definitions and unrelated pages will be protected.',
-      'Confirm Saved Page Deletion',
-    ))) return;
+    const reviewedDeletionRevisions = new Map<number, string>();
+    if (!reconcilePrevious && current.pendingPageDeletes?.length) {
+      reviewingDeletionSave.current = true;
+      try {
+        const latestDesigns = [];
+        for (const id of current.pendingPageDeletes) {
+          const incoming = (await persistence.load(id)).persistence?.committed;
+          const page = incoming?.AppPages.find(entry => entry.PageID === id);
+          const revision = incoming?.Revisions[String(id)];
+          if (!page || !revision) throw new Error('Could not verify saved design #' + id + '.');
+          if (page.CrudModuleID != null) throw new Error(page.PageName + ' is registered under MPM. Undo its pending deletion in Saved Designs.');
+          const changed = revision !== current.persistence?.committed.Revisions[String(id)];
+          latestDesigns.push(page.PageName + ' (#' + id + ')' + (changed ? ' [changed in SQL since it was staged]' : ''));
+          reviewedDeletionRevisions.set(id, revision);
+        }
+        if (store.ref.current !== current) throw new Error('The working draft changed. Review Final Save again.');
+        if (!(await askConfirm(
+          'Permanently delete ' + latestDesigns.join(', ') + ' and their owned layout metadata? This uses the saved SQL revisions just checked.',
+          'Confirm Saved Design Deletion',
+        ))) return;
+      } catch (failure) {
+        notify(getApiFailure(failure).message, 'warn');
+        return;
+      } finally {
+        reviewingDeletionSave.current = false;
+      }
+    }
     if (!reconcilePrevious && store.ref.current.pages.some((page) => page.legacyConversion) && !(await askConfirm(
       'Save the proposed legacy layout conversion? Parent Tab and canvas placements will be normalized. Existing child and section IDs are retained. Missing field placements are not invented.',
       'Confirm Legacy Conversion',
@@ -1694,9 +1828,11 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
           return;
         }
       }
+      if (reviewedDeletionRevisions.size && store.ref.current !== current)
+        throw new Error('The working draft changed. Review Final Save again.');
       if (!store.persistRecovery()) throw new Error('Browser recovery storage is unavailable. Save or export the draft before Final Save.');
       const submitted = store.ref.current;
-      const saved = await persistence.save(submitted, reconcilePrevious);
+      const saved = await persistence.save(submitted, reconcilePrevious, reviewedDeletionRevisions);
       if (store.ref.current !== submitted) {
         // Keep newer edits and the durable request receipt. A successful response
         // does not authorize replacing a document changed while saving.
@@ -1745,13 +1881,31 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
     if(!store.ref.current.pages.some(p=>p.id===key))return;
     resetSelection();setActive(locationFor(store.ref.current,key));setSelection({kind:'Page',id:key});
   };
-  const closeTabs = async (keys:string[]) => {
-    if(!keys.length || persistence.busy || loadingPage)return;
-    const affected=store.ref.current.pages.filter(p=>keys.includes(p.id)&&pendingRoots.has(p.id));
-    if(affected.length && !(await askConfirm(`Keep drafts and close ${affected.map(p=>p.name).join(', ')}? Final Save All still includes them.`, 'Keep Draft & Close')))return;
-    if(!store.persistRecovery()){notify('Browser recovery unavailable; tabs remain open.','warn');return;}
-    const next=closeDesignTabs(tabs.state,keys);tabs.setState(next);
-    if(keys.includes(active.pageId??'')){resetSelection();setActivePath(next.activeKey?locationFor(store.ref.current,next.activeKey):{pageId:null,tabId:null,childId:null});}
+  const closeTabs = (keys: string[], choice?: 'discard' | 'keep') => {
+    if (!keys.length || persistence.busy || loadingPage || persistence.hasUncertainSave) return;
+    if (!choice && keys.some(key => pendingSummary.direct.has(key))) {
+      setCloseDraftKeys(keys);
+      return;
+    }
+    try {
+      if (choice === 'discard') {
+        const selected = new Set(keys.filter(key => pendingSummary.direct.has(key)));
+        store.discardDesigns(working => discardDesignerDrafts(working, selected));
+      } else if (!store.persistRecovery()) {
+        throw new Error('Browser recovery unavailable; tabs remain open.');
+      }
+    } catch (failure) {
+      setCloseDraftKeys([]);
+      notify(getApiFailure(failure).message, 'warn');
+      return;
+    }
+    setCloseDraftKeys([]);
+    const next = closeDesignTabs(tabs.state, keys);
+    tabs.setState(next);
+    if (keys.includes(active.pageId ?? '')) {
+      resetSelection();
+      setActivePath(next.activeKey ? locationFor(store.ref.current, next.activeKey) : {pageId:null,tabId:null,childId:null});
+    }
   };
   const openSavedPages = () => {
     if (startupPending || loadingPage || persistence.busy) return;
@@ -1762,7 +1916,7 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
   const loadSavedPage = async (pageId:number,targetLayoutId?:number) => {
     if(opening.current || persistence.busy)throw new Error('A Designer operation is already in progress.');
     const before=store.ref.current;
-    if(before.pendingPageDeletes?.includes(pageId))throw new Error('This design is pending deletion. Undo deletion before opening.');
+    if(before.pendingPageDeletes?.includes(pageId))throw new Error('This design is pending deletion. Use Undo pending deletion in Module Explorer to open it.');
     let working=before;
     let root=working.pages.find(p=>working.persistence?.identities[p.id]?.entityId===pageId);
     opening.current=true;
@@ -1877,7 +2031,7 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
         e.preventDefault();
         return;
       }
-      if (childDraft || newPageOpen || newTabDialog.open || importTabsOpen || confirmDialog?.open || schemaModal.open || e.defaultPrevented) return;
+      if (childDraft || newPageOpen || newTabDialog.open || importTabsOpen || confirmDialog?.open || savedPagesOpen || deletionReview || closeDraftKeys.length || schemaModal.open || e.defaultPrevented) return;
       const t = e.target as HTMLElement;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || t.isContentEditable || t.closest('.saved-pages-panel')) return;
       const mod = e.ctrlKey || e.metaKey;
@@ -2055,8 +2209,8 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
         onOpenSaved={openSavedPages}
         onFinalSave={finalSave}
         saveStatus={startupPending || loadingPage ? 'Loading saved design…' : persistence.busy ? 'Saving…' : persistence.hasUncertainSave ? 'Save outcome uncertain' :
-          store.storageError || tabs.storageError ? 'Recovery storage needs repair (Save Draft)'  : hasPendingDesignerChanges(doc) ? `Pending SQL save: ${pendingRoots.size} design(s)${store.dirty ? " · local edits" : ""}` : store.dirty ? 'Unsaved local edits' : 'No pending changes'}
-        saveStatusTitle={doc.pages.filter(p=>pendingRoots.has(p.id)).map(p=>p.name+(pendingSummary.affected.has(p.id)?" (dependency affected)":" (direct edit)")).join(", ") + (doc.pendingPageDeletes?.length ? ` · ${doc.pendingPageDeletes.length} pending deletion(s)` : "")}
+          store.storageError || tabs.storageError ? 'Recovery storage needs repair (Save Draft)'  : hasPendingDesignerChanges(doc) ? `Pending SQL save: ${pendingRoots.size + savedDeletions.length} design(s)${store.dirty ? " · local edits" : ""}` : store.dirty ? 'Unsaved local edits' : pendingMetadata ? 'Pending metadata draft' : 'No pending changes'}
+        saveDetails={saveDetails}
         autosave={autosave}
         onToggleAutosave={toggleAutosave}
       />
@@ -2102,6 +2256,8 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
               loading: catalog.loading, error: catalog.error, busy: startupPending || loadingPage || persistence.busy,
               selectedLayoutId: selection ? doc.persistence?.identities[selection.id]?.layoutId ?? null : null,
               onRelatedSource: (payload)=>dropPayload(payload, selectedSection?.sectionType==='List'&&!selectedSection.gridSettings&&!selectedSection.relatedGrid ? {kind:'section',sectionId:selectedSection.id} : {kind:'child',childId:activeChild?.id}),
+              pendingDeleteIds: savedDeletions, onUndoDelete: undoPendingDelete,
+              onDeleteDesign: (id, module) => { void stageDesignDeletion(id, module); },
               onOpen: (id, layoutId) => { void openPageFromSidebar(id, layoutId); }, onRefresh: () => { void catalog.refresh(); }, onNewPage: addPage }}
             can={can}
             sectionsBlocked={sectionsBlocked}
@@ -2125,7 +2281,7 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
         )}
         <Designer
           pages={doc.pages}
-          documentTabs={{state:tabs.state,pending:pendingRoots,onActivate:activateTab,onClose:keys=>{void closeTabs(keys);},onPin:key=>tabs.setState(state=>pinDesignTab(state,key)),onReorder:(from,to)=>tabs.setState(state=>reorderDesignTab(state,from,to))}}
+          documentTabs={{state:tabs.state,pending:pendingRoots,onActivate:activateTab,onClose:closeTabs,onPin:key=>tabs.setState(state=>pinDesignTab(state,key)),onReorder:(from,to)=>tabs.setState(state=>reorderDesignTab(state,from,to))}}
           page={page}
           expanded={expanded}
           onToggleExpanded={() => setCanvasExpanded(!expanded)}
@@ -2223,11 +2379,40 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
         onClose={() => setNewTabDialog({ open: false, targetPageId: null, suggested: '' })}
       />
 
+      {deletionReview && <Modal compact labelId="delete-design-title" onClose={()=>setDeletionReview(null)}>
+        <div className="modal-head"><h3 id="delete-design-title">{deletionReview.title}</h3></div>
+        <div className="dialog-body">
+          <strong>Designs and primary tables</strong>
+          <ul>{deletionReview.designs.map((design, index)=><li key={index}>{design}</li>)}</ul>
+          {deletionReview.links.length > 0 && <>
+            <strong>Linked designs and placements</strong>
+            <ul>{deletionReview.links.map((link, index)=><li key={index}>{link}</li>)}</ul>
+          </>}
+          <p>{deletionReview.blocked ? 'Remove or reassign the references from other designs before deleting.' :
+            'Stage this deletion in the draft. Final Save applies saved-design deletions to SQL.'}</p>
+        </div>
+        <div className="modal-foot">
+          <button className="btn" onClick={()=>setDeletionReview(null)}>{deletionReview.blocked ? 'Close' : 'Cancel'}</button>
+          {!deletionReview.blocked && <button className="btn primary" onClick={deletionReview.confirm}>Stage deletion</button>}
+        </div>
+      </Modal>}
+      {closeDraftKeys.length > 0 && <Modal compact labelId="close-design-draft-title" onClose={()=>setCloseDraftKeys([])}>
+        <div className="modal-head"><h3 id="close-design-draft-title">Close design with pending changes</h3></div>
+        <div className="dialog-body">
+          <p>{doc.pages.filter(p => closeDraftKeys.includes(p.id) && pendingSummary.direct.has(p.id)).map(p => p.name).join(', ')}</p>
+          <p>Discard removes new designs and restores existing designs to their last SQL save. Keeping the draft includes the changes in Final Save.</p>
+          <p className="muted small">Discard also clears Designer undo and redo history.</p>
+        </div>
+        <div className="modal-foot">
+          <button type="button" className="btn" data-initial-focus onClick={()=>setCloseDraftKeys([])}>Cancel</button>
+          <button type="button" className="btn danger" onClick={()=>closeTabs(closeDraftKeys, 'discard')}>Discard &amp; Close</button>
+          <button type="button" className="btn primary" onClick={()=>closeTabs(closeDraftKeys, 'keep')}>Keep Draft &amp; Close</button>
+        </div>
+      </Modal>}
       <ConfirmDialog
         open={!!confirmDialog?.open}
         title={confirmDialog?.title || 'Confirm'}
         message={confirmDialog?.message || ''}
-        confirmLabel={confirmDialog?.title === "Keep Draft & Close" ? "Keep Draft & Close" : undefined}
         onConfirm={() => closeConfirm(true)}
         onClose={() => closeConfirm(false)}
       />
@@ -2256,7 +2441,8 @@ export default function DesignerPage({ tables, workspaceId = 'default', onNaviga
       {metadataEdit&&metadataCatalog&&(metadataEdit.columnId!=null?
         <EmbeddedColumnProperties key={`${metadataEdit.tableId}:${metadataEdit.columnId}`} catalog={metadataCatalog} tableId={metadataEdit.tableId} columnId={metadataEdit.columnId} onCommit={committedMetadata} onClose={()=>setMetadataEdit(null)}/>:
         <EmbeddedTableProperties key={metadataEdit.tableId} catalog={metadataCatalog} tableId={metadataEdit.tableId} onCommit={committedMetadata} onClose={()=>setMetadataEdit(null)}/>)}
-      <SavedPagesDialog open={savedPagesOpen} onOpen={loadSavedPage} onClose={() => setSavedPagesOpen(false)} />
+      <SavedPagesDialog onDelete={id => { void stageDesignDeletion(id); }} onUndoDelete={undoPendingDelete}
+        pendingDeleteIds={savedDeletions} open={savedPagesOpen} onOpen={loadSavedPage} onClose={() => setSavedPagesOpen(false)} />
       {(startupPending || loadingPage || persistence.busy) && !savedPagesOpen && (
         <Modal compact labelId="designer-saving-title" onClose={() => {}}>
           <div className="modal-head"><h3 id="designer-saving-title">{startupPending || loadingPage ? 'Open Saved Page' : 'Final Save'}</h3></div>

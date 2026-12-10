@@ -151,6 +151,30 @@ export function useDoc(autosave: boolean, tables: TableSchema, workspaceId = 'de
     } catch { return false; }
   }, [saved, set, docKey, recoveryKey]);
 
+  /** Apply an explicit discard to the working copy and its browser checkpoint. */
+  const discardDesigns = useCallback((reset: DocUpdater) => {
+    if (blocked.current) throw new Error('Repair browser recovery before discarding designs.');
+    const next = reset(ref.current);
+    const checkpoint = reset(saved);
+    const previousRecovery = localStorage.getItem(recoveryKey);
+    try {
+      localStorage.setItem(recoveryKey, JSON.stringify(next));
+      localStorage.setItem(docKey, JSON.stringify(checkpoint));
+    } catch (failure) {
+      try {
+        if (previousRecovery === null) localStorage.removeItem(recoveryKey);
+        else localStorage.setItem(recoveryKey, previousRecovery);
+      } catch { /* keep the current in-memory draft if storage fails */ }
+      throw failure;
+    }
+    // Discarded draft edits must not reappear through Undo or Redo.
+    undoStack.current = [];
+    redoStack.current = [];
+    last.current = {key:null,t:0};
+    setSaved(checkpoint);
+    set(next);
+  }, [saved, set, docKey, recoveryKey]);
+
   // Global metadata commits are not layout Undo operations. Rebase every snapshot.
   const refreshMetadata = useCallback((tables: TableSchema): boolean => {
     const next = refreshDesignerMetadata(ref.current,tables);
@@ -232,6 +256,7 @@ export function useDoc(autosave: boolean, tables: TableSchema, workspaceId = 'de
     storageError,
     repairStorage,
     discard,
+    discardDesigns,
     ref,
     commit,
     live,

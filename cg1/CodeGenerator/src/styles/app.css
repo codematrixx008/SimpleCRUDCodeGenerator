@@ -198,6 +198,32 @@ button:disabled { cursor: default; opacity: 0.42; }
 .brand-name { font-weight: var(--fw-heavy); font-size: var(--fs-base); letter-spacing: var(--ls-micro); }
 .brand-sub { font-size: var(--fs-2xs); color: var(--muted); text-transform: uppercase; letter-spacing: var(--ls-wider); }
 .menus { display: flex; gap: 0; }
+.saved-design-rows { list-style: none; padding: 0; margin: 0; overflow: auto; max-height: 55vh; }
+.saved-design-rows li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.saved-design-rows li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.saved-design-rows small { display: block; color: var(--muted); }
+.designer-save-status { position: relative; }
+.designer-save-trigger { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 4px; }
+.designer-save-trigger:hover { text-decoration: underline; }
+.designer-save-details {
+  display: none;
+  position: absolute;
+  z-index: 50;
+  top: 100%;
+  right: 0;
+  width: min(320px, 80vw);
+  max-height: 45vh;
+  overflow: auto;
+  padding: 12px 16px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 6px 16px #0003;
+}
+.designer-save-status:hover .designer-save-details,
+.designer-save-status:focus-within .designer-save-details { display: block; }
+.designer-save-details ul { margin: 6px 0 0; padding-left: 18px; }
+.designer-save-details li + li { margin-top: 4px; }
 .save-actions { margin-left: auto; display: flex; align-items: center; gap: var(--sp-5); }
 .autosave {
   background: transparent;

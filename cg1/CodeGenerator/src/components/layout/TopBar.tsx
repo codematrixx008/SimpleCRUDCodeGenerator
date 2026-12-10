@@ -14,7 +14,7 @@ interface TopBarProps {
   onOpenSaved: () => void;
   onFinalSave: () => void;
   saveStatus: string;
-  saveStatusTitle?: string;
+  saveDetails?: string[];
   autosave: boolean;
   onToggleAutosave: () => void;
 }
@@ -31,7 +31,7 @@ export default function TopBar({
   onOpenSaved,
   onFinalSave,
   saveStatus,
-  saveStatusTitle,
+  saveDetails = [],
   autosave,
   onToggleAutosave,
 }: TopBarProps) {
@@ -54,7 +54,17 @@ export default function TopBar({
         <Menu label="View" items={viewMenu} />
       </nav>
       <div className="save-actions">
-        <span className="muted small" role="status" title={saveStatusTitle}>{saveStatus}</span>
+        <div className="designer-save-status">
+          <span className="muted small" role="status">
+            {saveDetails.length > 0
+              ? <button type="button" className="designer-save-trigger" aria-describedby="designer-save-details">{saveStatus}</button>
+              : saveStatus}
+          </span>
+          {saveDetails.length > 0 && <div id="designer-save-details" className="designer-save-details" tabIndex={0}>
+            <strong>Pending changes</strong>
+            <ul>{saveDetails.map((detail, index) => <li key={index}>{detail}</li>)}</ul>
+          </div>}
+        </div>
         <button
           className={'autosave' + (autosave ? '' : ' off')}
           onClick={onToggleAutosave}
@@ -62,7 +72,7 @@ export default function TopBar({
         >
           Autosave {autosave ? 'on' : 'off'}
         </button>
-        <button className="btn" onClick={onOpenSaved}>Open Saved Page</button>
+        <button className="btn" onClick={onOpenSaved}>Saved Designs</button>
         <button className="btn draft" onClick={onSaveDraft}>
           Save Draft
         </button>

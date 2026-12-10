@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('nod
 const {execFileSync}=require('node:child_process');
 const out=fs.mkdtempSync(path.join(os.tmpdir(),'drd-v1-'));
 try {
- execFileSync(process.execPath,[process.env.TSC_PATH||require.resolve('typescript/bin/tsc'),'--strict','--skipLibCheck','--target','ES2020','--module','commonjs','--outDir',out,'src/model/relatedDesignDraft.ts','src/model/relatedDesignUsage.ts','src/model/refreshDesignerMetadata.ts','src/model/designerDocumentDeserializer.ts'],{stdio:'inherit'});
+ execFileSync(process.execPath,[process.env.TSC_PATH||require.resolve('typescript/bin/tsc'),'--strict','--skipLibCheck','--target','ES2020','--module','commonjs','--outDir',out,'src/model/relatedDesignDraft.ts','src/model/relatedDesignUsage.ts','src/model/refreshDesignerMetadata.ts','src/model/designerDocumentDeserializer.ts','src/model/designerPendingDeletion.ts','src/model/discardDesignerDrafts.ts','src/model/designerPendingState.ts'],{stdio:'inherit'});
  const load=n=>require(path.join(out,'model',n+'.js'));
  const {createDoc,makePage,makeSection,initializeTabControl}=load('factory');
  const {createRelatedBundle,localFormFields}=load('relatedDesignDraft');
@@ -53,6 +53,39 @@ try {
  const removed=structuredClone(reopened);removed.pages[0].tabs[0].children[1].sections.pop();
  assert.equal(relatedDesignUsages(removed,[{PageID:ri[reopened.pages[0].id].entityId,PageName:'Stale loaded host',Nodes:remote.Nodes},remote],rp).length,2);
  console.log('PASS: loaded and unloaded usage impact, pending deletions and loaded draft precedence.');
+ const {restorePendingDesignerDeletion}=load('designerPendingDeletion');
+ const ownerId=ri[owner.id].entityId;
+ const unrelatedId=ri[h2.id].entityId;
+ const staged=JSON.parse(JSON.stringify({...reopened,
+   pages:reopened.pages.filter(p=>p.id===h.id).map(p=>({...p,title:'Keep this local edit'})),
+   pendingPageDeletes:[ownerId,componentId,formId,unrelatedId],
+ }));
+ const restored=restorePendingDesignerDeletion(staged,componentId);
+ assert.equal(restored.pages.find(p=>p.id===h.id).title,'Keep this local edit');
+ assert.deepEqual(restored.pages.map(p=>p.id),reopened.pages.filter(p=>p.id!==h2.id).map(p=>p.id));
+ assert.deepEqual(restored.pendingPageDeletes,[unrelatedId]);
+ assert.deepEqual(serialize(restored).DeletedPageIDs,[unrelatedId]);
+ const reviewedDeletion = serialize(restored,new Map([[unrelatedId,'reviewed-revision'],[ownerId,'must-not-replace-live-revision']]));
+ assert.equal(reviewedDeletion.Revisions[unrelatedId],'reviewed-revision');
+ assert.equal(reviewedDeletion.Revisions[ownerId],saved.Revisions[ownerId]);
+ assert.equal(serialize(restored).Revisions[unrelatedId],saved.Revisions[unrelatedId]);
+ assert.equal(restored.persistence.identities[rp.id].entityId,componentId);
+ assert.equal(restorePendingDesignerDeletion(restored,componentId),restored);
+ console.log('PASS: restore a pending design and its required dependencies from persisted recovery while keeping unrelated drafts and deletions.');
+ const {discardDesignerDrafts}=load('discardDesignerDrafts');
+ const {pendingDesignerRoots}=load('designerPendingState');
+ const newDraft=host('Unsaved design');
+ const editedDraft={...reopened,pages:[...reopened.pages.map(p=>p.id===owner.id?{...p,name:'Changed'}:p),newDraft]};
+ const discarded=discardDesignerDrafts(editedDraft,new Set([owner.id,newDraft.id]));
+ assert.deepEqual(discarded.pages,reopened.pages);
+ assert.deepEqual([...pendingDesignerRoots(discarded)],[]);
+ assert.deepEqual(serialize(discarded).DeletedPageIDs,[]);
+ assert.equal(editedDraft.pages.length,reopened.pages.length+1);
+ const mixed=discardDesignerDrafts(editedDraft,new Set([newDraft.id]));
+ assert(pendingDesignerRoots(mixed).has(owner.id));
+ assert(!pendingDesignerRoots(mixed).has(newDraft.id));
+ assert.throws(()=>discardDesignerDrafts(next,new Set([component.id])),/while it is used by/);
+ console.log('PASS: discarding new and saved layouts clears pending changes for those designs and protects other drafts and usages.');
  const hidden=structuredClone(base);const prior={...initializeTabControl(makePage('Prior'),tables,2),primaryTableId:2,showInMenu:false};hidden.pages.push(prior);
  const existing=createRelatedBundle(hidden,[],{...request,owner:`draft:${prior.id}`});assert.equal(existing.pages.find(p=>p.id===prior.id).showInMenu,false);
  assert.throws(()=>createRelatedBundle(hidden,[],request),/already exists/);assert.throws(()=>createRelatedBundle(base,[],{...request,binding:{...mapping,RelatedColumnID:21}}),/owner field/);assert.throws(()=>createRelatedBundle(base,[],{...request,formFields:[22]}),/Selected fields/);assert.throws(()=>createRelatedBundle(base,[],{...request,gridFields:[]}),/visible grid/);

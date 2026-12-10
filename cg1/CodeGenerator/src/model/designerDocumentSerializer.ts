@@ -10,7 +10,10 @@ import { slug } from './helpers';
 import { defaultGridColumn } from './designerGridSettings';
 
 /** Convert the working tree into table definitions and explicit layout references. */
-export function serializeDesignerDocument(doc: Doc): DesignerDocument {
+export function serializeDesignerDocument(
+  doc: Doc,
+  reviewedDeletionRevisions?: ReadonlyMap<number, string>,
+): DesignerDocument {
   const previous = doc.persistence?.committed;
   const layouts = serializeDesignerLayouts(doc, doc.persistence?.identities);
   const result: DesignerDocument = {
@@ -30,7 +33,7 @@ export function serializeDesignerDocument(doc: Doc): DesignerDocument {
   for (const id of result.DeletedPageIDs ?? []) {
     const revision = previous?.Revisions[String(id)];
     if (!revision) throw new Error('Cannot delete a page that was not loaded from SQL Server.');
-    result.Revisions[String(id)] = revision;
+    result.Revisions[String(id)] = reviewedDeletionRevisions?.get(id) ?? revision;
   }
   const byKey = new Map(layouts.AppLayoutMappings.map((row) => [row.ClientKey, row]));
   const columns = new Map<number, number>();

@@ -328,4 +328,4 @@ public sealed class MetadataWriteRepository(DbConnectionFactory factory)
 }
 
 public sealed class MetadataValidationException(string message) : Exception(message) { }
-public sealed class MetadataConflictException() : Exception("Metadata changed since it was loaded. Reload before saving.") { }
+public sealed class MetadataConflictException(string message = "Metadata changed since it was loaded. Reload before saving.") : Exception(message) { }

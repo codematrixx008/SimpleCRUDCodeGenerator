@@ -35,7 +35,11 @@ public sealed class DesignerRepository(DbConnectionFactory factory)
             var stored = await DesignerReadRepository.ReadAsync(connection, transaction, pageId, cancellationToken);
             if (stored is null || !request.Revisions.TryGetValue(pageId.ToString(), out var revision) ||
                 stored.Revisions[pageId.ToString()] != revision)
-                throw new MetadataConflictException();
+            {
+                var name = stored?.AppPages.Single().PageName;
+                var label = name is null ? $"design #{pageId}" : $"design '{name}' (#{pageId})";
+                throw new MetadataConflictException($"The saved revision of {label} changed. Review the latest SQL design before saving.");
+            }
             previous.Add(stored);
         }
         if (previous.SelectMany(d => d.AppPages).Any(p => p.CrudModuleID.HasValue && request.DeletedPageIDs.Contains(p.PageID)))

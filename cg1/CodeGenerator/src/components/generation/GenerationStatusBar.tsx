@@ -1,8 +1,18 @@
 import type { GenerationRunInfo } from '../../models/generation/GeneratedOutput';
-export default function GenerationStatusBar({busy, loading, run, revision, error}: {busy: boolean; loading: boolean; run: GenerationRunInfo | null; revision: string; error: string}) {
+import { sourceLanguage } from '../../model/generatedSourceExplorer';
+export default function GenerationStatusBar({busy, loading, run, revision, error, issueCount, onIssues, activePath}: {
+  busy: boolean; loading: boolean; run: GenerationRunInfo | null; revision: string; error: string;
+  issueCount: number; onIssues: () => void; activePath: string;
+}) {
+  const stale = !!run && !!revision && run.revision !== revision;
   return <div className="output-status" aria-live="polite">
-    {busy ? <span role="status"><span className="output-spinner"/> Generating source files…</span> : loading ? <span>Checking latest output…</span> : run ? <span>{run.generatedFileCount} source files · {run.artifacts.filter(a => a.relativePath.endsWith('.cs')).length} C# · {run.artifacts.filter(a => /\.tsx?$/.test(a.relativePath)).length} TS/TSX</span> : <span>No successful generation selected.</span>}
-    {run && !busy && <span className="muted">{run.revision !== revision ? 'Previous saved revision · Generate to refresh' : 'Completed output · source emission only'}</span>}
-    {error && <span className="output-error" role="alert">{error}</span>}
+    <span className={error ? 'output-status-error' : run && !busy && !loading && !stale ? 'output-status-ok' : ''}>
+      {busy ? <><span className="output-spinner" aria-hidden="true"/> Generating…</> : loading ? 'Loading output…' : error ? 'Generation / preview needs attention' : stale ? 'Previous saved revision' : run ? 'Source emission completed' : 'Ready'}
+    </span>
+    {run && <span title="Published source file count">{run.generatedFileCount} files</span>}
+    <button type="button" className="output-status-link" disabled={busy} onClick={onIssues} title="Show issues and review notes">Issues ({issueCount})</button>
+    <span className="grow"/>
+    <span className="output-status-secondary">Read-only · no target changes</span>
+    {activePath && <span>{sourceLanguage(activePath)} · UTF-8</span>}
   </div>;
 }
