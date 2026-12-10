@@ -201,10 +201,28 @@ export interface {{ section_component_name }}Props extends Pick<BsSectionShellPr
     // Only the location differs: the same independent form handles all three modes.
     const formNode = session ? (<FormComponent key={session.key} source={session.source} owner={ {{ declared_form_owner }} } onSaved={handleSaved} onCancelled={handleCancelled} onStateChange={handleStateChange}/>) : null;
     const inlineForm = <div className="{{ declared_css_prefix }}-inline-editor">{formNode}</div>;
-    const sectionGrid = (<BsSectionGrid<SectionRow, SectionValues> key={ {{ declared_owner_key }} } title={title} sectionId={sectionId} collapsible={collapsible} defaultOpen={defaultOpen} actionPermissions={ { add: allowAdd, edit: allowEdit, delete: allowDelete } } appSectionId={appSectionId} rows={[]} readOnly={deleting || formStatus.isSaving} actions={ { add: openAdd, edit: openEdit, delete: async (ids) => await deleteRows(ids) }} renderToolbar={adapter.renderToolbar} renderGrid={(view) => (<>
-          {editorMode === 'inline' && inlineForm}
-          {adapter.renderGrid(view)}
-        </>)} clearSelection={adapter.clearSelection}/>);
+    const sectionGrid = (
+      <BsSectionGrid<SectionRow, SectionValues>
+        key={ {{ declared_owner_key }} }
+        title={title}
+        sectionId={sectionId}
+        collapsible={collapsible}
+        defaultOpen={defaultOpen}
+        actionPermissions={ { add: allowAdd, edit: allowEdit, delete: allowDelete } }
+        appSectionId={appSectionId}
+        rows={[]}
+        readOnly={deleting || formStatus.isSaving}
+        actions={ { add: openAdd, edit: openEdit, delete: async (ids) => await deleteRows(ids) } }
+        renderToolbar={adapter.renderToolbar}
+        renderGrid={(view) => (
+          <>
+            {editorMode === 'inline' && inlineForm}
+            {adapter.renderGrid(view)}
+          </>
+        )}
+        clearSelection={adapter.clearSelection}
+      />
+    );
     return (<>
       {editorMode === 'inline-outside' ? (<SectionInlineFormWrapper>
           {inlineForm}

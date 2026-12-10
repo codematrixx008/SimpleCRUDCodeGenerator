@@ -1,0 +1,3 @@
+        const string {{ sql_name }} = {{ sql_literal }};
+        if ({{ condition_prefix }}await db.ExecuteScalarAsync<bool>({{ sql_name }}, {{ arguments }}, ct:ct))
+            ptsOffice.Api.Shared.Application.MasterDataScalarRules.Fail({{ wire_literal }}, {{ error_literal }});

@@ -1,0 +1,8 @@
+{{ if is_array }}[JsonIgnore]
+public string {{ property_name }} { get; init; } = "[]";
+[JsonPropertyName({{ wire_literal }})]
+public string[] {{ array_property }} => System.Text.Json.JsonSerializer.Deserialize<string[]>({{ property_name }}) ?? [];
+{{ else }}[JsonPropertyName({{ wire_literal }})]
+{{ if exact_number }}[JsonNumberHandling(JsonNumberHandling.WriteAsString)]
+{{ end }}public {{ type_name }} {{ property_name }} { get; init; }{{ initializer }}
+{{ end }}

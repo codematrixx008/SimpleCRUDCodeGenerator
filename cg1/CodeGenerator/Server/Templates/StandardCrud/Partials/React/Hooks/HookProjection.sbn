@@ -1,0 +1,5 @@
+{{ for field in fields }}{{ if projection == "read" }}    {{ field.wire_name }}: record.{{ field.wire_name }}{{ field.comma }}
+{{ else if projection == "values" }}    ...(values.{{ field.wire_name }} !== undefined ? { {{ field.wire_name }}: values.{{ field.wire_name }} } : {}){{ field.comma }}
+{{ else if field.array }}    ...(next.{{ field.wire_name }} !== undefined && (record.{{ field.wire_name }}.length !== next.{{ field.wire_name }}.length || record.{{ field.wire_name }}.some((value, index) => value !== next.{{ field.wire_name }}[index])) ? { {{ field.wire_name }}: next.{{ field.wire_name }} } : {}){{ field.comma }}
+{{ else }}    ...(!Object.is(record.{{ field.wire_name }}, next.{{ field.wire_name }}) && next.{{ field.wire_name }} !== undefined ? { {{ field.wire_name }}: next.{{ field.wire_name }} } : {}){{ field.comma }}
+{{ end }}{{ end }}

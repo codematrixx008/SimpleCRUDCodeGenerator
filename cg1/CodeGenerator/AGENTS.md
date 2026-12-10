@@ -4,3 +4,5 @@ V1 MPM source immutable. V2 Phase05 includes AppTables/AppColumns, Designer and 
 Generated explorer: manifest-listed files, fixed local output root, no editing or comparison.
 
 Project generation uses one committed snapshot; arbitrary unsupported roots block. No native acceptance claim.
+
+GCF-V1: emitted C#/TS/TSX source must pass the common final artifact formatter before hashing/publication. Never silently fall back to raw source; do not format by altering business logic, SQL/string literals or metadata values. Use existing local Prettier/TypeScript and Roslyn; retain HF07 manifest-last publication. No native acceptance claim without real tests.

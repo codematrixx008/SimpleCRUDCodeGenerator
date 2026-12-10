@@ -83,13 +83,55 @@ function OwnerGrid(props:Props & {typeId?:number}){
   useBsPendingPage(page.scopeKey,{isDirty:()=>status.current.isDirty||status.current.isSaving,save:()=>{informApp('Save the section record in its editor first.');return false;},discard:()=>!status.current.isSaving},true);
   useEffect(()=>{const unload=(event:BeforeUnloadEvent)=>{if(status.current.isDirty||status.current.isSaving){event.preventDefault();event.returnValue='';}};window.addEventListener('beforeunload',unload);return()=>window.removeEventListener('beforeunload',unload);},[]);
 {{ section_form_node }}
-  const grid=<BsSectionGrid<{id:string},{{ entity_name }}FormValues> title={props.title} sectionId={props.sectionId} appSectionId={props.appSectionId} collapsible={props.collapsible} defaultOpen={props.defaultOpen} rows={[]}
-    readOnly={deleting||formStatus.isSaving} actionPermissions={ {add:props.allowAdd,edit:props.allowEdit,delete:props.allowDelete} }
-    actions={ {add:()=>void openAdd(),edit:id=>void openEdit(id),delete:deleteRows} } clearSelection={()=>gridRef.current?.clearSelection()}
-    renderToolbar={view=><BsGridToolbar variant="section" title={props.title} gridRef={gridRef} state={gridState} columns={columns} toolbarActionIds={toolbarActionIds} allowEdit={!view.readOnly} allowExport={false}
-      sectionMutationVisibility={ {add:view.actionState.add.visible,edit:view.actionState.edit.visible,delete:view.actionState.delete.visible} } onAdd={view.onAdd} onEdit={view.onEdit} onDelete={view.onDelete}/>}
-    renderGrid={view=><>{editorMode==='inline'&&formNode}<BsDataGrid mode="gridId" gridId={ {{ section_grid_id }} } contextIds={contextIds} fillViewport={false} gridRef={gridRef} gridState={gridState} onStateChange={setGridState} onColumnsReady={setColumns} mapRemoteQuery={mapRemoteQuery}
-      config={ {mode:'server-pagination',pageSize:10,density:'compact',showToolbar:false,showFooter:true,readOnly:view.readOnly} } onOpenRecord={view.actionState.edit.enabled?view.onEdit:undefined} onDelete={view.actionState.delete.enabled?view.onDelete:undefined}/></>}/>;
+  const grid = (
+    <BsSectionGrid<{id:string},{{ entity_name }}FormValues>
+      title={props.title}
+      sectionId={props.sectionId}
+      appSectionId={props.appSectionId}
+      collapsible={props.collapsible}
+      defaultOpen={props.defaultOpen}
+      rows={[]}
+      readOnly={deleting || formStatus.isSaving}
+      actionPermissions={ {add:props.allowAdd,edit:props.allowEdit,delete:props.allowDelete} }
+      actions={ {add:()=>void openAdd(),edit:id=>void openEdit(id),delete:deleteRows} }
+      clearSelection={()=>gridRef.current?.clearSelection()}
+      renderToolbar={view=>(
+        <BsGridToolbar
+          variant="section"
+          title={props.title}
+          gridRef={gridRef}
+          state={gridState}
+          columns={columns}
+          toolbarActionIds={toolbarActionIds}
+          allowEdit={!view.readOnly}
+          allowExport={false}
+          sectionMutationVisibility={ {add:view.actionState.add.visible,edit:view.actionState.edit.visible,delete:view.actionState.delete.visible} }
+          onAdd={view.onAdd}
+          onEdit={view.onEdit}
+          onDelete={view.onDelete}
+        />
+      )}
+      renderGrid={view=>(
+        <>
+          {editorMode==='inline'&&formNode}
+          <BsDataGrid
+            mode="gridId"
+            gridId={ {{ section_grid_id }} }
+            contextIds={contextIds}
+            fillViewport={false}
+            gridRef={gridRef}
+            gridState={gridState}
+            onStateChange={setGridState}
+            onColumnsReady={setColumns}
+            mapRemoteQuery={mapRemoteQuery}
+            config={ {mode:'server-pagination',pageSize:10,density:'compact',showToolbar:false,showFooter:true,readOnly:view.readOnly} }
+            onOpenRecord={view.actionState.edit.enabled?view.onEdit:undefined}
+            onDelete={view.actionState.delete.enabled?view.onDelete:undefined}
+          />
+        </>
+      )}
+    />
+  );
   return <>{editorMode==='inline-outside'?<SectionInlineFormWrapper>{formNode}{grid}</SectionInlineFormWrapper>:grid}
     {error&&<p role="alert">{error}</p>}
     {editorMode==='popup'&&formNode&&<BsDialogBox isOpen manageFocus closeOnBackdrop={ {{ section_popup_backdrop }} } closeDisabled={formStatus.isSaving} panelWidth={{ section_popup_width }} title={props.title} message="" buttonConfig={[]} onClose={close} onConfirm={close} onCancel={close}>{formNode}</BsDialogBox>}

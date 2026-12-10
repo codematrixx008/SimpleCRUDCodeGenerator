@@ -1,0 +1,2 @@
+<BsPageColumn {{ span_prop }}={{ span_expression }}{{ paired_prop }}>
+{{ body }}</BsPageColumn>

@@ -1,6 +1,8 @@
+using CodeGenerator.Api.CodeGeneration.Formatting;
 using CodeGenerator.Api.Designer.Metadata;
 using CodeGenerator.Api.Services;
-using System.Text;
+using CodeGenerator.Api.CodeGeneration.Engine;
+using static CodeGenerator.Api.CodeGeneration.Engine.PartialTemplateId;
 using System.Text.Json;
 using CodeGenerator.Api.CodeGeneration.Metadata;
 
@@ -9,7 +11,7 @@ namespace CodeGenerator.Api.CodeGeneration.TokenBuilders;
 // Framework component hierarchy only; see the locked FLP-V1 architecture contract.
 internal static class DetailFormTokenBuilder
 {
-    internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens, bool independentForm = false)
+    internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens, PartialTemplateRenderer partials, bool independentForm = false)
     {
         var modeSpecific = model.PageModule is { } binding && model.Fields.Any(f => f.FormCandidate &&
             binding.Policy.CreateColumnIds.Contains(f.ColumnId) != binding.Policy.UpdateColumnIds.Contains(f.ColumnId));
@@ -36,7 +38,7 @@ internal static class DetailFormTokenBuilder
         if (hasRelated) sectionImports.Add("import { UnavailableOwnerSectionGrid } from '../../../framework/gridById/UnavailableOwnerSectionGrid';");
         var components = new SortedSet<string>(StringComparer.Ordinal) { "BsFieldScope", "BsPageColumn", "BsPageColumns", "BsSectionForm", "useBsMessages" };
         if (hasTabs) components.Add("useBsPageContext");
-        var body = new StringBuilder();
+        var body = new IndentedCodeBuilder(2);
         var sections = model.FormLayout.Sections.Where(s => s.Visible).ToArray();
         var canvasColumns = model.FormLayout.CanvasColumns;
         var fields = model.Fields.ToDictionary(f => f.ColumnId);
@@ -45,13 +47,12 @@ internal static class DetailFormTokenBuilder
         {
             var rows = GroupedFormLayout.Plan(surface, canvasColumns, s => s.Geometry, s => s.LayoutId,
                 $"Page {model.PageId}, child tab {surface.Key}");
-            if (hasTabs) body.AppendLine($"      {{activeChildId === {surface.Key} && (");
-            AppendGrid(body, rows, RenderSection, hasTabs ? 8 : 6, independentForm, false);
-            if (hasTabs) body.AppendLine("      )}");
+            var grid = RenderGrid(rows, RenderSection, independentForm, false, partials);
+            body.AppendBlock(hasTabs ? partials.Render(ChildTab, ("tab_id", surface.Key),
+                ("body", CodeIndentation.Rebase(grid, 2))) : grid);
         }
         string RenderSection(FormSectionPlacement section)
         {
-            var content = new StringBuilder();
             if (section.Related is {} related)
             {
                 var definition=related.Definition;
@@ -59,83 +60,77 @@ internal static class DetailFormTokenBuilder
                 sectionImports.Add($"import {{ {definition.ComponentName} as {alias} }} from '../../{definition.ModuleKey}/sections/{definition.ComponentName}';");
                 var ownerType=related.OwnerTypeColumnId is int typeId ? " ownerType={{columnId:"+typeId+",wireName:"+Quote(related.OwnerTypeWireName!)+",code:"+Quote(related.EntityTypeCode!)+"}}" : "";
                 var ownerDisplay = related.ParentDisplayColumnId is int displayId ? $" ownerName={{savedParentDisplay?.[{displayId}] ?? undefined}}" : "";
-                content.AppendLine("{savedParentId && Number.isInteger(savedParentId) && savedParentId > 0 && savedParentId <= 2147483647 ? (");
-                content.AppendLine($"  <{alias} key={{savedParentId}} parentId={{savedParentId}} relatedColumnId={{{related.RelatedColumnId}}} relatedWireName={Literal(related.RelatedWireName)}{ownerType}{ownerDisplay}");
-                content.AppendLine($"    sectionId={Literal(section.Name)} appSectionId={{{section.SectionId}}} layoutId={{{section.LayoutId}}} title={{t({Quote(section.Title)},{Quote(section.Title)})}}");
-                content.AppendLine($"    editorMode={Literal(related.EditorMode)} allowAdd={{{Bool(related.AllowAdd)}}} allowEdit={{{Bool(related.AllowEdit)}}} allowDelete={{{Bool(related.AllowDelete)}}} collapsible={{{Bool(section.Collapsible)}}} defaultOpen={{{Bool(section.DefaultOpen)}}}/>");
-                content.AppendLine(") : (");
-                content.AppendLine($"  <UnavailableOwnerSectionGrid gridId={{{definition.GridId}}} sectionId={Literal(section.Name)} appSectionId={{{section.SectionId}}} title={{t({Quote(section.Title)},{Quote(section.Title)})}}");
-                // The authoritative Real Project helper already defaults to collapsible with disabled actions.
-                // Emit extensions only when required; workspace preview must verify those capabilities.
+                // Existing host helper defaults and mutation visibility remain unchanged.
                 var unavailableCollapse = section.Collapsible ? "" : " collapsible={false}";
                 var unavailableActions = related.AllowAdd && related.AllowEdit && related.AllowDelete ? "" :
                     $" sectionMutationVisibility={{{{ add: {Bool(related.AllowAdd)}, edit: {Bool(related.AllowEdit)}, delete: {Bool(related.AllowDelete)} }}}}";
-                content.AppendLine($"    defaultOpen={{{Bool(section.DefaultOpen)}}}{unavailableCollapse}{unavailableActions} hasDownloadExports={{{Bool(definition.Dependencies is { Length: > 0 })}}} message={{t({Quote("Save" + model.EntityName + "First")}, {Quote("Save " + model.PageTitle + " first.")})}}/>");
-                content.AppendLine(")}");
-                return content.ToString();
+                return partials.Render(RelatedSection,
+                    ("alias", alias), ("related_column", Expression(related.RelatedColumnId)),
+                    ("related_wire", Literal(related.RelatedWireName)), ("owner_type", ownerType), ("owner_display", ownerDisplay),
+                    ("section_name", Literal(section.Name)), ("section_id", Expression(section.SectionId)),
+                    ("layout_id", Expression(section.LayoutId)), ("title_expression", Translate(section.Title, section.Title, false)),
+                    ("editor_mode", Literal(related.EditorMode)), ("allow_add", Expression(related.AllowAdd)),
+                    ("allow_edit", Expression(related.AllowEdit)), ("allow_delete", Expression(related.AllowDelete)),
+                    ("collapsible", Expression(section.Collapsible)), ("default_open", Expression(section.DefaultOpen)),
+                    ("grid_id", Expression(definition.GridId)), ("unavailable_collapse", unavailableCollapse),
+                    ("unavailable_actions", unavailableActions), ("has_downloads", Expression(definition.Dependencies is { Length: > 0 })),
+                    ("unavailable_message", Translate("Save" + model.EntityName + "First", "Save " + model.PageTitle + " first.")));
             }
             var visible = section.Controls.Where(c => fields[c.ColumnId].VisibleFormControl).ToArray();
             var paired = visible.Any(c => c.Geometry.ColSpan * 2 == section.Columns);
             var rows = GroupedFormLayout.Plan(visible, section.Columns, c => c.Geometry, c => c.LayoutId,
                 $"Page {model.PageId}, section {section.LayoutId}", combineVerticalControls: true);
-            content.AppendLine("<BsSectionForm");
-            content.AppendLine($"  title={{t({Quote(section.Title)}, {Quote(section.Title)})}}");
-            content.AppendLine($"  sectionId={Literal(section.Name)} appSectionId={{{section.SectionId}}}");
-            content.AppendLine($"  collapsible={{{Bool(section.Collapsible)}}} defaultOpen={{{Bool(section.DefaultOpen)}}} keepMounted");
-            content.AppendLine("  bodyClassName=\"app-section-fields\"");
-            content.AppendLine(">");
-            AppendGrid(content, rows, control => Control(fields[control.ColumnId], components, independentForm, model.PageModule?.Policy ?? (independentForm ? model.SharedWritePolicy : null)), 2, true, paired);
-            content.AppendLine("</BsSectionForm>");
-            return content.ToString();
+            var grid = RenderGrid(rows, control => Control(fields[control.ColumnId], components, independentForm,
+                model.PageModule?.Policy ?? (independentForm ? model.SharedWritePolicy : null), partials), true, paired, partials);
+            return partials.Render(SectionForm, ("title_expression", Translate(section.Title, section.Title)),
+                ("section_name", Literal(section.Name)), ("section_id", Expression(section.SectionId)),
+                ("collapsible", Expression(section.Collapsible)), ("default_open", Expression(section.DefaultOpen)),
+                ("controls", CodeIndentation.Rebase(grid, 2)));
         }
         tokens.Add("detail_form_imports", "import { " + string.Join(", ", components) + " } from 'my-bs-controls';" + (sectionImports.Count == 0 ? "" : "\n"+string.Join("\n",sectionImports)));
-        tokens.Add("detail_form_sections", body.ToString().TrimEnd());
+        tokens.Add("detail_form_sections", CodeIndentation.Rebase(body.ToString(), independentForm ? 10 : 6));
     }
 
     // A partial non-final row is explicitly grouped in a full-width column, so the
     // next logical row cannot auto-pack into its unused trailing tracks.
-    private static void AppendGrid<T>(StringBuilder body, GroupedFormLayout.Row<T>[] rows,
-        Func<T, string> render, int indent, bool container, bool paired)
+    private static string RenderGrid<T>(GroupedFormLayout.Row<T>[] rows, Func<T, string> render,
+        bool container, bool paired, PartialTemplateRenderer partials)
     {
-        void Line(int n, string text) => body.Append(' ', n).AppendLine(text);
-        var opening = "<BsPageColumns layout=\"grid\"" + (container ? " responsive=\"container\"" : "") + (paired ? " pairedLabels" : "") + ">";
-        Line(indent, opening);
-        for (var i = 0; i < rows.Length; i++)
+        string Columns(string children) => partials.Render(PageColumns,
+            ("responsive_prop", container ? " responsive=\"container\"" : ""),
+            ("paired_prop", paired ? " pairedLabels" : ""), ("body", children));
+        string Column(string prop, int span, bool pairedLabel, string children) => partials.Render(PageColumn,
+            ("span_prop", prop), ("span_expression", Expression(span)),
+            ("paired_prop", pairedLabel ? " pairedLabel" : ""), ("body", children));
+        static string Indented(string value) => string.IsNullOrEmpty(value) ? "" : CodeIndentation.Rebase(value, 2) + "\n";
+        var body = new IndentedCodeBuilder(2);
+        using (body.IndentScope())
         {
-            var row = rows[i];
-            var explicitRow = i < rows.Length - 1 && row.Columns.Sum(c => c.Span) < 12;
-            var columnIndent = indent + 2;
-            if (explicitRow)
+            for (var i = 0; i < rows.Length; i++)
             {
-                Line(columnIndent, "<BsPageColumn span={12}>");
-                Line(columnIndent + 2, opening);
-                columnIndent += 4;
-            }
-            foreach (var column in row.Columns)
-            {
-                var prop = container || column.Span == 12 ? "span" : "xl";
-                Line(columnIndent, $"<BsPageColumn {prop}={{{column.Span}}}{(paired && column.Span == 12 ? " pairedLabel" : "")}>");
-                if (column.Rows.Length > 0)
-                    AppendGrid(body, column.Rows, render, columnIndent + 2, container, paired);
-                else
-                    foreach (var item in column.Items)
-                        foreach (var line in render(item).TrimEnd().Replace("\r\n", "\n").Split('\n'))
-                            Line(columnIndent + 2, line);
-                Line(columnIndent, "</BsPageColumn>");
-            }
-            if (explicitRow)
-            {
-                Line(columnIndent - 2, "</BsPageColumns>");
-                Line(columnIndent - 4, "</BsPageColumn>");
+                var row = rows[i];
+                var explicitRow = i < rows.Length - 1 && row.Columns.Sum(c => c.Span) < 12;
+                var columns = new IndentedCodeBuilder(2);
+                foreach (var column in row.Columns)
+                {
+                    var prop = container || column.Span == 12 ? "span" : "xl";
+                    var children = column.Rows.Length > 0
+                        ? RenderGrid(column.Rows, render, container, paired, partials)
+                        : string.Join("\n", column.Items.Select(render));
+                    columns.AppendBlock(Column(prop, column.Span, paired && column.Span == 12, Indented(children)));
+                }
+                body.AppendBlock(explicitRow
+                    ? Column("span", 12, false, Indented(Columns(Indented(columns.ToString()))))
+                    : columns.ToString());
             }
         }
-        Line(indent, "</BsPageColumns>");
+        return Columns(body.ToString());
     }
 
-    private static string Control(GenerationField field, ISet<string> imports, bool independentForm, ModuleWritePolicy? policy)
+    private static string Control(GenerationField field, ISet<string> imports, bool independentForm, ModuleWritePolicy? policy, PartialTemplateRenderer partials)
     {
         if (field.FormSchema is not { } schema || !schema.TryGetValue("ControlType", out var type))
-            return $"<p role=\"note\">{Literal("Review required: " + field.PropertyName)}</p>";
+            return partials.Render(ReviewControl, ("message", Literal("Review required: " + field.PropertyName)));
         if (field.IsPersistedPresentation)
         {
             var presentationComponent = type switch
@@ -147,7 +142,9 @@ internal static class DetailFormTokenBuilder
             var presentationLabelKey = schema.TryGetValue("LabelKey", out var presentationKey) ? (string)presentationKey : presentationLabel;
             var alias = type is "ROV" ? " controlType=\"ROV\"" : "";
             var kind = type is "DTM" && schema.TryGetValue("ValueKind", out var valueKind) ? $" valueKind={Literal((string)valueKind)}" : "";
-            return $"<{presentationComponent} fieldName={Literal(field.WireName)}{alias}{kind} label={{t({Quote(presentationLabelKey)}, {Quote(presentationLabel)})}} validationRegistration=\"presentation\" value={{record?.{field.WireName} == null ? '' : String(record.{field.WireName})}} readOnly clearable={{false}}{(field.FormDisabled ? " disabled" : "")} />";
+            return partials.Render(PersistedControl, ("component", presentationComponent), ("field_name", Literal(field.WireName)),
+                ("alias_prop", alias), ("kind_prop", kind), ("label_expression", Translate(presentationLabelKey, presentationLabel)),
+                ("wire_name", field.WireName), ("disabled_prop", field.FormDisabled ? " disabled" : ""));
         }
         var component = (type as string) switch
         {
@@ -178,7 +175,8 @@ internal static class DetailFormTokenBuilder
             disabled = disabled.Replace("!creating", "mode !== 'add'", StringComparison.Ordinal).Replace("creating", "mode === 'add'", StringComparison.Ordinal);
             disabled = disabled[..^1] + $" || ownerFields.has({Quote(field.WireName)})}}";
         }
-        if (component != "BsRadioButtonControl") return $"<{component} fieldName={Literal(field.WireName)}{disabled} />";
+        if (component != "BsRadioButtonControl") return partials.Render(FieldControl, ("component", component),
+            ("field_name", Literal(field.WireName)), ("disabled_prop", disabled));
         imports.Add("BsFieldWrapper");
         var label = (string)schema["ColumnHeader"];
         var labelKey = schema.TryGetValue("LabelKey", out var key) ? (string)key : label;
@@ -189,10 +187,15 @@ internal static class DetailFormTokenBuilder
             var text = option.ValueKind == JsonValueKind.Object && option.TryGetProperty("Label", out var l) ? l.GetString()! : value.ToString();
             var optionKey = option.ValueKind == JsonValueKind.Object && option.TryGetProperty("LabelKey", out var k) ? k.GetString()! : text;
             var optionDisabled = option.ValueKind == JsonValueKind.Object && option.TryGetProperty("Disabled", out var d) && d.GetBoolean();
-            return $"<BsRadioButtonControl fieldName={Literal(field.WireName)} value={{{value.GetRawText()}}} label={{t({Quote(optionKey)}, {Quote(text)})}}{(optionDisabled ? " disabled" : disabled)} />";
+            return partials.Render(RadioOption, ("field_name", Literal(field.WireName)), ("value_expression", "{" + value.GetRawText() + "}"),
+                ("label_expression", Translate(optionKey, text)), ("disabled_prop", optionDisabled ? " disabled" : disabled));
         });
-        return $"<BsFieldWrapper fieldName={Literal(field.WireName)} label={translated}><div className=\"bs-field-options\" role=\"radiogroup\" aria-label={translated}>{string.Join("", choices)}</div></BsFieldWrapper>";
+        return partials.Render(RadioGroup, ("field_name", Literal(field.WireName)), ("label_expression", translated),
+            ("choices", CodeIndentation.Rebase(string.Join("\n", choices), 4)));
     }
+    private static string Translate(string key, string label, bool space = true) => "{t(" + Quote(key) + (space ? ", " : ",") + Quote(label) + ")}";
+    private static string Expression(int value) => "{" + value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}";
+    private static string Expression(bool value) => "{" + Bool(value) + "}";
     private static string Quote(string text) => JsonSerializer.Serialize(text);
     private static string Literal(string text) => "{" + Quote(text) + "}";
     private static string Bool(bool value) => value ? "true" : "false";

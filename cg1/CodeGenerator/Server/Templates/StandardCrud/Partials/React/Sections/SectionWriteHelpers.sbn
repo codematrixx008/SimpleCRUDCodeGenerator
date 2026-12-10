@@ -1,0 +1,14 @@
+const createAllowed = {{ create_all }} as readonly (keyof {{ entity_name }}FormValues)[];
+const updateAllowed = {{ update_all }} as readonly (keyof {{ entity_name }}FormValues)[];
+const arrayFields = {{ array_fields }} as readonly (keyof {{ entity_name }}FormValues)[];
+function operationWritableFields(mode: 'add' | 'edit'): readonly (keyof {{ entity_name }}FormValues)[] {
+  const selected = (mode === 'add' ? {{ create_selected }} : {{ update_selected }}) as readonly (keyof {{ entity_name }}FormValues)[];
+  return writableFields.filter(key => selected.includes(key));
+}
+function project{{ entity_name }}Create(values: {{ entity_name }}FormValues): {{ entity_name }}CreateRequest {
+  return Object.fromEntries(createAllowed.filter(k => values[k] !== undefined).map(k => [k, values[k]])) as {{ entity_name }}CreateRequest;
+}
+function project{{ entity_name }}Patch(record: {{ entity_name }}Entity, next: {{ entity_name }}Entity): {{ patch_type }} {
+  return Object.fromEntries(updateAllowed.filter(k => next[k] !== undefined && (arrayFields.includes(k)
+    ? JSON.stringify(record[k]) !== JSON.stringify(next[k]) : !Object.is(record[k], next[k]))).map(k => [k, next[k]])) as {{ patch_type }};
+}

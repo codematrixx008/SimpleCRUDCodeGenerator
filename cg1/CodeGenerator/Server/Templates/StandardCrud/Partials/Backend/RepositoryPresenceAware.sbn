@@ -1,0 +1,26 @@
+            var allowed = id.HasValue ? {{ update_ids }} : {{ create_ids }};
+            var supplied = values.SpecifiedColumnIds;
+            if (supplied is null || supplied.Distinct().Count() != supplied.Length || supplied.Except(allowed).Any()) throw new InvalidOperationException("Invalid reviewed write field set.");
+            if (!id.HasValue && {{ required_ids }}.Except(supplied).Any()) throw new InvalidOperationException("Required insert field missing.");
+            string sql;
+            if (id.HasValue)
+            {
+                if (supplied.Length == 0) return await GetForUpdateAsync(id.Value, ct) ?? throw new InvalidOperationException("Record disappeared during locked update.");
+                var assignments = new List<string>();
+{{ for field in updates }}                if (supplied.Contains({{ field.id }})) assignments.Add({{ field.assignment }});
+{{ end }}{{ for item in modified_audit }}                assignments.Add({{ item.assignment }});
+{{ end }}                sql = {{ update_prefix }} + string.Join(", ", assignments) + {{ update_suffix }};
+            }
+            else
+            {
+                var columns = new List<string>();
+                var parameters = new List<string>();
+{{ for field in creates }}                if (supplied.Contains({{ field.id }}))
+                {
+                    columns.Add({{ field.column_name }});
+                    parameters.Add({{ field.parameter }});
+                }
+{{ end }}{{ for item in audit }}                columns.Add({{ item.column_name }});
+                parameters.Add({{ item.parameter }});
+{{ end }}                sql = columns.Count == 0 ? {{ default_insert }} : {{ insert_prefix }} + string.Join(", ", columns) + {{ insert_middle }} + string.Join(", ", parameters) + ")";
+            }

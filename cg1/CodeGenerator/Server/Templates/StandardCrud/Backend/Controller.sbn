@@ -19,7 +19,11 @@ public sealed class {{ server_module_namespace }}Controller(
             return MethodLogScope.Result<IActionResult>(_methodLog,
                 await service.GetAsync(id, ct) is { } value ? Ok(value) : Missing());
         }
-        catch (Exception error) { _methodLog?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            _methodLog?.Failed(error);
+            throw;
+        }
     }
 
     [HttpPost]
@@ -35,7 +39,11 @@ public sealed class {{ server_module_namespace }}Controller(
             return MethodLogScope.Result<IActionResult>(_methodLog,
                 CreatedAtAction(nameof(Get), new { id = saved.{{ primary_key_property }} }, saved));
         }
-        catch (Exception error) { _methodLog?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            _methodLog?.Failed(error);
+            throw;
+        }
     }
 
     [HttpPatch("{id:int}")]
@@ -48,7 +56,11 @@ public sealed class {{ server_module_namespace }}Controller(
             return MethodLogScope.Result<IActionResult>(_methodLog,
                 await service.PatchAsync(id, command, ct) is { } value ? Ok(value) : Missing());
         }
-        catch (Exception error) { _methodLog?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            _methodLog?.Failed(error);
+            throw;
+        }
     }
 
     [HttpDelete("{id:int}")]
@@ -60,7 +72,11 @@ public sealed class {{ server_module_namespace }}Controller(
             return MethodLogScope.Result<IActionResult>(_methodLog,
                 await service.DeleteAsync(id, ct) ? Ok(new { ok = true }) : Missing());
         }
-        catch (Exception error) { _methodLog?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            _methodLog?.Failed(error);
+            throw;
+        }
     }
 
     private NotFoundObjectResult Missing() => NotFound(new { error = "{{ entity_name }} not found", code = "NOT_FOUND" });

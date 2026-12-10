@@ -1,0 +1,13 @@
+        if ({{ value_expression }} is string json{{ column_id }})
+        {
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(json{{ column_id }});
+                if (doc.RootElement.ValueKind is not (System.Text.Json.JsonValueKind.Object or System.Text.Json.JsonValueKind.Array))
+                    MasterDataScalarRules.Fail({{ wire_literal }}, "Enter a JSON object or array.");
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                MasterDataScalarRules.Fail({{ wire_literal }}, "Enter valid JSON.");
+            }
+        }

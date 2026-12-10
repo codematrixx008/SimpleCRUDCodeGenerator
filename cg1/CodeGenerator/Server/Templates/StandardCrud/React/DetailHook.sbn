@@ -20,7 +20,10 @@ import { useGet{{ data_entity_name }}Query, useAdd{{ data_entity_name }}Mutation
   getFields: (record) => ({
 {{ hook_field_projection }}
   }),
-  withFields: (record, values) => ({ ...record{{ hook_merge_projection }} }),
+  withFields: (record, values) => ({
+    ...record,
+{{ hook_merge_projection }}
+  }),
 };
 
 export function project{{ entity_name }}Create(values: {{ data_entity_name }}CreateFormValues): {{ data_entity_name }}CreateRequest {

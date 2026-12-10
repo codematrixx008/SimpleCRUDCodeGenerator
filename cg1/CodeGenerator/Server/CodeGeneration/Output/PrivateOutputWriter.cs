@@ -1,3 +1,4 @@
+using CodeGenerator.Api.CodeGeneration.Formatting;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -12,7 +13,7 @@ public sealed record CoreGenerationResult(int PageId, string Revision, string Mo
     int GeneratedFileCount, OutputArtifact[] Artifacts, string[] ReviewNotes, string[] ReviewCodes, string ValidationStatus, string Scope = "Page", int[]? DesignPageIds = null);
 
 // Only writes to a new private directory below the API content root. Never accepts a target path.
-public sealed class PrivateOutputWriter(string serverRoot)
+public sealed class PrivateOutputWriter(string serverRoot, string? formatterProjectRoot = null)
 {
     internal const int MaximumFileBytes = 2_000_000;
     internal const int MaximumPlanBytes = 64_000_000;
@@ -31,6 +32,17 @@ public sealed class PrivateOutputWriter(string serverRoot)
         if (designPageIds is not null && (pageId != 0 || moduleKey != "project" || designPageIds.Length == 0 || designPageIds.Any(id => id <= 0) || designPageIds.Distinct().Count() != designPageIds.Length)) throw new InvalidOperationException("Invalid project generation scope.");
         if (!Regex.IsMatch(moduleKey, @"\A[A-Za-z][A-Za-z0-9]*\z") || files.Count == 0 || files.Count > MaximumArtifacts)
             throw new InvalidOperationException("Invalid module or artifact inventory.");
+        // Validate paths before invoking the local formatter. Both Page and Project
+        // publication enter here after the complete canonical artifact merge.
+        var rawPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var file in files)
+        {
+            ValidateRelativePath(file.RelativePath);
+            if (!rawPaths.Add(file.RelativePath) || string.IsNullOrWhiteSpace(file.Content))
+                throw new InvalidOperationException("Duplicate or empty artifact: " + file.RelativePath);
+        }
+        files = await new GeneratedSourceFormatter(formatterProjectRoot ?? Path.GetFullPath(Path.Combine(serverRoot, "..")))
+            .FormatAsync(files, ct);
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var artifacts = new List<OutputArtifact>();
         long total = 0;
@@ -54,31 +66,61 @@ public sealed class PrivateOutputWriter(string serverRoot)
         Directory.CreateDirectory(root);
         if (File.GetAttributes(root).HasFlag(FileAttributes.ReparsePoint)) throw new InvalidOperationException("GeneratedOutput must not be a linked directory.");
         var run = $"{moduleKey}-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}";
-        var pending = Path.Combine(root, ".pending-" + run);
         var target = Path.Combine(root, run);
         var result = new CoreGenerationResult(pageId, revision, moduleKey, "GeneratedOutput/" + run, files.Count,
-            artifacts.ToArray(), reviewNotes, reviewCodes, "Source emission only; C# syntax checked; target build, TypeScript typecheck and runtime acceptance required.", designPageIds is null ? "Page" : "Project", designPageIds);
+            artifacts.ToArray(), reviewNotes, reviewCodes, "Formatted source; C# and TypeScript/TSX syntax checked; target build, TypeScript typecheck and runtime acceptance required.", designPageIds is null ? "Page" : "Project", designPageIds);
+        // A run is published only by its final manifest. Never rename a directory
+        // containing generated files: Windows file watchers can hold directory handles.
+        if (Directory.Exists(target) || File.Exists(target)) throw new IOException("Generated run already exists.");
+        Directory.CreateDirectory(target);
         try
         {
-            Directory.CreateDirectory(pending);
+            GeneratedOutputPathPolicy.RequireDirectory(target);
             foreach (var file in files)
             {
                 ct.ThrowIfCancellationRequested();
-                var path = Path.Combine(pending, file.RelativePath.Replace('/', Path.DirectorySeparatorChar));
+                var path = Path.Combine(target, file.RelativePath.Replace('/', Path.DirectorySeparatorChar));
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 await using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true);
                 await stream.WriteAsync(Encoding.UTF8.GetBytes(file.Content), ct);
             }
-            await File.WriteAllTextAsync(Path.Combine(pending, "generation-manifest.json"), JsonSerializer.Serialize(result,
-                new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }), new UTF8Encoding(false), ct);
-            ct.ThrowIfCancellationRequested();
-            Directory.Move(pending, target); // same parent, complete run becomes visible together
+            // The reader already requires a valid generation-manifest.json for every API.
+            // Write and close the temporary manifest before publishing it with a file-only rename.
+            var manifest = Path.Combine(target, GeneratedOutputPathPolicy.Manifest);
+            var temporaryManifest = manifest + ".pending";
+            await using (var stream = new FileStream(temporaryManifest, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true))
+            {
+                var bytes = JsonSerializer.SerializeToUtf8Bytes(result,
+                    new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true });
+                await stream.WriteAsync(bytes, ct);
+                await stream.FlushAsync(ct);
+            }
+            await PublishManifestAsync(temporaryManifest, manifest, ct);
             return result;
         }
         catch
         {
-            try { if (Directory.Exists(pending)) Directory.Delete(pending, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            try { if (Directory.Exists(target)) Directory.Delete(target, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             throw;
+        }
+    }
+    // Retry only transient Windows access/sharing/lock failures; never overwrite a manifest.
+    private static async Task PublishManifestAsync(string temporaryManifest, string manifest, CancellationToken ct)
+    {
+        const int maximumRetries = 4;
+        for (var attempt = 0; ; attempt++)
+        {
+            ct.ThrowIfCancellationRequested();
+            try
+            {
+                File.Move(temporaryManifest, manifest);
+                return;
+            }
+            catch (Exception ex) when (OperatingSystem.IsWindows() && attempt < maximumRetries &&
+                (ex is IOException or UnauthorizedAccessException) && (ex.HResult & 0xffff) is 5 or 32 or 33)
+            {
+                await Task.Delay(100 * (1 << attempt), ct);
+            }
         }
     }
 }

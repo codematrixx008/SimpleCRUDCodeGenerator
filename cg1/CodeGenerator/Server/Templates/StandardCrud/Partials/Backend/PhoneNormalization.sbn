@@ -1,0 +1,11 @@
+        if ({{ variable }}.Value is string phone{{ column_id }})
+        {
+            try
+            {
+                {{ variable }} = FieldChange<string?>.Set(PhoneNumberText.Normalize(phone{{ column_id }}));
+            }
+            catch (FormatException error)
+            {
+                errors[{{ wire_literal }}] = error.Message;
+            }
+        }

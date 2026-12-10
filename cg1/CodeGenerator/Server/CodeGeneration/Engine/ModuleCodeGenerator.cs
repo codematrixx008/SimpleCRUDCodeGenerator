@@ -23,9 +23,10 @@ public sealed class ModuleCodeGenerator(string serverRoot)
     {
         var model = GenerationMetadataBuilder.BuildSharedBackend(snapshot, moduleId);
         var tokens = CreateIdentityTokens(model);
-        BackendTokenBuilder.Build(model, tokens);
-        BackendInputTokenBuilder.Build(model, tokens);
-        RepositoryServiceTokenBuilder.Build(model, tokens);
+        var partials = new PartialTemplateRenderer(serverRoot, ct);
+        BackendTokenBuilder.Build(model, tokens, partials);
+        BackendInputTokenBuilder.Build(model, tokens, partials);
+        RepositoryServiceTokenBuilder.Build(model, tokens, partials);
         return RenderTemplatesAsync(TemplateCatalog.SharedCrud.Where(t => t.Id.StartsWith("B", StringComparison.Ordinal)).ToArray(), tokens, ct);
     }
 
@@ -37,7 +38,8 @@ public sealed class ModuleCodeGenerator(string serverRoot)
         var model = GenerationMetadataBuilder.BuildSharedBackend(snapshot, moduleId);
         var plan = ReadModulePlan(snapshot, moduleId, model.Revision);
         var tokens = CreateIdentityTokens(model);
-        ReactTokenBuilder.BuildSharedData(model, plan.Pages.Select(p => p.GridID).ToArray(), tokens);
+        var partials = new PartialTemplateRenderer(serverRoot, ct);
+        ReactTokenBuilder.BuildSharedData(model, plan.Pages.Select(p => p.GridID).ToArray(), tokens, partials);
         return RenderTemplatesAsync(TemplateCatalog.SharedCrud.Where(t => t.Id.StartsWith("R", StringComparison.Ordinal) && t.Id != "R02").ToArray(), tokens, ct);
     }
 
@@ -78,9 +80,10 @@ public sealed class ModuleCodeGenerator(string serverRoot)
             if (!includeRelated) EnsureStandardOnly(model);
             pages.Add(model);
             var tokens = CreateIdentityTokens(model);
-            ReactTokenBuilder.Build(model, tokens);
-            DetailFormTokenBuilder.Build(model, tokens);
-            DetailHookTokenBuilder.Build(model, tokens);
+            var partials = new PartialTemplateRenderer(serverRoot, ct);
+            ReactTokenBuilder.Build(model, tokens, partials);
+            DetailFormTokenBuilder.Build(model, tokens, partials);
+            DetailHookTokenBuilder.Build(model, tokens, partials);
             var rendered = await RenderTemplatesAsync(TemplateCatalog.ModulePagePresentation, tokens, ct);
             var navigation = (await RenderTemplatesAsync(TemplateCatalog.SharedCrud.Where(t => t.Id == "R02").ToArray(), tokens, ct)).Single();
             foreach (var file in rendered)
@@ -165,15 +168,16 @@ public sealed class ModuleCodeGenerator(string serverRoot)
         if (!model.IndependentOnly && (model.SharedWritePolicy is not null || model.PageModule is not null))
             throw new InvalidOperationException("MPM: a shared backend model cannot be rendered as a Page.");
         var tokens = CreateIdentityTokens(model);
+        var partials = new PartialTemplateRenderer(serverRoot, ct);
         var files = new List<GeneratedFile>();
         if (!model.IndependentOnly)
         {
-        BackendTokenBuilder.Build(model, tokens);
-        BackendInputTokenBuilder.Build(model, tokens);
-        RepositoryServiceTokenBuilder.Build(model, tokens);
-        ReactTokenBuilder.Build(model, tokens);
-        DetailFormTokenBuilder.Build(model, tokens);
-        DetailHookTokenBuilder.Build(model, tokens);
+        BackendTokenBuilder.Build(model, tokens, partials);
+        BackendInputTokenBuilder.Build(model, tokens, partials);
+        RepositoryServiceTokenBuilder.Build(model, tokens, partials);
+        ReactTokenBuilder.Build(model, tokens, partials);
+        DetailFormTokenBuilder.Build(model, tokens, partials);
+        DetailHookTokenBuilder.Build(model, tokens, partials);
         files.AddRange(await RenderTemplatesAsync(TemplateCatalog.StandardCrud, tokens, ct));
         }
         files.AddRange(await RenderSectionsAsync(model, ct));
@@ -190,12 +194,12 @@ public sealed class ModuleCodeGenerator(string serverRoot)
             if (!model.IndependentFormOnly)
             {
                 var templates = declared ? TemplateCatalog.SectionList.Select(t => t with { TemplatePath = "React/DeclaredSectionList.sbn" }).ToArray() : TemplateCatalog.SectionList;
-                await Add(templates, SectionGridTokenBuilder.Component(plan), plan.Definition.DesignPageId);
+                await Add(templates, SectionGridTokenBuilder.Component(plan, new PartialTemplateRenderer(serverRoot, ct)), plan.Definition.DesignPageId);
             }
             if (plan.FormModel is { } form && (!model.IndependentFormOnly || form.PageId == model.PageId))
             {
                 var templates = declared ? TemplateCatalog.SectionCrud.Where(t => t.Id == "SG03").Select(t => t with { TemplatePath = "React/DeclaredSectionCrudForm.sbn" }).ToArray() : TemplateCatalog.SectionCrud;
-                await Add(templates, SectionGridTokenBuilder.Form(plan), form.PageId);
+                await Add(templates, SectionGridTokenBuilder.Form(plan, new PartialTemplateRenderer(serverRoot, ct)), form.PageId);
             }
         }
         return files;

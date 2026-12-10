@@ -1,0 +1,8 @@
+{savedParentId && Number.isInteger(savedParentId) && savedParentId > 0 && savedParentId <= 2147483647 ? (
+  <{{ alias }} key={savedParentId} parentId={savedParentId} relatedColumnId={{ related_column }} relatedWireName={{ related_wire }}{{ owner_type }}{{ owner_display }}
+    sectionId={{ section_name }} appSectionId={{ section_id }} layoutId={{ layout_id }} title={{ title_expression }}
+    editorMode={{ editor_mode }} allowAdd={{ allow_add }} allowEdit={{ allow_edit }} allowDelete={{ allow_delete }} collapsible={{ collapsible }} defaultOpen={{ default_open }}/>
+) : (
+  <UnavailableOwnerSectionGrid gridId={{ grid_id }} sectionId={{ section_name }} appSectionId={{ section_id }} title={{ title_expression }}
+    defaultOpen={{ default_open }}{{ unavailable_collapse }}{{ unavailable_actions }} hasDownloadExports={{ has_downloads }} message={{ unavailable_message }}/>
+)}

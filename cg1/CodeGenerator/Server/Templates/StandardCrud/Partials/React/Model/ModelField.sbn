@@ -1,0 +1,2 @@
+{{ for field in fields }}  {{ field.wire_name }}{{ field.optional_marker }}: {{ field.type_name }};
+{{ end }}

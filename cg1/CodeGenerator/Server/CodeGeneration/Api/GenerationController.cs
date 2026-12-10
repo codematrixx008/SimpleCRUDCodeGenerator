@@ -3,6 +3,7 @@ using CodeGenerator.Api.CodeGeneration.Metadata;
 using CodeGenerator.Api.CodeGeneration.Output;
 using CodeGenerator.Api.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace CodeGenerator.Api.CodeGeneration.Api;
 
@@ -11,7 +12,7 @@ public sealed record GenerateModuleRequest(int PageId, string ExpectedRevision);
 
 [ApiController]
 [Route("api/generation")]
-public sealed class GenerationController(GenerationMetadataReader reader, ModuleCodeGenerator engine, PrivateOutputWriter writer, ProjectCodeGenerator project) : ControllerBase
+public sealed class GenerationController(GenerationMetadataReader reader, ModuleCodeGenerator engine, PrivateOutputWriter writer, ProjectCodeGenerator project, ILogger<GenerationController> logger) : ControllerBase
 {
     [HttpGet("project-scope")]
     [ServiceFilter(typeof(GeneratedOutputLocalReadFilter))]
@@ -28,8 +29,8 @@ public sealed class GenerationController(GenerationMetadataReader reader, Module
         if (string.IsNullOrWhiteSpace(request.ExpectedRevision)) return BadRequest(new { message = "Refresh the committed project scope first." });
         try { return Ok(await project.GenerateAsync(await reader.ReadProjectAsync(ct), request.ExpectedRevision, ct)); }
         catch (InvalidOperationException ex) { return Conflict(new { message = ex.Message }); }
-        catch (IOException) { return Problem("Cannot write the private output directory. Check server logs and folder permissions.", statusCode: 500); }
-        catch (UnauthorizedAccessException) { return Problem("Cannot write the private output directory. Check folder permissions.", statusCode: 500); }
+        catch (IOException ex) { return FilesystemProblem(ex, "Project", null); }
+        catch (UnauthorizedAccessException ex) { return FilesystemProblem(ex, "Project", null); }
     }
 
     [HttpPost("generate")]
@@ -72,7 +73,25 @@ public sealed class GenerationController(GenerationMetadataReader reader, Module
             return Ok(await writer.WriteAsync(request.PageId, revision, moduleKey, files, notes, reviewCodes, ct));
         }
         catch (InvalidOperationException ex) { return Conflict(new { message = ex.Message }); }
-        catch (IOException) { return Problem("Cannot write the private output directory. Check server logs and folder permissions.", statusCode: 500); }
-        catch (UnauthorizedAccessException) { return Problem("Cannot write the private output directory. Check folder permissions.", statusCode: 500); }
+        catch (IOException ex) { return FilesystemProblem(ex, "Page", request.PageId); }
+        catch (UnauthorizedAccessException ex) { return FilesystemProblem(ex, "Page", request.PageId); }
+    }
+
+    // IO failures may originate in template reading or private output publication.
+    // Keep the original exception and paths in local server logs, not in the HTTP response.
+    private ObjectResult FilesystemProblem(Exception ex, string scope, int? pageId)
+    {
+        var traceId = System.Diagnostics.Activity.Current?.Id ?? HttpContext.TraceIdentifier;
+        logger.LogError(ex, "Generation filesystem failure. Scope={Scope}, PageId={PageId}, TraceId={TraceId}, HResult={HResult}",
+            scope, pageId, traceId, ex.HResult);
+        var detail = ex switch
+        {
+            PathTooLongException => "Generation filesystem path is too long. See the server log for the failing path.",
+            FileNotFoundException => "A required generation file was not found. See the server log for the failing path.",
+            DirectoryNotFoundException => "A required generation directory was not found. See the server log for the failing path.",
+            UnauthorizedAccessException => "Generation filesystem access was denied. See the server log for the failing operation and path.",
+            _ => "Generation filesystem operation failed. See the server log for the original exception and failing operation."
+        };
+        return Problem(detail, statusCode: 500);
     }
 }

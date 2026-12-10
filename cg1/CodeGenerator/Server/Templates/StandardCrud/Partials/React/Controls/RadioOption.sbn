@@ -1,0 +1,1 @@
+<BsRadioButtonControl fieldName={{ field_name }} value={{ value_expression }} label={{ label_expression }}{{ disabled_prop }} />

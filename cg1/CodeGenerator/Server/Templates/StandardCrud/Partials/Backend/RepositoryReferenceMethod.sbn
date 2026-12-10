@@ -1,0 +1,4 @@
+    public async Task ValidateReferencesAsync({{ entity_name }}Write values, {{ entity_name }}Dto? current, CancellationToken ct)
+    {
+        db.EnsureTransaction(masterData:true);
+{{ checks }}    }

@@ -1,3 +1,4 @@
+using CodeGenerator.Api.CodeGeneration.Engine;
 using CodeGenerator.Api.Designer.Metadata;
 using CodeGenerator.Api.Services;
 using System.Text.Json;
@@ -47,7 +48,7 @@ internal static class RepositoryServiceTokenBuilder
         return delimiter + "\n" + indent + sql.Replace("\n", "\n" + indent, StringComparison.Ordinal) + "\n" + indent + delimiter;
     }
 
-    internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens)
+    internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens, PartialTemplateRenderer partials)
     {
         var key = model.Fields.Single(f => f.ColumnId == model.PrimaryKeyColumnId);
         var version = model.Fields.SingleOrDefault(f => f.SqlIsRowVersion == true);
@@ -101,9 +102,10 @@ internal static class RepositoryServiceTokenBuilder
             var condition=Q(p.KeyColumnName!)+"=@ParentId AND ("+Q(p.ActiveColumnName!)+"=1"+(p.AllowCurrentInactive?" OR "+Q(p.KeyColumnName!)+"=@CurrentParent":"")+")";
             var query="SELECT CONVERT(bit, CASE WHEN EXISTS(SELECT 1 FROM [dbo]."+Q(p.TableName!)+" WITH (HOLDLOCK) WHERE "+condition+") THEN 1 ELSE 0 END)";
             var sqlName = "parentSql" + f.ColumnId.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            checks.AppendLine($"        const string {sqlName} = {SqlLiteral(query, 8)};");
-            checks.AppendLine($"        if (!await db.ExecuteScalarAsync<bool>({sqlName}, new {{ ParentId=values.{f.PropertyName}, CurrentParent=current?.{f.PropertyName} }}, ct:ct))");
-            checks.AppendLine($"            ptsOffice.Api.Shared.Application.MasterDataScalarRules.Fail({Literal(f.WireName)}, \"Choose a valid parent.\");");
+            checks.AppendLine(partials.Render(PartialTemplateId.RepositoryReferenceCheck,
+                ("sql_name", sqlName), ("sql_literal", SqlLiteral(query, 8)), ("condition_prefix", "!"),
+                ("arguments", $"new {{ ParentId=values.{f.PropertyName}, CurrentParent=current?.{f.PropertyName} }}"),
+                ("wire_literal", Literal(f.WireName)), ("error_literal", Literal("Choose a valid parent."))));
         }
         foreach (var f in fields.Where(f => f.WritePolicy?.Reference is not null))
         {
@@ -114,24 +116,18 @@ internal static class RepositoryServiceTokenBuilder
             var args = "new { ReferenceId=values." + f.PropertyName + (local is null ? "" : ", MatchId=values." + local.PropertyName) + " }";
             var notNull = f.SqlIsNullable == true ? "values." + f.PropertyName + " is not null && " : "";
             var sqlName = "referenceSql" + f.ColumnId.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            checks.AppendLine($"        const string {sqlName} = {SqlLiteral(query, 8)};");
-            checks.AppendLine($"        if ({notNull}!await db.ExecuteScalarAsync<bool>({sqlName}, {args}, ct:ct))");
-            checks.AppendLine($"            ptsOffice.Api.Shared.Application.MasterDataScalarRules.Fail({Literal(f.WireName)}, \"Choose a valid related value.\");");
+            checks.AppendLine(partials.Render(PartialTemplateId.RepositoryReferenceCheck,
+                ("sql_name", sqlName), ("sql_literal", SqlLiteral(query, 8)), ("condition_prefix", notNull + "!"),
+                ("arguments", args), ("wire_literal", Literal(f.WireName)), ("error_literal", Literal("Choose a valid related value."))));
         }
         var choices = fields.Where(f => f.WritePolicy?.ChoiceGroupId is not null).ToArray();
         tokens.Add("repository_choice_dependency", choices.Length == 0 ? "" : ", ptsOffice.Api.Modules.AppChoices.AppChoiceReferenceValidator choiceValidator");
         if (choices.Length > 0)
         {
-            checks.AppendLine("        await db.UseTransactionAsync(async (connection, transaction, token) =>");
-            checks.AppendLine("        {");
-            checks.AppendLine("            var borrowed = DbCommandAdapter.ForOwnedConnection(connection, transaction, token);");
-            foreach (var f in choices)
-            {
-                var group = f.WritePolicy!.ChoiceGroupId!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                checks.AppendLine($"            if (!await choiceValidator.IsValidAsync(borrowed, values.{f.PropertyName}, current?.{f.PropertyName}, {group}, ptsOffice.Api.Modules.AppChoices.AppChoiceSelectionPolicy.EmployeeAllowPriorInactiveNotDeleted))");
-                checks.AppendLine($"                ptsOffice.Api.Shared.Application.MasterDataScalarRules.Fail({Literal(f.WireName)}, \"Choose an option from the expected group.\");");
-            }
-            checks.AppendLine("        }, ct);");
+            var rows = choices.Select(f => PartialTemplateRenderer.Context(("property_name", f.PropertyName),
+                ("group_id", f.WritePolicy!.ChoiceGroupId!.Value), ("wire_literal", Literal(f.WireName))));
+            checks.AppendLine(partials.Render(PartialTemplateId.RepositoryChoiceChecks,
+                ("fields", PartialTemplateRenderer.Collection(rows))));
         }
         foreach(var f in fields.Where(f=>f.WritePolicy?.UniqueScopeColumnIds is not null))
         {
@@ -140,13 +136,15 @@ internal static class RepositoryServiceTokenBuilder
             var query="SELECT CONVERT(bit, CASE WHEN EXISTS(SELECT 1 FROM "+table+" WITH (UPDLOCK,HOLDLOCK) WHERE "+predicate+" AND (@KeyValue IS NULL OR "+Q(key.PropertyName)+"<>@KeyValue)) THEN 1 ELSE 0 END)";
             var parameters=string.Concat(scoped.Select(x=>", "+Param(x)+"=values."+x.PropertyName));
             var sqlName = "uniqueSql" + f.ColumnId.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            checks.AppendLine($"        const string {sqlName} = {SqlLiteral(query, 8)};");
-            checks.AppendLine($"        if (await db.ExecuteScalarAsync<bool>({sqlName}, new {{ KeyValue=current?.{key.PropertyName}{parameters} }}, ct:ct))");
-            checks.AppendLine($"            ptsOffice.Api.Shared.Application.MasterDataScalarRules.Fail({Literal(f.WireName)}, \"A record with this value already exists in the selected scope.\");");
+            checks.AppendLine(partials.Render(PartialTemplateId.RepositoryReferenceCheck,
+                ("sql_name", sqlName), ("sql_literal", SqlLiteral(query, 8)), ("condition_prefix", ""),
+                ("arguments", $"new {{ KeyValue=current?.{key.PropertyName}{parameters} }}"),
+                ("wire_literal", Literal(f.WireName)), ("error_literal", Literal("A record with this value already exists in the selected scope."))));
         }
         var has=checks.Length>0;
         tokens.Add("repository_policy_declaration",has?$"    Task ValidateReferencesAsync({model.EntityName}Write values, {model.EntityName}Dto? current, CancellationToken ct);":"");
-        tokens.Add("repository_policy_implementation",has?$"    public async Task ValidateReferencesAsync({model.EntityName}Write values, {model.EntityName}Dto? current, CancellationToken ct)\n    {{\n        db.EnsureTransaction(masterData:true);\n{checks}    }}\n":"");
+        tokens.Add("repository_policy_implementation", has ? partials.Render(PartialTemplateId.RepositoryReferenceMethod,
+            ("entity_name", model.EntityName), ("checks", checks.ToString())) + "\n" : "");
         tokens.Add("service_create_policy",has?"                await repository.ValidateReferencesAsync(values,null,token);":"");
         tokens.Add("service_patch_policy",has?"                await repository.ValidateReferencesAsync(values,current,token);":"");
         var blockers = WriteBlockers(model);
@@ -154,7 +152,7 @@ internal static class RepositoryServiceTokenBuilder
         tokens.Add("repository_select", SqlLiteral($"SELECT\n    {projection}\nFROM {table}\nWHERE {where}", 12));
         tokens.Add("repository_select_locked", SqlLiteral($"SELECT\n    {projection}\nFROM {table} WITH (UPDLOCK)\nWHERE {where}", 8));
         tokens.Add("repository_save_sql", model.SharedWritePolicy is { } policy
-            ? PresenceAwareSql(policy, fields, audit, table, output, where, Q, WriteParameter, AuditValue)
+            ? PresenceAwareSql(policy, fields, audit, table, output, where, Q, WriteParameter, AuditValue, partials)
             : "            const string insertSql = " + SqlLiteral(insert, 12) + ";\n" +
               "            const string updateSql = " + SqlLiteral(update, 12) + ";\n" +
               "            var sql = id.HasValue ? updateSql : insertSql;");
@@ -166,40 +164,29 @@ internal static class RepositoryServiceTokenBuilder
             $"                if (current.{version.PropertyName} is null || command.ExpectedRowVersion != Convert.ToBase64String(current.{version.PropertyName}))\n                    throw new ApplicationFailure(ApplicationFailureKind.Conflict, \"The record changed. Reload it before saving.\", code: \"ROW_VERSION_CONFLICT\");");
     }
     private static string PresenceAwareSql(ModuleWritePolicy policy, GenerationField[] fields, GenerationField[] audit,
-        string table, string output, string where, Func<string,string> quote, Func<GenerationField,string> parameter, Func<GenerationField,string> auditValue)
+        string table, string output, string where, Func<string,string> quote, Func<GenerationField,string> parameter, Func<GenerationField,string> auditValue,
+        PartialTemplateRenderer partials)
     {
-        var code = new System.Text.StringBuilder();
         static string Lit(string s) => JsonSerializer.Serialize(s);
         static string Ids(int[] ids) => "new int[] { " + string.Join(", ", ids) + " }";
-        code.AppendLine($"            var allowed = id.HasValue ? {Ids(policy.UpdateColumnIds)} : {Ids(policy.CreateColumnIds)};");
-        code.AppendLine("            var supplied = values.SpecifiedColumnIds;");
-        code.AppendLine("            if (supplied is null || supplied.Distinct().Count() != supplied.Length || supplied.Except(allowed).Any()) throw new InvalidOperationException(\"Invalid reviewed write field set.\");");
-        code.AppendLine($"            if (!id.HasValue && {Ids(policy.RequiredInsertColumnIds)}.Except(supplied).Any()) throw new InvalidOperationException(\"Required insert field missing.\");");
-        code.AppendLine("            string sql;");
-        code.AppendLine("            if (id.HasValue)");
-        code.AppendLine("            {");
-        code.AppendLine("                if (supplied.Length == 0) return await GetForUpdateAsync(id.Value, ct) ?? throw new InvalidOperationException(\"Record disappeared during locked update.\");");
-        code.AppendLine("                var assignments = new List<string>();");
-        foreach (var field in fields.Where(f => policy.UpdateColumnIds.Contains(f.ColumnId)))
-            code.AppendLine($"                if (supplied.Contains({field.ColumnId})) assignments.Add({Lit(quote(field.PropertyName) + "=" + parameter(field))});");
-        foreach (var field in audit.Where(f => f.AuditRole is "ModifiedUtc" or "ModifiedByUserId"))
-            code.AppendLine($"                assignments.Add({Lit(quote(field.PropertyName) + "=" + auditValue(field))});");
-        code.AppendLine($"                sql = {Lit("UPDATE " + table + " SET ")} + string.Join(\", \", assignments) + {Lit(" OUTPUT " + output + " WHERE " + where)};");
-        code.AppendLine("            }");
-        code.AppendLine("            else");
-        code.AppendLine("            {");
-        code.AppendLine("                var columns = new List<string>();");
-        code.AppendLine("                var parameters = new List<string>();");
-        foreach (var field in fields.Where(f => policy.CreateColumnIds.Contains(f.ColumnId)))
-            code.AppendLine($"                if (supplied.Contains({field.ColumnId})) {{ columns.Add({Lit(quote(field.PropertyName))}); parameters.Add({Lit(parameter(field))}); }}");
-        foreach (var field in audit)
-        {
-            code.AppendLine($"                columns.Add({Lit(quote(field.PropertyName))});");
-            code.AppendLine($"                parameters.Add({Lit(field.AuditRole is "ModifiedUtc" or "ModifiedByUserId" ? "NULL" : auditValue(field))});");
-        }
-        code.AppendLine($"                sql = columns.Count == 0 ? {Lit("INSERT " + table + " OUTPUT " + output + " DEFAULT VALUES")} : {Lit("INSERT " + table + " (")} + string.Join(\", \", columns) + {Lit(") OUTPUT " + output + " VALUES (")} + string.Join(\", \", parameters) + \")\";");
-        code.AppendLine("            }");
-        return code.ToString().TrimEnd();
+        var updates = fields.Where(f => policy.UpdateColumnIds.Contains(f.ColumnId)).Select(f =>
+            PartialTemplateRenderer.Context(("id", f.ColumnId), ("assignment", Lit(quote(f.PropertyName) + "=" + parameter(f)))));
+        var modifiedAudit = audit.Where(f => f.AuditRole is "ModifiedUtc" or "ModifiedByUserId").Select(f =>
+            PartialTemplateRenderer.Context(("assignment", Lit(quote(f.PropertyName) + "=" + auditValue(f)))));
+        var creates = fields.Where(f => policy.CreateColumnIds.Contains(f.ColumnId)).Select(f =>
+            PartialTemplateRenderer.Context(("id", f.ColumnId), ("column_name", Lit(quote(f.PropertyName))), ("parameter", Lit(parameter(f)))));
+        var auditFields = audit.Select(f => PartialTemplateRenderer.Context(
+            ("column_name", Lit(quote(f.PropertyName))), ("parameter", Lit(f.AuditRole is "ModifiedUtc" or "ModifiedByUserId" ? "NULL" : auditValue(f)))));
+        return partials.Render(PartialTemplateId.RepositoryPresenceAware,
+            ("update_ids", Ids(policy.UpdateColumnIds)), ("create_ids", Ids(policy.CreateColumnIds)),
+            ("required_ids", Ids(policy.RequiredInsertColumnIds)),
+            ("updates", PartialTemplateRenderer.Collection(updates)),
+            ("modified_audit", PartialTemplateRenderer.Collection(modifiedAudit)),
+            ("creates", PartialTemplateRenderer.Collection(creates)),
+            ("audit", PartialTemplateRenderer.Collection(auditFields)),
+            ("update_prefix", Lit("UPDATE " + table + " SET ")), ("update_suffix", Lit(" OUTPUT " + output + " WHERE " + where)),
+            ("default_insert", Lit("INSERT " + table + " OUTPUT " + output + " DEFAULT VALUES")),
+            ("insert_prefix", Lit("INSERT " + table + " (")), ("insert_middle", Lit(") OUTPUT " + output + " VALUES (")));
     }
 
 }

@@ -1,0 +1,6 @@
+
+> smartoffice-code-generator-v2@2.2.0 test:output
+> node scripts/test-generated-output.cjs
+
+PASS strict TypeScript output tree, run identity, tab lifecycle, search and lossless syntax tokens (pure model fixtures)
+PASS manifest, local-only API, read-only preview, cancellation, generation preservation and dialog wiring static checks (no C# execution)

@@ -1,0 +1,16 @@
+    internal static string? StaticArrayError(string[]? values, string[] allowed)
+    {
+        if (values is null || values.Length > allowed.Length) return "Choose a valid array of options.";
+        if (values.Any(value => !allowed.Contains(value, StringComparer.Ordinal)) || values.Distinct(StringComparer.Ordinal).Count() != values.Length)
+            return "Choose distinct valid options.";
+        return null;
+    }
+
+    private static string SerializeStaticArray(string[]? values, string field, string[] allowed, int storageLength)
+    {
+        var error = StaticArrayError(values, allowed);
+        if (error is not null) MasterDataScalarRules.Fail(field, error);
+        var json = System.Text.Json.JsonSerializer.Serialize(values!.OrderBy(value => value, StringComparer.Ordinal));
+        if (json.Length > storageLength) MasterDataScalarRules.Fail(field, "Selected options exceed registered storage length.");
+        return json;
+    }

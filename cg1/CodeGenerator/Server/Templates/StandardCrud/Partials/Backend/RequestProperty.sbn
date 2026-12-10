@@ -1,0 +1,10 @@
+[JsonPropertyName({{ wire_literal }})]
+{{ if is_array }}public string[]? {{ request_property }} { get; init; } = [];
+{{ else }}{{ if ui_required }}[Required]
+{{ else if storage_required }}[Required(AllowEmptyStrings = true)]
+{{ end }}{{ if email }}[EmailAddress]
+{{ end }}{{ if url }}[Url]
+{{ end }}{{ if has_length }}[StringLength({{ length }})]
+{{ end }}{{ if has_pattern }}[RegularExpression({{ pattern_literal }})]
+{{ end }}public {{ type_name }}? {{ property_name }} { get; init; }
+{{ end }}

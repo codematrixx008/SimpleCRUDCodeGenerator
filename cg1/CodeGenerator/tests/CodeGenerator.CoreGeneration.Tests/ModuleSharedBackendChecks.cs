@@ -41,7 +41,7 @@ internal static class ModuleSharedBackendChecks
         Require(request.Contains("SpecifiedColumnIds =") && !request.Contains("if (!field83805.IsSpecified)"), "omitted insert default remains omitted");
         Require(rules.Contains("patch is null && !request.SpecifiedColumnIds.Contains(83802)") && rules.Contains("current.CityName"), "presence validation and locked-value merge");
         Require(repo.Contains("[dbo].[Department]") && !repo.Contains("[dbo].[DepartmentVariant]"), "physical table SQL identity");
-        Require(repo.Contains("supplied.Contains(83807)) assignments.Add") && !repo.Contains("supplied.Contains(83804)) assignments.Add") && repo.Contains("supplied.Contains(83804)) { columns.Add") && !repo.Contains("supplied.Contains(83807)) { columns.Add"), "create and patch assignment separation");
+        Require(repo.Contains("supplied.Contains(83807)) assignments.Add") && !repo.Contains("supplied.Contains(83804)) assignments.Add") && System.Text.RegularExpressions.Regex.IsMatch(repo, @"supplied\.Contains\(83804\)\)\s*\{\s*columns\.Add") && !System.Text.RegularExpressions.Regex.IsMatch(repo, @"supplied\.Contains\(83807\)\)\s*\{\s*columns\.Add"), "create and patch assignment separation");
         Require(repo.Contains("DEFAULT VALUES") && repo.Contains("supplied.Length == 0") && repo.Contains("UPDLOCK"), "database defaults, no-op update and locking");
         Console.WriteLine("PASS native shared backend rendering, C# syntax, Page independence and presence-aware SQL source; database execution still separate");
     }

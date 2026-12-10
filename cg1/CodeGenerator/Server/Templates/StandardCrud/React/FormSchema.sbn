@@ -1,4 +1,4 @@
-// Phase 02 preview. Unsupported field settings are recorded in generation review notes.
+// Unsupported field settings are recorded in generation review notes.
 import { schemaToFieldDefinitions, type SchemaFormFieldInput{{ schema_adapter_imports }} } from 'my-bs-controls/forms';
 {{ schema_validation_import }}
 import type { {{ data_entity_name }}FormValues } from '../model/{{ data_entity_name }}Model';

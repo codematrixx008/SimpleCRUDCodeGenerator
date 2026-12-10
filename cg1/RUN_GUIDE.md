@@ -1,3 +1,15 @@
+# Latest cumulative candidate — TFA-V1
+
+CG-V2 TFA-V1 source refactoring candidate; partial source implementation, native and runtime acceptance pending. Use a separate test installation. Read `ReleaseDocs/Verification/TFA-V1/SmartOffice_TFA_V1_Local_Update_20261210.md` and phase/test reports before proceeding. No TFA SQL changes. Earlier guides below are historical and do not override this gate.
+
+---
+
+# Latest cumulative release — GCF-V1 formatting candidate
+
+Use `SmartOffice_CG_V2_GCF_V1_Source_Candidate_20261210.zip` (includes HF01–HF07). For the existing HF07 local installation use the affected-files overlay, not a full project replacement. Read [GCF_V1_FORMATTING.md](ReleaseDocs/GCF_V1_FORMATTING.md) first. Node and local Prettier/TypeScript dependencies (`npm ci --include=dev`) are required for actual generation; formatting precedes final hashing/publication. No new SQL upgrade. Native acceptance and real formatter execution remain pending here. Historical HF01–HF07 instructions below are retained for traceability, not the latest release selection.
+
+---
+
 # V2 Phase 05 installation and run guide
 ## Installation and preservation
 Extract to `D:\GitProjects\SimpleCRUDCodeGenerator\cg-v2-05` (new sibling; if occupied choose a new empty sibling). Preserve all V1 source, database, workspaces and outputs; no old path needs to be deleted. Do not copy old `node_modules`, `bin`, `obj`, `.env`, secrets or workspace state. The required runnable source tree is:
@@ -72,8 +84,24 @@ See [TESTING_GUIDE.md](ReleaseDocs/TESTING_GUIDE.md) for release-specific write/
 ## Project-wide source generation
 Final Save all working designs; no active Page selection required. Open File > Generate Project. The popup loads all committed metadata under one serializable read transaction, classifies designs and shows counts. Inactive designs excluded; unsupported/ambiguous active designs block. Reference-only declared authored owners require host verification. Click Generate (single footer action). The API recaptures the committed metadata; changed fingerprint rejects generation until popup is reopened. Browser drafts are never generation input. No SQL writes.
 
-Output is `Server/GeneratedOutput/project-<UTC>-<GUID>/` with client and server trees and generation-manifest.json. New runs publish atomically within the private output directory; failed attempts leave previous successful output. Shared registered CRUD is 15 + 8 per Page. Unbound ordinary Page: 23. Generic SectionList and linked Add/Edit popup use canonical V1 SG01/SG02/SG03; declared authored SectionList uses its reviewed declared contract (SG01/SG03, existing authored schema/styles). No generated CSS. Arbitrary Drawer, non-SectionList Component and non-AddEdit Popup are not supported; fix/disable the unsupported design only by deliberate owner decision, never automatically. The host is not included.
+Output is `Server/GeneratedOutput/project-<UTC>-<GUID>/` with client and server trees and generation-manifest.json. New runs are committed by atomic final manifest-file publication within the private output directory; failed attempts leave previous successful output. Shared registered CRUD is 15 + 8 per Page. Unbound ordinary Page: 23. Generic SectionList and linked Add/Edit popup use canonical V1 SG01/SG02/SG03; declared authored SectionList uses its reviewed declared contract (SG01/SG03, existing authored schema/styles). No generated CSS. Arbitrary Drawer, non-SectionList Component and non-AddEdit Popup are not supported; fix/disable the unsupported design only by deliberate owner decision, never automatically. The host is not included.
 
 GET `/api/generation/project-scope` returns a revision and design inventory. POST `/api/generation/generate-project` with `{ "expectedRevision": "<actual project-scope revision>" }`. GET `/api/generation/output/latest?pageId=0` recovers a completed project run. Existing `POST /api/generation/generate` and positive PageID recovery are preserved for ordinary single-module callers. Tree/file endpoints unchanged. Local Development guard unchanged. Keep different database installations/output directories separate.
 
 File explorer, read-only viewer, search, tabs, splitter and maximize remain. No user target path, compare, Apply, export or host changes. Do not copy old generated files into this clean ZIP; if deliberately retaining runs, stop both processes and copy only complete non-linked runs for the same DB. Never copy .pending directories. Native fixture: `dotnet run --project tests/CodeGenerator.CoreGeneration.Tests -- .` from project root. See testing guide for actual acceptance; all native tests pending here.
+
+## HF03 — Optional legacy seed design reset (owner-approved)
+On an isolated CG test database only, back up the database and close Designer sessions. Run `database/CodeGenerator/66_Remove_Legacy_Seed_Designs.sql` with its default `@Apply=0` to preview exact seed Page IDs and layout row counts. Set `@Apply=1` and execute the entire batch to delete eligible legacy flat designs. No automatic startup execution. Fresh database: optionally run AFTER all normal setup/upgrade scripts; existing database: do not rerun Combined_Setup or seed scripts. The patch retains AppTables, AppColumns, AppColumnProperties, AppTabs, AppSections, AppGrids, grid sources/columns, toolbar actions, CRUD module registry and business records. Only matching original, unregistered flat Page roots and their layouts/properties are removed; existing explicit Parent Tabs, changed identities and incoming design references are protected. Retained runtime definitions may be reused; old IDs remain reserved. Real Project menu entries driven by deleted AppPages will disappear in this database. New designs may use different Page/Tab/Grid IDs and are not automatically wired to the original authored host. No source code changes; no SQL Server execution in this environment. After commit reopen Designer from DB, discard only stale drafts for deleted designs, and create new designs using correct hierarchy. Protected or otherwise unsupported designs may still block generation; inspect the preview and remaining design inventory.
+
+## HF04 — Optional MPM registry compatibility fix
+Supersedes HF03 cleanup SQL only. `database/CodeGenerator/66_Remove_Legacy_Seed_Designs.sql` now supports both schemas: neither MPM registry nor binding column installed, or both installed. A partial installation stops safely. Optional CrudModuleID is queried only in a dynamic SQL statement after checking both schema objects under the metadata transaction lock. Registered pages remain protected; no new column or migration 65 is required for cleanup. Preview remains default @Apply=0; after backup and reviewing eligible rows, explicitly set @Apply=1. No changes to application source, other SQL scripts, business data or generation validation. SQL Server execution remains unverified.
+
+## HF06 generation filesystem diagnostics
+Latest cumulative baseline: SmartOffice_CG_V2_Phase05_HF06_20261210.zip. Replace only Server/CodeGeneration/Api/GenerationController.cs for an existing HF05 installation; rebuild and restart the API. Retry generation and check the backend log for the original filesystem exception. No SQL changes. Underlying local IO failure and native compilation remain unverified.
+
+## HF07 output publication
+See [HF07_WINDOWS_OUTPUT_PUBLICATION.md](ReleaseDocs/HF07_WINDOWS_OUTPUT_PUBLICATION.md). Final manifest is the completion marker; no populated-directory rename. Incomplete directories (including old `.pending-*`) are not successful runs. Native Windows retest pending.
+
+
+## TFA-V1 R2 continuation
+Use the new R2 Local_Update guide in ReleaseDocs/Verification/TFA-V1-R2. Runtime acceptance remains pending; do not replace the existing installation.

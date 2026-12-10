@@ -1,0 +1,187 @@
+{
+  "baseline_sha256": "9e9e13bf65b30e59700bc8a694f128f780bc577a5d07b1860b9178e429a1b055",
+  "source_root": "SmartOffice-CodeGenerator-V2",
+  "source_count_before": 343,
+  "source_count_after": 371,
+  "modified_count": 12,
+  "added_count": 28,
+  "deleted_count": 0,
+  "unchanged_count": 331,
+  "modified": [
+    {
+      "path": "Server/CodeGeneration/Engine/ModuleCodeGenerator.cs",
+      "before_sha256": "8be195660856970948a8407ec8f955290022348df010e91d5de4ff8649ce466e",
+      "after_sha256": "2579f552007c96970ae399d059ff9cd9482ee582dcc69670f5057f9486906eb4"
+    },
+    {
+      "path": "Server/CodeGeneration/Engine/ScribanRenderer.cs",
+      "before_sha256": "0bfcc4145ff24e9a13647cf65e822d2be5b681755ac3f38a735f7edd5e333683",
+      "after_sha256": "e114684a12d65ea6c383705620b849d1b7cbcce12a5f11bb4bf07b925e0c8b71"
+    },
+    {
+      "path": "Server/CodeGeneration/TokenBuilders/BackendInputTokenBuilder.cs",
+      "before_sha256": "e9731cd9404a6313afecd78436a58e61e277e2677cb820b5a3aab7f02d53ccc0",
+      "after_sha256": "20829679f057cfb30feb04b9baea87a7b435bfdc07b22093f99dc510dc213f96"
+    },
+    {
+      "path": "Server/CodeGeneration/TokenBuilders/BackendTokenBuilder.cs",
+      "before_sha256": "9853b9c8befb3bce15dbdcbcab9d73ef14e007f4691be5df352e653947af21a4",
+      "after_sha256": "74ec9ef74f61d85e934b58ae41dca83a30ad5ab604e08afcb8353a9bfcf162bf"
+    },
+    {
+      "path": "Server/CodeGeneration/TokenBuilders/DetailFormTokenBuilder.cs",
+      "before_sha256": "18587666706f1bd40652f6d1c2f2544a28383e869d6536351d143f345be78f92",
+      "after_sha256": "02652629a0f99417711391ecffa5f0d21b25755c7d12ee19a305bb9fbe47e4c6"
+    },
+    {
+      "path": "Server/CodeGeneration/TokenBuilders/DetailHookTokenBuilder.cs",
+      "before_sha256": "0f17e936a98a9635c520244e689e1fc9ac463dc404a70948d2c4cfb75dbec1e8",
+      "after_sha256": "1fdf4a72c6316fa8c8f249e846caa9f85cacb2aa42c8d70063703d17fddae6b2"
+    },
+    {
+      "path": "Server/CodeGeneration/TokenBuilders/ReactTokenBuilder.cs",
+      "before_sha256": "e0b78aa2f9f15697df94169955ec7d41a7b7c95e66fed6f30924b261c06c93f7",
+      "after_sha256": "3be2fd5b45a44fea572da5247863712854dbe224a6b10c4f9bc7611ded15ee34"
+    },
+    {
+      "path": "Server/CodeGeneration/TokenBuilders/RepositoryServiceTokenBuilder.cs",
+      "before_sha256": "2ade29cf09bff87bed905dde5b4e3786fbb502d710a3aa3f61d416f07aa1a440",
+      "after_sha256": "ee630ef55d6b78948db308a09122d432cc48436f9c65d6a2973d8c97d05f0ad5"
+    },
+    {
+      "path": "Server/CodeGeneration/TokenBuilders/SectionGridTokenBuilder.cs",
+      "before_sha256": "d31de9f0c303555cbf9b4b3555512d81aa9bb7420017954d177108b163d4f8f3",
+      "after_sha256": "953019ec866482caa5dca12b4e36bc99de199552a25da0b3a6d233f7075b652d"
+    },
+    {
+      "path": "package.json",
+      "before_sha256": "431738c47c35ccac5c5d1397fa03a47cb34083e975126210a3b8414d1b050b75",
+      "after_sha256": "bb659a6f6bd5b3944e6eb0eb874de320fdcea2c52c7e9f5edae4eea79375f686"
+    },
+    {
+      "path": "tests/CodeGenerator.CoreGeneration.Tests/ModuleSharedBackendChecks.cs",
+      "before_sha256": "15397b6024b875cd8e62bfc9612143fd4c2512d3ed43cb0f1235e62c6eb4454b",
+      "after_sha256": "a3e68c5674b6a8e2ac6aef5d39d532c1b37e90df5b736d51a6201d3ac942003f"
+    },
+    {
+      "path": "tests/CodeGenerator.CoreGeneration.Tests/Program.cs",
+      "before_sha256": "44fd4138e07a954683e11d4fdd130d319819a34ae3eee17a0d85e2ba2afa8ad0",
+      "after_sha256": "be893da0be09db5dc81611b5edc2fd22032be480bff91381e04ddaef4863eceb"
+    }
+  ],
+  "added": [
+    {
+      "path": "Server/CodeGeneration/Engine/PartialTemplateRenderer.cs",
+      "sha256": "f297bd0fdce4ce9ebb2673615cf1b5fbc70216b903a4553d0cdca367d49f830c"
+    },
+    {
+      "path": "Server/CodeGeneration/Formatting/IndentedCodeBuilder.cs",
+      "sha256": "7e1b5b067b7edcc3eb3e3cae934079d3bc17c2ca89547a1d66a2328836ca235b"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/ArrayReader.sbn",
+      "sha256": "320aec25b308421edf0b7aee14ae12dbb74867ffad8b4c18ca126a092cc2255c"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/ArrayRules.sbn",
+      "sha256": "373ce159b0796ff7484803fc55b91e3a8eb6504d5275ab0715e7a82d4668681a"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/DtoProperty.sbn",
+      "sha256": "d00d5708cfca7c9884a083d04ff6a0c7380302f14d9c66318a7b1d4ee4ef63be"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/ExactReader.sbn",
+      "sha256": "ddfed25d326f5a8d8fac431b79378790540b17ae76ec9997d0c42f3668fbff29"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/PatchParameter.sbn",
+      "sha256": "e3a701dbc84d426ddc3c1809530f99f7f3243a6749fedb9c58026e441724e7e7"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/PhoneNormalization.sbn",
+      "sha256": "2371d0af1c73803967fd9d49ce14d1e65eab13c3307ae716fe64a2ea42031858"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/RepositoryPresenceAware.sbn",
+      "sha256": "f10bd62ffb6070d01fb67bf38e000f7ff91468105f322d546523d73839736f30"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/Backend/RequestProperty.sbn",
+      "sha256": "26f14649daf99e2a5c16628c892e8911ca56ae7c8a2a5b7cd1614f089827dccf"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Controls/FieldControl.sbn",
+      "sha256": "f48c165cea4d56e77eba1dcc0dfd14a4dcf89b9e6451d2c54c0aebbc664afdef"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Controls/PersistedControl.sbn",
+      "sha256": "bdcee6f2909308c4ae305d5255f2b9e468842e08786c6e1c9a53d9c5b8e56f16"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Controls/RadioGroup.sbn",
+      "sha256": "2c1164472af3520996b719d4a96808cd93477c59114ca8f6f6c1ddd1f7371143"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Controls/RadioOption.sbn",
+      "sha256": "31ed95d397561b44d66970213982190d7345abd4e70a097e547c17da10b5b55d"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Controls/ReviewControl.sbn",
+      "sha256": "3c67fac657bc08ea6e818ca367795c6c9f706f1961fec7c54349725cef86901f"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Hooks/HookProjection.sbn",
+      "sha256": "bb8072709669afd204daddb6c1674a486228423c1606f25e49b41576496c5a5e"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Layouts/ChildTab.sbn",
+      "sha256": "f88c31a58ffaab34760fde8a2ce8d10ce0bea06f406c5eaf34a200525134d06f"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Layouts/PageColumn.sbn",
+      "sha256": "101a86e391c092d6c84ab0999c6963c7c7a1724e06fbd5075b53e6c1a34e2570"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Layouts/PageColumns.sbn",
+      "sha256": "1311bb642392682df8435276b664a17a44becb047983392bd56f61249433aced"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Layouts/SectionForm.sbn",
+      "sha256": "7b751783086e26061b9b1ce9d147512f278015afe96d3cc73f421950193a0a60"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Model/ModelField.sbn",
+      "sha256": "cd50732959613b395d2d87e0b2710e4d302cd30b26bde3a67088b1b79ffd9629"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Sections/DeclaredHostEntry.sbn",
+      "sha256": "c561e231ba7e6fd4a7324a24c3da332d70bf5d1862c43561800dea7128fed17a"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Sections/RelatedSection.sbn",
+      "sha256": "f72521f57bb7ccf5108648418cc1c8c2bb6c88ee1e7cde6b24a3a64bf0a1047e"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Sections/SectionFormNode.sbn",
+      "sha256": "08687dfa5b384030c217968dd4ee1b079d5ae9d9c46e81750df465dcd4c09e75"
+    },
+    {
+      "path": "Server/Templates/StandardCrud/Partials/React/Sections/SectionWriteHelpers.sbn",
+      "sha256": "7e7de2ee7280d6b6db069d41e84e64f6be2ff27c3ef470c3e45ba21827ab04c7"
+    },
+    {
+      "path": "Server/Templates/TEMPLATE_DEVELOPER_GUIDE.md",
+      "sha256": "28391d8af5e537ad58eeb74a30bbdda274bd4309b678781fadf1091672c26cf0"
+    },
+    {
+      "path": "scripts/test-template-first.cjs",
+      "sha256": "9dfc3c1a8db5c7e011b595b6e67131556fb75a5dcb76472becc26f8f42c183dc"
+    },
+    {
+      "path": "tests/CodeGenerator.CoreGeneration.Tests/TemplateFirstChecks.cs",
+      "sha256": "16debbaeab3860a033f17a7fcba3104ce1d4cc50f7bf4ffa01517bc2d64dd323"
+    }
+  ],
+  "deleted": []
+}

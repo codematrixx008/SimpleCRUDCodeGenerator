@@ -1,0 +1,27 @@
+    private static FieldChange<T> ReadExactNumber<T>(JsonElement input, string field, bool allowNull, Dictionary<string, string> errors, int precision, int scale)
+    {
+        if (input.ValueKind != JsonValueKind.Object || !input.TryGetProperty(field, out var token)) return default;
+        if (token.ValueKind == JsonValueKind.Null)
+        {
+            if (!allowNull) errors[field] = "A value is required.";
+            return FieldChange<T>.Set(default);
+        }
+        if (token.ValueKind == JsonValueKind.String && token.GetString() is string text && text.Length <= precision + 2 &&
+            System.Text.RegularExpressions.Regex.IsMatch(text, @"\A-?[0-9]+(?:\.[0-9]+)?\z", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
+        {
+            var parts = text.TrimStart('-').Split('.');
+            var whole = parts[0].TrimStart('0').Length;
+            var fraction = parts.Length == 2 ? parts[1].Length : 0;
+            if (whole <= precision - scale && fraction <= scale)
+            {
+                try
+                {
+                    var options = new JsonSerializerOptions { NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString };
+                    return FieldChange<T>.Set(token.Deserialize<T>(options));
+                }
+                catch (JsonException) { }
+            }
+        }
+        errors[field] = "Enter an exact number within the registered precision and scale.";
+        return FieldChange<T>.Set(default);
+    }

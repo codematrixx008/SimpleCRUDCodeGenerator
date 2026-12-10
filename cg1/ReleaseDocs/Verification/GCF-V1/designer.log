@@ -1,0 +1,51 @@
+
+> smartoffice-code-generator-v2@2.2.0 test:designer
+> node scripts/test-designer-layout.cjs && node scripts/test-designer-document.cjs && node scripts/test-dgl-minimal.cjs && node scripts/test-generic-designer.cjs && node scripts/test-mdw-model.cjs && node scripts/test-drd-v1.cjs && node scripts/test-sectiongrid-v2-identity.cjs && node scripts/test-saved-pages-navigation.cjs && node scripts/test-designer-v2-boundary.cjs
+
+PASS: explicit parent/child layouts, existing and temporary IDs, geometry, custom controls, and immutable deterministic projection.
+PASS mandatory Parent Tab: hidden visibility roundtrip and stable identities; empty Page serialization rejected.
+PASS: two-page layout roundtrip, explicit parent/child hierarchy, empty and custom tabs, custom controls, 12-column geometry, GridID column order and stable IDs.
+PASS CGI-006: independent key and physical/UI identities preserved in simulated committed layout readback.
+PASS: legacy direct tabs receive an explicit proposed parent without changing existing child IDs.
+PASS: advanced grid column properties, scoped section toolbar, committed versus pending state.
+PASS: 12-column legacy Row container conversion preserves section IDs and outer placement.
+PASS: registered GridID reference, existing navigation target, source identity and revision preserved.
+PASS: registered relation fixture, source-parent mapping, dependency-aware removal, and joined column references.
+PASS: target Grid format/options and custom section button round-trip; unknown members retained.
+PASS: nested legacy row offsets and bounds validation.
+PASS: independent copy allocates new grid/source IDs; explicit catalog references remain read-only.
+PASS: removed owned detail tab clears the grid navigation reference in the save snapshot.
+PASS: database toolbar actions override stale standard settings while custom buttons remain intact.
+PASS: hidden toolbar overrides survive save, unique ordering and explicit visibility changes.
+PASS: malformed readback rejected; duplicate names blocked; known setting clear and unknown setting preservation; typed grid defaults.
+PASS: committed draft reload remains clean; semantic edits and array ordering remain detectable.
+PASS DGL: 8-column defaults, 2/4/6/8 width edits, 4-column inner compatibility, collision-safe model placement, original SQL projection, legacy widths and exact arithmetic.
+PASS blank design cannot Final Save
+PASS Popup: root, direct sections, real ColumnIDs, no fake tabs/FormID, simulated readback, move, pending state, binding rejection
+PASS Component: root, direct sections, real ColumnIDs, no fake tabs/FormID, simulated readback, move, pending state, binding rejection
+PASS Drawer: root, direct sections, real ColumnIDs, no fake tabs/FormID, simulated readback, move, pending state, binding rejection
+PASS MDW strict models: independent load, reverse order, clean merge, edited root, unsaved root, repeat identity, invalid duplicate/revision/delete, tab close/reopen/pin/reorder payload invariance, parse and readback identity mapping.
+PASS: read-only Standard section creates no popup and cannot be linked with add/edit enabled.
+PASS: atomic new owner/menu ON, form/component menu OFF, protected fields, one canonical GridID and two placements, shared projection sync.
+PASS: simulated committed-ID roundtrip, descendant traversal, confirmed mappings and form fields.
+PASS: loaded and unloaded usage impact, pending deletions and loaded draft precedence.
+PASS: existing hidden module unchanged; duplicate owner, incorrect mapping, owner editing, empty grid and unsupported execution rejected.
+PASS: declared entity owner validation; global metadata rebase retains layout identity.
+PASS: draft PageID resolution, distinct placements, shared existing GridID, modes, simulated roundtrip and stable name under title edit.
+PASS: seven negative identity/reference/name cases plus invalid identifiers.
+PASS: new draft grid allocated once for definition and two host placements in one Final Save payload.
+PASS: standalone draft grid without fake host; Standard linked grid rejects missing owner filter column.
+PASS new draft is not automatically replaced
+PASS Final Save response preserves selected Details tab
+PASS committed design permits SQL reload
+PASS persistent page and child IDs recorded
+PASS SQL GET restores Details by stable layout ID after client keys change
+PASS new section and moved control are reconstructed from SQL layout
+PASS saved local draft remains protected even when locally clean
+PASS dirty and uncertain saves block automatic reload
+PASS removed or hidden child falls back to visible child
+PASS location preference persists and is workspace-specific
+PASS corrupt storage is ignored
+PASS empty design does not invent selection
+12 fresh navigation and layout checks passed (simulated SQL response; no live database).
+PASS V2 boundary: navigation and metadata wiring, local draft / save receipt / transactional SQL source line-up, workspace/source-view exclusion, and strict explorer model fixture. Static checks and model fixture only.

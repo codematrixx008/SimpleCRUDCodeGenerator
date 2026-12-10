@@ -1,0 +1,1 @@
+        if(typeof record.{{ wire_name }} !== 'string' || !record.{{ wire_name }}) throw Error('Missing record revision.');

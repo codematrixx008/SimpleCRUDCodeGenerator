@@ -1,0 +1,20 @@
+{{ if polymorphic }}export function {{ component_name }}(props: {{ props_type }}) {
+    const code = props.ownerType?.code ?? '';
+    const [typeInfo, setTypeInfo] = useState<{code: string; id: number; name: string} | null>(null);
+    const [lookupError, setLookupError] = useState('');
+    useEffect(() => {
+        const controller = new AbortController();
+        setTypeInfo(null); setLookupError('');
+        void EntityTypeService.requireByCode(code, controller.signal).then(type => {
+            if (!controller.signal.aborted) setTypeInfo({code,id:type.entityTypeId,name:type.entityTypeName});
+        }).catch(cause => { if (!controller.signal.aborted) setLookupError(String(cause)); });
+        return () => controller.abort();
+    }, [code]);
+    if (!typeInfo || typeInfo.code !== code) return <section data-app-section-id={props.appSectionId}>{lookupError ? <p role="alert">{lookupError}</p> : <p role="status">Loading...</p>}</section>;
+    return <ResolvedOwnerSection key={`${typeInfo.id}:${props.parentId}`} {...props} typeId={typeInfo.id} ownerTypeName={typeInfo.name}/>;
+}
+function ResolvedOwnerSection({ parentId, ownerName, sectionId = {{ component_literal }}, title = {{ title_literal }}, allowAdd = true, allowEdit = true, allowDelete = true, collapsible = true, defaultOpen = true, appSectionId, editorMode = 'popup', FormComponent = DefaultSectionForm , typeId, ownerTypeName }: {{ props_type }} & {typeId: number; ownerTypeName: string}) {
+    const ownerKey = String(parentId);
+{{ else }}export function {{ component_name }}({ parentId, ownerName, sectionId = {{ component_literal }}, title = {{ title_literal }}, allowAdd = true, allowEdit = true, allowDelete = true, collapsible = true, defaultOpen = true, appSectionId, editorMode = 'popup', FormComponent = DefaultSectionForm }: {{ props_type }}) {
+    const ownerKey = String(parentId);
+{{ end }}

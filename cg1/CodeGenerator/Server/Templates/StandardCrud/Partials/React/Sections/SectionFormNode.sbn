@@ -1,0 +1,12 @@
+{{ if has_form }}  const formNode = session ? (
+    <{{ form_name }}
+      key={session.key}
+      source={session.source}
+      owner={owner}
+      onSaved={() => { reset(); refresh(); }}
+      onCancelled={reset}
+      onStateChange={stateChanged}
+    />
+  ) : null;
+{{ else }}  const formNode = null;
+{{ end }}

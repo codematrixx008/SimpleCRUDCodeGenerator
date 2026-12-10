@@ -1,0 +1,13 @@
+    private static FieldChange<string[]?> ReadStaticArray(JsonElement input, string field, string[] allowed, Dictionary<string, string> errors)
+    {
+        if (input.ValueKind != JsonValueKind.Object || !input.TryGetProperty(field, out var token)) return default;
+        if (token.ValueKind != JsonValueKind.Array || token.GetArrayLength() > allowed.Length || token.EnumerateArray().Any(item => item.ValueKind != JsonValueKind.String))
+        {
+            errors[field] = "Choose a valid array of options.";
+            return FieldChange<string[]?>.Set(null);
+        }
+        var values = token.EnumerateArray().Select(item => item.GetString()!).ToArray();
+        var error = {{ entity_name }}WriteRules.StaticArrayError(values, allowed);
+        if (error is not null) errors[field] = error;
+        return FieldChange<string[]?>.Set(values);
+    }

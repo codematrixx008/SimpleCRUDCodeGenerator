@@ -1,0 +1,11 @@
+<BsSectionForm
+  title={{ title_expression }}
+  sectionId={{ section_name }}
+  appSectionId={{ section_id }}
+  collapsible={{ collapsible }}
+  defaultOpen={{ default_open }}
+  keepMounted
+  bodyClassName="app-section-fields"
+>
+{{ controls }}
+</BsSectionForm>

@@ -1,3 +1,5 @@
+using CodeGenerator.Api.CodeGeneration.Engine;
+using CodeGenerator.Api.CodeGeneration.Formatting;
 using CodeGenerator.Api.Designer.Metadata;
 using CodeGenerator.Api.Services;
 using System.Text.Json;
@@ -12,7 +14,7 @@ internal static class SectionGridTokenBuilder
         ["entity_name"]=model.EntityName,["module_key"]=model.ModuleKey,["server_module_namespace"]=model.ServerModuleNamespace,
         ["entity_key"]=model.EntityKey,["entity_constant"]=model.EntityName.ToUpperInvariant()
     };
-    internal static Dictionary<string,string> Component(SectionGenerationPlan plan)
+    internal static Dictionary<string,string> Component(SectionGenerationPlan plan, PartialTemplateRenderer partials)
     {
         var tokens=Common(plan.OwnerModel);
         tokens.Add("section_component_name",plan.Definition.ComponentName);
@@ -22,8 +24,9 @@ internal static class SectionGridTokenBuilder
         tokens.Add("section_context_only",plan.Definition.ContextBindings is {Length:>0} ? "true" : "false");
         tokens.Add("primary_key_wire",plan.OwnerModel.Fields.Single(f=>f.ColumnId==plan.OwnerModel.PrimaryKeyColumnId).WireName);
         tokens.Add("section_form_import",plan.FormName is string form ? $"import {{ {form} }} from '../form/{form}';" : "");
-        tokens.Add("section_form_node",plan.FormName is string name ? $"  const formNode=session?< {name} key={{session.key}} source={{session.source}} owner={{owner}} onSaved={{()=>{{reset();refresh();}}}} onCancelled={{reset}} onStateChange={{stateChanged}}/>:null;".Replace("< ","<") : "  const formNode=null;");
-        if (plan.Definition.Dependencies is {Length:>0}) AddDeclaredHostTokens(plan,tokens);
+        tokens.Add("section_form_node", partials.Render(PartialTemplateId.SectionFormNode,
+            ("has_form", plan.FormName is not null), ("form_name", plan.FormName ?? "")));
+        if (plan.Definition.Dependencies is {Length:>0}) AddDeclaredHostTokens(plan,tokens,partials);
         return tokens;
     }
     // Render validated Designer context bindings using the original V1 expressions.
@@ -52,7 +55,7 @@ internal static class SectionGridTokenBuilder
         tokens.Add("declared_form_edit_title",JsonSerializer.Serialize("Edit "+plan.FormModel!.PageTitle));
         tokens.Add("declared_owner_label",factory.OwnerTypeColumnID is null?"uiText('Owner', 'Owner')+':'":"(props.owner.ownerTypeName || uiText('Owner', 'Owner'))+':'");
     }
-    private static void AddDeclaredHostTokens(SectionGenerationPlan plan,Dictionary<string,string> tokens)
+    private static void AddDeclaredHostTokens(SectionGenerationPlan plan,Dictionary<string,string> tokens, PartialTemplateRenderer partials)
     {
         var deps=plan.Definition.Dependencies!;
         var factory=SectionDependency.Get(deps,"EmptyValues");
@@ -66,29 +69,10 @@ internal static class SectionGridTokenBuilder
         var form=plan.FormName ?? throw new InvalidOperationException("Declared host requires independent form.");
         tokens.Add("declared_form_import",$"import {{ {form} as DefaultSectionForm, type {form}Props as SectionFormProps }} from '../form/{form}';");
         var props=plan.Definition.ComponentName+"Props";
-        var defaults="{ parentId, ownerName, sectionId = "+JsonSerializer.Serialize(plan.Definition.ComponentName)+", title = "+JsonSerializer.Serialize(plan.OwnerModel.PageTitle)+", allowAdd = true, allowEdit = true, allowDelete = true, collapsible = true, defaultOpen = true, appSectionId, editorMode = 'popup', FormComponent = DefaultSectionForm ";
-        var entry="export function "+plan.Definition.ComponentName+"("+defaults+"}: "+props+") {\n    const ownerKey = String(parentId);";
-        if(poly)
-        {
-            // Existing discriminator resolution wrapper, keyed inner editor; no business entity identity.
-            entry="export function "+plan.Definition.ComponentName+"(props: "+props+") {\n"+"""
-                const code = props.ownerType?.code ?? '';
-                const [typeInfo, setTypeInfo] = useState<{code: string; id: number; name: string} | null>(null);
-                const [lookupError, setLookupError] = useState('');
-                useEffect(() => {
-                    const controller = new AbortController();
-                    setTypeInfo(null); setLookupError('');
-                    void EntityTypeService.requireByCode(code, controller.signal).then(type => {
-                        if (!controller.signal.aborted) setTypeInfo({code,id:type.entityTypeId,name:type.entityTypeName});
-                    }).catch(cause => { if (!controller.signal.aborted) setLookupError(String(cause)); });
-                    return () => controller.abort();
-                }, [code]);
-                if (!typeInfo || typeInfo.code !== code) return <section data-app-section-id={props.appSectionId}>{lookupError ? <p role="alert">{lookupError}</p> : <p role="status">Loading...</p>}</section>;
-                return <ResolvedOwnerSection key={`${typeInfo.id}:${props.parentId}`} {...props} typeId={typeInfo.id} ownerTypeName={typeInfo.name}/>;
-            }
-            """+"\nfunction ResolvedOwnerSection("+defaults+", typeId, ownerTypeName }: "+props+" & {typeId: number; ownerTypeName: string}) {\n    const ownerKey = String(parentId);";
-        }
-        tokens.Add("declared_host_entry",entry);
+        tokens.Add("declared_host_entry", partials.Render(PartialTemplateId.DeclaredHostEntry,
+            ("polymorphic", poly), ("component_name", plan.Definition.ComponentName), ("props_type", props),
+            ("component_literal", JsonSerializer.Serialize(plan.Definition.ComponentName)),
+            ("title_literal", JsonSerializer.Serialize(plan.OwnerModel.PageTitle))));
         var ownerObject="{ "+Wire(owner)+":ownerKey"+(poly?", "+Wire(discriminator!)+":typeId":"")+" }";
         tokens.Add("declared_factory_call",poly?"emptyValues(String(typeId),ownerKey)":"emptyValues(ownerKey)");
         tokens.Add("declared_service_get",poly?"RecordService.get(Number(id), {headers:ownerHeaders("+ownerObject+")})":"RecordService.get(Number(id))");
@@ -105,18 +89,18 @@ internal static class SectionGridTokenBuilder
         tokens.Add("section_popup_width",JsonSerializer.Serialize($"min({p.Width}px,94vw)"));
         tokens.Add("section_popup_backdrop",p.CloseOnOutsideClick?"true":"false");
     }
-    internal static Dictionary<string,string> Form(SectionGenerationPlan plan)
+    internal static Dictionary<string,string> Form(SectionGenerationPlan plan, PartialTemplateRenderer partials)
     {
         var model=plan.FormModel ?? throw new InvalidOperationException("Independent Add/Edit metadata required.");
         var tokens=Common(model);
-        ReactTokenBuilder.Build(model,tokens);
+        ReactTokenBuilder.Build(model,tokens,partials);
         // Independent layout can place a persisted field not present in the owning
         // module's FormValues type. Render it explicitly from record, not in the
         // child validation schema typed against that owning module's writable form.
         tokens["schema_fields"] = string.Join("\n", model.Fields.Where(f => f.FormSchema is not null && !f.IsPersistedPresentation)
-            .OrderBy(f => f.FormOrder).Select(f => "  " + JsonSerializer.Serialize(f.FormSchema) + ","));
+            .OrderBy(f => f.FormOrder).Select(f => CodeIndentation.SchemaObject(f.FormSchema!) + ","));
         tokens["schema_validation_source"] = model.EntityName.ToUpperInvariant() + "_FORM_SCHEMA";
-        DetailFormTokenBuilder.Build(model,tokens,independentForm:true);
+        DetailFormTokenBuilder.Build(model,tokens,partials,independentForm:true);
         tokens.Add("section_form_name",plan.FormName!);
         tokens.Add("section_read_fields",JsonSerializer.Serialize(model.Fields.Where(f=>f.FormSchema is not null && !f.IsPersistedPresentation).Select(f=>f.WireName).ToArray()));
         tokens.Add("section_writable_fields",JsonSerializer.Serialize(model.Fields.Where(f=>f.FormCandidate).Select(f=>f.WireName).ToArray()));
@@ -144,22 +128,10 @@ internal static class SectionGridTokenBuilder
             var concurrency = plan.OwnerModel.Fields.SingleOrDefault(f => f.SqlIsRowVersion == true);
             var patchType = concurrency is null ? symbol + "PatchRequest" : $"Omit<{symbol}PatchRequest, '{concurrency.WireName}'>";
             var arrayFields = Names(plan.OwnerModel.Fields.Where(f => f.StringArray is not null), sharedPolicy.UpdateColumnIds);
-            tokens["section_write_helpers"] = $$"""
-                const createAllowed = {{createAll}} as readonly (keyof {{symbol}}FormValues)[];
-                const updateAllowed = {{updateAll}} as readonly (keyof {{symbol}}FormValues)[];
-                const arrayFields = {{arrayFields}} as readonly (keyof {{symbol}}FormValues)[];
-                function operationWritableFields(mode: 'add' | 'edit'): readonly (keyof {{symbol}}FormValues)[] {
-                  const selected = (mode === 'add' ? {{createSelected}} : {{updateSelected}}) as readonly (keyof {{symbol}}FormValues)[];
-                  return writableFields.filter(key => selected.includes(key));
-                }
-                function project{{symbol}}Create(values: {{symbol}}FormValues): {{symbol}}CreateRequest {
-                  return Object.fromEntries(createAllowed.filter(k => values[k] !== undefined).map(k => [k, values[k]])) as {{symbol}}CreateRequest;
-                }
-                function project{{symbol}}Patch(record: {{symbol}}Entity, next: {{symbol}}Entity): {{patchType}} {
-                  return Object.fromEntries(updateAllowed.filter(k => next[k] !== undefined && (arrayFields.includes(k)
-                    ? JSON.stringify(record[k]) !== JSON.stringify(next[k]) : !Object.is(record[k], next[k]))).map(k => [k, next[k]])) as {{patchType}};
-                }
-                """ + "\n";
+            tokens["section_write_helpers"] = partials.Render(PartialTemplateId.SectionWriteHelpers,
+                ("create_all", createAll), ("update_all", updateAll), ("array_fields", arrayFields),
+                ("entity_name", symbol), ("create_selected", createSelected), ("update_selected", updateSelected),
+                ("patch_type", patchType)) + "\n";
             string Allowed(IEnumerable<int> ids) => $"{constant}_FORM_SCHEMA.filter(field => ({Names(visible, ids)} as readonly string[]).includes(field.ColumnName))";
             tokens["schema_validation_source"] = Allowed(sharedPolicy.UpdateColumnIds);
             tokens["schema_create_fields_export"] = $"export const {constant}_CREATE_FIELDS =\n  schemaToFieldDefinitions<{symbol}FormValues>({Allowed(sharedPolicy.CreateColumnIds)}{tokens["schema_validation_overrides"]});\n";
@@ -171,7 +143,7 @@ internal static class SectionGridTokenBuilder
         }
         tokens.Add("section_adapter_prop",tokens["hook_adapter_import"].Length==0?"":",fieldAdapters:"+model.EntityName.ToUpperInvariant()+"_FIELD_ADAPTERS");
         var version=plan.OwnerModel.Fields.SingleOrDefault(f=>f.SqlIsRowVersion==true);
-        tokens.Add("section_revision_guard",version is null?"":$"        if(typeof record.{version.WireName} !== 'string' || !record.{version.WireName}) throw Error('Missing record revision.');");
+        tokens.Add("section_revision_guard",version is null ? "" : partials.Render(PartialTemplateId.SectionRevisionGuard, ("wire_name", version.WireName)));
         tokens.Add("section_patch_request",version is null?"changes":$"{{ ...changes,{version.WireName}:record.{version.WireName} }}");
         if (plan.Definition.Dependencies is {Length:>0})
         {
@@ -186,7 +158,7 @@ internal static class SectionGridTokenBuilder
             var body = tokens["detail_form_sections"].Replace("disabled || ownerFields.has(", "blocked || ownerFields.has(").Replace("disabled={disabled}", "disabled={blocked}");
             var key = model.Fields.Single(f=>f.ColumnId == model.PrimaryKeyColumnId);
             body = body.Replace($"record?.{key.WireName} == null ? '' : String(record.{key.WireName})", "form.recordId ?? ''");
-            tokens.Add("authored_form_controls", body.TrimStart());
+            tokens.Add("authored_form_controls", CodeIndentation.Rebase(body, 10));
         }
         return tokens;
     }

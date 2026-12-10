@@ -19,7 +19,11 @@ public sealed class {{ entity_name }}Repository(DbExecutor db{{ repository_choic
             return MethodLogScope.Result<{{ entity_name }}Dto?>(scope,
                 await db.QuerySingleOrDefaultAsync<{{ entity_name }}Dto>(sql, new { KeyValue = id }, ct));
         }
-        catch (Exception error) { scope?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            scope?.Failed(error);
+            throw;
+        }
     }
 
     public async Task<{{ entity_name }}Dto?> GetForUpdateAsync(int id, CancellationToken ct)
@@ -42,7 +46,11 @@ public sealed class {{ entity_name }}Repository(DbExecutor db{{ repository_choic
             return MethodLogScope.Result<bool>(scope,
                 await db.ExecuteAsync(sql, new { KeyValue = id }, ct) != 0);
         }
-        catch (Exception error) { scope?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            scope?.Failed(error);
+            throw;
+        }
     }
 
 {{ repository_policy_implementation }}
@@ -57,6 +65,10 @@ public sealed class {{ entity_name }}Repository(DbExecutor db{{ repository_choic
 {{ repository_save_sql }}
             return MethodLogScope.Result<{{ entity_name }}Dto>(scope, await db.QuerySingleAsync<{{ entity_name }}Dto>(sql, args, ct));
         }
-        catch (Exception error) { scope?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            scope?.Failed(error);
+            throw;
+        }
     }
 }

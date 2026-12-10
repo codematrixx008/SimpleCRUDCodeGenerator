@@ -1,3 +1,4 @@
+using CodeGenerator.Api.CodeGeneration.Engine;
 using CodeGenerator.Api.Designer.Metadata;
 using CodeGenerator.Api.Services;
 using System.Text.Json;
@@ -8,7 +9,7 @@ namespace CodeGenerator.Api.CodeGeneration.TokenBuilders;
 // Adopt legacy section binding and projection patterns, using only the shared fresh layout snapshot.
 internal static class DetailHookTokenBuilder
 {
-    internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens)
+    internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens, PartialTemplateRenderer partials)
     {
         var fields = model.Fields.Where(f => f.FormSchema is not null && !f.IsPersistedPresentation).OrderBy(f => f.ColumnId).ToArray();
         var writable = fields.Where(f => f.FormCandidate).ToArray();
@@ -18,18 +19,27 @@ internal static class DetailHookTokenBuilder
         var version = model.Fields.SingleOrDefault(f => f.SqlIsRowVersion == true);
         var export = model.EntityName.ToUpperInvariant() + "_FORM_FIELDS";
         var lookup = fields.ToDictionary(f => f.ColumnId);
-        var sections = model.FormLayout.Sections.Where(s => s.Visible && s.Related is null).OrderBy(s => s.SectionId).Select(s =>
+        var sections = model.FormLayout.Sections.Where(s => s.Visible && s.Related is null).OrderBy(s => s.SectionId).ToArray();
+        var sectionRows = sections.Select((s, index) =>
         {
             var names = s.Controls.Where(c => lookup.ContainsKey(c.ColumnId)).OrderBy(c => c.ColumnId).Select(c => lookup[c.ColumnId].WireName).ToArray();
-            return $"    {{ id: {JsonSerializer.Serialize(s.Name)}, fields: {export}.filter(f => ({JsonSerializer.Serialize(names)} as readonly string[]).includes(f.field)) }}";
+            return PartialTemplateRenderer.Context(("name_literal", JsonSerializer.Serialize(s.Name)),
+                ("fields_literal", JsonSerializer.Serialize(names)), ("comma", index < sections.Length - 1 ? "," : ""));
         });
-        tokens.Add("hook_sections", string.Join(",\n", sections));
-        tokens.Add("hook_field_projection", string.Join(",\n", fields.Select(f => $"    {f.WireName}: record.{f.WireName}")));
-        tokens.Add("hook_merge_projection", string.Concat(updateFields.Select(f => $", ...(values.{f.WireName} !== undefined ? {{ {f.WireName}: values.{f.WireName} }} : {{}})")));
-        tokens.Add("hook_create_projection", string.Join(",\n", createFields.Select(f => $"    ...(values.{f.WireName} !== undefined ? {{ {f.WireName}: values.{f.WireName} }} : {{}})")));
-        tokens.Add("hook_patch_projection", string.Join(",\n", updateFields.Select(f => f.StringArray is null
-            ? $"    ...(!Object.is(record.{f.WireName}, next.{f.WireName}) && next.{f.WireName} !== undefined ? {{ {f.WireName}: next.{f.WireName} }} : {{}})"
-            : $"    ...(next.{f.WireName} !== undefined && (record.{f.WireName}.length !== next.{f.WireName}.length || record.{f.WireName}.some((value, index) => value !== next.{f.WireName}[index])) ? {{ {f.WireName}: next.{f.WireName} }} : {{}})")));
+        tokens.Add("hook_sections", partials.Render(PartialTemplateId.HookSectionBindings,
+            ("fields_export", export), ("sections", PartialTemplateRenderer.Collection(sectionRows))));
+        string Projection(GenerationField[] selected, string projection, bool trailingComma = false)
+        {
+            var rows = selected.Select((f, index) => PartialTemplateRenderer.Context(
+                ("wire_name", f.WireName), ("array", f.StringArray is not null),
+                ("comma", trailingComma || index < selected.Length - 1 ? "," : "")));
+            return partials.Render(PartialTemplateId.HookProjection, ("projection", projection),
+                ("fields", PartialTemplateRenderer.Collection(rows)));
+        }
+        tokens.Add("hook_field_projection", Projection(fields, "read"));
+        tokens.Add("hook_merge_projection", Projection(updateFields, "values", trailingComma: true));
+        tokens.Add("hook_create_projection", Projection(createFields, "values"));
+        tokens.Add("hook_patch_projection", Projection(updateFields, "patch"));
         var header = model.SearchColumnIds.Select(id => model.Fields.FirstOrDefault(f => f.ColumnId == id && f.DataType == "text" && f.StringArray is null && f.SqlIsRowVersion != true)).FirstOrDefault(f => f is not null);
         tokens.Add("hook_header_value", header is null ? $"query.data?.{key.WireName}?.toString()" : $"query.data?.{header.WireName} ?? query.data?.{key.WireName}?.toString()");
         tokens.Add("hook_revision_guard", version is null ? "" : "        const revision = context.expectedVersion;\n        if (!revision) throw new Error('Missing edit revision; reload before saving.');");

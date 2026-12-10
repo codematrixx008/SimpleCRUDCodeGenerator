@@ -1,0 +1,2 @@
+{{ for section in sections }}    { id: {{ section.name_literal }}, fields: {{ fields_export }}.filter(f => ({{ section.fields_literal }} as readonly string[]).includes(f.field)) }{{ section.comma }}
+{{ end }}

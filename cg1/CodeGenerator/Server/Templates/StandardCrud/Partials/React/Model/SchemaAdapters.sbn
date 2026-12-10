@@ -1,0 +1,18 @@
+{{ if numeric }}
+const numericOptionAdapter = {
+  ...bsNullableNumericOptionAdapter,
+  toControl: (value: number | null | undefined) => bsNullableNumericOptionAdapter.toControl!(value ?? null),
+};
+{{ end }}{{ if boolean_radio }}
+const nullableBooleanRadioAdapter = {
+  toControl: (value: boolean | null | undefined): string => value == null ? 'null' : String(value),
+  fromControl: (value: unknown): boolean | null => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    if (value === 'null') return null;
+    throw new Error('Invalid boolean radio option');
+  },
+};
+{{ end }}export const {{ adapter_name }} = {
+{{ for field in fields }}  {{ field.wire_name }}: {{ field.adapter }},
+{{ end }}} satisfies BsFormFieldAdapters<{{ form_type }}>;

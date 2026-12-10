@@ -1,0 +1,1 @@
+<{{ component }} fieldName={{ field_name }}{{ disabled_prop }} />

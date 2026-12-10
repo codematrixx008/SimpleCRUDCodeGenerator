@@ -1,0 +1,5 @@
+<BsFieldWrapper fieldName={{ field_name }} label={{ label_expression }}>
+  <div className="bs-field-options" role="radiogroup" aria-label={{ label_expression }}>
+{{ choices }}
+  </div>
+</BsFieldWrapper>

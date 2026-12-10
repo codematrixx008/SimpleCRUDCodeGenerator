@@ -1,0 +1,1 @@
+<{{ component }} fieldName={{ field_name }}{{ alias_prop }}{{ kind_prop }} label={{ label_expression }} validationRegistration="presentation" value={record?.{{ wire_name }} == null ? '' : String(record.{{ wire_name }})} readOnly clearable={false}{{ disabled_prop }} />

@@ -1,0 +1,8 @@
+native-build 127
+native-fixtures 127
+project 0
+generated-formatting 1
+output 0
+generation 0
+metadata 0
+designer 0

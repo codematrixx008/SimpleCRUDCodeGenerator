@@ -1,0 +1,2 @@
+PASS strict TypeScript output tree, run identity, tab lifecycle, search and lossless syntax tokens (pure model fixtures)
+PASS manifest, local-only API, read-only preview, cancellation, generation preservation and dialog wiring static checks (no C# execution)

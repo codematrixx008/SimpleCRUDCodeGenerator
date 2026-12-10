@@ -1,4 +1,4 @@
-// App-only scalar preview; reader and pure write rules are generated. Service/repository contracts are held.
+// App-metadata-derived request and write command contracts.
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using ptsOffice.Api.Shared.Application;

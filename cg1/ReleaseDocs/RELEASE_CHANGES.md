@@ -1,2 +1,5 @@
 # Phase05 changes (PG01–PG12)
 PG01 V1 and V2 archive/hash audit; PG02 reusable serializable project capture, scope and snapshot; PG03 orchestration and dependency graph; PG04 independent Main modules; PG05 registered group shared files and plan consistency; PG06 reusable SectionList and contributor merge; PG07 linked Add/Edit Popup and declared SectionList source, arbitrary Drawer/custom roots remain blocked; PG08 explicit design dependencies and external authored-reference notes; PG09 typed owner/byte/path conflict checks; PG10 atomic project run via existing writer; PG11 project scope + generate APIs and existing Explorer popup; PG12 offline suite and package verification, native tests pending. No database files or original 23 templates changed. Four new V1 templates (SectionList, SectionCrudForm, DeclaredSectionList, DeclaredSectionCrudForm). No host edits or generated-project export.
+
+## GCF-V1
+HF07 plus raw template/builder readability improvements and shared final artifact formatting. No SQL or Real Project changes. No new npm/NuGet dependency versions. Actual formatter and native acceptance pending; see GCF_V1_FORMATTING.md.

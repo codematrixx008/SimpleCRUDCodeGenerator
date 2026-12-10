@@ -9,7 +9,11 @@ public sealed class {{ entity_name }}Service(IWriteExecutor executor, I{{ entity
     {
         await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Service), nameof(GetAsync));
         try { return MethodLogScope.Result<{{ entity_name }}Dto?>(scope, await repository.GetAsync(id, ct)); }
-        catch (Exception error) { scope?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            scope?.Failed(error);
+            throw;
+        }
     }
 
     public async Task<{{ entity_name }}Dto> CreateAsync(Create{{ entity_name }}Command command, CancellationToken ct)
@@ -25,7 +29,11 @@ public sealed class {{ entity_name }}Service(IWriteExecutor executor, I{{ entity
                 return await repository.CreateAsync(values, token);
             }, ct));
         }
-        catch (Exception error) { scope?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            scope?.Failed(error);
+            throw;
+        }
     }
 
     public async Task<{{ entity_name }}Dto?> PatchAsync(int id, Patch{{ entity_name }}Command command, CancellationToken ct)
@@ -45,13 +53,21 @@ public sealed class {{ entity_name }}Service(IWriteExecutor executor, I{{ entity
                 return await repository.PatchAsync(id, values, token);
             }, ct));
         }
-        catch (Exception error) { scope?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            scope?.Failed(error);
+            throw;
+        }
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken ct)
     {
         await using var scope = appLog is null ? null : await appLog.TrackAsync(nameof({{ entity_name }}Service), nameof(DeleteAsync));
         try { return MethodLogScope.Result<bool>(scope, await repository.DeleteAsync(id, ct)); }
-        catch (Exception error) { scope?.Failed(error); throw; }
+        catch (Exception error)
+        {
+            scope?.Failed(error);
+            throw;
+        }
     }
 }

@@ -1,0 +1,3 @@
+{activeChildId === {{ tab_id }} && (
+{{ body }}
+)}

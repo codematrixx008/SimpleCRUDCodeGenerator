@@ -1,3 +1,5 @@
+using CodeGenerator.Api.CodeGeneration.Engine;
+using CodeGenerator.Api.CodeGeneration.Formatting;
 using CodeGenerator.Api.Designer.Metadata;
 using CodeGenerator.Api.Services;
 using System.Text;
@@ -9,16 +11,10 @@ namespace CodeGenerator.Api.CodeGeneration.TokenBuilders;
 
 public static class ReactTokenBuilder
 {
-    public static void Build(GenerationMetadata model, IDictionary<string, string> tokens)
+    internal static void Build(GenerationMetadata model, IDictionary<string, string> tokens, PartialTemplateRenderer partials)
     {
-        static string Properties(IEnumerable<GenerationField> fields, bool optional = false)
-        {
-            var result = new StringBuilder();
-            foreach (var field in fields) result.Append("  ").Append(field.WireName).Append(optional ? "?: " : ": ").Append(field.TypeScriptType).AppendLine(";");
-            return result.ToString().TrimEnd();
-        }
-        tokens.Add("form_fields", Properties(model.Fields.Where(f => f.FormSchema is not null), optional: true));
-        tokens.Add("entity_fields", Properties(model.Fields));
+        tokens.Add("form_fields", Properties(model.Fields.Where(f => f.FormSchema is not null), true, partials));
+        tokens.Add("entity_fields", Properties(model.Fields, false, partials));
         // Visible readonly fields are part of the form binding but not request contracts.
         var dataEntity = model.PageModule?.DataEntityName ?? model.EntityName;
         var dataKey = model.PageModule?.DataEntityKey ?? model.EntityKey;
@@ -86,7 +82,7 @@ public static class ReactTokenBuilder
         tokens.Add("partial_delete_message_json", JsonSerializer.Serialize("{{done}} deleted; {{remaining}} not deleted. {{message}}"));
         var schema = new StringBuilder();
         foreach (var field in model.Fields.Where(f => f.FormSchema is not null).OrderBy(f => f.FormOrder))
-            schema.Append("  ").Append(JsonSerializer.Serialize(field.FormSchema)).AppendLine(",");
+            schema.Append(CodeIndentation.SchemaObject(field.FormSchema!)).AppendLine(",");
         tokens.Add("schema_fields", schema.ToString().TrimEnd());
         var schemaName = model.EntityName.ToUpperInvariant() + "_FORM_SCHEMA";
         var hasPresentation = model.Fields.Any(f => f.FormSchema?.GetValueOrDefault("ControlType") is "ROV");
@@ -120,25 +116,26 @@ public static class ReactTokenBuilder
         tokens.Add("schema_adapter_imports", hasAdapters ? ", type BsFormFieldAdapters" + (hasNumericAdapters ? ", bsNullableNumericOptionAdapter" : "") : "");
         // Create uses Partial<FormValues>, edit uses FormValues. The wider input
         // signature handles undefined without weakening the numeric/null output.
-        tokens.Add("schema_adapter_export", hasAdapters ?
-            (hasNumericAdapters ? "\nconst numericOptionAdapter = {\n  ...bsNullableNumericOptionAdapter,\n  toControl: (value: number | null | undefined) => bsNullableNumericOptionAdapter.toControl!(value ?? null),\n};\n" : "") +
-            (hasBooleanAdapters ? "\nconst nullableBooleanRadioAdapter = {\n  toControl: (value: boolean | null | undefined): string => value == null ? 'null' : String(value),\n  fromControl: (value: unknown): boolean | null => {\n    if (value === 'true') return true;\n    if (value === 'false') return false;\n    if (value === 'null') return null;\n    throw new Error('Invalid boolean radio option');\n  },\n};\n" : "") +
-            $"export const {adapterName} = {{\n" + string.Join("\n", adapters.Select(f => $"  {f.WireName}: numericOptionAdapter,").Concat(booleanRadios.Select(f => $"  {f.WireName}: nullableBooleanRadioAdapter,"))) +
-            $"\n}} satisfies BsFormFieldAdapters<{formType}>;\n" : "");
+        var adapterFields = adapters.Select(f => PartialTemplateRenderer.Context(("wire_name", f.WireName), ("adapter", "numericOptionAdapter")))
+            .Concat(booleanRadios.Select(f => PartialTemplateRenderer.Context(("wire_name", f.WireName), ("adapter", "nullableBooleanRadioAdapter"))));
+        tokens.Add("schema_adapter_export", hasAdapters ? partials.Render(PartialTemplateId.SchemaAdapters,
+            ("numeric", hasNumericAdapters), ("boolean_radio", hasBooleanAdapters),
+            ("adapter_name", adapterName), ("form_type", formType),
+            ("fields", PartialTemplateRenderer.Collection(adapterFields))) + "\n" : "");
         tokens.Add("hook_adapter_import", hasAdapters ? ", " + adapterName : "");
         tokens.Add("hook_adapter_binding", hasAdapters ? $"  fieldAdapters: {adapterName},\n" : "");
         tokens.Add("detail_adapter_import", hasAdapters ? $"import {{ {adapterName} }} from '../config/{model.EntityKey}.schema';\n" : "");
         tokens.Add("detail_adapter_prop", hasAdapters ? $"        fieldAdapters={{{adapterName}}}\n" : "");
     }
-    internal static void BuildSharedData(GenerationMetadata model, IReadOnlyList<int> committedGridIds, IDictionary<string, string> tokens)
+    internal static void BuildSharedData(GenerationMetadata model, IReadOnlyList<int> committedGridIds, IDictionary<string, string> tokens, PartialTemplateRenderer partials)
     {
         var policy = model.SharedWritePolicy ?? throw new InvalidOperationException("MPM: a reviewed shared module policy is required.");
         if (committedGridIds.Count == 0 || committedGridIds.Any(id => id <= 0) || committedGridIds.Distinct().Count() != committedGridIds.Count)
             throw new InvalidOperationException("MPM: committed distinct GridIDs are required for shared query invalidation.");
-        Build(model, tokens);
+        Build(model, tokens, partials);
         // A shared data model has no Page-specific presentation/default state. Any Page may
         // bind the registered entity fields, but only operation-allowed fields are requests.
-        tokens["form_fields"] = string.Join("\n", model.Fields.Select(f => $"  {f.WireName}?: {f.TypeScriptType};"));
+        tokens["form_fields"] = Properties(model.Fields, true, partials);
         string Pick(IEnumerable<int> ids)
         {
             var keys = ids.Order().Select(id => JsonSerializer.Serialize(model.Fields.Single(f => f.ColumnId == id && f.FormCandidate).WireName)).ToArray();
@@ -156,4 +153,10 @@ public static class ReactTokenBuilder
         tokens["query_grid_tags"] = "...grids";
     }
 
+    private static string Properties(IEnumerable<GenerationField> fields, bool optional, PartialTemplateRenderer partials)
+    {
+        var rows = fields.Select(field => PartialTemplateRenderer.Context(
+            ("wire_name", field.WireName), ("optional_marker", optional ? "?" : ""), ("type_name", field.TypeScriptType)));
+        return partials.Render(PartialTemplateId.ModelField, ("fields", PartialTemplateRenderer.Collection(rows)));
+    }
 }

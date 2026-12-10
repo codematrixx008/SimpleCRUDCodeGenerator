@@ -107,14 +107,30 @@ export function {{ section_form_name }}(props: {{ section_form_name }}Props) {
     } catch(cause){setError('Record saved; refresh required: '+String(cause));}
   }
   async function cancel(){if(!busy.current && (!dirty || await confirmApp('Discard unsaved changes?')))callback.current.onCancelled?.();}
-  return <div aria-busy={loading||saving}>
-    {loading ? <p role="status">{t('LoadingProgress','Loading…')}</p> : loadError ? <BsButtonControl type="button" onClick={()=>setRetry(n=>n+1)}>Retry load</BsButtonControl> :
-      <BsFieldScope schema={ {{ entity_constant }}_FORM_SCHEMA } controls={ {fieldChrome:'profile',reserveMessageSpace:false} }
-        form={ {form:validation,idPrefix:'{{ section_form_name }}'{{ section_adapter_prop }}} }>
+  return (
+    <div aria-busy={loading || saving}>
+      {loading ? (
+        <p role="status">{t('LoadingProgress','Loading…')}</p>
+      ) : loadError ? (
+        <BsButtonControl type="button" onClick={()=>setRetry(n=>n+1)}>
+          Retry load
+        </BsButtonControl>
+      ) : (
+        <BsFieldScope
+          schema={ {{ entity_constant }}_FORM_SCHEMA }
+          controls={ {fieldChrome:'profile',reserveMessageSpace:false} }
+          form={ {form:validation,idPrefix:'{{ section_form_name }}'{{ section_adapter_prop }}} }
+        >
 {{ detail_form_sections }}
-      </BsFieldScope>}
-    {error && <p role="alert">{error}</p>}
-    <BsButtonControl type="button" variant="secondary" disabled={saving} onClick={()=>void cancel()}>Cancel</BsButtonControl>
-    <BsButtonControl type="button" variant="primary" disabled={disabled} onClick={()=>void save()}>{saving?'Saving…':'Save'}</BsButtonControl>
-  </div>;
+        </BsFieldScope>
+      )}
+      {error && <p role="alert">{error}</p>}
+      <BsButtonControl type="button" variant="secondary" disabled={saving} onClick={()=>void cancel()}>
+        Cancel
+      </BsButtonControl>
+      <BsButtonControl type="button" variant="primary" disabled={disabled} onClick={()=>void save()}>
+        {saving?'Saving…':'Save'}
+      </BsButtonControl>
+    </div>
+  );
 }

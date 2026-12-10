@@ -1,0 +1,26 @@
+
+> smartoffice-code-generator-v2@2.2.0 test:generated-formatting
+> node scripts/test-generated-formatting.mjs
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Formatter dependencies missing. Run npm ci --include=dev at the Code Generator root.
+
+
+1 !== 0
+
+    at format (file:///mnt/data/tfa_r2/SmartOffice-CodeGenerator-V2/scripts/test-generated-formatting.mjs:15:10)
+    at file:///mnt/data/tfa_r2/SmartOffice-CodeGenerator-V2/scripts/test-generated-formatting.mjs:32:16
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0

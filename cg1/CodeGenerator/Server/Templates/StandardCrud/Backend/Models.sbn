@@ -1,4 +1,4 @@
-// Phase 02 app-metadata-only preview; SQL/write contracts require review before apply.
+// App-metadata-derived contracts; review SQL/write readiness before use.
 using System.Text.Json.Serialization;
 using ptsOffice.Api.Shared.Application;
 
@@ -9,4 +9,6 @@ public sealed record {{ entity_name }}Dto
 {{ dto_properties }}
 }
 
-public sealed record {{ entity_name }}Write({{ write_parameters }});
+public sealed record {{ entity_name }}Write(
+    {{ write_parameters }}
+);

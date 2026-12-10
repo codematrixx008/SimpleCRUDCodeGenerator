@@ -1,0 +1,6 @@
+        await db.UseTransactionAsync(async (connection, transaction, token) =>
+        {
+            var borrowed = DbCommandAdapter.ForOwnedConnection(connection, transaction, token);
+{{ for field in fields }}            if (!await choiceValidator.IsValidAsync(borrowed, values.{{ field.property_name }}, current?.{{ field.property_name }}, {{ field.group_id }}, ptsOffice.Api.Modules.AppChoices.AppChoiceSelectionPolicy.EmployeeAllowPriorInactiveNotDeleted))
+                ptsOffice.Api.Shared.Application.MasterDataScalarRules.Fail({{ field.wire_literal }}, "Choose an option from the expected group.");
+{{ end }}        }, ct);

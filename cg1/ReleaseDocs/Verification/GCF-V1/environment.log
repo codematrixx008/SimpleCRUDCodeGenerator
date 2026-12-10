@@ -1,0 +1,7 @@
+Node v22.16.0; npm 10.9.2; global TypeScript 5.8.3.
+No dotnet executable in PATH. Native build/fixture not run.
+npm view prettier: EAI_AGAIN registry.npmjs.org.
+npm ci --include=dev --ignore-scripts --no-audit --no-fund --fetch-retries=0 --fetch-timeout=5000: timed out at 18 seconds (exit 124). No local formatter packages installed.
+Actual formatter test: exit 1, missing dependencies; fail-closed error confirmed. No actual formatted sample produced.
+Both worker and formatter test scripts passed node --check.
+Owner client.zip: CRC OK; 25/25 generation manifest hashes verified; parser input bytes match ZIP. Original 16 TS/TSX files parsed with global TypeScript 5.8.3, 0 syntax diagnostics. Not regeneration or typecheck.

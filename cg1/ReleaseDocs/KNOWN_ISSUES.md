@@ -4,3 +4,9 @@
 - All active saved candidates are included by default, no selection/filter. Inactive excluded. Any blocking design or dependency or conflicting artifact rejects the complete generation; previous completed run preserved. All committed metadata snapshot fingerprint used instead of selected Page revision. No arbitrary path, workspace, comparison, Apply, publication to a target or host registration edits.
 - Project latest is per installation/output root; no database fingerprint in run identity across installations. Use separate root for different DBs. Capacity limits retained (512 designs, 256 closure, 4096 files/64MB). Local developer-controlled output root is not a hostile concurrent filesystem sandbox. Reader verifies hashes on file open; tree checks sizes/presence. Review codes are not native acceptance.
 - Existing single-module API remains Standard-only; only new project path supports related sources. Lightweight viewer unchanged. Full generated target import resolution/typecheck and business CRUD runtime acceptance require the Real Project host, intentionally not bundled.
+
+## HF07 output publication
+See [HF07_WINDOWS_OUTPUT_PUBLICATION.md](HF07_WINDOWS_OUTPUT_PUBLICATION.md). Final manifest is the completion marker; no populated-directory rename. Incomplete directories (including old `.pending-*`) are not successful runs. Native Windows retest pending.
+
+## GCF-V1 acceptance pending
+Central formatting is implemented as a source candidate. Actual Prettier execution is blocked here by missing npm dependencies and registry connectivity; .NET SDK unavailable. Native build, generated C# formatting and complete new sample generation remain unverified. The owner-uploaded original sample has 16 syntax-valid TS/TSX files, but that does not establish host compilation or formatting acceptance. Missing formatter dependencies block new publication rather than silently publishing raw source. See GCF_V1_FORMATTING.md.

@@ -10,14 +10,21 @@ internal static class ScribanRenderer
 {
     public static string Render(string templateText, string source, IReadOnlyDictionary<string, string> tokens, CancellationToken ct)
     {
+        var globals = new ScriptObject();
+        foreach (var token in tokens) globals.SetValue(token.Key, token.Value, true);
+        return Render(templateText, source, globals, ct);
+    }
+
+    internal static string Render(string templateText, string source, ScriptObject globals, CancellationToken ct)
+    {
         ct.ThrowIfCancellationRequested();
         if (templateText.Length > 256_000) throw new InvalidOperationException("Template exceeds Phase 01 limit: " + source);
         var template = Template.Parse(templateText, source);
         if (template.HasErrors) throw new InvalidOperationException("Template parse: " + string.Join("\n", template.Messages));
-        var globals = new ScriptObject();
-        foreach (var token in tokens) globals.SetValue(token.Key, token.Value, true);
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        // Tokens own their complete indentation (CodeIndentation.Rebase).
+        // AutoIndent stays off to avoid double indenting existing multiline tokens.
         var context = new TemplateContext
         {
             StrictVariables = true, EnableRelaxedMemberAccess = false, EnableRelaxedIndexerAccess = false,

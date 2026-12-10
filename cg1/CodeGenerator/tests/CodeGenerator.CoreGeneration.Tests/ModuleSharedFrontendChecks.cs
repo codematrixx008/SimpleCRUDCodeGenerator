@@ -102,7 +102,7 @@ internal static class ModuleSharedFrontendChecks
         var temp = Path.Combine(Path.GetTempPath(), "smartoffice-project-test-" + Guid.NewGuid().ToString("N"));
         try
         {
-            var runner = new ProjectCodeGenerator(generator, new PrivateOutputWriter(temp));
+            var runner = new ProjectCodeGenerator(generator, new PrivateOutputWriter(temp, root));
             var result = await runner.GenerateAsync(project, project.MetadataFingerprint(), default);
             Require(result.GeneratedFileCount == 62 && result.Scope == "Project" && result.DesignPageIds!.Length == 4, "three shared presentations plus an independent module");
             var reader = new GeneratedOutputReader(temp);

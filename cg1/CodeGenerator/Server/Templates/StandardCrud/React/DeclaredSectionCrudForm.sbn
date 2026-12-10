@@ -44,7 +44,7 @@ export function {{ section_form_name }}(props: {{ section_form_name }}Props) {
           controls={ { fieldChrome: 'profile', reserveMessageSpace: false }}
           form={ { form: form.validation, idPrefix: '{{ section_form_name }}' }}
         >
-          {{ authored_form_controls }}
+{{ authored_form_controls }}
         </BsFieldScope>
       )}
       {form.message && !form.loadError && (

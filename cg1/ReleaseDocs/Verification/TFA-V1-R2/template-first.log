@@ -1,0 +1,5 @@
+
+> smartoffice-code-generator-v2@2.2.0 test:template-first
+> node scripts/test-template-first.cjs
+
+PASS 27 main templates, 30 registered partials, registry/caller/packaging/control-flow structure (not native Scriban syntax or rendering)

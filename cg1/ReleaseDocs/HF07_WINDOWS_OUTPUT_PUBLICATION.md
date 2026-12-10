@@ -1,0 +1,9 @@
+# HF07 — Windows output publication fix
+
+Reported HF06 runtime: IOException / HResult 0x80070005 in FileSystem.MoveDirectory at PrivateOutputWriter.cs line 75. Windows denied rename of the populated .pending-project directory. The exact external handle/ACL cause was not identified.
+
+Production change: only Server/CodeGeneration/Output/PrivateOutputWriter.cs. Write artifacts into a fresh unique final run directory; write and close a temporary manifest, then rename only that file to generation-manifest.json. The existing reader requires the final valid manifest and checks inventory, presence, sizes, and hashes when files are opened. No reader/API/SQL/target-path changes. A failed or interrupted run with no final manifest is not a successful run; previous runs are untouched. Best-effort cleanup applies to the newly created run only. On Windows the final file move retries access/sharing/lock errors up to four times (100, 200, 400, 800 ms); persistent access problems still fail and log via HF06. Physical incomplete folders may be visible in Explorer; they are not visible as completed runs in the application. Do not copy them to a host. Existing .pending-* folders are ignored as before.
+
+Native test fixture extended to check valid-looking incomplete run is ignored by Latest and rejected by Tree. Native .NET SDK unavailable; no C# compile or Windows reproduction performed. Static package verification only. No SQL scripts need running. Replace the single production file, rebuild/restart API, retry Generate Project.
+
+Separate observed first-chance write-policy exceptions: EmptyValue:null requires supported nullable storage. FormSchemaMetadata.SupportsValidationSettings catches validation exceptions and returns false. Exact offending column identities and effect are not established from the log; no relaxation of metadata rules in HF07. Review the generation notes and column settings separately.
