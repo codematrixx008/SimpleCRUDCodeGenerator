@@ -184,7 +184,7 @@ internal static class RepositoryServiceTokenBuilder
             code.AppendLine($"                if (supplied.Contains({field.ColumnId})) assignments.Add({Lit(quote(field.PropertyName) + "=" + parameter(field))});");
         foreach (var field in audit.Where(f => f.AuditRole is "ModifiedUtc" or "ModifiedByUserId"))
             code.AppendLine($"                assignments.Add({Lit(quote(field.PropertyName) + "=" + auditValue(field))});");
-        code.AppendLine($"                sql = {Lit("UPDATE " + table + " SET ")} + string.Join(\", ", assignments) + {Lit(" OUTPUT " + output + " WHERE " + where)};");
+        code.AppendLine($"                sql = {Lit("UPDATE " + table + " SET ")} + string.Join(\", \", assignments) + {Lit(" OUTPUT " + output + " WHERE " + where)};");
         code.AppendLine("            }");
         code.AppendLine("            else");
         code.AppendLine("            {");
@@ -197,7 +197,7 @@ internal static class RepositoryServiceTokenBuilder
             code.AppendLine($"                columns.Add({Lit(quote(field.PropertyName))});");
             code.AppendLine($"                parameters.Add({Lit(field.AuditRole is "ModifiedUtc" or "ModifiedByUserId" ? "NULL" : auditValue(field))});");
         }
-        code.AppendLine($"                sql = columns.Count == 0 ? {Lit("INSERT " + table + " OUTPUT " + output + " DEFAULT VALUES")} : {Lit("INSERT " + table + " (")} + string.Join(\", ", columns) + {Lit(") OUTPUT " + output + " VALUES (")} + string.Join(\", ", parameters) + \")\";");
+        code.AppendLine($"                sql = columns.Count == 0 ? {Lit("INSERT " + table + " OUTPUT " + output + " DEFAULT VALUES")} : {Lit("INSERT " + table + " (")} + string.Join(\", \", columns) + {Lit(") OUTPUT " + output + " VALUES (")} + string.Join(\", \", parameters) + \")\";");
         code.AppendLine("            }");
         return code.ToString().TrimEnd();
     }
