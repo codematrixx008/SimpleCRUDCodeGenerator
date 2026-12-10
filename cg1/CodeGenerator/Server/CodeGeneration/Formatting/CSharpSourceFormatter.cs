@@ -19,7 +19,7 @@ internal static class CSharpSourceFormatter
         RequireSyntax(final, path, ct);
         var root = final.GetRoot(ct);
         // Formatting must not modify C# tokens, including SQL/string literals.
-        if (!original.IsEquivalentTo(root) || !original.DescendantTokens().Select(t => t.Text)
+        if (!SyntaxFactory.AreEquivalent(original, root, topLevel: false) || !original.DescendantTokens().Select(t => t.Text)
             .SequenceEqual(root.DescendantTokens().Select(t => t.Text), StringComparer.Ordinal))
             throw new InvalidOperationException("C# formatter changed source tokens: " + path);
         return formatted;
