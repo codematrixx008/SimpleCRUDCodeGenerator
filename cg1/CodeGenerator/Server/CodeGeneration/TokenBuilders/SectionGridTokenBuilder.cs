@@ -18,7 +18,7 @@ internal static class SectionGridTokenBuilder
         tokens.Add("section_component_name",plan.Definition.ComponentName);
         AddPopupTokens(tokens,plan.Popup ?? new());
         tokens.Add("section_grid_id",plan.Definition.GridId.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        tokens.Add("section_context_ids",plan.Definition.ContextBindings is { Length: > 0 } bindings ? SectionContextBinding.Render(bindings) : "{ }");
+        tokens.Add("section_context_ids",plan.Definition.ContextBindings is { Length: > 0 } bindings ? RenderContextBindings(bindings) : "{ }");
         tokens.Add("section_context_only",plan.Definition.ContextBindings is {Length:>0} ? "true" : "false");
         tokens.Add("primary_key_wire",plan.OwnerModel.Fields.Single(f=>f.ColumnId==plan.OwnerModel.PrimaryKeyColumnId).WireName);
         tokens.Add("section_form_import",plan.FormName is string form ? $"import {{ {form} }} from '../form/{form}';" : "");
@@ -26,6 +26,14 @@ internal static class SectionGridTokenBuilder
         if (plan.Definition.Dependencies is {Length:>0}) AddDeclaredHostTokens(plan,tokens);
         return tokens;
     }
+    // Render validated Designer context bindings using the original V1 expressions.
+    private static string RenderContextBindings(IEnumerable<SectionContextBinding> bindings) => "{ " + string.Join(", ",bindings.Select(binding =>
+        JsonSerializer.Serialize(binding.Name) + ":" + ((binding.ValueSource,binding.ValueType) switch {
+            ("ParentKey","Int32") => "parentId",
+            ("ParentKey","String") => "String(parentId)",
+            ("ResolvedOwnerTypeId","Int32") => "typeId",
+            _ => throw new InvalidOperationException("CG_REBUILD_SECTION_GRID: Invalid or duplicate context binding.")
+        }))) + " }";
     private static string Import(SectionDependency d,string alias,bool type=false) =>
         $"import {(type?"type ":"")}{{ {d.Export} as {alias} }} from '../{System.IO.Path.ChangeExtension(d.Path,null)}';";
     private static string CssImport(SectionDependency d) => $"import '../{d.Path}';";
