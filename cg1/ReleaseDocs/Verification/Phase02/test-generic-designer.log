@@ -1,0 +1,4 @@
+PASS blank design cannot Final Save
+PASS Popup: root, direct sections, real ColumnIDs, no fake tabs/FormID, simulated readback, move, pending state, binding rejection
+PASS Component: root, direct sections, real ColumnIDs, no fake tabs/FormID, simulated readback, move, pending state, binding rejection
+PASS Drawer: root, direct sections, real ColumnIDs, no fake tabs/FormID, simulated readback, move, pending state, binding rejection

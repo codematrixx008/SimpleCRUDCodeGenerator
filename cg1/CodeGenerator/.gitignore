@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+**/bin/
+**/obj/
+.vs/
+*.user
+__pycache__/
+*.py[cod]
+
+# Machine-local configuration and registration state
+Server/App_Data/
+Server/appsettings.Local.json
+.env
+.env.*
+!.env.example
+
+# CG-Rebuild-V1 staging output (never compile or commit)
+Server/GeneratedOutput/
+
+# Runtime-generated module source (not generator source)
+Server/GeneratedOutput/

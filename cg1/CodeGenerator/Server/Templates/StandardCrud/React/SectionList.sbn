@@ -1,0 +1,97 @@
+// Reusable design, with placement-specific parent binding. Existing GridId / fixed criteria contract.
+import { useCallback,useEffect,useRef,useState } from 'react';
+import { BsDialogBox,BsSectionGrid,useBsPageContext,useBsPendingPage } from 'my-bs-controls';
+import { BsDataGrid,BsGridToolbar,type BsEnterpriseGridApi,type BsEnterpriseGridRow,type BsEnterpriseGridQuery,type BsEnterpriseColumnConfig,type BsEnterpriseFilterRule } from 'my-bs-controls/enterprise-grid';
+import { confirmApp,informApp } from '../../../framework/feedback/appConfirmation';
+import { useRetainedGridView } from '../../../framework/gridById/useRetainedGridView';
+import { useSectionToolbarActionIds } from '../../../framework/pageFramework/toolbar/useSectionToolbarActionIds';
+import { SectionInlineFormWrapper } from '../../../framework/sections/SectionInlineFormWrapper';
+import { EntityTypeService } from '../../../framework/entities/entityType.service';
+import type { SectionCrudEditorMode,SectionCrudFormState,SectionCrudSource } from '../../../framework/sections/sectionCrudForm.types';
+import type { {{ entity_name }}FormValues,{{ entity_name }}Entity } from '../model/{{ entity_name }}Model';
+import { empty{{ entity_name }} } from '../model/{{ entity_name }}Model';
+import { {{ entity_name }}Service } from '../data/{{ entity_key }}.service';
+import { useDelete{{ entity_name }}Mutation } from '../data/{{ entity_key }}.queries';
+{{ section_form_import }}
+interface Props {
+  parentId:number; relatedColumnId:number; relatedWireName:string;
+  ownerType?:{columnId:number;wireName:string;code:string};
+  sectionId:string; appSectionId:number; layoutId:number; title:string;
+  editorMode:SectionCrudEditorMode; allowAdd:boolean; allowEdit:boolean; allowDelete:boolean;
+  collapsible:boolean; defaultOpen:boolean;
+}
+type Session={key:number;source:SectionCrudSource<{{ entity_name }}FormValues>};
+const clean:SectionCrudFormState={isDirty:false,isLoading:false,isSaving:false,hasError:false};
+export function {{ section_component_name }}(props:Props){
+  const code=props.ownerType?.code;
+  const [resolved,setResolved]=useState<{code:string;id:number}|null>(null);
+  const [error,setError]=useState('');
+  useEffect(()=>{
+    if(!code)return;
+    const controller=new AbortController();setError('');setResolved(null);
+    void EntityTypeService.requireByCode(code,controller.signal).then(row=>{if(!controller.signal.aborted)setResolved({code,id:row.entityTypeId});})
+      .catch(cause=>{if(!controller.signal.aborted)setError(String(cause));});
+    return ()=>controller.abort();
+  },[code]);
+  if(!props.parentId)return null;
+  if(code && resolved?.code!==code)return <p role={error?'alert':'status'}>{error||'Loading owner type…'}</p>;
+  return <OwnerGrid key={`${props.layoutId}:${props.parentId}:${resolved?.id??''}`} {...props} typeId={code?resolved?.id:undefined}/>;
+}
+function OwnerGrid(props:Props & {typeId?:number}){
+  const {parentId,relatedColumnId,relatedWireName,ownerType,typeId,editorMode}=props;
+  const owner={ [relatedWireName]:parentId,...(ownerType&&typeId!==undefined?{[ownerType.wireName]:typeId}:{}) } as Partial<{{ entity_name }}FormValues>;
+  const page=useBsPageContext();
+  const [remove]=useDelete{{ entity_name }}Mutation();
+  const toolbarActionIds=useSectionToolbarActionIds(props.sectionId);
+  const gridRef=useRef<BsEnterpriseGridApi<BsEnterpriseGridRow>>(null);
+  const [columns,setColumns]=useState<BsEnterpriseColumnConfig[]>([]);
+  const contextIds = {{ section_context_ids }};
+  const [gridState,setGridState]=useRetainedGridView({{ section_grid_id }}, { ...contextIds, __layoutId:props.layoutId, __parentId:parentId, __relatedColumnId:relatedColumnId, ...(typeId===undefined?{}:{__ownerTypeId:typeId}) }, true);
+  const sequence=useRef(0);
+  const addSession=():Session=>({key:++sequence.current,source:{kind:'values',mode:'add',values:{...empty{{ entity_name }}(),...owner}}});
+  const [session,setSession]=useState<Session|null>(()=>editorMode==='popup'||!props.allowAdd?null:addSession());
+  const status=useRef<SectionCrudFormState>(clean);
+  const [formStatus,setFormStatus]=useState(clean);
+  const [error,setError]=useState('');const [deleting,setDeleting]=useState(false);
+  const deleteBusy=useRef(false);
+  const trigger=useRef<HTMLElement|null>(null);
+  const stateChanged=useCallback((next:SectionCrudFormState)=>{status.current=next;setFormStatus(next);},[]);
+  const mapRemoteQuery=useCallback((query:BsEnterpriseGridQuery):BsEnterpriseGridQuery=>{
+    if ({{ section_context_only }}) return query;
+    const rules:BsEnterpriseFilterRule[]=[{id:'section-parent',columnId:String(relatedColumnId),operator:'equals',value:String(parentId)}];
+    if(ownerType&&typeId!==undefined)rules.push({id:'section-owner-type',columnId:String(ownerType.columnId),operator:'equals',value:String(typeId)});
+    return {...query,criteriaAdvanced:{id:'section-fixed',combinator:'and',rules:[...rules,...(query.criteriaAdvanced?[query.criteriaAdvanced]:[])]}};
+  },[relatedColumnId,parentId,ownerType?.columnId,typeId]);
+  const allowReplace=async()=>!status.current.isSaving&&!deleteBusy.current&&(!status.current.isDirty||await confirmApp('Discard unsaved changes?'));
+  const remember=()=>{if(document.activeElement instanceof HTMLElement)trigger.current=document.activeElement;};
+  const fresh=(next:Session|null)=>{status.current=clean;setFormStatus(clean);setSession(next);setError('');};
+  const reset=()=>{fresh(editorMode==='popup'||!props.allowAdd?null:addSession());gridRef.current?.clearSelection();if(editorMode==='popup')requestAnimationFrame(()=>trigger.current?.focus());};
+  const close=async()=>{if(await allowReplace())reset();};
+  const refresh=()=>{try{gridRef.current?.clearSelection();gridRef.current?.refresh();}catch(cause){setError('Refresh failed: '+String(cause));}};
+  const openAdd=async()=>{if(!props.allowAdd||!await allowReplace())return;remember();fresh(addSession());gridRef.current?.clearSelection();};
+  const openEdit=async(id:string)=>{if(!props.allowEdit||!id||!await allowReplace())return;remember();fresh({key:++sequence.current,source:{kind:'id',id}});};
+  const deleteRows=async(ids:string[])=>{
+    if(!props.allowDelete||!ids.length||deleteBusy.current||!await allowReplace()||!await confirmApp('Delete selected records?'))return;
+    deleteBusy.current=true;setDeleting(true);let done=0;
+    try{
+      const keys=ids.map(Number);if(keys.some(id=>!Number.isInteger(id)||id<=0||id>2147483647))throw Error('Invalid record ID.');
+      const records=await Promise.all(keys.map(id => {{ entity_name }}Service.get(id)));
+      if(!records.every((row:{{ entity_name }}Entity,index)=>row.{{ primary_key_wire }}===keys[index]&&Object.entries(owner).every(([k,v])=>Object.is((row as unknown as Record<string,unknown>)[k],v))))throw Error('Record outside current owner.');
+      for(const id of keys){await remove(id).unwrap();done++;}reset();
+    }catch(cause){setError(`${done} deleted; ${String(cause)}`);}finally{deleteBusy.current=false;setDeleting(false);refresh();}
+  };
+  useBsPendingPage(page.scopeKey,{isDirty:()=>status.current.isDirty||status.current.isSaving,save:()=>{informApp('Save the section record in its editor first.');return false;},discard:()=>!status.current.isSaving},true);
+  useEffect(()=>{const unload=(event:BeforeUnloadEvent)=>{if(status.current.isDirty||status.current.isSaving){event.preventDefault();event.returnValue='';}};window.addEventListener('beforeunload',unload);return()=>window.removeEventListener('beforeunload',unload);},[]);
+{{ section_form_node }}
+  const grid=<BsSectionGrid<{id:string},{{ entity_name }}FormValues> title={props.title} sectionId={props.sectionId} appSectionId={props.appSectionId} collapsible={props.collapsible} defaultOpen={props.defaultOpen} rows={[]}
+    readOnly={deleting||formStatus.isSaving} actionPermissions={ {add:props.allowAdd,edit:props.allowEdit,delete:props.allowDelete} }
+    actions={ {add:()=>void openAdd(),edit:id=>void openEdit(id),delete:deleteRows} } clearSelection={()=>gridRef.current?.clearSelection()}
+    renderToolbar={view=><BsGridToolbar variant="section" title={props.title} gridRef={gridRef} state={gridState} columns={columns} toolbarActionIds={toolbarActionIds} allowEdit={!view.readOnly} allowExport={false}
+      sectionMutationVisibility={ {add:view.actionState.add.visible,edit:view.actionState.edit.visible,delete:view.actionState.delete.visible} } onAdd={view.onAdd} onEdit={view.onEdit} onDelete={view.onDelete}/>}
+    renderGrid={view=><>{editorMode==='inline'&&formNode}<BsDataGrid mode="gridId" gridId={ {{ section_grid_id }} } contextIds={contextIds} fillViewport={false} gridRef={gridRef} gridState={gridState} onStateChange={setGridState} onColumnsReady={setColumns} mapRemoteQuery={mapRemoteQuery}
+      config={ {mode:'server-pagination',pageSize:10,density:'compact',showToolbar:false,showFooter:true,readOnly:view.readOnly} } onOpenRecord={view.actionState.edit.enabled?view.onEdit:undefined} onDelete={view.actionState.delete.enabled?view.onDelete:undefined}/></>}/>;
+  return <>{editorMode==='inline-outside'?<SectionInlineFormWrapper>{formNode}{grid}</SectionInlineFormWrapper>:grid}
+    {error&&<p role="alert">{error}</p>}
+    {editorMode==='popup'&&formNode&&<BsDialogBox isOpen manageFocus closeOnBackdrop={ {{ section_popup_backdrop }} } closeDisabled={formStatus.isSaving} panelWidth={{ section_popup_width }} title={props.title} message="" buttonConfig={[]} onClose={close} onConfirm={close} onCancel={close}>{formNode}</BsDialogBox>}
+  </>;
+}

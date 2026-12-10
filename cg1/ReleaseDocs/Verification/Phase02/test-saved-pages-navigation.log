@@ -1,0 +1,13 @@
+PASS new draft is not automatically replaced
+PASS Final Save response preserves selected Details tab
+PASS committed design permits SQL reload
+PASS persistent page and child IDs recorded
+PASS SQL GET restores Details by stable layout ID after client keys change
+PASS new section and moved control are reconstructed from SQL layout
+PASS saved local draft remains protected even when locally clean
+PASS dirty and uncertain saves block automatic reload
+PASS removed or hidden child falls back to visible child
+PASS location preference persists and is workspace-specific
+PASS corrupt storage is ignored
+PASS empty design does not invent selection
+12 fresh navigation and layout checks passed (simulated SQL response; no live database).

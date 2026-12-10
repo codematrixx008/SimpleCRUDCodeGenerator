@@ -1,0 +1,16 @@
+PASS mandatory Parent Tab: hidden visibility roundtrip and stable identities; empty Page serialization rejected.
+PASS: two-page layout roundtrip, explicit parent/child hierarchy, empty and custom tabs, custom controls, 12-column geometry, GridID column order and stable IDs.
+PASS CGI-006: independent key and physical/UI identities preserved in simulated committed layout readback.
+PASS: legacy direct tabs receive an explicit proposed parent without changing existing child IDs.
+PASS: advanced grid column properties, scoped section toolbar, committed versus pending state.
+PASS: 12-column legacy Row container conversion preserves section IDs and outer placement.
+PASS: registered GridID reference, existing navigation target, source identity and revision preserved.
+PASS: registered relation fixture, source-parent mapping, dependency-aware removal, and joined column references.
+PASS: target Grid format/options and custom section button round-trip; unknown members retained.
+PASS: nested legacy row offsets and bounds validation.
+PASS: independent copy allocates new grid/source IDs; explicit catalog references remain read-only.
+PASS: removed owned detail tab clears the grid navigation reference in the save snapshot.
+PASS: database toolbar actions override stale standard settings while custom buttons remain intact.
+PASS: hidden toolbar overrides survive save, unique ordering and explicit visibility changes.
+PASS: malformed readback rejected; duplicate names blocked; known setting clear and unknown setting preservation; typed grid defaults.
+PASS: committed draft reload remains clean; semantic edits and array ordering remain detectable.

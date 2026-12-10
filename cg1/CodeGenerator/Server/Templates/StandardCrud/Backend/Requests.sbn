@@ -1,0 +1,23 @@
+// App-only scalar preview; reader and pure write rules are generated. Service/repository contracts are held.
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+using ptsOffice.Api.Shared.Application;
+
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+public sealed record Create{{ entity_name }}Request
+{
+{{ request_properties }}
+}
+
+public sealed record {{ entity_name }}InputIssue(ApplicationFailureKind Kind, string Message, string? Field = null);
+
+public sealed record Create{{ entity_name }}Command(
+    Create{{ entity_name }}Request Request,
+    {{ entity_name }}InputIssue? StructureIssue,
+    IReadOnlyDictionary<string, string> TokenErrors);
+
+public sealed record Patch{{ entity_name }}Command(
+    bool IsObject,
+{{ concurrency_parameter }}{{ patch_parameters }}    {{ entity_name }}InputIssue? StructureIssue,
+    IReadOnlyDictionary<string, string> TokenErrors);

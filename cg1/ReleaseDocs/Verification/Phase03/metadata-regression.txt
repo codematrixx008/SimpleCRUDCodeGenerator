@@ -1,0 +1,24 @@
+
+> smartoffice-code-generator-v2@2.1.0 test:metadata
+> node scripts/test-metadata-v2.cjs && npm run test:validation && npm run test:column-properties && npm run test:sql-column-properties
+
+PASS: catalog identity, choice identity, form inheritance, change snapshots.
+PASS: 144 TypeScript/TSX source parse and relative-import closure; direct metadata entry, independent draft and catalog retention. Not a full dependency typecheck.
+
+> smartoffice-code-generator-v2@2.1.0 test:validation
+> node scripts/test-validation.cjs
+
+PASS: 57 unique validators, canonical rules, unknown JSON preservation, disabled rules, changed rows, datatype/value-kind filtering, malformed rules and legacy draft migration.
+
+> smartoffice-code-generator-v2@2.1.0 test:column-properties
+> node scripts/test-column-properties.cjs
+
+PASS CGI-007: explicit zero, false and null retained; SourceKey and ActionKey independent.
+PASS: 20 extension properties, dynamic tabs, JSON shape and merge, exact decimal strings, legacy draft hydration, and shared change detection.
+
+> smartoffice-code-generator-v2@2.1.0 test:sql-column-properties
+> node scripts/test-sql-column-properties.cjs
+
+PASS AppColumns SQL properties: new row, old draft upgrade, explicit false/zero/null, original-vs-value and JSON payload
+PASS GBC exact-number preflight UI and explicit false flags
+PASS actual TSX editor field-event probe, standalone AuditRole and existing Save path (no DOM or HTTP execution)

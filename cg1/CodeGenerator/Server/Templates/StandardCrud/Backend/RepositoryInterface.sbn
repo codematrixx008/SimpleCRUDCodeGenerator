@@ -1,0 +1,22 @@
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+/// <summary>Persistence contract for {{ entity_name }}.</summary>
+/// <remarks>Coordinated writes use the active DbExecutor transaction.</remarks>
+public interface I{{ entity_name }}Repository
+{
+    // Read Operations
+
+    Task<{{ entity_name }}Dto?> GetAsync(int id, CancellationToken ct);
+
+
+    // Write Operations
+
+    Task<{{ entity_name }}Dto?> GetForUpdateAsync(int id, CancellationToken ct);
+
+    Task<{{ entity_name }}Dto> CreateAsync({{ entity_name }}Write values, CancellationToken ct);
+
+    Task<{{ entity_name }}Dto> PatchAsync(int id, {{ entity_name }}Write values, CancellationToken ct);
+
+{{ repository_policy_declaration }}
+    Task<bool> DeleteAsync(int id, CancellationToken ct);
+}

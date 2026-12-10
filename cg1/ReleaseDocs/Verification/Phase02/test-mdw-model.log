@@ -1,0 +1,1 @@
+PASS MDW strict models: independent load, reverse order, clean merge, edited root, unsaved root, repeat identity, invalid duplicate/revision/delete, tab close/reopen/pin/reorder payload invariance, parse and readback identity mapping.

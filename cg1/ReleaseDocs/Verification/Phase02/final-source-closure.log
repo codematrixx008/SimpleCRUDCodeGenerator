@@ -1,0 +1,2 @@
+PASS: catalog identity, choice identity, form inheritance, change snapshots.
+PASS: 140 TypeScript/TSX source parse and relative-import closure; direct metadata entry, independent draft and catalog retention. Not a full dependency typecheck.

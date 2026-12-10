@@ -1,0 +1,38 @@
+{
+  "name": "smartoffice-code-generator-v2",
+  "private": true,
+  "version": "2.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "format": "prettier --write src vite.config.ts",
+    "format:check": "prettier --check src vite.config.ts",
+    "lint": "eslint src vite.config.ts",
+    "test:validation": "node scripts/test-validation.cjs",
+    "test:column-properties": "node scripts/test-column-properties.cjs",
+    "test:sql-column-properties": "node scripts/test-sql-column-properties.cjs",
+    "test:metadata": "node scripts/test-metadata-v2.cjs && npm run test:validation && npm run test:column-properties && npm run test:sql-column-properties",
+    "test:designer": "node scripts/test-designer-layout.cjs && node scripts/test-designer-document.cjs && node scripts/test-dgl-minimal.cjs && node scripts/test-generic-designer.cjs && node scripts/test-mdw-model.cjs && node scripts/test-drd-v1.cjs && node scripts/test-sectiongrid-v2-identity.cjs && node scripts/test-saved-pages-navigation.cjs && node scripts/test-designer-v2-boundary.cjs",
+    "test:generation": "node scripts/test-generation-v2.cjs",
+    "test:output": "node scripts/test-generated-output.cjs"
+  },
+  "dependencies": {
+    "axios": "^1.13.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "prettier": "^3.5.3",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.26.0",
+    "vite": "^5.4.0"
+  }
+}

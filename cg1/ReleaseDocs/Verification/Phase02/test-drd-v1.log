@@ -1,0 +1,6 @@
+PASS: read-only Standard section creates no popup and cannot be linked with add/edit enabled.
+PASS: atomic new owner/menu ON, form/component menu OFF, protected fields, one canonical GridID and two placements, shared projection sync.
+PASS: simulated committed-ID roundtrip, descendant traversal, confirmed mappings and form fields.
+PASS: loaded and unloaded usage impact, pending deletions and loaded draft precedence.
+PASS: existing hidden module unchanged; duplicate owner, incorrect mapping, owner editing, empty grid and unsupported execution rejected.
+PASS: declared entity owner validation; global metadata rebase retains layout identity.

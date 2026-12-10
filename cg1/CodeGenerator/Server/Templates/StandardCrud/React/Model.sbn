@@ -1,0 +1,17 @@
+// Phase 02 app-metadata-only preview; SQL/write contracts require review before apply.
+export interface {{ entity_name }}FormValues {
+{{ form_fields }}
+}
+
+export interface {{ entity_name }}Entity extends {{ entity_name }}FormValues {
+{{ entity_fields }}
+}
+
+export type {{ entity_name }}CreateRequest = Partial<{{ create_write_form_type }}>;
+export type {{ entity_name }}PatchRequest = Partial<{{ patch_write_form_type }}>{{ patch_concurrency }};
+
+export type {{ entity_name }}CreateFormValues = Partial<{{ entity_name }}FormValues>;
+
+export function empty{{ entity_name }}(): {{ entity_name }}CreateFormValues {
+  return { {{ initial_values }} };
+}

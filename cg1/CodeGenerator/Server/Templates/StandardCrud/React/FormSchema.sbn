@@ -1,0 +1,12 @@
+// Phase 02 preview. Unsupported field settings are recorded in generation review notes.
+import { schemaToFieldDefinitions, type SchemaFormFieldInput{{ schema_adapter_imports }} } from 'my-bs-controls/forms';
+{{ schema_validation_import }}
+import type { {{ data_entity_name }}FormValues } from '../model/{{ data_entity_name }}Model';
+
+export const {{ entity_constant }}_FORM_SCHEMA: readonly SchemaFormFieldInput<{{ data_entity_name }}FormValues>[] = [
+{{ schema_fields }}
+];
+
+export const {{ entity_constant }}_FORM_FIELDS =
+  schemaToFieldDefinitions<{{ data_entity_name }}FormValues>({{ schema_validation_source }}{{ schema_validation_overrides }});
+{{ schema_create_fields_export }}{{ schema_adapter_export }}

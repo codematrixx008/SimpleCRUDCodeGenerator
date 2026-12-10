@@ -1,0 +1,115 @@
+// Standard CRUD adapter; the BS framework owns draft, validation and save lifecycle.
+import { useRef } from 'react';
+import { ActionId, bsStandardAction, useBsEntityCreate, useBsMessages, useBsPageActions,
+  useBsPageContext, useBsPageHeader, useBsPendingPage, type BsEntityBinding } from 'my-bs-controls';
+import { useOperationFeedback } from '../../../framework/feedback/useOperationFeedback';
+import { failureMessage } from '../../../framework/data/api/apiFailure';
+import { getCrudSaveFailure } from '../../../framework/data/api/crudSaveFailure';
+import { useWorkspaceCommands } from '../../../framework/runtime/applicationUi';
+import { {{ entity_constant }}_IDS } from '{{ page_ids_path }}';
+import { {{ entity_constant }}_FORM_FIELDS{{ hook_create_schema_import }}{{ hook_adapter_import }} } from '../config/{{ entity_key }}.schema';
+{{ hook_model_import }}
+import { useGet{{ data_entity_name }}Query, useAdd{{ data_entity_name }}Mutation, useSave{{ data_entity_name }}Mutation } from '../data/{{ data_entity_key }}.queries';
+
+{{ hook_initial_declaration }}export const {{ entity_key }}Binding: BsEntityBinding<{{ data_entity_name }}Entity, {{ data_entity_name }}FormValues> = {
+  idPrefix: '{{ entity_key }}-detail',
+{{ hook_adapter_binding }}  sections: [
+{{ hook_sections }}
+  ],
+  getRecordId: (record) => record.{{ primary_key_wire }},
+  getFields: (record) => ({
+{{ hook_field_projection }}
+  }),
+  withFields: (record, values) => ({ ...record{{ hook_merge_projection }} }),
+};
+
+export function project{{ entity_name }}Create(values: {{ data_entity_name }}CreateFormValues): {{ data_entity_name }}CreateRequest {
+  return {
+{{ hook_create_projection }}
+  };
+}
+
+// Compare the assembled entity with the current supplied record, not an invented baseline.
+// The framework does not expose the original patch in its public persist callback.
+export function project{{ entity_name }}Patch(record: {{ data_entity_name }}Entity, next: {{ data_entity_name }}Entity): {{ hook_patch_projection_type }} {
+  return {
+{{ hook_patch_projection }}
+  };
+}
+
+export function use{{ entity_name }}DetailPage() {
+  const page = useBsPageContext();
+  const t = useBsMessages();
+  const creating = page.recordId === null;
+  const id = Number(page.recordId);
+  const valid = Number.isInteger(id) && id > 0 && id <= 2147483647;
+  const query = useGet{{ data_entity_name }}Query(id, { skip: creating || !valid });
+  useBsPageHeader([{ tab: t({{ page_label_key_json }}, {{ module_title_json }}),
+    value: {{ hook_header_value }} ?? t(creating ? 'New' : 'Detail', creating ? 'New' : 'Detail') }]);
+  return { ...query, creating, valid: valid && (!query.data || query.data.{{ primary_key_wire }} === id) };
+}
+
+export function use{{ entity_name }}Actions(save: () => Promise<boolean> | Promise<void>, dirty: boolean, saving: boolean) {
+  const { navigateWithinWorkspace } = useWorkspaceCommands();
+  useBsPageActions([
+    bsStandardAction(ActionId.Save, { disabled: !dirty || saving, onClick: () => void save() }),
+    bsStandardAction(ActionId.BackToList, { disabled: saving, onClick: () =>
+      void navigateWithinWorkspace({{ entity_constant }}_IDS.{{ entity_key }}, {{ entity_constant }}_IDS.{{ entity_key }}List) }),
+  ]);
+}
+
+export function use{{ entity_name }}CreateSession() {
+  const page = useBsPageContext();
+  const { navigateWithinWorkspace, recordCreated } = useWorkspaceCommands();
+  const [create] = useAdd{{ data_entity_name }}Mutation();
+  const feedback = useOperationFeedback();
+  const savedId = useRef<number | undefined>(undefined);
+  const form = useBsEntityCreate<{{ data_entity_name }}CreateFormValues, {{ data_entity_name }}Entity>({
+    sessionKey: page.scopeKey,
+    initial: empty{{ entity_name }}(),
+    schema: {{ hook_create_schema }},
+    invalid: feedback.invalid,
+    failed: feedback.failed,
+    commit: {
+      kind: 'repository',
+      create: async (values) => {
+        try {
+          const saved = await create(project{{ entity_name }}Create(values)).unwrap();
+          savedId.current = saved.{{ primary_key_wire }};
+          recordCreated(String(saved.{{ primary_key_wire }}));
+          feedback.success();
+          return { ok: true, value: saved };
+        } catch (error) {
+          return getCrudSaveFailure(error, failureMessage(error));
+        }
+      },
+    },
+  });
+  useBsPendingPage(page.scopeKey, { isDirty: () => form.isDirty, save: form.save, discard: form.discard });
+  use{{ entity_name }}Actions(async () => {
+    if ((await form.save()) && savedId.current)
+      await navigateWithinWorkspace({{ entity_constant }}_IDS.{{ entity_key }}, {{ entity_constant }}_IDS.{{ entity_key }}Detail, String(savedId.current));
+  }, form.isDirty, form.saving);
+  return { page, form };
+}
+
+export function use{{ entity_name }}EditSession(record: {{ data_entity_name }}Entity) {
+  const [update] = useSave{{ data_entity_name }}Mutation();
+  const feedback = useOperationFeedback();
+  const commit = {
+    kind: 'repository' as const,
+    async persist(next: {{ data_entity_name }}Entity{{ hook_commit_context }}) {
+      try {
+{{ hook_revision_guard }}
+        const changes = project{{ entity_name }}Patch(record, next);
+        if (Object.keys(changes).length === 0) return { ok: false as const, message: 'No writable changes to save.' };
+        const saved = await update({ id: record.{{ primary_key_wire }}, changes: {{ hook_patch_request }} }).unwrap();
+        feedback.success();
+        return { ok: true as const, value: saved{{ hook_revision_result }} };
+      } catch (error) {
+        return getCrudSaveFailure(error, failureMessage(error));
+      }
+    },
+  };
+  return { commit, feedback };
+}

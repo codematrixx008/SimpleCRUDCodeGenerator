@@ -1,0 +1,57 @@
+{{ nav_action_import }}import { APPLICATION_GRID_IDS } from '{{ nav_package_path }}/grid-query-core/src/application-grid-ids.mjs';
+import { crudListToolbarActions, crudDetailToolbarActions } from '{{ nav_framework_path }}/pageFramework/toolbar/toolbarDefaults';
+import type { AppModuleDefinition } from '{{ nav_framework_path }}/registry/moduleTypes';
+import { {{ entity_constant }}_IDS as ID } from '{{ nav_ids_path }}';
+
+export const {{ entity_key }}Module: AppModuleDefinition = {
+  key: '{{ nav_key }}',
+  capability: 'crud',
+  id: ID.{{ entity_key }},
+  routeKey: '{{ nav_key }}',
+  label: {{ module_title_json }},
+  labelKey: {{ page_label_key_json }},
+  dataKey: '{{ entity_name }}',
+  contextKey: '{{ entity_key }}',
+  recordLabel: {{ module_title_json }},
+  defaultChildId: ID.{{ entity_key }}List,
+  listScope: 'collection',
+  useGlobalActions: false,
+  listSearchEnabled: false,
+  presentation: { nestedTabs: true },
+  toolbar: { gridTitle: {{ page_title_json }} },
+  loadRecords: {{ nav_records_loader }},
+  children: [
+    {
+      id: ID.{{ entity_key }}List,
+      routeKey: 'list',
+      label: 'List',
+      labelKey: 'List',
+      kind: 'list',
+      toolbarActionIds: {{ nav_list_actions }},
+      componentId: '{{ entity_key }}.list',
+      requiresRecord: false,
+      styleKey: 'List',
+      topSearch: {
+        kind: 'gridId',
+        gridId: APPLICATION_GRID_IDS.{{ grid_key }},
+        searchFields: [{{ grid_search_columns }}],
+      },
+      load: () => import('{{ nav_pages_path }}/{{ entity_name }}List'),
+    },
+    {
+      id: ID.{{ entity_key }}Detail,
+      routeKey: 'detail',
+      label: 'Detail',
+      labelKey: 'Detail',
+      kind: 'details',
+      toolbarActionIds: crudDetailToolbarActions,
+      componentId: '{{ entity_key }}.detail',
+      requiresRecord: {{ nav_requires_record }},
+      allowsCreate: {{ nav_allows_create }},
+      useSingleListSelection: true,
+      panelClassName: 'bs-page-panel--flush',
+      load: () => import('{{ nav_pages_path }}/{{ entity_name }}Detail'),
+    },
+{{ additional_detail_tabs }}
+  ],
+};

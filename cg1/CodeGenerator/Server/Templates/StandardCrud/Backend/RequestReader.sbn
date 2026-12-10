@@ -1,0 +1,65 @@
+using System.Text.Json;
+using ptsOffice.Api.Infrastructure.Http.Validation;
+using ptsOffice.Api.Infrastructure.Text;
+using ptsOffice.Api.Shared.Application;
+
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+/// <summary>Strict JSON boundary; errors remain deferred for the owning service.</summary>
+internal static class {{ entity_name }}HttpRequestReader
+{
+    private static readonly string[] CreateFields = [{{ input_fields }}];
+    private static readonly string[] PatchFields = [{{ patch_input_fields }}];
+
+    internal static Create{{ entity_name }}Command Create(JsonElement input)
+    {
+        var shape = new MasterDataJsonReader(input, "{{ entity_key }}", CreateFields).State;
+        var errors = new Dictionary<string, string>(StringComparer.Ordinal);
+{{ input_reader_fields }}
+{{ input_create_defaults }}
+        var request = new Create{{ entity_name }}Request
+        {
+{{ input_create_request }}
+        };
+        return new(request, Issue(shape.StructureIssue), errors);
+    }
+
+    internal static Patch{{ entity_name }}Command Patch(JsonElement input)
+    {
+        var shape = new MasterDataJsonReader(input, "{{ entity_key }}", PatchFields).State;
+        var errors = new Dictionary<string, string>(StringComparer.Ordinal);
+{{ input_reader_fields }}
+        return new(shape.IsObject,
+{{ input_version_argument }}{{ input_patch_values }}            Issue(shape.StructureIssue), errors);
+    }
+
+    private static {{ entity_name }}InputIssue? Issue(MasterDataInputIssue? issue) =>
+        issue is null ? null : new(issue.Kind, issue.Message, issue.Field);
+
+    private static string? ReadVersion(JsonElement input, string field) =>
+        input.ValueKind == JsonValueKind.Object && input.TryGetProperty(field, out var token) && token.ValueKind == JsonValueKind.String
+            ? token.GetString() : null;
+
+    private static FieldChange<T> ReadValue<T>(JsonElement input, string field, bool allowNull, Dictionary<string, string> errors)
+    {
+        if (input.ValueKind != JsonValueKind.Object || !input.TryGetProperty(field, out var token)) return default;
+        if (token.ValueKind == JsonValueKind.Null)
+        {
+            if (!allowNull) errors[field] = "A value is required.";
+            return FieldChange<T>.Set(default);
+        }
+        try
+        {
+            var value = token.Deserialize<T>();
+            if (value is double d && !double.IsFinite(d) || value is float f && !float.IsFinite(f))
+                throw new JsonException("Non-finite number.");
+            if (value is string text) value = (T)(object)text.Trim();
+            return FieldChange<T>.Set(value);
+        }
+        catch (JsonException)
+        {
+            errors[field] = "Invalid field value.";
+            return FieldChange<T>.Set(default);
+        }
+    }{{ input_array_reader }}{{ input_exact_reader }}
+}

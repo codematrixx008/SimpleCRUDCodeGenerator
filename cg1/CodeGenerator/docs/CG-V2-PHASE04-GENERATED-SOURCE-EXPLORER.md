@@ -1,0 +1,2 @@
+# GE01–GE10 approved boundary
+Existing generation endpoint and output manifest unchanged. Fixed Server/GeneratedOutput. One Generate action, no target path. Two-pane explorer/source viewer; source text is read-only. GET latest/tree/file use manifest membership, safe path grammar, local Development guard, bounded reads and per-file SHA-256. No SQL change, no comparison/Apply/Workspace or target publication. Native runtime tests pending.

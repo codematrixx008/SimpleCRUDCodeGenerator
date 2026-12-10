@@ -1,0 +1,1 @@
+PASS DGL: 8-column defaults, 2/4/6/8 width edits, 4-column inner compatibility, collision-safe model placement, original SQL projection, legacy widths and exact arithmetic.

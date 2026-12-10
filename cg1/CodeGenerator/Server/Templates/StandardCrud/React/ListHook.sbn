@@ -1,0 +1,54 @@
+import { failureMessage } from '../../../framework/data/api/apiFailure';
+import { confirmApp } from '../../../framework/feedback/appConfirmation';
+import { useRef, useState } from 'react';
+import { useBsMessages, useBsPageHeader } from 'my-bs-controls';
+import type { BsEnterpriseColumnConfig } from 'my-bs-controls/enterprise-grid';
+import { useAppPageGrid } from '../../../framework/pageFramework/grid/useAppPageGrid';
+import { useWorkspaceCommands } from '../../../framework/runtime/applicationUi';
+import { {{ entity_constant }}_IDS } from '{{ page_ids_path }}';
+import { useDelete{{ data_entity_name }}Mutation } from '../data/{{ data_entity_key }}.queries';
+export function use{{ entity_name }}ListPage() {
+    useBsPageHeader();
+    const t = useBsMessages();
+    const { navigateWithinWorkspace } = useWorkspaceCommands();
+    const [remove] = useDelete{{ data_entity_name }}Mutation();
+    const deleting = useRef(false);
+    const [columns, setColumns] = useState<BsEnterpriseColumnConfig[]>([]);
+    const open = (id: string, tab = {{ entity_constant }}_IDS.{{ entity_key }}Detail as number) => void navigateWithinWorkspace({{ entity_constant }}_IDS.{{ entity_key }}, tab, id);
+    const startAdd = () => {{ list_start_add }};
+    const grid = useAppPageGrid(columns, undefined, {
+{{ list_add_command }}        edit: open,
+        delete: async (ids) => void await deleteRows(ids),
+    });
+    async function deleteRows(ids: string[], confirmed = false) {
+        if (!ids.length ||
+            deleting.current ||
+            (!confirmed && !await confirmApp(t('ConfirmDeleteSelected', 'Delete selected?'))))
+            return false;
+        deleting.current = true;
+        const removed: string[] = [];
+        try {
+            for (const id of ids) {
+                await remove(Number(id)).unwrap();
+                removed.push(id);
+            }
+            grid.notify.success(t('RecordsDeletedCount', {{ deleted_message_json }}, { count: removed.length }));
+            return true;
+        }
+        catch (error) {
+            const message = failureMessage(error);
+            if (removed.length) grid.notify.warning(t('PartialDeleteOutcome', {{ partial_delete_message_json }}, { done: removed.length, remaining: ids.length - removed.length, message }));
+            else grid.notify.error(message);
+            return false;
+        }
+        finally {
+            if (removed.length) {
+                const target = grid.gridRef.current;
+                target?.setSelectedRowIds(target.getSelectedRowIds().filter((id) => !removed.includes(id)));
+                target?.refresh();
+            }
+            deleting.current = false;
+        }
+    }
+    return { ...grid, setColumns, open, startAdd, deleteRows };
+}

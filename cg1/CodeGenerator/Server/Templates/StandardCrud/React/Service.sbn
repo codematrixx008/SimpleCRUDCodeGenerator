@@ -1,0 +1,4 @@
+import { {{ entity_name }}ApiProvider } from './{{ entity_key }}.api';
+import type { {{ entity_name }}DataProvider } from './{{ entity_key }}.provider';
+
+export const {{ entity_name }}Service: {{ entity_name }}DataProvider = {{ entity_name }}ApiProvider;

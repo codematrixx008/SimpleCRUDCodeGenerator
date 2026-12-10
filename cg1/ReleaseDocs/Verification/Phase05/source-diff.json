@@ -1,0 +1,41 @@
+{
+  "added": [
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Engine/ProjectCodeGenerator.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Metadata/ProjectGenerationDependencies.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Metadata/ProjectGenerationScope.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Metadata/ProjectGenerationSnapshot.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/TokenBuilders/SectionGridTokenBuilder.cs",
+    "SmartOffice-CodeGenerator-V2/Server/Templates/StandardCrud/React/DeclaredSectionCrudForm.sbn",
+    "SmartOffice-CodeGenerator-V2/Server/Templates/StandardCrud/React/DeclaredSectionList.sbn",
+    "SmartOffice-CodeGenerator-V2/Server/Templates/StandardCrud/React/SectionCrudForm.sbn",
+    "SmartOffice-CodeGenerator-V2/Server/Templates/StandardCrud/React/SectionList.sbn",
+    "SmartOffice-CodeGenerator-V2/scripts/test-project-generation.cjs",
+    "SmartOffice-CodeGenerator-V2/tests/CodeGenerator.CoreGeneration.Tests/DeclaredSectionFixtureChecks.cs",
+    "SmartOffice-CodeGenerator-V2/tests/fixtures/ar02-reverse/countries.json"
+  ],
+  "removed": [],
+  "modified": [
+    "SmartOffice-CodeGenerator-V2/AGENTS.md",
+    "SmartOffice-CodeGenerator-V2/README.md",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Api/GenerationController.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/CodeGenerationRegistration.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Contracts/GeneratedOutputContracts.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Engine/ModuleCodeGenerator.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Engine/TemplateCatalog.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Metadata/GenerationMetadataBuilder.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Metadata/GenerationMetadataReader.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Output/GeneratedOutputReader.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Output/PrivateOutputWriter.cs",
+    "SmartOffice-CodeGenerator-V2/Server/CodeGeneration/Output/RegisteredArtifactOwnership.cs",
+    "SmartOffice-CodeGenerator-V2/scripts/test-generated-output.cjs",
+    "SmartOffice-CodeGenerator-V2/scripts/test-generation-v2.cjs",
+    "SmartOffice-CodeGenerator-V2/src/DesignerPage.tsx",
+    "SmartOffice-CodeGenerator-V2/src/api/generationApi.ts",
+    "SmartOffice-CodeGenerator-V2/src/components/generation/GenerateProjectDialog.tsx",
+    "SmartOffice-CodeGenerator-V2/src/model/generationEligibility.ts",
+    "SmartOffice-CodeGenerator-V2/src/models/generation/GenerationResult.ts",
+    "SmartOffice-CodeGenerator-V2/tests/CodeGenerator.CoreGeneration.Tests/ModuleSharedFrontendChecks.cs",
+    "SmartOffice-CodeGenerator-V2/tests/CodeGenerator.CoreGeneration.Tests/Program.cs"
+  ],
+  "unchanged": 302
+}

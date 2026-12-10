@@ -1,0 +1,3 @@
+# Preserve the exact trusted BaseProject bytes on Git checkout.
+# Do not apply core.autocrlf or automatic text normalization here.
+/BaseProject/** -text

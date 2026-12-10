@@ -1,0 +1,6 @@
+command -v dotnet: not found
+command -v sqlcmd: not found
+registry.npmjs.org: DNS resolution failed
+api.nuget.org: resolution timeout
+dotnetcli.blob.core.windows.net: DNS resolution failed
+No actual native build, SQL, renderer or browser test executed.

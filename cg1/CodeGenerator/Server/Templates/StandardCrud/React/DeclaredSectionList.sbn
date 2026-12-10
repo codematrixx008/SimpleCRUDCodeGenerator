@@ -1,0 +1,220 @@
+// Adapted from immutable HRMS-AR02; existing owner/API contract retained.
+import { useOperationFeedback } from '../../../framework/feedback/useOperationFeedback';
+import { confirmApp, informApp } from '../../../framework/feedback/appConfirmation';
+import { BsDialogBox } from 'my-bs-controls';
+import type { BsSectionShellProps } from 'my-bs-controls';
+import { useBsMessages } from 'my-bs-controls';
+import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
+import { BsSectionGrid, useBsPageContext, useBsPendingPage } from 'my-bs-controls';
+import { useOwnerSectionGrid } from '../../../framework/gridById/useOwnerSectionGrid';
+{{ declared_host_imports }}
+import { SectionInlineFormWrapper } from '../../../framework/sections/SectionInlineFormWrapper';
+import type { SectionCrudEditorMode, SectionCrudFormState, SectionCrudSource, } from '../../../framework/sections/sectionCrudForm.types';
+{{ declared_form_import }}
+import { useSectionToolbarActionIds } from '../../../framework/pageFramework/toolbar/useSectionToolbarActionIds';
+
+interface SectionRow extends SectionEntity {
+    id: string;
+    [key: string]: unknown;
+}
+type SectionSession = {
+    key: number;
+    source: SectionCrudSource<SectionValues>;
+};
+const cleanStatus: SectionCrudFormState = {
+    isDirty: false,
+    isLoading: false,
+    isSaving: false,
+    hasError: false,
+};
+/** Existing independent owner-session grid host. */
+export interface {{ section_component_name }}Props extends Pick<BsSectionShellProps, 'appSectionId'> {
+    /** Internal designer placement identity; not a permission resource. */
+    layoutId?: number;
+    parentId: number;
+    relatedColumnId?: number;
+    relatedWireName?: string;
+    ownerType?: { columnId: number; wireName: string; code: string };
+    sectionId?: string;
+    title?: string;
+    allowAdd?: boolean;
+    allowEdit?: boolean;
+    allowDelete?: boolean;
+    collapsible?: boolean;
+    defaultOpen?: boolean;
+    ownerName?: string;
+    editorMode?: SectionCrudEditorMode;
+    FormComponent?: ComponentType<SectionFormProps>;
+}
+{{ declared_host_entry }}
+    const uiText = useBsMessages();
+    const page = useBsPageContext();
+    const operationFeedback = useOperationFeedback();
+    const sequenceRef = useRef(0);
+    const addSession = (): SectionSession => ({
+        key: ++sequenceRef.current,
+        source: { kind: 'values', mode: 'add', values: {{ declared_factory_call }} },
+    });
+    const [session, setSession] = useState<SectionSession | null>(() => editorMode === 'popup' || !allowAdd ? null : addSession());
+    const [activeEditId, setActiveEditId] = useState<string | null>(null);
+    const [error, setError] = useState('');
+    const [formStatus, setFormStatus] = useState<SectionCrudFormState>(cleanStatus);
+    const [deleting, setDeleting] = useState(false);
+    const deleteBusyRef = useRef(false);
+    const statusRef = useRef<SectionCrudFormState>({ ...cleanStatus });
+    const triggerRef = useRef<HTMLElement | null>(null);
+    const [remove] = useDeclaredDelete();
+    const toolbarActionIds = useSectionToolbarActionIds(sectionId);
+    const adapter = useOwnerSectionGrid<SectionRow>({{ section_grid_id }}, {{ section_context_ids }}, title, toolbarActionIds);
+    const handleStateChange = useCallback((state: SectionCrudFormState) => {
+        statusRef.current = state;
+        setFormStatus((previous) => Object.keys(state).every((key) => previous[key as keyof SectionCrudFormState] === state[key as keyof SectionCrudFormState])
+            ? previous
+            : state);
+    }, []);
+    // A pending GET may be replaced: the old keyed form aborts its request on unmount.
+    const isBusy = () => statusRef.current.isSaving || deleteBusyRef.current;
+    const allowReplace = async () => {
+        if (isBusy())
+            return false;
+        return !statusRef.current.isDirty || await confirmApp('Discard unsaved changes?');
+    };
+    const freshSession = (next: SectionSession | null) => {
+        statusRef.current = { ...cleanStatus };
+        setFormStatus({ ...cleanStatus });
+        setSession(next);
+    };
+    const rememberTrigger = () => {
+        if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement)
+            triggerRef.current = document.activeElement;
+    };
+    const restoreFocus = () => {
+        if (editorMode === 'popup')
+            requestAnimationFrame(() => triggerRef.current?.focus());
+    };
+    const openAdd = async () => {
+        if (!allowAdd) return;
+        if (!await allowReplace())
+            return;
+        rememberTrigger();
+        freshSession(addSession());
+        setActiveEditId(null);
+        setError('');
+        adapter.clearSelection();
+    };
+    const openEdit = async (id: string) => {
+        if (!allowEdit) return;
+        if (!id || !await allowReplace())
+            return;
+        rememberTrigger();
+        freshSession({ key: ++sequenceRef.current, source: { kind: 'id', id } });
+        setActiveEditId(id);
+        setError('');
+        adapter.selectRow(id); // selection is visual only; active ID remains independent
+    };
+    const resetEditor = () => {
+        freshSession(editorMode === 'popup' || !allowAdd ? null : addSession());
+        setActiveEditId(null);
+        adapter.clearSelection();
+        restoreFocus();
+    };
+    const handleSaved: NonNullable<SectionFormProps['onSaved']> = () => {
+        // The form already persisted. A refresh failure must never repeat the write.
+        setError('');
+        try {
+            adapter.clearSelection();
+            adapter.refresh();
+        }
+        catch (cause) {
+            setError(`Record was saved; grid refresh failed: ${String(cause)}`);
+        }
+        resetEditor();
+    };
+    const handleCancelled = () => {
+        resetEditor();
+        setError('');
+    };
+    const requestExternalClose = async () => {
+        if (!await allowReplace())
+            return;
+        handleCancelled();
+    };
+    const deleteRows = async (ids: string[]) => {
+        if (!allowDelete) return;
+        if (!ids.length || isBusy())
+            return;
+        if (activeEditId && ids.includes(activeEditId) && !await allowReplace())
+            return;
+        if (!await confirmApp(`Delete ${ids.length} selected record(s)?`))
+            return;
+        deleteBusyRef.current = true;
+        setDeleting(true);
+        let removed = 0;
+        try {
+            const records = await Promise.all(ids.map((id) => {{ declared_service_get }}));
+            if (!records.every((row) => {{ declared_owner_match }}))
+                throw Error('Selected records are outside the current owner');
+            for (const id of ids) {
+                await remove({{ declared_delete_payload }}).unwrap();
+                removed++;
+            }
+            if (activeEditId && ids.includes(activeEditId))
+                resetEditor();
+            adapter.clearSelection();
+            setError('');
+            operationFeedback.notify.success(uiText('RecordsDeletedCount', '{' + '{count}} record(s) deleted.', { count: removed }));
+        }
+        catch (cause) {
+            setError(`${removed ? `${removed} record(s) deleted. ` : ''}Delete failed: ${String(cause)}`);
+            (removed ? operationFeedback.notify.warning : operationFeedback.notify.error)(`${removed ? `${removed} record(s) deleted. ` : ''}Delete failed: ${String(cause)}`);
+        }
+        finally {
+            try {
+                adapter.refresh();
+            }
+            catch (cause) {
+                setError(`Grid refresh failed: ${String(cause)}`);
+            }
+            deleteBusyRef.current = false;
+            setDeleting(false);
+        }
+    };
+    // Existing page overlay registry; the child owns its save session.
+    useBsPendingPage(page.scopeKey, {
+        isDirty: () => statusRef.current.isDirty || statusRef.current.isSaving,
+        save: () => {
+            informApp('Save or Update the record in its editor before leaving this page.');
+            return false;
+        },
+        discard: () => !statusRef.current.isSaving,
+    }, true);
+    useEffect(() => {
+        const preventUnload = (event: BeforeUnloadEvent) => {
+            if (statusRef.current.isDirty || statusRef.current.isSaving) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        };
+        window.addEventListener('beforeunload', preventUnload);
+        return () => window.removeEventListener('beforeunload', preventUnload);
+    }, []);
+    // Only the location differs: the same independent form handles all three modes.
+    const formNode = session ? (<FormComponent key={session.key} source={session.source} owner={ {{ declared_form_owner }} } onSaved={handleSaved} onCancelled={handleCancelled} onStateChange={handleStateChange}/>) : null;
+    const inlineForm = <div className="{{ declared_css_prefix }}-inline-editor">{formNode}</div>;
+    const sectionGrid = (<BsSectionGrid<SectionRow, SectionValues> key={ {{ declared_owner_key }} } title={title} sectionId={sectionId} collapsible={collapsible} defaultOpen={defaultOpen} actionPermissions={ { add: allowAdd, edit: allowEdit, delete: allowDelete } } appSectionId={appSectionId} rows={[]} readOnly={deleting || formStatus.isSaving} actions={ { add: openAdd, edit: openEdit, delete: async (ids) => await deleteRows(ids) }} renderToolbar={adapter.renderToolbar} renderGrid={(view) => (<>
+          {editorMode === 'inline' && inlineForm}
+          {adapter.renderGrid(view)}
+        </>)} clearSelection={adapter.clearSelection}/>);
+    return (<>
+      {editorMode === 'inline-outside' ? (<SectionInlineFormWrapper>
+          {inlineForm}
+          {sectionGrid}
+        </SectionInlineFormWrapper>) : (sectionGrid)}
+      {error && (<p role="alert" className="{{ declared_css_prefix }}-error">
+          {error}
+        </p>)}
+      {editorMode === 'popup' && session && (<BsDialogBox isOpen manageFocus closeOnBackdrop={ {{ section_popup_backdrop }} } closeDisabled={formStatus.isSaving} panelWidth={{ section_popup_width }} title={title} message="" buttonConfig={[]} onClose={requestExternalClose} onConfirm={requestExternalClose} onCancel={requestExternalClose}>
+          {formNode}
+        </BsDialogBox>)}
+    </>);
+}

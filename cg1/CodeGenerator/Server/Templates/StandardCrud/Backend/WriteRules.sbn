@@ -1,0 +1,37 @@
+using ptsOffice.Api.Shared.Application;
+
+namespace ptsOffice.Api.Modules.{{ server_module_namespace }};
+
+/// <summary>Pure scalar input rules; no HTTP, SQL, repository or transaction work.</summary>
+internal static class {{ entity_name }}WriteRules
+{
+    private static readonly string[] Fields = [{{ input_validation_fields }}];
+
+    internal static {{ entity_name }}Write Create(Create{{ entity_name }}Command command)
+    {
+        ThrowInputIssues(command.StructureIssue, command.TokenErrors);
+        return Validate(command.Request);
+    }
+
+    internal static {{ entity_name }}Write Patch({{ entity_name }}Dto current, Patch{{ entity_name }}Command command)
+    {
+        ThrowInputIssues(command.StructureIssue, command.TokenErrors);
+        return Validate(new Create{{ entity_name }}Request
+        {
+{{ input_patch_merge }}
+        }{{ input_patch_validation_context }});
+    }
+
+    private static {{ entity_name }}Write Validate(Create{{ entity_name }}Request request{{ input_validate_context }})
+    {
+{{ input_normalization }}
+{{ input_validation }}
+        return new({{ input_write_values }});
+    }
+
+{{ input_array_rules }}    private static void ThrowInputIssues({{ entity_name }}InputIssue? structure, IReadOnlyDictionary<string, string> errors)
+    {
+        var issue = structure is null ? null : new MasterDataInputIssue(structure.Kind, structure.Message, structure.Field);
+        new MasterDataInputState(structure is null, issue, errors).ThrowIfInvalid(Fields);
+    }
+}

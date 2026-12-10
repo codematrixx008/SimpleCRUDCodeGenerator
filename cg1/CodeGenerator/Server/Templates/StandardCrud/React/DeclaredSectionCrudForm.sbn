@@ -1,0 +1,77 @@
+// Adapted from immutable HRMS-AR02; use existing protected form hook.
+import { BsButtonControl, BsFieldScope, useBsMessages, {{ authored_control_imports }} } from 'my-bs-controls';
+{{ declared_form_imports }}
+
+/** Public typed contract for a developer-provided FormComponent; no per-module types file. */
+export type {{ section_form_name }}Props = SectionSessionProps;
+
+/** Independent session form; host owns presentation. */
+export function {{ section_form_name }}(props: {{ section_form_name }}Props) {
+  const uiText = useBsMessages();
+  const form = useDeclaredForm(props);
+  const blocked = form.saving || form.loading || !form.loaded;
+  const ownerFields = new Set<string>({{ declared_owner_fields }});
+  const t = uiText;
+  return (
+    <div className="{{ declared_css_prefix }}-crud-form" aria-busy={form.loading || form.saving}>
+      <div className="{{ declared_css_prefix }}-crud-heading">
+        <strong>{form.mode === 'add' ? {{ declared_form_new_title }} : {{ declared_form_edit_title }}}</strong>
+      </div>
+      {props.owner && (
+        <div className="{{ declared_css_prefix }}-owner">
+          <span className="{{ declared_css_prefix }}-owner-label">{ {{ declared_owner_label }} }</span>
+          <span className="{{ declared_css_prefix }}-owner-name">
+            {props.owner.displayName?.trim() || uiText('NameUnavailable', 'Name unavailable')}
+          </span>
+        </div>
+      )}
+      {form.loading ? (
+        <p className="{{ declared_css_prefix }}-load-state" role="status">
+          {uiText('LoadingRecord', 'Loading record...')}
+        </p>
+      ) : form.loadError ? (
+        <div className="{{ declared_css_prefix }}-load-state">
+          <p className="{{ declared_css_prefix }}-error" role="alert">
+            {form.message}
+          </p>
+          <BsButtonControl type="button" variant="secondary" onClick={form.retry}>
+            {uiText('RetryLoad', 'Retry load')}
+          </BsButtonControl>
+        </div>
+      ) : (
+        <BsFieldScope
+          schema={DeclaredSchema}
+          controls={ { fieldChrome: 'profile', reserveMessageSpace: false }}
+          form={ { form: form.validation, idPrefix: '{{ section_form_name }}' }}
+        >
+          {{ authored_form_controls }}
+        </BsFieldScope>
+      )}
+      {form.message && !form.loadError && (
+        <p role="alert" className="{{ declared_css_prefix }}-error">
+          {form.message}
+        </p>
+      )}
+      {({{ declared_owner_error }}) && (
+        <p role="alert" className="{{ declared_css_prefix }}-error">
+          { {{  declared_owner_error  }} }
+        </p>
+      )}
+      <div className="{{ declared_css_prefix }}-crud-actions">
+        <BsButtonControl type="button" variant="secondary" disabled={form.saving} onClick={form.cancel}>
+          {uiText('Cancel', 'Cancel')}
+        </BsButtonControl>
+        <BsButtonControl
+          variant="primary"
+          type="button"
+          disabled={blocked}
+          onClick={() => {
+            void form.save();
+          }}
+        >
+          {form.saving ? 'Saving...' : form.mode === 'add' ? 'Save' : 'Update'}
+        </BsButtonControl>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,4 @@
+PASS: draft PageID resolution, distinct placements, shared existing GridID, modes, simulated roundtrip and stable name under title edit.
+PASS: seven negative identity/reference/name cases plus invalid identifiers.
+PASS: new draft grid allocated once for definition and two host placements in one Final Save payload.
+PASS: standalone draft grid without fake host; Standard linked grid rejects missing owner filter column.

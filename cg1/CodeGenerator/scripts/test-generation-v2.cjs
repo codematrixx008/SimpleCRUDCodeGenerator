@@ -1,0 +1,36 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {execFileSync}=require('node:child_process');
+const out=fs.mkdtempSync(path.join(os.tmpdir(),'cg-v2-gen-'));
+try {
+  execFileSync(process.execPath,[process.env.TSC_PATH||require.resolve('typescript/bin/tsc'),'--strict','--skipLibCheck','--target','ES2020','--module','commonjs','--outDir',out,'src/model/generationEligibility.ts'],{stdio:'inherit'});
+  const load=n=>require(path.join(out,'model',n+'.js'));
+  const {createDoc,makePage,initializeTabControl}=load('factory');
+  const {serializeDesignerDocument:serialize}=load('designerDocumentSerializer');
+  const {deserializeDesignerDocument:deserialize}=load('designerDocumentDeserializer');
+  const {generationSelection,validateProjectGeneration}=load('generationEligibility');
+  const tables={tables:[{id:1,key:'1',name:'Department',metadata:{tableId:1,primaryKeyColumnId:11},columns:['Id','Name','Code'].map((name,i)=>({id:11+i,key:String(11+i),name,label:name,type:'text',metadata:{tableId:1,columnId:11+i,fieldName:name,controlType:'TXT',includedInForm:i>0}}))}]};
+  const draft=createDoc(tables); draft.pages=[initializeTabControl(makePage('Department'),tables,1)];
+  assert.throws(()=>generationSelection(draft,draft.pages[0].id,false),/Final Save/);
+  const data=JSON.parse(JSON.stringify(serialize(draft)),(k,v)=>/^(PageID|TabID|SectionID|LayoutID|ParentLayoutID|GridID|OpenTabId|SourceID|ParentSourceId|ChildTabId)$/.test(k)&&typeof v==='number'&&v<0?10000-v:v);
+  data.Revisions=Object.fromEntries(data.AppPages.map(p=>[p.PageID,'fixture-revision']));
+  const saved=deserialize(data,tables),key=saved.pages[0].id;
+  assert.deepEqual(generationSelection(saved,key,false),{pageId:data.AppPages[0].PageID,expectedRevision:'fixture-revision',pageName:'Department'});
+  assert.throws(()=>generationSelection(saved,key,true),/reconcile/);
+  assert.throws(()=>generationSelection(saved,null,false),/Main Page/);
+  const modified=structuredClone(saved);modified.pages[0].tabs[0].children[1].sections[0].controls[0].label='Changed';
+  assert.throws(()=>generationSelection(modified,key,false),/Final Save/);
+  const popup=structuredClone(saved);popup.pages[0].rootKind='Popup';assert.throws(()=>generationSelection(popup,key,false),/Main Page/);
+  assert.doesNotThrow(()=>validateProjectGeneration(saved,false));
+  assert.throws(()=>validateProjectGeneration(draft,false),/Final Save/);
+  assert.throws(()=>validateProjectGeneration(modified,false),/Final Save/);
+  assert.throws(()=>validateProjectGeneration(saved,true),/reconcile/);
+  console.log('PASS strict TypeScript committed selection, unsaved/draft/uncertain and non-Main rejection (relational fixture, not SQL).');
+} finally {fs.rmSync(out,{recursive:true,force:true});}
+const read=p=>fs.readFileSync(p,'utf8');
+const base='Server/CodeGeneration/';
+const api=read(base+'Api/GenerationController.cs'),reader=read(base+'Metadata/GenerationMetadataReader.cs'),writer=read(base+'Output/PrivateOutputWriter.cs'),engine=read(base+'Engine/ModuleCodeGenerator.cs'),cat=read(base+'Engine/TemplateCatalog.cs'),project=read('Server/CodeGenerator.Api.csproj');
+assert.match(api,/\[HttpPost\("generate"\)\]/);assert.match(api,/ExpectedRevision/);assert.match(api,/15 \+ 8 \* rendered.Plan.Pages.Length/);assert.match(api,/MetadataWriteFilter/);assert.match(reader,/IsolationLevel.Serializable/);assert.match(reader,/ReadCommittedMetadataAsync/);assert.doesNotMatch(reader,/\b(?:INSERT INTO|UPDATE dbo|DELETE FROM|sys\.columns|sys\.tables)\b/i);assert.match(writer,/Directory.Move\(pending, target\)/);assert.match(writer,/FileMode.CreateNew/);assert.match(writer,/SHA256.HashData/);assert.match(writer,/CSharpSyntaxTree.ParseText/);assert.match(project,/Compile Remove="GeneratedOutput\/\*\*\/\*.cs"/);assert.match(project,/Scriban.*7\.5\.1/);assert.match(engine,/EnsureStandardOnly/);assert.match(engine,/RenderSharedBackendAsync/);assert.match(engine,/Generated style output violates/);
+const entries=[...cat.matchAll(/new\("([BR]\d\d)",\s*"([^\"]+\.sbn)",\s*"([^\"]+)"\)/g)];assert.equal(entries.length,23);assert.equal(new Set(entries.map(x=>x[1])).size,23);assert.equal(entries.filter(x=>x[1].startsWith('B')).length,9);assert.equal(entries.filter(x=>x[1].startsWith('R')).length,14);for(const [,id,file] of entries)assert(fs.existsSync('Server/Templates/StandardCrud/'+file),id);
+for(const excluded of ['Server/Workspace','Server/ChangeManagement','BootstrapSource','Server/Compatibility','src/components/fileReview'])assert(!fs.existsSync(excluded));
+const menu=read('src/model/designerFileMenu.ts'),page=read('src/DesignerPage.tsx'),popup=read('src/components/generation/GenerateProjectDialog.tsx');assert.match(menu,/Generate Project/);assert.match(page,/generateProject: openGeneration/);assert.match(page,/store\.ref\.current/);assert.match(popup,/generateProject\(scope.revision\)/);assert.equal((popup.match(/className="btn primary"/g)||[]).length,1);
+console.log('PASS 23 canonical template catalog, read-only snapshot, revision, API/DI/menu, output and scope source checks (no C# execution).');
